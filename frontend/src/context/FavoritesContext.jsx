@@ -1,7 +1,6 @@
-import React, { createContext, useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import apiClient from "../api/apiClient";
-
-const FavoritesContext = createContext();
+import { FavoritesContext } from "./contexts";
 
 export const FavoritesProvider = ({ children }) => {
   const [favorites, setFavorites] = useState([]);
@@ -34,12 +33,4 @@ export const FavoritesProvider = ({ children }) => {
       {children}
     </FavoritesContext.Provider>
   );
-};
-
-export const useFavorites = () => {
-  const context = useContext(FavoritesContext);
-  if (!context) {
-    throw new Error("useFavorites debe usarse dentro de un FavoritesProvider");
-  }
-  return context;
 };

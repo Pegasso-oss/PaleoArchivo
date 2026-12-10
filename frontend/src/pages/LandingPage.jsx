@@ -11,6 +11,8 @@ import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";
 import BrachioSkull from "../assets/CBrachio.png";
+import { getSizeCategory } from "../data/sizeUtils";
+import { pickRandomAnimal } from "../data/randomAnimal";
 
 const TYPE_THEMES = {
   Theropod:        { text: "text-red-400",     bg: "bg-red-400/10",     border: "border-red-400/40",     hoverBg: "hover:bg-red-400/10",     hoverText: "hover:text-red-300",     hoverBorder: "hover:border-red-400/40"     },
@@ -38,31 +40,10 @@ const SIZE_CATEGORIES = [
   { id: "gigante", label: { es: "Gigante", en: "Giant",  fr: "Giant", it: "Gigante" }, emoji: "🦕", theme: { text: "text-red-400",    bg: "bg-red-400/10",    border: "border-red-400/40",    hoverBg: "hover:bg-red-400/10",    hoverText: "hover:text-red-300",    hoverBorder: "hover:border-red-400/40"    } },
 ];
 
-const parseLongitudMetros = (longitud) => {
-  if (!longitud) return null;
-  const str = String(longitud).toLowerCase();
-  const cmMatch = str.match(/([\d.]+)\s*cm/);
-  if (cmMatch) return parseFloat(cmMatch[1]) / 100;
-  const rangeMatch = str.match(/([\d.]+)\s*[-]\s*([\d.]+)/);
-  if (rangeMatch) return parseFloat(rangeMatch[2]);
-  const numMatch = str.match(/([\d.]+)/);
-  if (numMatch) return parseFloat(numMatch[1]);
-  return null;
-};
-
-const getSizeCategory = (longitud) => {
-  const metros = parseLongitudMetros(longitud);
-  if (metros === null) return null;
-  if (metros < 1)  return "pequeño";
-  if (metros < 5)  return "mediano";
-  if (metros < 12) return "grande";
-  return "gigante";
-};
-
-const getRandomFact = (list, exclude = -1) => {
+const getRandomFactIdx = (length, exclude = -1) => {
   let idx;
-  do { idx = Math.floor(Math.random() * list.length); } while (idx === exclude && list.length > 1);
-  return { ...list[idx], idx };
+  do { idx = Math.floor(Math.random() * length); } while (idx === exclude && length > 1);
+  return idx;
 };
 
 // ── Cronología del sidebar ─────────────────────────────────────────────────
@@ -164,12 +145,13 @@ const SidebarCronologia = ({ isLight, lang }) => {
 const DatoCurioso = ({ isLight, lang }) => {
   const { tSection } = useTranslation();
   const facts = tSection("datosCuriosos") || [];
-  const [fact, setFact] = useState(() => facts.length ? getRandomFact(facts) : { emoji: "🦕", texto: "...", idx: 0 });
+  // Guardamos solo el índice: al cambiar de idioma se muestra el mismo dato traducido.
+  const [factIdx, setFactIdx] = useState(() => getRandomFactIdx(facts.length));
+  const fact = facts[factIdx] || { emoji: "🦕", texto: "..." };
   const [animating, setAnimating] = useState(false);
-  useEffect(() => { if (facts.length) setFact(getRandomFact(facts)); }, [lang]);
   const nextFact = () => {
     setAnimating(true);
-    setTimeout(() => { setFact(getRandomFact(facts, fact.idx)); setAnimating(false); }, 250);
+    setTimeout(() => { setFactIdx(getRandomFactIdx(facts.length, factIdx)); setAnimating(false); }, 250);
   };
   return (
     <div className={"w-full rounded-xl border px-5 py-4 flex items-center gap-4 transition-all duration-300 " + (isLight ? "bg-stone-50 border-stone-200" : "bg-[#0f0e0d] border-[#2a2520]")}>
@@ -271,16 +253,11 @@ const FilterDropdown = ({ label, emoji, active, activeLabel, onClear, isOpen, on
 // SidebarAnimalSorpresa
 const SidebarAnimalSorpresa = ({ isLight, lang }) => {
   const navigate = useNavigate();
-  const [animal, setAnimal] = useState(null);
+  const [animal, setAnimal] = useState(() => pickRandomAnimal(null));
   const [flipping, setFlipping] = useState(false);
-  const pickRandom = (exclude) => {
-    const pool = allAnimals.filter(a => a !== exclude);
-    return pool[Math.floor(Math.random() * pool.length)];
-  };
-  useEffect(() => { setAnimal(pickRandom(null)); }, []);
   const handleSurprise = () => {
     setFlipping(true);
-    setTimeout(() => { setAnimal(pickRandom(animal)); setFlipping(false); }, 300);
+    setTimeout(() => { setAnimal(pickRandomAnimal(animal)); setFlipping(false); }, 300);
   };
   const labels = { es: ["Aleatorio", "Descubrir", "Otra vez"], en: ["Random", "Discover", "Again"], fr: ["Aléatoire", "Découvrir", "Encore"], it: ["Casuale", "Scopri", "Di nuovo"] };
   const l = labels[lang] || labels.es;
@@ -321,7 +298,7 @@ const SidebarTopFavoritos = ({ isLight, lang }) => {
     const fetch_ = async () => {
       try {
         const res = await apiClient.get("/top-favorites?limit=4");
-        const enriched = res.data.map(({ id, nombre, count }) => {
+        const enriched = res.data.map(({ id, count }) => {
           const animal = allAnimals.find(a => String(a.id) === String(id));
           return animal ? { ...animal, count } : null;
         }).filter(Boolean);
@@ -388,8 +365,10 @@ const LandingPage = () => {
   const [showLogoutMsg, setShowLogoutMsg] = useState(false);
   const { theme, language: lang } = useUser();
   const isLight = theme === "light";
-  const { t, tSection } = useTranslation();
+  const { tSection } = useTranslation();
   const lnd = tSection("landing");
+  const srch = tSection("search");
+  const extn = tSection("extinction");
   const typeLabels = tSection("typeLabels");
 
   const [headerHeight, setHeaderHeight] = useState(112);
@@ -412,10 +391,6 @@ const LandingPage = () => {
   const activeSizeCfg = SIZE_CATEGORIES.find(s => s.id === activeSize);
 
   useEffect(() => {
-    if (searchTerm || activeDiet || activeType || activeSize) setShowDropdown(true);
-  }, [searchTerm, activeDiet, activeType, activeSize]);
-
-  useEffect(() => {
     const handleClickOutside = (e) => {
       if (filtersRef.current && !filtersRef.current.contains(e.target)) { setDietOpen(false); setTypeOpen(false); setSizeOpen(false); }
       if (searchRef.current && !searchRef.current.contains(e.target)) setShowDropdown(false);
@@ -429,12 +404,12 @@ const LandingPage = () => {
   }, []);
 
   useEffect(() => {
-    if (location.state?.logoutSuccess) {
-      setShowLogoutMsg(true);
-      window.history.replaceState({}, document.title);
-      const timer = setTimeout(() => setShowLogoutMsg(false), 5000);
-      return () => clearTimeout(timer);
-    }
+    if (!location.state?.logoutSuccess) return;
+    window.history.replaceState({}, document.title);
+    // Se muestra en el siguiente frame para que las transiciones CSS de entrada y de la barra se animen.
+    const show = requestAnimationFrame(() => setShowLogoutMsg(true));
+    const hide = setTimeout(() => setShowLogoutMsg(false), 5000);
+    return () => { cancelAnimationFrame(show); clearTimeout(hide); };
   }, [location]);
 
   const eras = [
@@ -456,6 +431,11 @@ const LandingPage = () => {
     const matchSize = !activeSize || getSizeCategory(dino.longitud) === activeSize;
     return matchSearch && matchDiet && matchType && matchSize;
   }).sort((a, b) => a.nombre.localeCompare(b.nombre)).slice(0, 8);
+
+  // Lleva los filtros actuales a la búsqueda avanzada.
+  const advancedSearchPath = "/buscar?" + new URLSearchParams(
+    Object.entries({ q: searchTerm, dieta: activeDiet, tipo: activeType, tamano: activeSize }).filter(([, v]) => v)
+  ).toString();
 
   const showResults = showDropdown && (searchTerm || activeDiet || activeType || activeSize);
   const hasFilter = !!(activeDiet || activeType || activeSize);
@@ -543,6 +523,19 @@ const LandingPage = () => {
               <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-0.5 text-amber-600" />
             </Link>
 
+            {/* ── Enlace a los dossiers de extinciones ── */}
+            <Link to="/extinciones"
+              className={"rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all hover:scale-[1.01] group " + (isLight ? "border-stone-200 bg-white/50 hover:border-amber-400/40" : "border-[#2a2520] bg-[#0c0b0a]/50 hover:border-amber-600/30")}>
+              <div className="flex items-center gap-2.5">
+                <span className="text-lg">☄️</span>
+                <div>
+                  <p className={"text-[10px] font-black uppercase tracking-wider " + (isLight ? "text-stone-600" : "text-[#c8b89a]")}>{extn.indexTitle}</p>
+                  <p className={"text-[9px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{extn.dossier}</p>
+                </div>
+              </div>
+              <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-0.5 text-amber-600" />
+            </Link>
+
             {/* ── Enlace a sugerir especie ── */}
             <Link to="/sugerir"
               className={"rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all hover:scale-[1.01] group " + (isLight ? "border-stone-200 bg-white/50 hover:border-amber-400/40" : "border-[#2a2520] bg-[#0c0b0a]/50 hover:border-amber-600/30")}>
@@ -621,7 +614,7 @@ const LandingPage = () => {
               <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none">
                 <Search className={"transition-colors " + (searchTerm ? "text-amber-500" : isLight ? "text-stone-400" : "text-[#4a3f32]")} size={20} />
               </div>
-              <input type="text" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)}
+              <input type="text" value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); if (e.target.value) setShowDropdown(true); }}
                 placeholder={lnd.searchPlaceholder?.toUpperCase() || "BUSCAR EN EL ARCHIVO..."}
                 className={"w-full border rounded-xl py-4 pl-14 pr-12 text-sm font-mono tracking-widest focus:outline-none focus:border-amber-600/50 transition-all uppercase " + (isLight ? "bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-300" : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#2a2520] focus:border-amber-600")}
               />
@@ -666,21 +659,25 @@ const LandingPage = () => {
               <FilterDropdown label={lnd.filterDiets || "Dietas"} emoji="🦴" active={activeDiet ? getDietConfig(activeDiet).color : null} activeLabel={getDietLabel(activeDiet, lang)} onClear={() => setActiveDiet("")} isOpen={dietOpen} onToggle={() => { setDietOpen(d => !d); setTypeOpen(false); setSizeOpen(false); }} isLight={isLight}>
                 {usedDiets.map((dieta) => {
                   const cfg = getDietConfig(dieta); const th = cfg.color; const isActive = activeDiet === dieta;
-                  return (<button key={dieta} onClick={() => { setActiveDiet(isActive ? "" : dieta); setDietOpen(false); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className="text-base shrink-0">{cfg.emoji}</span><span>{getDietLabel(dieta, lang)}</span></button>);
+                  return (<button key={dieta} onClick={() => { setActiveDiet(isActive ? "" : dieta); setDietOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className="text-base shrink-0">{cfg.emoji}</span><span>{getDietLabel(dieta, lang)}</span></button>);
                 })}
               </FilterDropdown>
               <FilterDropdown label={lnd.filterTypes || "Tipos"} emoji="🦕" active={activeType ? TYPE_THEMES[activeType] : null} activeLabel={typeLabels[activeType] || activeType} onClear={() => setActiveType("")} isOpen={typeOpen} onToggle={() => { setTypeOpen(t => !t); setDietOpen(false); setSizeOpen(false); }} isLight={isLight}>
                 {availableTypes.map((tipo) => {
                   const th = TYPE_THEMES[tipo] || { text: "text-stone-400", bg: "bg-stone-400/10", border: "border-stone-400/40", hoverBg: "hover:bg-stone-400/10", hoverText: "hover:text-stone-300", hoverBorder: "hover:border-stone-400/40" }; const isActive = activeType === tipo;
-                  return (<button key={tipo} onClick={() => { setActiveType(isActive ? "" : tipo); setTypeOpen(false); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} /><span>{typeLabels[tipo] || tipo}</span></button>);
+                  return (<button key={tipo} onClick={() => { setActiveType(isActive ? "" : tipo); setTypeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} /><span>{typeLabels[tipo] || tipo}</span></button>);
                 })}
               </FilterDropdown>
               <FilterDropdown label={({ es: "Tamaño", en: "Size", fr: "Taille", it: "Dimensione" }[lang] || "Tamaño")} emoji="📏" active={activeSizeCfg ? activeSizeCfg.theme : null} activeLabel={activeSizeCfg ? (activeSizeCfg.label[lang] || activeSizeCfg.label.es) : ""} onClear={() => setActiveSize("")} isOpen={sizeOpen} onToggle={() => { setSizeOpen(s => !s); setDietOpen(false); setTypeOpen(false); }} isLight={isLight}>
                 {SIZE_CATEGORIES.map((size) => {
                   const th = size.theme; const isActive = activeSize === size.id; const label = size.label[lang] || size.label.es;
-                  return (<button key={size.id} onClick={() => { setActiveSize(isActive ? "" : size.id); setSizeOpen(false); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className="text-base shrink-0">{size.emoji}</span><span>{label}</span></button>);
+                  return (<button key={size.id} onClick={() => { setActiveSize(isActive ? "" : size.id); setSizeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className="text-base shrink-0">{size.emoji}</span><span>{label}</span></button>);
                 })}
               </FilterDropdown>
+              <Link to={advancedSearchPath}
+                className={"flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all " + (isLight ? "text-amber-700 hover:text-amber-800" : "text-amber-600 hover:text-amber-500")}>
+                {srch.advanced} <ArrowRight size={13} />
+              </Link>
               {anyFilter && (
                 <button onClick={() => { setActiveDiet(""); setActiveType(""); setActiveSize(""); if (!searchTerm) setShowDropdown(false); }}
                   className={"flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all " + (isLight ? "text-stone-400 hover:text-stone-600" : "text-[#4a3f32] hover:text-[#6b5e4e]")}>

@@ -92,6 +92,13 @@ export const translations = {
 | `archivo.diets` | `ArchivoPage.jsx` — descripción de dietas |
 | `archivo.types` | `ArchivoPage.jsx` — descripción de tipos |
 | `archivo.sizes` | `ArchivoPage.jsx` — descripción de tamaños |
+| `search` | `SearchPage.jsx`, enlaces a búsqueda avanzada y botón de ficha al azar |
+| `extinction` | `ExtinctionPage.jsx`, enlaces a dossiers (cronología, ficha, landing) |
+| `regions` | Región de hallazgo (ficha y búsqueda avanzada) |
+| `related` | Motivos de las especies relacionadas en la ficha |
+| `periodNames` | Nombre de cada período por su nombre en español (`allData.era`) |
+
+El texto largo de los dossiers de extinción no está en `translations.js`: vive en `src/data/extinctionData.js`, con un bloque `text.{es,en,fr,it}` por dossier.
 
 ---
 

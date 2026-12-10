@@ -6,7 +6,7 @@ import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";
 
 export default function AnimalNotes({ animalId, animalNombre, hex }) {
-  const { theme, language } = useUser();
+  const { theme } = useUser();
   const { tSection } = useTranslation();
   const n = tSection("notes");
   const isLight = theme === "light";

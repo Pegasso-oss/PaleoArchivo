@@ -7,6 +7,7 @@ import { getDietConfig, getDietLabel, DIET_CONFIG } from "../data/dietConfig";
 import DinoCard from "../components/DinoCard";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
+import { getSizeCategory } from "../data/sizeUtils";
 
 const TYPE_THEMES = {
   Theropod:        { text: "text-red-400",     bg: "bg-red-400/10",     border: "border-red-400/40"     },
@@ -42,33 +43,6 @@ const SIZE_LABELS = {
 };
 
 const SIZE_EMOJIS = { pequeño: "🔬", mediano: "📏", grande: "📐", gigante: "🦕" };
-
-const SIZE_RANGES = {
-  pequeño: { min: 0,  max: 1        },
-  mediano: { min: 1,  max: 5        },
-  grande:  { min: 5,  max: 12       },
-  gigante: { min: 12, max: Infinity },
-};
-
-const parseLongitudMetros = (longitud) => {
-  if (!longitud) return null;
-  const str = String(longitud).toLowerCase();
-  const cmMatch = str.match(/([\d.]+)\s*cm/);
-  if (cmMatch) return parseFloat(cmMatch[1]) / 100;
-  const rangeMatch = str.match(/([\d.]+)\s*[-–]\s*([\d.]+)/);
-  if (rangeMatch) return parseFloat(rangeMatch[2]);
-  const numMatch = str.match(/([\d.]+)/);
-  if (numMatch) return parseFloat(numMatch[1]);
-  return null;
-};
-
-const matchesSize = (longitud, sizeId) => {
-  const metros = parseLongitudMetros(longitud);
-  if (metros === null) return false;
-  const range = SIZE_RANGES[sizeId];
-  if (!range) return false;
-  return metros >= range.min && metros < range.max;
-};
 
 const ArchivoPage = () => {
   const [params] = useSearchParams();
@@ -106,7 +80,7 @@ const ArchivoPage = () => {
     ).filter(a => {
       if (diet) return a.dieta === diet;
       if (tipo) return a.tipo === tipo;
-      if (size) return matchesSize(a.longitud, size);
+      if (size) return getSizeCategory(a.longitud) === size;
       return true;
     }).sort((a, b) => a.nombre.localeCompare(b.nombre));
   }, [diet, tipo, size]);

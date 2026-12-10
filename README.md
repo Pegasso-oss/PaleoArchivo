@@ -42,6 +42,9 @@
 * **💡 Dato Curioso Dinámico** — 36 datos paleontológicos en los 4 idiomas con refresh animado en la landing.
 * **🎲 Animal Sorpresa** — Widget en el sidebar que selecciona un animal aleatorio del catálogo con animación de flip y botón de descubrir.
 * **🎨 Dietas Extensibles** — Cada dieta tiene color, emoji y traducción definidos en una única fuente de verdad (`dietConfig.js`).
+* **🔎 Búsqueda avanzada** — `/buscar` combina texto, dieta, tipo, tamaño, período, estado, conservación y región de hallazgo; la búsqueda se comparte con la URL.
+* **☄️ Dossiers de extinciones masivas** — Ordovícico-Silúrico, Pérmico-Triásico y K-Pg: causas, víctimas, supervivientes, pruebas y fuentes, con las fichas del archivo de antes y después.
+* **📏 Escala de tamaño** — Cada ficha dibuja al animal junto a una persona o una mano a la misma escala.
 * **🛠️ Administración editorial** — Panel protegido para revisar usuarios, logros, sugerencias y el catálogo; permite buscar fichas, filtrarlas por período y detectar campos esenciales pendientes antes de editar los datos fuente.
 * **📱 Totalmente Responsive** — Optimizado para móvil, tablet y escritorio. Disponible también como **APK Android** mediante Capacitor.
 
@@ -49,7 +52,7 @@
 
 ## 🗂️ Catálogo
 
-El archivo cuenta actualmente con **121 fichas únicas** repartidas en **17 períodos geológicos**:
+El archivo cuenta actualmente con **200 fichas únicas** repartidas en **17 períodos geológicos**:
 
 | Era | Periodos |
 |---|---|
@@ -116,7 +119,7 @@ PaleoArchivo/
 ## 🗺️ Roadmap
 
 ### ✅ Completado
-- [x] Catálogo con 121 fichas únicas y 17 períodos (Ediacárico → Holoceno)
+- [x] Catálogo con 200 fichas únicas y 17 períodos (Ediacárico → Holoceno)
 - [x] Sistema de usuarios con JWT (registro, login, perfil, borrado de cuenta)
 - [x] Avatar personalizable con foto propia desde dispositivo
 - [x] Favoritos persistentes en base de datos con página propia y filtros
@@ -140,27 +143,28 @@ PaleoArchivo/
 
 Objetivo: reforzar la base antes de ampliar el contenido. No se mezclan cambios de arquitectura con la publicación de nuevas fichas.
 
-- [ ] Corregir por tandas los errores de lint de los flujos críticos: sesión, navegación, mapa, cronología y ficha de animal.
-- [ ] Añadir una comprobación de CI para `build` y lint, evitando que regresiones lleguen a producción.
-- [ ] Crear un validador editorial del catálogo: IDs únicos, campos obligatorios, valores de dieta/tipo, imágenes y coordenadas/fuentes cuando correspondan.
-- [ ] Mostrar los resultados del validador en el panel de administración, que seguirá siendo de revisión y no de edición.
+- [x] Corregir los errores de lint (0 errores; quedan avisos de dependencias de hooks).
+- [x] Añadir una comprobación de CI para lint, validación del catálogo y `build`.
+- [x] Crear un validador editorial del catálogo: IDs y nombres únicos, campos obligatorios, dieta, período, estado, conservación, imágenes y coordenadas.
+- [x] Mostrar los resultados del validador en el panel de administración, que seguirá siendo de revisión y no de edición.
+- [ ] Ampliar el validador a `tipo` (lista cerrada) y a fuentes de coordenadas cuando esos datos estén normalizados.
 
 **Puerta de salida:** compilación y validación editorial verdes; los datos estáticos siguen siendo la única fuente pública de verdad.
 
-### 📋 v0.6 — Contenido científico y contexto
+### ✅ v0.6 — Contenido científico y contexto
 
-- [ ] Dossiers de extinciones masivas: K-Pg, Pérmico-Triásico y Ordovícico-Silúrico, enlazados desde la cronología y las fichas.
-- [ ] Escalas visuales de tamaño en cada ficha, con una referencia humana accesible.
-- [ ] Ampliar el catálogo a 200 fichas tras definir fuentes, licencia de imágenes y cobertura por período/grupo.
+- [x] Dossiers de extinciones masivas: K-Pg, Pérmico-Triásico y Ordovícico-Silúrico (`/extinciones`), enlazados desde la cronología, las fichas y la landing.
+- [x] Escalas visuales de tamaño en cada ficha, con una referencia humana (persona o mano) y descripción textual.
+- [x] Catálogo ampliado a 200 fichas, reforzando Triásico y Cretácico; las 79 nuevas usan imágenes de Wikimedia Commons con enlace a autor y licencia.
 
 **Dependencia:** validador editorial. El crecimiento del catálogo no se inicia sin sus controles de calidad.
 
-### 📋 v0.7 — Descubrimiento y exploración
+### ✅ v0.7 — Descubrimiento y exploración
 
-- [ ] Búsqueda avanzada que combine todos los filtros actuales.
-- [ ] Filtros de descubrimiento por estado de extinción, conservación y región de hallazgo.
-- [ ] Animales relacionados por era, dieta, tipo y proximidad geográfica cuando haya datos suficientes.
-- [ ] Modo aleatorio disponible desde cualquier página.
+- [x] Búsqueda avanzada (`/buscar`) que combina todos los filtros y guarda la búsqueda en la URL.
+- [x] Filtros de descubrimiento por estado de extinción, conservación y región de hallazgo (continente del yacimiento, validado).
+- [x] Animales relacionados por período, dieta, tipo y distancia entre yacimientos, con el motivo visible.
+- [x] Modo aleatorio desde cualquier página (cabecera y menú móvil).
 
 **Dependencia:** datos normalizados y coordenadas/fuentes validadas.
 

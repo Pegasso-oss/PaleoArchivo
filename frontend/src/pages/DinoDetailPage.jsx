@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { allAnimals } from "../data/allData";
-import { useFavorites } from "../context/FavoritesContext";
+import { useFavorites } from "../context/useFavorites";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";
@@ -11,7 +11,7 @@ import Toast from "../components/Toast";
 import {
   Ruler, Utensils, Skull, ArrowsUpFromLine,
   Star, Pickaxe, FlaskConical, Layers, Clock,
-  Dna, MapPin, Swords, BookOpen, ChevronDown, ExternalLink, Scale,
+  Dna, MapPin, Swords, BookOpen, ChevronDown, ExternalLink, Scale, AlertTriangle,
 } from "lucide-react";
 import { getDietConfig, getDietLabel } from "../data/dietConfig";
 import useTranslatedDescription from "../hooks/useTranslatedDescription";
@@ -19,6 +19,12 @@ import useTranslatedSubName from "../hooks/useTranslatedSubName";
 import { useAchievementToast } from "../hooks/useAchievementToast";
 import AnimalMap from "../components/AnimalMap";
 import AnimalNotes from "../components/AnimalNotes";
+import SizeScale from "../components/SizeScale";
+import { formatMeasure } from "../data/sizeUtils";
+import { imageFitClass } from "../data/imageFit";
+import { getExtinctionEndingPeriod } from "../data/extinctionData";
+import { getAnimalCoords } from "../data/paleomapCoords";
+import { getRelatedAnimals } from "../data/relatedAnimals";
 
 const MotionDiv = motion.div;
 
@@ -37,15 +43,6 @@ const RIVAL_STYLE = {
   depredador: { border: "border-red-500/40",    bg: "bg-red-500/5",    text: "text-red-400",    label: { es: "DEPREDADOR", en: "PREDATOR", fr: "PRÉDATEUR", it: "PREDATORE" } },
   competidor: { border: "border-amber-500/40",  bg: "bg-amber-500/5",  text: "text-amber-400",  label: { es: "RIVAL", en: "RIVAL", fr: "RIVAL", it: "RIVALE" } },
 };
-
-function getRecommendationRank(animal, currentId) {
-  const value = `${currentId}-${animal.id}-${animal.nombre}`;
-  let hash = 2166136261;
-  for (let index = 0; index < value.length; index += 1) {
-    hash = Math.imul(hash ^ value.charCodeAt(index), 16777619);
-  }
-  return hash >>> 0;
-}
 
 const Sparkles = ({ isFav, fill }) => {
   const pts = [
@@ -308,6 +305,9 @@ const DinoDetailPage = () => {
   const { tSection } = useTranslation();
   const showAchievement = useAchievementToast(language);
   const dd = tSection("dinoDetail");
+  const ex = tSection("extinction");
+  const regionLabels = tSection("regions");
+  const related = tSection("related");
   const typeLabels = tSection("typeLabels");
   const isLight = colorTheme === "light";
   const [toast, setToast] = useState({ show: false, msg: "", type: "success" });
@@ -315,6 +315,7 @@ const DinoDetailPage = () => {
   useEffect(() => { window.scrollTo(0, 0); }, [id]);
 
   const dino = allAnimals.find(d => d.nombre.toLowerCase() === decodeURIComponent(id).toLowerCase());
+  const endingExtinction = dino && getExtinctionEndingPeriod(dino.era);
 
   useEffect(() => {
     const userId = localStorage.getItem("userId");
@@ -347,16 +348,8 @@ const DinoDetailPage = () => {
   const recommendations = useMemo(() => {
     if (!dino) return [];
     const rivalIds = (dino.rival || []).map(r => r.id);
-    return allAnimals
-      .filter(a => a.nombre.toLowerCase() !== decodeURIComponent(id).toLowerCase())
-      .filter(a => !rivalIds.includes(a.id))
-      .filter(a => a.dieta === dino.dieta || a.era === dino.era)
-      .sort((first, second) => (
-        getRecommendationRank(first, dino.id) - getRecommendationRank(second, dino.id)
-        || first.nombre.localeCompare(second.nombre)
-      ))
-      .slice(0, 4);
-  }, [id, dino]);
+    return getRelatedAnimals(dino, allAnimals, { exclude: rivalIds });
+  }, [dino]);
 
   const handleToggleFavorite = async () => {
     const userId = localStorage.getItem("userId");
@@ -392,9 +385,17 @@ const DinoDetailPage = () => {
     conservacion >= 80 ? "#22c55e" :
     conservacion >= 50 ? "#f59e0b" : "#ef4444";
 
+  const imageCredit = dino.imagenFuente && (
+    <a href={dino.imagenFuente} target="_blank" rel="noreferrer"
+      className={`inline-flex items-center gap-1 mt-1.5 font-mono text-[10px] uppercase tracking-widest hover:underline ${isLight ? "text-stone-400" : "text-stone-500"}`}>
+      {dd.imageSource} <ExternalLink size={10} />
+    </a>
+  );
+
   const extraFields = [
     { label: dd.type, value: typeLabels[dino.tipo] || dino.tipo },
     { label: dd.era,  value: eraTraducida },
+    { label: regionLabels.label, value: regionLabels[getAnimalCoords(dino)?.region] },
   ].filter(f => f.value);
 
   return (
@@ -463,8 +464,11 @@ const DinoDetailPage = () => {
             </div>
 
             {/* Imagen móvil */}
-            <div className="lg:hidden rounded-xl overflow-hidden border aspect-[4/3]" style={{ borderColor: `${hex}30` }}>
-              <img src={dino.imagen} alt={dino.nombre} className="w-full h-full object-cover" />
+            <div className="lg:hidden">
+              <div className="rounded-xl overflow-hidden border aspect-[4/3]" style={{ borderColor: `${hex}30` }}>
+                <img src={dino.imagen} alt={dino.nombre} className={`w-full h-full ${imageFitClass(dino)}`} />
+              </div>
+              {imageCredit}
             </div>
 
             {/* Descripción */}
@@ -476,8 +480,8 @@ const DinoDetailPage = () => {
             {/* Stats */}
             <div className="grid grid-cols-2 gap-2.5">
               {[
-                { label: dd.length, value: dino.longitud, icon: <Ruler size={11} />,            accentHex: "#78716c" },
-                { label: dd.height, value: dino.altura,   icon: <ArrowsUpFromLine size={11} />, accentHex: "#78716c" },
+                { label: dd.length, value: formatMeasure(dino.longitud, language), icon: <Ruler size={11} />,            accentHex: "#78716c" },
+                { label: dd.height, value: formatMeasure(dino.altura, language),   icon: <ArrowsUpFromLine size={11} />, accentHex: "#78716c" },
                 { label: dd.diet,   value: getDietLabel(dino.dieta, language).toUpperCase(), icon: <Utensils size={11} />, accentHex: hex, textColor: theme.color.text },
                 { label: dd.status, value: (dino.estado === "VIVO" ? (dd.alive || "VIVO") : (dd.extinct || "EXTINTO")).toUpperCase(), icon: <Skull size={11} />,
                   accentHex: dino.estado === "VIVO" ? "#22d3ee" : "#ef4444",
@@ -495,6 +499,8 @@ const DinoDetailPage = () => {
                 </div>
               ))}
             </div>
+
+            <SizeScale animal={dino} hex={hex} />
 
             {/* Conservación */}
             {dino.conservacion && (
@@ -549,8 +555,11 @@ const DinoDetailPage = () => {
 
           {/* COLUMNA DERECHA */}
           <div className="flex flex-col gap-4 lg:sticky lg:top-24">
-            <div className="hidden lg:block rounded-xl overflow-hidden border aspect-[4/3]" style={{ borderColor: `${hex}30` }}>
-              <img src={dino.imagen} alt={dino.nombre} className="w-full h-full object-cover" />
+            <div className="hidden lg:block">
+              <div className="rounded-xl overflow-hidden border aspect-[4/3]" style={{ borderColor: `${hex}30` }}>
+                <img src={dino.imagen} alt={dino.nombre} className={`w-full h-full ${imageFitClass(dino)}`} />
+              </div>
+              {imageCredit}
             </div>
             {extraFields.length > 0 && (
               <div className={`rounded-xl border overflow-hidden ${isLight ? "bg-white border-stone-100" : "bg-white/[0.04] border-white/[0.06]"}`}>
@@ -571,6 +580,12 @@ const DinoDetailPage = () => {
             >
               <Scale size={13} /> {dd.compareWith || "Comparar con otra especie"}
             </button>
+            {endingExtinction && (
+              <Link to={`/extincion/${endingExtinction.id}`}
+                className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border border-red-500/40 text-red-400 font-mono text-[10px] uppercase tracking-widest hover:opacity-80 transition-all">
+                <AlertTriangle size={13} /> {ex.openDossier}
+              </Link>
+            )}
           </div>
         </div>
 
@@ -630,7 +645,7 @@ const DinoDetailPage = () => {
               <Dna size={21} style={{ color: hex }} /> {dd.relatedSpecies}
             </p>
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              {recommendations.map(rec => {
+              {recommendations.map(({ animal: rec, reasons }) => {
                 const rt = getTheme(rec.dieta);
                 return (
                   <Link key={rec.id} to={`/animal/${encodeURIComponent(rec.nombre.toLowerCase())}`}
@@ -638,7 +653,7 @@ const DinoDetailPage = () => {
                       ${isLight ? "bg-white border-stone-100 hover:border-stone-300 hover:shadow-md" : "bg-white/[0.03] border-white/[0.06] hover:border-white/20"}`}>
                     <div className="relative h-48 overflow-hidden">
                       <img src={rec.imagen} alt={rec.nombre}
-                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                        className={`w-full h-full ${imageFitClass(rec)} transition-transform duration-700 group-hover:scale-110`} />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
                       <div className="absolute bottom-0 left-0 right-0 h-[2px]" style={{ backgroundColor: rt.fill }} />
                     </div>
@@ -649,6 +664,11 @@ const DinoDetailPage = () => {
                         style={{ color: rt.fill, borderColor: `${rt.fill}35`, backgroundColor: `${rt.fill}10` }}>
                         {getDietLabel(rec.dieta, language)}
                       </span>
+                      <p className="mt-2 text-[10px] font-mono leading-snug text-stone-500">
+                        {reasons.map(r => r.key === "nearby"
+                          ? related.nearby.replace("{km}", new Intl.NumberFormat(language).format(Math.round(r.km / 10) * 10))
+                          : related[r.key]).join(" · ")}
+                      </p>
                     </div>
                   </Link>
                 );

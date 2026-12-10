@@ -3,7 +3,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, Link } from "react-router-dom";
 import { allAnimals } from "../data/allData";
-import { useFavorites } from "../context/FavoritesContext";
+import { useFavorites } from "../context/useFavorites";
 import { getDietConfig, getDietLabel } from "../data/dietConfig";
 import { FolderHeart, Search, X } from "lucide-react";
 import apiClient from "../api/apiClient";

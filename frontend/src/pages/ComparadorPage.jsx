@@ -7,22 +7,12 @@ import { useTranslation } from "../hooks/useTranslation";
 import { allAnimals } from "../data/allData";
 import { getDietConfig, getDietLabel } from "../data/dietConfig";
 import useTranslatedSubName from "../hooks/useTranslatedSubName";
-
-function parseLongitudMetros(longitud) {
-  if (!longitud) return null;
-  const str = String(longitud).toLowerCase();
-  const cmMatch = str.match(/([\d.]+)\s*cm/);
-  if (cmMatch) return parseFloat(cmMatch[1]) / 100;
-  const rangeMatch = str.match(/([\d.]+)\s*[-–]\s*([\d.]+)/);
-  if (rangeMatch) return parseFloat(rangeMatch[2]);
-  const numMatch = str.match(/([\d.]+)/);
-  if (numMatch) return parseFloat(numMatch[1]);
-  return null;
-}
+import { parseSizeMeters, formatMeasure } from "../data/sizeUtils";
 
 const HUMAN_HEIGHT_M = 1.75;
 
 function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm }) {
+  const { language } = useUser();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
 
@@ -45,7 +35,7 @@ function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm 
           <img src={value.imagen} alt={value.nombre} className="w-10 h-10 rounded-lg object-cover shrink-0" />
           <div className="flex-1 min-w-0">
             <p className={`font-mono text-[11px] font-bold uppercase truncate ${isLight ? "text-stone-800" : "text-[#f5e6c8]"}`}>{value.nombre}</p>
-            <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{value.longitud || "?"}</p>
+            <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{value.longitud ? formatMeasure(value.longitud, language) : "?"}</p>
           </div>
           <button onClick={() => onChange(null)} className={`shrink-0 transition-colors ${isLight ? "text-stone-400 hover:text-stone-700" : "text-[#4a3f32] hover:text-[#f5e6c8]"}`}>
             <X size={14} />
@@ -89,19 +79,8 @@ function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm 
   );
 }
 
-function parseAlturaMetros(altura) {
-  if (!altura) return null;
-  const str = String(altura).toLowerCase();
-  const cmMatch = str.match(/([\d.]+)\s*cm/);
-  if (cmMatch) return parseFloat(cmMatch[1]) / 100;
-  const rangeMatch = str.match(/([\d.]+)\s*[-–]\s*([\d.]+)/);
-  if (rangeMatch) return parseFloat(rangeMatch[2]);
-  const numMatch = str.match(/([\d.]+)/);
-  if (numMatch) return parseFloat(numMatch[1]);
-  return null;
-}
-
 function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
+  const { language } = useUser();
   const containerRef = React.useRef(null);
   const [containerW, setContainerW] = React.useState(600);
 
@@ -111,10 +90,10 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
     return () => ro.disconnect();
   }, []);
 
-  const lonA = parseLongitudMetros(animalA?.longitud);
-  const lonB = parseLongitudMetros(animalB?.longitud);
-  const altA = parseAlturaMetros(animalA?.altura);
-  const altB = parseAlturaMetros(animalB?.altura);
+  const lonA = parseSizeMeters(animalA?.longitud);
+  const lonB = parseSizeMeters(animalB?.longitud);
+  const altA = parseSizeMeters(animalA?.altura);
+  const altB = parseSizeMeters(animalB?.altura);
 
   const HUMAN_H = HUMAN_HEIGHT_M;
   const HUMAN_W = 0.5;
@@ -178,7 +157,7 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
               </span>
             </div>
             <div style={{ display: "flex", justifyContent: "center", marginTop: 3 }}>
-              <span style={{ fontFamily: "monospace", fontSize: 8, color: `${colorA}99` }}>↔ {animalA.longitud}</span>
+              <span style={{ fontFamily: "monospace", fontSize: 8, color: `${colorA}99` }}>↔ {formatMeasure(animalA.longitud, language)}</span>
             </div>
           </div>
         )}
@@ -191,7 +170,7 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
               </span>
             </div>
             <div style={{ display: "flex", justifyContent: "center", marginTop: 3 }}>
-              <span style={{ fontFamily: "monospace", fontSize: 8, color: `${colorB}99` }}>↔ {animalB.longitud}</span>
+              <span style={{ fontFamily: "monospace", fontSize: 8, color: `${colorB}99` }}>↔ {formatMeasure(animalB.longitud, language)}</span>
             </div>
           </div>
         )}
@@ -200,7 +179,7 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
           <div style={{ position: "absolute", bottom: 40, left: humanRight, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
             <span style={{ fontFamily: "monospace", fontSize: 9, fontWeight: "bold", textTransform: "uppercase", color: colorA, marginBottom: 4 }}>{animalA.nombre}</span>
             <div style={{ width: Math.round(lonA * PX_PER_M), height: 28, background: `${colorA}30`, border: `2px solid ${colorA}`, borderRadius: 4, display: "flex", alignItems: "center", paddingLeft: 8 }}>
-              <span style={{ fontFamily: "monospace", fontSize: 9, color: colorA, fontWeight: "bold" }}>{animalA.longitud}</span>
+              <span style={{ fontFamily: "monospace", fontSize: 9, color: colorA, fontWeight: "bold" }}>{formatMeasure(animalA.longitud, language)}</span>
             </div>
             <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor, marginTop: 2 }}>{cm.noHeight || "Sin datos de altura"}</span>
           </div>
@@ -209,7 +188,7 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
           <div style={{ position: "absolute", bottom: 40, left: rectARight, display: "flex", flexDirection: "column", alignItems: "flex-start" }}>
             <span style={{ fontFamily: "monospace", fontSize: 9, fontWeight: "bold", textTransform: "uppercase", color: colorB, marginBottom: 4 }}>{animalB.nombre}</span>
             <div style={{ width: Math.round(lonB * PX_PER_M), height: 28, background: `${colorB}30`, border: `2px solid ${colorB}`, borderRadius: 4, display: "flex", alignItems: "center", paddingLeft: 8 }}>
-              <span style={{ fontFamily: "monospace", fontSize: 9, color: colorB, fontWeight: "bold" }}>{animalB.longitud}</span>
+              <span style={{ fontFamily: "monospace", fontSize: 9, color: colorB, fontWeight: "bold" }}>{formatMeasure(animalB.longitud, language)}</span>
             </div>
             <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor, marginTop: 2 }}>{cm.noHeight || "Sin datos de altura"}</span>
           </div>
@@ -254,8 +233,8 @@ export default function ComparadorPage() {
   const colorA = cfgA?.fill || "#d97706";
   const colorB = cfgB?.fill || "#6b5e4e";
 
-  const metrosA = parseLongitudMetros(animalA?.longitud);
-  const metrosB = parseLongitudMetros(animalB?.longitud);
+  const metrosA = parseSizeMeters(animalA?.longitud);
+  const metrosB = parseSizeMeters(animalB?.longitud);
 
   const comparMsg = useMemo(() => {
     if (!metrosA || !metrosB || metrosA === metrosB) return null;
@@ -347,8 +326,8 @@ export default function ComparadorPage() {
                   <span className={`font-mono text-[9px] uppercase tracking-widest ${isLight ? "text-stone-300" : "text-[#3a3028]"}`}>vs</span>
                   <span className="font-bold text-[10px] uppercase tracking-widest flex-1 text-right font-mono" style={{ color: colorB }}>{animalB.nombre}</span>
                 </div>
-                <StatRow label={dd.length || "Longitud"} valA={animalA.longitud} valB={animalB.longitud} isLight={isLight} />
-                <StatRow label={dd.height || "Altura"}   valA={animalA.altura}   valB={animalB.altura}   isLight={isLight} />
+                <StatRow label={dd.length || "Longitud"} valA={formatMeasure(animalA.longitud, language)} valB={formatMeasure(animalB.longitud, language)} isLight={isLight} />
+                <StatRow label={dd.height || "Altura"}   valA={formatMeasure(animalA.altura, language)}   valB={formatMeasure(animalB.altura, language)}   isLight={isLight} />
                 <StatRow label={dd.diet   || "Dieta"}    valA={getDietLabel(animalA.dieta, language)} valB={getDietLabel(animalB.dieta, language)} isLight={isLight} />
                 <StatRow label={dd.era    || "Era"}      valA={eraA}             valB={eraB}             isLight={isLight} />
               </div>

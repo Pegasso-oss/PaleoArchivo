@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState, useMemo } from "react";
 import { X, Clock, Thermometer, AlertTriangle } from "lucide-react";
-import { useTimeline } from "../hooks/useTimeline.jsx";
+import { useTimeline } from "../hooks/useTimeline";
 import { useTranslation } from "../hooks/useTranslation";
+import { Link } from "react-router-dom";
 import { ERAS } from "../data/timelineData";
+import { getExtinctionForTimelinePeriod } from "../data/extinctionData";
 
 /* ─── Fusionar datos estáticos (animales, colores) con traducciones ──────── */
 function useErasTranslated() {
@@ -64,7 +66,8 @@ function AnimalChip({ animal, acento, tl }) {
 }
 
 /* ─── panel de detalle del periodo ──────────────────────── */
-function PeriodDetail({ periodo, tl }) {
+function PeriodDetail({ periodo, tl, ex, onNavigate }) {
+  const dossier = periodo && getExtinctionForTimelinePeriod(periodo.id);
   if (!periodo) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-3 text-[#4a3f32] font-mono text-[11px] uppercase tracking-widest text-center p-8">
@@ -106,6 +109,12 @@ function PeriodDetail({ periodo, tl }) {
             {tl.extinction || "Extinción"}
           </div>
           <p className="font-mono text-[10px] text-[#cf8888] leading-relaxed">{periodo.extinciones}</p>
+          {dossier && (
+            <Link to={`/extincion/${dossier.id}`} onClick={onNavigate}
+              className="inline-block mt-2 font-mono text-[10px] uppercase tracking-widest text-[#e0a0a0] underline underline-offset-4 hover:text-white">
+              {ex.openDossier} →
+            </Link>
+          )}
         </div>
       </div>
 
@@ -173,6 +182,7 @@ export default function TimelineModal() {
   const { isOpen, closeTimeline } = useTimeline();
   const { tSection } = useTranslation();
   const tl = tSection("timeline");
+  const ex = tSection("extinction");
   const erasTranslated = useErasTranslated();
   const periodCount = ERAS.reduce((total, era) => total + era.periodos.length, 0);
   const timelineSubtitle = (tl.subtitle || "{count} periodos · 635 Ma – presente")
@@ -245,7 +255,7 @@ export default function TimelineModal() {
         </div>
 
         <TimelineList erasTranslated={erasTranslated} selectedId={selectedPeriodo?.id} onSelect={setSelectedPeriodo} />
-        <PeriodDetail periodo={selectedPeriodo} tl={tl} />
+        <PeriodDetail periodo={selectedPeriodo} tl={tl} ex={ex} onNavigate={handleClose} />
       </aside>
     </>
   );

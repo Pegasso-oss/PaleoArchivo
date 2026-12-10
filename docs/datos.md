@@ -43,9 +43,17 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
 
 ---
 
+## Imágenes
+
+Las fichas nuevas usan solo imágenes de **Wikimedia Commons**, que exige licencias libres. Se enlazan con la dirección estable `https://commons.wikimedia.org/wiki/Special:FilePath/<archivo>?width=800` y cada ficha guarda en `imagenFuente` la página del archivo (`https://commons.wikimedia.org/wiki/File:<archivo>`), donde constan autor y licencia; la ficha la muestra bajo la imagen como atribución. Las imágenes con `imagenFuente` se muestran enteras (`object-contain`) porque suelen ser reconstrucciones sobre fondo claro. Antes de añadir una, comprueba que el archivo existe y que muestra al animal correcto.
+
+`conservacion`, `metodo` y `material` son opcionales: si no hay un dato publicado, se dejan fuera en lugar de estimarlos.
+
+---
+
 ## Revisión del catálogo desde administración
 
-La pestaña **Animales** de `/admin` permite buscar las fichas publicadas, filtrarlas por período, detectar campos esenciales pendientes y abrir cada ficha en la vista pública.
+La pestaña **Animales** de `/admin` permite buscar las fichas publicadas, filtrarlas por período y abrir cada ficha en la vista pública. Muestra además el informe del validador editorial (las mismas reglas que `npm run validate:catalog`): estado general, incidencias sin ficha concreta y, en cada ficha, los errores que la marcan como «Revisar».
 
 En la versión actual es una herramienta de **revisión editorial**: los datos siguen viviendo en los archivos de `frontend/src/data/` y se publican en la compilación del frontend. Por tanto, una edición persistente desde el panel requiere una migración previa y completa del catálogo a la API y a MongoDB; no se debe guardar una edición parcial en el panel porque no se reflejaría en las páginas públicas.
 
@@ -65,6 +73,8 @@ Para las fichas del Ediacárico se han usado localidades documentadas por fuente
 
 Al añadir coordenadas, usa un yacimiento publicado y deja un comentario con la localidad. Si la identificación o la localidad de referencia es incierta, no añadas el punto hasta verificarla.
 
+Cada punto lleva también `region`, el continente actual del yacimiento: `africa`, `asia`, `europe`, `north-america`, `south-america`, `oceania` u `oceans` (especies sin un yacimiento continental representativo, como Megalodon). La lista está en `REGIONS` (mismo archivo) y el validador rechaza cualquier otro valor. La búsqueda avanzada filtra por ella y las especies relacionadas usan la distancia entre yacimientos.
+
 ---
 
 ## Validar el catálogo
@@ -75,7 +85,9 @@ Antes de publicar una modificación de `src/data/`, ejecuta:
 npm run validate:catalog --prefix frontend
 ```
 
-El validador carga los mismos módulos de datos que utiliza Vite y comprueba IDs únicos, campos esenciales, períodos de la cronología, dietas, estado, conservación, URLs de imagen y la correspondencia/rango de las coordenadas del mapa. No hace solicitudes de red ni modifica el catálogo.
+El validador carga los mismos módulos de datos que utiliza Vite y comprueba IDs únicos, nombres únicos, campos esenciales, períodos de la cronología, dietas, estado, conservación, URLs de imagen y la correspondencia/rango de las coordenadas del mapa. No hace solicitudes de red ni modifica el catálogo.
+
+Las reglas viven en `frontend/src/data/catalogValidation.js`, que comparten el script y el panel de administración: cualquier regla nueva se añade solo ahí. El workflow `.github/workflows/catalog-quality.yml` ejecuta lint, validación y build en cada push o pull request que toque `frontend/`.
 
 ---
 
@@ -170,7 +182,7 @@ Los roles posibles son:
 
 ## Filtro de tamaño — rangos
 
-El campo `longitud` se parsea automáticamente para clasificar a los animales por tamaño. Los rangos son:
+El campo `longitud` se parsea con `src/data/sizeUtils.js` (`parseSizeMeters` y `getSizeCategory`), que usan la landing, el archivo, la búsqueda avanzada, el comparador y la escala de tamaño de la ficha. Los rangos son:
 
 | Categoría | Rango |
 |---|---|
@@ -185,6 +197,7 @@ El parser acepta los siguientes formatos en el campo `longitud`:
 - `"30 cm"` → 0.30 m
 - `"5 - 10 cm"` → toma el mayor valor → 0.10 m
 - `"7.4 - 9 metros"` → toma el mayor valor → 9 m
+- `"2 mm"` → 0.002 m · `"1 mm - 1.4 m"` → 1.4 m (cada número con su unidad; uno sin unidad toma la del siguiente)
 
 ---
 

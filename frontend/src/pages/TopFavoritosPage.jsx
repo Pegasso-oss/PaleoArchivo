@@ -3,7 +3,6 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, Trophy, Users, RefreshCw } from "lucide-react";
 import { useUser } from "../context/useUser";
-import { useTranslation } from "../hooks/useTranslation";
 import { allAnimals } from "../data/allData";
 import { getDietConfig, getDietLabel } from "../data/dietConfig";
 import apiClient from "../api/apiClient";
@@ -35,8 +34,6 @@ const s = (key, lang) => i18n[key]?.[lang] ?? i18n[key]?.es ?? key;
 export default function TopFavoritosPage() {
   const navigate = useNavigate();
   const { theme, language } = useUser();
-  const { tSection } = useTranslation();
-  const typeLabels = tSection("typeLabels");
   const isLight = theme === "light";
 
   const [ranking, setRanking] = useState([]);
@@ -49,7 +46,7 @@ export default function TopFavoritosPage() {
     try {
       const res = await apiClient.get("/top-favorites?limit=100");
       const enriched = res.data
-        .map(({ id, nombre, count }) => {
+        .map(({ id, count }) => {
           const animal = allAnimals.find(a => String(a.id) === String(id));
           return animal ? { ...animal, count } : null;
         })
@@ -68,7 +65,6 @@ export default function TopFavoritosPage() {
 
   const bg      = isLight ? "bg-[#f5f2ed]"   : "bg-[#0c0b0a]";
   const bgCard  = isLight ? "bg-white"        : "bg-[#131211]";
-  const bgRow   = isLight ? "bg-stone-50"     : "bg-[#0f0e0c]";
   const bgHover = isLight ? "hover:bg-amber-50/60" : "hover:bg-amber-600/5";
   const border  = isLight ? "border-stone-200": "border-[#2a2520]";
   const borderDiv = isLight ? "divide-stone-100" : "divide-[#1a1816]";

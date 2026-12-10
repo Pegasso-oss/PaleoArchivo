@@ -1,19 +1,6 @@
-import { createContext, useContext, useState } from "react";
-
-const TimelineContext = createContext(null);
-
-export function TimelineProvider({ children }) {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const openTimeline = () => setIsOpen(true);
-  const closeTimeline = () => setIsOpen(false);
-
-  return (
-    <TimelineContext.Provider value={{ isOpen, openTimeline, closeTimeline }}>
-      {children}
-    </TimelineContext.Provider>
-  );
-}
+// src/hooks/useTimeline.jsx
+import { useContext } from "react";
+import { TimelineContext } from "../context/contexts";
 
 export function useTimeline() {
   const ctx = useContext(TimelineContext);

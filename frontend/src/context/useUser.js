@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { UserContext } from './UserContext'; // Verifica que la ruta sea correcta
+import { UserContext } from './contexts';
 
 export const useUser = () => {
   const context = useContext(UserContext);

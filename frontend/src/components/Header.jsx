@@ -3,14 +3,15 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate, matchPath } from "react-router-dom";
 import {
   LogIn, User, LogOut, LockOpen, AlertTriangle,
-  Sun, Moon, ChevronDown, Star, Clock, Scale, Menu, X, Languages,
+  Sun, Moon, ChevronDown, Star, Clock, Scale, Menu, X, Languages, Dices,
 } from "lucide-react";
 import paleoLogo from "../assets/logo.png";
 import { allAnimals } from "../data/allData";
 import { useUser } from "../context/useUser";
-import { useFavorites } from "../context/FavoritesContext";
+import { useFavorites } from "../context/useFavorites";
 import { useTimeline } from "../hooks/useTimeline";
 import { useTranslation } from "../hooks/useTranslation";
+import { pickRandomAnimal, animalPath } from "../data/randomAnimal";
 
 const LANGUAGES = [
   { code: "es", label: "Español",  flag: "🇪🇸" },
@@ -62,6 +63,8 @@ const Header = () => {
   const langRef = useRef(null);
 
   const t = tSection("header");
+  const st = tSection("search");
+  const ex = tSection("extinction");
   const isLight = theme === "light";
   const iconColor = isLight ? "text-blue-500" : "text-amber-500";
 
@@ -119,6 +122,13 @@ const Header = () => {
 
   const timelineLabel = t.cronologia || "Cronología";
 
+  // Modo aleatorio desde cualquier página: nunca repite la ficha que se está viendo.
+  const goToRandomAnimal = () => {
+    const match = matchPath({ path: "/animal/:id" }, location.pathname);
+    const current = match && allAnimals.find(a => a.nombre.toLowerCase() === decodeURIComponent(match.params.id).toLowerCase());
+    navigate(animalPath(pickRandomAnimal(current)));
+  };
+
   return (
     <>
       <header className="bg-[#1a1614] border-b border-[#d97706] sticky top-0 z-[50]">
@@ -169,6 +179,17 @@ const Header = () => {
               </span>
             </button>
 
+            {/* Ficha al azar */}
+            <button
+              onClick={goToRandomAnimal}
+              aria-label={st.random}
+              title={st.random}
+              className={`hidden lg:flex items-center border-2 px-4 py-3 rounded-lg transition-all
+                ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
+            >
+              <Dices size={18} className={`${iconColor} md:w-6 md:h-6`} />
+            </button>
+
             {/* Cronología */}
             <button
               onClick={openTimeline}
@@ -186,7 +207,7 @@ const Header = () => {
             <div className="hidden md:block relative" ref={langRef}>
               <button
                 onClick={() => setIsLangOpen((v) => !v)}
-                aria-label="Seleccionar idioma"
+                aria-label={`Seleccionar idioma: ${currentLang.label}`} // Describe para lectores de pantalla el idioma activo y que este botón lo cambia.
                 aria-expanded={isLangOpen}
                 className={`flex items-center gap-2 border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
                   ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
@@ -372,6 +393,8 @@ const Header = () => {
         <div className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
           {[
             { to: "/archivo",       emoji: "🗂️", label: t.fullArchive    || "Archivo completo" },
+            { to: "/buscar",        emoji: "🔎", label: st.advanced },
+            { to: "/extinciones",   emoji: "☄️", label: ex.indexTitle },
             { to: "/mapa",          emoji: "🌍", label: t.paleogeography || "Paleogeografía"   },
             { to: "/top-favoritos", emoji: "🏆", label: t.topFavorites   || "Top Favoritos"    },
             { to: "/comparador",    emoji: "⚖️",  label: t.comparator    || "Comparador"       },
@@ -386,11 +409,7 @@ const Header = () => {
 
           <div className={`my-2 h-px ${isLight ? "bg-stone-200" : "bg-[#2a2520]"}`} />
 
-          <button onClick={() => {
-              const random = allAnimals[Math.floor(Math.random() * allAnimals.length)];
-              navigate(`/animal/${encodeURIComponent(random.nombre.toLowerCase())}`);
-              setIsDrawerOpen(false);
-            }}
+          <button onClick={() => { goToRandomAnimal(); setIsDrawerOpen(false); }}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-xl w-full text-left transition-all font-mono text-[11px] uppercase tracking-wide font-bold
               ${isLight ? "text-stone-600 hover:bg-amber-50 hover:text-amber-700" : "text-[#c8b89a] hover:bg-amber-600/10 hover:text-amber-500"}`}>
             <span className="text-base w-5 text-center">🎲</span>{t.randomAnimal || "Animal sorpresa"}

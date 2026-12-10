@@ -11,8 +11,6 @@ import { ANIMAL_COORDS } from "../data/paleomapCoords";
 
 const MODERN_URL = "https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson";
 
-const geoCache = {};
-
 let modernGeo = null;
 async function fetchGeo() {
   if (modernGeo) return modernGeo;
@@ -35,9 +33,7 @@ export default function AnimalMap({ animal, hex }) {
   const [W, setW] = useState(400);
   const H = Math.round(W * 0.85);
 
-  const [geojson, setGeojson]       = useState(null);
-  const [paleoPoint, setPaleoPoint] = useState(null);
-  const [loading, setLoading]       = useState(true);
+  const [geo, setGeo] = useState({ nombre: null, geojson: null });
 
   const coords = ANIMAL_COORDS[animal?.nombre?.toUpperCase()];
 
@@ -47,15 +43,17 @@ export default function AnimalMap({ animal, hex }) {
     return () => ro.disconnect();
   }, []);
 
+  const nombre = animal?.nombre;
+  const hasCoords = Boolean(coords);
   useEffect(() => {
-    if (!coords) { setLoading(false); return; }
-    setLoading(true);
-    fetchGeo().then(geo => {
-      setGeojson(geo);
-      setPaleoPoint([coords.lon, coords.lat]);
-      setLoading(false);
-    });
-  }, [animal?.nombre]);
+    if (!hasCoords) return;
+    let active = true;
+    fetchGeo().then(geojson => { if (active) setGeo({ nombre, geojson }); });
+    return () => { active = false; };
+  }, [nombre, hasCoords]);
+
+  const loading = geo.nombre !== nombre;
+  const geojson = geo.geojson;
 
   if (!coords) {
     return (
@@ -74,7 +72,7 @@ export default function AnimalMap({ animal, hex }) {
     );
   }
 
-  const [pLon, pLat] = paleoPoint ?? [coords.lon, coords.lat];
+  const { lon: pLon, lat: pLat } = coords;
 
   const scale = W / 2.2;
   const proj = d3.geoOrthographic()

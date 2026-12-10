@@ -1,14 +1,19 @@
 // src/pages/AdminPage.jsx
-import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { useUser } from "../context/useUser";
 import axios from "axios";
 import {
   BarChart2, Users, Trophy, Lightbulb,
   Search, Trash2, Plus, X, RefreshCw, LogOut,
-  ChevronRight, ChevronDown, Award, LibraryBig, ExternalLink, ImageOff
+  ChevronRight, ChevronDown, Award, LibraryBig, ExternalLink, ImageOff,
+  ShieldCheck, ShieldAlert
 } from "lucide-react";
 import { allAnimals } from "../data/allData";
+import { DIET_CONFIG } from "../data/dietConfig";
+import { ERAS } from "../data/timelineData";
+import { ANIMAL_COORDS, REGIONS } from "../data/paleomapCoords";
+import { validateCatalog } from "../data/catalogValidation";
 
 const ADMIN_URL = import.meta.env.DEV ? "http://localhost:5000/api/admin" : "https://paleoarchivo.onrender.com/api/admin";
 
@@ -83,30 +88,34 @@ function StatsTab({ isLight }) {
 }
 
 // ── Users ──────────────────────────────────────────────────────────────────
+const fetchUsers = (q) =>
+  axios.get(`${ADMIN_URL}/users?q=${encodeURIComponent(q)}&limit=50`, { headers: adminHeaders() })
+    .then(r => r.data.users);
+
 function UsersTab({ isLight, onSelectUser }) {
   const [users, setUsers]     = useState([]);
   const [q, setQ]             = useState("");
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const muted = isLight ? "text-stone-400" : "text-[#6b5e4e]";
 
-  const search = useCallback(async () => {
+  const search = async () => {
     setLoading(true);
     try {
-      const r = await axios.get(`${ADMIN_URL}/users?q=${q}&limit=50`, { headers: adminHeaders() });
-      setUsers(r.data.users);
-    } catch {}
-    setLoading(false);
-  }, [q]);
+      setUsers(await fetchUsers(q));
+    } finally {
+      setLoading(false);
+    }
+  };
 
-  useEffect(() => { search(); }, []);
+  useEffect(() => {
+    fetchUsers("").then(setUsers).finally(() => setLoading(false));
+  }, []);
 
   const deleteUser = async (e, id) => {
     e.stopPropagation();
     if (!confirm("¿Borrar este usuario? Esta acción no se puede deshacer.")) return;
-    try {
-      await axios.delete(`${ADMIN_URL}/users/${id}`, { headers: adminHeaders() });
-      setUsers(u => u.filter(x => x._id !== id));
-    } catch {}
+    await axios.delete(`${ADMIN_URL}/users/${id}`, { headers: adminHeaders() });
+    setUsers(u => u.filter(x => x._id !== id));
   };
 
   return (
@@ -253,7 +262,6 @@ function AchievementsTab({ isLight }) {
   const [loading, setLoading]   = useState(false);
   const [msg, setMsg]           = useState("");
   const muted  = isLight ? "text-stone-400"   : "text-[#6b5e4e]";
-  const border = isLight ? "border-stone-200" : "border-[#2a2520]";
 
   const load = async () => {
     if (!userId.trim()) return;
@@ -386,7 +394,6 @@ function SuggestionsTab({ isLight }) {
   const [loading, setLoading]   = useState(true);
   const [selected, setSelected] = useState(null);
   const muted  = isLight ? "text-stone-400"   : "text-[#6b5e4e]";
-  const border = isLight ? "border-stone-200" : "border-[#2a2520]";
 
   const ESTADOS = [
     { id: "abierto",      label: "Abierto",      color: "text-green-400",  bg: "bg-green-400/10",  border: "border-green-400/30"  },
@@ -395,7 +402,6 @@ function SuggestionsTab({ isLight }) {
     { id: "cerrado",      label: "Cerrado",      color: "text-red-400",    bg: "bg-red-400/10",    border: "border-red-400/30"    },
   ];
 
-  const getEstado = (id) => ESTADOS.find(e => e.id === id) || ESTADOS[0];
 
   useEffect(() => {
     axios.get(`${ADMIN_URL}/suggestions`, { headers: adminHeaders() })
@@ -403,19 +409,15 @@ function SuggestionsTab({ isLight }) {
   }, []);
 
   const updateEstado = async (userId, suggId, estado) => {
-    try {
-      const r = await axios.put(`${ADMIN_URL}/users/${userId}/suggestions/${suggId}`, { estado }, { headers: adminHeaders() });
-      setUsers(us => us.map(u => u._id === userId ? { ...u, suggestions: r.data } : u));
-      setSelected(s => s?._id === userId ? { ...s, suggestions: r.data } : s);
-    } catch {}
+    const r = await axios.put(`${ADMIN_URL}/users/${userId}/suggestions/${suggId}`, { estado }, { headers: adminHeaders() });
+    setUsers(us => us.map(u => u._id === userId ? { ...u, suggestions: r.data } : u));
+    setSelected(s => s?._id === userId ? { ...s, suggestions: r.data } : s);
   };
 
   const deleteSugg = async (userId, suggId) => {
-    try {
-      const r = await axios.delete(`${ADMIN_URL}/users/${userId}/suggestions/${suggId}`, { headers: adminHeaders() });
-      setUsers(us => us.map(u => u._id === userId ? { ...u, suggestions: r.data } : u));
-      setSelected(s => s?._id === userId ? { ...s, suggestions: r.data } : s);
-    } catch {}
+    const r = await axios.delete(`${ADMIN_URL}/users/${userId}/suggestions/${suggId}`, { headers: adminHeaders() });
+    setUsers(us => us.map(u => u._id === userId ? { ...u, suggestions: r.data } : u));
+    setSelected(s => s?._id === userId ? { ...s, suggestions: r.data } : s);
   };
 
   if (loading) return <p className={`font-mono text-[13px] uppercase ${muted}`}>Cargando...</p>;
@@ -468,7 +470,6 @@ function SuggestionsTab({ isLight }) {
           ) : !selected.suggestions || selected.suggestions.length === 0 ? (
             <p className={`px-6 py-6 font-mono text-[13px] uppercase ${muted}`}>Sin sugerencias guardadas</p>
           ) : selected.suggestions.map((s, i) => {
-            const est = getEstado(s.estado || "abierto");
             return (
               <div key={s._id || i} className={`px-6 py-5 flex flex-col gap-3 ${i < selected.suggestions.length - 1 ? isLight ? "border-b border-stone-100" : "border-b border-[#1a1816]" : ""}`}>
                 {/* Cabecera sugerencia */}
@@ -508,6 +509,55 @@ function SuggestionsTab({ isLight }) {
 }
 
 // ── Catálogo de animales ──────────────────────────────────────────────────
+// Mismas reglas que `npm run validate:catalog` en CI. El catálogo es estático,
+// así que el informe se calcula una sola vez al cargar el módulo.
+const CATALOG_REPORT = validateCatalog({
+  animals: allAnimals,
+  dietConfig: DIET_CONFIG,
+  eras: ERAS,
+  coords: ANIMAL_COORDS,
+  regions: REGIONS,
+});
+const ISSUES_BY_ID = CATALOG_REPORT.errors.reduce((map, { animalId, message }) => {
+  if (animalId !== null) map.set(animalId, [...(map.get(animalId) || []), message]);
+  return map;
+}, new Map());
+const GENERAL_ISSUES = [
+  ...CATALOG_REPORT.errors.filter(e => e.animalId === null).map(e => ({ ...e, level: "error" })),
+  ...CATALOG_REPORT.warnings.map(w => ({ ...w, level: "warning" })),
+];
+
+function ValidatorPanel({ isLight, panel, muted }) {
+  const errorCount = CATALOG_REPORT.errors.length;
+  const ok = errorCount === 0;
+  const StatusIcon = ok ? ShieldCheck : ShieldAlert;
+  return (
+    <div className={`rounded-2xl border p-5 md:p-6 ${panel}`}>
+      <div className="flex items-start gap-3">
+        <StatusIcon size={20} className={ok ? "text-emerald-500 shrink-0" : "text-red-500 shrink-0"} />
+        <div className="min-w-0">
+          <p className={`font-mono text-[13px] font-black uppercase tracking-widest ${ok ? "text-emerald-500" : "text-red-500"}`}>
+            {ok ? "Validación editorial correcta" : `${errorCount} error(es) de validación`}
+          </p>
+          <p className={`font-mono text-[11px] leading-relaxed mt-1 ${muted}`}>
+            Mismas reglas que el CI: IDs únicos, campos esenciales, dieta, período, estado, conservación, URL de imagen, coordenadas y región.
+            {" "}{CATALOG_REPORT.mappedCount} fichas con punto en el mapa · {CATALOG_REPORT.warnings.length} advertencia(s).
+          </p>
+        </div>
+      </div>
+      {GENERAL_ISSUES.length > 0 && (
+        <ul className="mt-4 flex flex-col gap-1.5">
+          {GENERAL_ISSUES.map((item, i) => (
+            <li key={i} className={`font-mono text-[11px] ${item.level === "error" ? "text-red-400" : isLight ? "text-amber-700" : "text-amber-400"}`}>
+              {item.level === "error" ? "✕" : "!"} {item.nombre ? `${item.nombre}: ` : ""}{item.message}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
 function AnimalsTab({ isLight }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
@@ -516,19 +566,10 @@ function AnimalsTab({ isLight }) {
   const muted = isLight ? "text-stone-400" : "text-[#6b5e4e]";
   const panel = isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]";
 
-  const catalog = useMemo(() => {
-    const byName = new Map();
-    allAnimals.forEach(animal => {
-      const key = animal.nombre?.trim().toLowerCase();
-      if (key && !byName.has(key)) byName.set(key, animal);
-    });
-    return [...byName.values()].sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
-  }, []);
-
-  const hasIssue = useCallback((animal) => (
-    !animal.id || !animal.nombre || !animal.era || !animal.dieta ||
-    !animal.longitud || !animal.descripcion || !animal.imagen
-  ), []);
+  const catalog = useMemo(
+    () => [...allAnimals].sort((a, b) => (a.nombre || "").localeCompare(b.nombre || "", "es")),
+    []
+  );
 
   const eras = useMemo(
     () => [...new Set(catalog.map(animal => animal.era).filter(Boolean))]
@@ -536,7 +577,6 @@ function AnimalsTab({ isLight }) {
     [catalog]
   );
 
-  const issues = useMemo(() => catalog.filter(hasIssue), [catalog, hasIssue]);
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("es");
     return catalog.filter(animal => {
@@ -544,15 +584,15 @@ function AnimalsTab({ isLight }) {
         .filter(Boolean).join(" ").toLocaleLowerCase("es");
       return (!term || searchable.includes(term)) &&
         (!era || animal.era === era) &&
-        (!onlyIssues || hasIssue(animal));
+        (!onlyIssues || ISSUES_BY_ID.has(animal.id));
     });
-  }, [catalog, era, hasIssue, onlyIssues, query]);
+  }, [catalog, era, onlyIssues, query]);
 
   const metricCards = [
-    { label: "Fichas únicas", value: catalog.length, color: "text-amber-500" },
+    { label: "Fichas", value: catalog.length, color: "text-amber-500" },
     { label: "Períodos", value: eras.length, color: "text-sky-500" },
     { label: "Con imagen", value: catalog.length - catalog.filter(a => !a.imagen).length, color: "text-emerald-500" },
-    { label: "Por revisar", value: issues.length, color: issues.length ? "text-red-500" : "text-emerald-500" },
+    { label: "Por revisar", value: ISSUES_BY_ID.size, color: ISSUES_BY_ID.size ? "text-red-500" : "text-emerald-500" },
   ];
 
   return (
@@ -584,6 +624,8 @@ function AnimalsTab({ isLight }) {
           ))}
         </div>
       </div>
+
+      <ValidatorPanel isLight={isLight} panel={panel} muted={muted} />
 
       <div className={`rounded-2xl border overflow-hidden ${panel}`}>
         <div className={`p-4 md:p-5 border-b flex flex-col gap-3 ${isLight ? "border-stone-100" : "border-[#1a1816]"}`}>
@@ -617,9 +659,9 @@ function AnimalsTab({ isLight }) {
         ) : (
           <div className={isLight ? "divide-y divide-stone-100" : "divide-y divide-[#1a1816]"}>
             {filtered.map(animal => {
-              const incomplete = hasIssue(animal);
+              const animalIssues = ISSUES_BY_ID.get(animal.id) || [];
               return (
-                <div key={animal.id} className={`flex items-center gap-3 px-4 md:px-5 py-3 transition-colors ${isLight ? "hover:bg-stone-50" : "hover:bg-white/[0.02]"}`}>
+                <div key={`${animal.id}:${animal.nombre}`} className={`flex items-center gap-3 px-4 md:px-5 py-3 transition-colors ${isLight ? "hover:bg-stone-50" : "hover:bg-white/[0.02]"}`}>
                   <div className={`w-10 h-10 shrink-0 rounded-lg overflow-hidden flex items-center justify-center ${isLight ? "bg-stone-100" : "bg-white/5"}`}>
                     {animal.imagen
                       ? <img src={animal.imagen} alt="" className="w-full h-full object-cover" loading="lazy" />
@@ -631,8 +673,11 @@ function AnimalsTab({ isLight }) {
                       <p className={`font-mono text-[13px] font-black uppercase truncate ${isLight ? "text-stone-800" : "text-[#f5e6c8]"}`}>{animal.nombre}</p>
                     </div>
                     <p className={`font-mono text-[10px] truncate mt-0.5 ${muted}`}>{animal.era || "Sin período"} · {animal.dieta || "Sin dieta"}{animal.tipo ? ` · ${animal.tipo}` : ""}</p>
+                    {animalIssues.map(message => (
+                      <p key={message} className="font-mono text-[10px] text-red-400 mt-0.5">✕ {message}</p>
+                    ))}
                   </div>
-                  {incomplete && <span className="hidden sm:inline-flex rounded-md bg-red-500/10 px-2 py-1 font-mono text-[9px] uppercase tracking-widest font-black text-red-400">Revisar</span>}
+                  {animalIssues.length > 0 && <span className="hidden sm:inline-flex rounded-md bg-red-500/10 px-2 py-1 font-mono text-[9px] uppercase tracking-widest font-black text-red-400">Revisar</span>}
                   <button onClick={() => navigate(`/animal/${encodeURIComponent(animal.nombre)}`)}
                     aria-label={`Abrir ficha de ${animal.nombre}`}
                     className={`p-2 rounded-lg transition-colors ${isLight ? "text-stone-400 hover:bg-amber-100 hover:text-amber-700" : "text-[#6b5e4e] hover:bg-amber-500/10 hover:text-amber-400"}`}>
@@ -659,7 +704,7 @@ export default function AdminPage() {
 
   const [tab, setTab]           = useState("stats");
   const [selectedUser, setSelectedUser] = useState(null);
-  const [checking, setChecking] = useState(true);
+  const [checking, setChecking] = useState(() => Boolean(localStorage.getItem("adminToken")));
   const [allowed, setAllowed]   = useState(false);
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPass,  setLoginPass]  = useState("");
@@ -672,7 +717,7 @@ export default function AdminPage() {
 
   useEffect(() => {
     const t = localStorage.getItem("adminToken");
-    if (!t) { setChecking(false); return; }
+    if (!t) return;
     axios.get(`${ADMIN_URL}/stats`, { headers: { "x-auth-token": t } })
       .then(() => setAllowed(true))
       .catch(() => { localStorage.removeItem("adminToken"); setAllowed(false); })

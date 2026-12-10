@@ -1,0 +1,128 @@
+// src/data/catalogValidation.js
+// Reglas editoriales del catálogo. Única fuente de verdad: la usan
+// scripts/validate-catalog.mjs (CI) y la pestaña Animales de /admin.
+
+const REQUIRED_STRING_FIELDS = [
+  "nombre",
+  "subName",
+  "descripcion",
+  "imagen",
+  "dieta",
+  "tipo",
+  "longitud",
+  "estado",
+  "era",
+];
+const VALID_STATES = new Set(["EXTINTO", "VIVO"]);
+
+function hasText(value) {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function hasHttpUrl(value) {
+  try {
+    const url = new URL(value);
+    return url.protocol === "http:" || url.protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+const mapKey = (name) => name.trim().toLocaleUpperCase("es");
+
+/**
+ * Valida el catálogo completo.
+ * Devuelve { errors, warnings, mappedCount }. Cada incidencia es
+ * { animalId, nombre, message }; animalId es null si no pertenece a una ficha concreta.
+ */
+export function validateCatalog({ animals, dietConfig, eras, coords, regions }) {
+  const errors = [];
+  const warnings = [];
+  const issue = (list, animal, message) =>
+    list.push({ animalId: Number.isInteger(animal?.id) ? animal.id : null, nombre: animal?.nombre ?? null, message });
+
+  const knownPeriods = new Set(eras.flatMap((era) => era.periodos.map((period) => period.nombre)));
+  const seenIds = new Map();
+  const seenNames = new Map();
+
+  animals.forEach((animal, index) => {
+    if (!animal || typeof animal !== "object") {
+      issue(errors, null, `Registro ${index + 1}: debe ser un objeto.`);
+      return;
+    }
+    const label = animal.nombre || `registro ${index + 1}`;
+
+    REQUIRED_STRING_FIELDS.forEach((field) => {
+      if (!hasText(animal[field])) issue(errors, animal, `Falta el campo esencial "${field}".`);
+    });
+
+    if (!Number.isInteger(animal.id) || animal.id < 1) {
+      issue(errors, animal, `"id" debe ser un entero positivo.`);
+    } else if (seenIds.has(animal.id)) {
+      issue(errors, animal, `ID duplicado ${animal.id} (también usado por ${seenIds.get(animal.id)}).`);
+    } else {
+      seenIds.set(animal.id, label);
+    }
+
+    if (hasText(animal.nombre)) {
+      const key = mapKey(animal.nombre);
+      if (seenNames.has(key)) {
+        issue(errors, animal, `Nombre duplicado (también usado por la ficha #${seenNames.get(key).id}).`);
+      } else {
+        seenNames.set(key, animal);
+      }
+    }
+
+    if (hasText(animal.dieta) && !Object.hasOwn(dietConfig, animal.dieta)) {
+      issue(errors, animal, `Dieta desconocida "${animal.dieta}".`);
+    }
+
+    if (hasText(animal.era) && !knownPeriods.has(animal.era)) {
+      issue(errors, animal, `Período desconocido "${animal.era}".`);
+    }
+
+    if (hasText(animal.estado) && !VALID_STATES.has(animal.estado)) {
+      issue(errors, animal, `Estado no válido "${animal.estado}".`);
+    }
+
+    const conservation = Number(animal.conservacion);
+    if (hasText(animal.conservacion) && (!Number.isFinite(conservation) || conservation < 0 || conservation > 100)) {
+      issue(errors, animal, "La conservación debe estar entre 0 y 100.");
+    }
+
+    if (hasText(animal.imagen) && !hasHttpUrl(animal.imagen)) {
+      issue(errors, animal, "La imagen debe usar una URL http(s) válida.");
+    }
+
+    if (animal.imagenFuente !== undefined && !hasHttpUrl(animal.imagenFuente)) {
+      issue(errors, animal, "La fuente de la imagen debe ser una URL http(s) válida.");
+    }
+  });
+
+  const orderedIds = [...seenIds.keys()].sort((a, b) => a - b);
+  for (let expected = 1; expected <= orderedIds.length; expected += 1) {
+    if (orderedIds[expected - 1] !== expected) {
+      issue(warnings, null, `La secuencia de IDs no es correlativa: se esperaba ${expected} y se encontró ${orderedIds[expected - 1] ?? "ningún ID"}.`);
+      break;
+    }
+  }
+
+  let mappedCount = 0;
+  Object.entries(coords).forEach(([name, coordinates]) => {
+    const animal = seenNames.get(mapKey(name));
+    if (!animal) {
+      issue(errors, null, `Coordenadas sin ficha correspondiente: "${name}".`);
+      return;
+    }
+    mappedCount += 1;
+    const { lon, lat, region } = coordinates || {};
+    if (!Number.isFinite(lon) || lon < -180 || lon > 180 || !Number.isFinite(lat) || lat < -90 || lat > 90) {
+      issue(errors, animal, "Coordenadas fuera de rango.");
+    }
+    if (!regions.includes(region)) {
+      issue(errors, animal, `Región de hallazgo no válida "${region}".`);
+    }
+  });
+
+  return { errors, warnings, mappedCount };
+}

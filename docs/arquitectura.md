@@ -37,12 +37,21 @@ PaleoArchivo/
 │       │   ├── Login.jsx             # Formulario de login
 │       │   └── Register.jsx          # Formulario de registro
 │       ├── context/
-│       │   ├── UserContext.jsx       # Tema, idioma, usuario autenticado
+│       │   ├── contexts.js           # Objetos de contexto (User, Favorites, Timeline)
+│       │   ├── UserContext.jsx       # Provider de tema e idioma
 │       │   ├── useUser.js            # Hook para consumir UserContext
-│       │   └── FavoritesContext.jsx  # Estado global de favoritos
+│       │   ├── FavoritesContext.jsx  # Provider de favoritos
+│       │   ├── useFavorites.js       # Hook para consumir FavoritesContext
+│       │   └── TimelineContext.jsx   # Provider del panel de cronología
 │       ├── data/
 │       │   ├── allData.js            # Agrega todos los periodos en un array
 │       │   ├── dietConfig.js         # Fuente de verdad de dietas
+│       │   ├── catalogValidation.js  # Reglas editoriales (CI + /admin)
+│       │   ├── paleomapCoords.js     # Coordenadas y región de hallazgo de cada ficha
+│       │   ├── sizeUtils.js          # Medidas de texto → metros y categorías de tamaño
+│       │   ├── extinctionData.js     # Dossiers de extinciones masivas (4 idiomas)
+│       │   ├── relatedAnimals.js     # Puntuación de especies relacionadas
+│       │   ├── randomAnimal.js       # Ficha al azar (modo aleatorio)
 │       │   ├── translations.js       # Todas las cadenas de texto en 4 idiomas
 │       │   ├── ediacarico.js
 │       │   ├── cambrico.js
@@ -67,6 +76,8 @@ PaleoArchivo/
 │           ├── LandingPage.jsx       # Home con buscador y filtros
 │           ├── DinoDetailPage.jsx    # Ficha completa de un animal
 │           ├── ArchivoPage.jsx       # Página de archivo por dieta/tipo/tamaño
+│           ├── SearchPage.jsx        # /buscar — búsqueda avanzada con filtros en la URL
+│           ├── ExtinctionPage.jsx    # /extinciones y /extincion/:id — dossiers
 │           ├── FavoritesPage.jsx     # Favoritos del usuario
 │           ├── ProfilePage.jsx       # Perfil, historial, notas y logros
 │           ├── AdminPage.jsx         # Administración y revisión editorial
@@ -128,7 +139,8 @@ LandingPage
 Archivos en frontend/src/data/
   → allData.js agrega los 17 períodos y sus fichas
   → páginas públicas consumen allAnimals
-  → /admin > Animales permite buscar, filtrar y detectar fichas incompletas
+  → /admin > Animales permite buscar, filtrar y ver el informe del validador editorial
+    (src/data/catalogValidation.js, mismas reglas que el CI)
   → no escribe en la API ni en MongoDB
 ```
 

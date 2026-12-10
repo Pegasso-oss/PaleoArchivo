@@ -12,6 +12,8 @@ const TopFavoritosPage = lazy(() => import("./pages/TopFavoritosPage.jsx"));
 const PaleoMapPage = lazy(() => import("./pages/PaleoMapPage.jsx"));
 const ComparadorPage = lazy(() => import("./pages/ComparadorPage.jsx"));
 const SugerirPage = lazy(() => import("./pages/SugerirPage.jsx"));
+const ExtinctionPage = lazy(() => import("./pages/ExtinctionPage.jsx"));
+const SearchPage = lazy(() => import("./pages/SearchPage.jsx"));
 const EdiacaricoPage = lazy(() => import("./pages/EdiacaricoPage.jsx"));
 const PaleozoicoPage = lazy(() => import("./pages/PaleozoicoPage.jsx"));
 const CambricoPage = lazy(() => import("./pages/CambricoPage.jsx"));
@@ -89,6 +91,9 @@ function App() {
           <Route path="/comparador"    element={<ComparadorPage />} />
           <Route path="/sugerir"       element={<SugerirPage />} />
           <Route path="/admin"         element={<AdminPage />} />
+          <Route path="/buscar"        element={<SearchPage />} />
+          <Route path="/extinciones"   element={<ExtinctionPage />} />
+          <Route path="/extincion/:id" element={<ExtinctionPage />} />
           
           {/* Precambrico */}
           <Route path="/era/ediacarico"             element={<EdiacaricoPage />} />

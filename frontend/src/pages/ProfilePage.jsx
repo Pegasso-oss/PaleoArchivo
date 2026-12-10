@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useUser } from "../context/useUser";
-import { useFavorites } from "../context/FavoritesContext";
+import { useFavorites } from "../context/useFavorites";
 import { useTranslation } from "../hooks/useTranslation";
 import { allAnimals } from "../data/allData";
 import apiClient from "../api/apiClient";
@@ -316,7 +316,6 @@ function getDisplayAchievements(unlockedIds) {
 
   // Lineales — mostrar el tier más alto desbloqueado, o el bronce si ninguno
   groups.forEach(group => {
-    const serie = ACHIEVEMENTS_CONFIG.filter(a => a.group === group);
     const best  = tiers.find(t => unlockedIds.has(`${group}_${t}`));
     shown.add(best ? `${group}_${best}` : `${group}_bronze`);
   });
@@ -471,7 +470,7 @@ function MedallasGrid({ user, favAnimals, isLight, language }) {
 // ── Página principal ──────────────────────────────────────────────────────
 const ProfilePage = () => {
   const navigate = useNavigate();
-  const { theme: colorTheme, language, setLanguage } = useUser();
+  const { theme: colorTheme, language } = useUser();
   const { favorites, clearFavorites } = useFavorites();
   const { tSection } = useTranslation();
   const pr = tSection("profile");

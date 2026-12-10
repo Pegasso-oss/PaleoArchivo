@@ -1,8 +1,8 @@
 // src/components/DinoCard.jsx
-import React, { useState, useCallback } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Star } from "lucide-react";
-import { useFavorites } from "../context/FavoritesContext";
+import { useFavorites } from "../context/useFavorites";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { getDietConfig, getDietLabel } from "../data/dietConfig";
@@ -12,6 +12,8 @@ import apiClient from "../api/apiClient";
 import useTranslatedDescription from "../hooks/useTranslatedDescription";
 import { useAchievementToast } from "../hooks/useAchievementToast";
 import useTranslatedSubName from "../hooks/useTranslatedSubName";
+import { formatMeasure } from "../data/sizeUtils";
+import { imageFitClass } from "../data/imageFit";
 
 const RIVAL_BORDER = {
   depredador: { border: "border-red-500/80",   hover: "group-hover/rival:border-red-400",   bg: "bg-red-500/10"   },
@@ -119,7 +121,7 @@ const DinoCard = ({ dino }) => {
 
           <div className={`aspect-[4/3] w-full border-b overflow-hidden relative shrink-0
             ${isLight ? "border-stone-200" : "border-[#3f3833]"}`}>
-            <img className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            <img className={`w-full h-full ${imageFitClass(dino)} transition-transform duration-700 group-hover:scale-110`}
               src={dino.imagen} alt={dino.nombre} />
             <div className={`absolute inset-0 bg-gradient-to-t to-transparent opacity-50
               ${isLight ? "from-white/50" : "from-[#1a1816]"}`} />
@@ -160,12 +162,12 @@ const DinoCard = ({ dino }) => {
                 <div className="flex justify-between items-center">
                   <div className="flex-1 text-center">
                     <span className="text-[8px] text-stone-500 uppercase tracking-[0.2em] mb-1 block">{dc.length}</span>
-                    <span className={`text-sm font-bold font-mono ${isLight ? "text-stone-900" : "text-white"}`}>{dino.longitud}</span>
+                    <span className={`text-sm font-bold font-mono ${isLight ? "text-stone-900" : "text-white"}`}>{formatMeasure(dino.longitud, language)}</span>
                   </div>
                   <div className={`w-px h-7 ${isLight ? "bg-stone-200" : "bg-[#3f3833]"}`} />
                   <div className="flex-1 text-center">
                     <span className="text-[8px] text-stone-500 uppercase tracking-[0.2em] mb-1 block">{dc.height}</span>
-                    <span className={`text-sm font-bold font-mono ${isLight ? "text-stone-900" : "text-white"}`}>{dino.altura}</span>
+                    <span className={`text-sm font-bold font-mono ${isLight ? "text-stone-900" : "text-white"}`}>{formatMeasure(dino.altura, language)}</span>
                   </div>
                 </div>
               </div>

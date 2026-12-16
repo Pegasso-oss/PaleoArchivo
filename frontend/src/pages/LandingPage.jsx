@@ -505,6 +505,23 @@ const LandingPage = () => {
               <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-0.5 text-amber-600" />
             </Link>
 
+            {/* ── Enlace al árbol de la vida ── */}
+            <Link to="/arbol"
+              className={"rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all hover:scale-[1.01] group " + (isLight ? "border-stone-200 bg-white/50 hover:border-amber-400/40" : "border-[#2a2520] bg-[#0c0b0a]/50 hover:border-amber-600/30")}>
+              <div className="flex items-center gap-2.5">
+                <span className="text-lg">🌳</span>
+                <div>
+                  <p className={"text-[10px] font-black uppercase tracking-wider " + (isLight ? "text-stone-600" : "text-[#c8b89a]")}>
+                    {{ es: "Árbol de la vida", en: "Tree of life", fr: "Arbre du vivant", it: "Albero della vita" }[lang]}
+                  </p>
+                  <p className={"text-[9px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>
+                    {{ es: "Toda la jerarquía, navegable", en: "The whole hierarchy, explorable", fr: "Toute la hiérarchie, navigable", it: "Tutta la gerarchia, navigabile" }[lang]}
+                  </p>
+                </div>
+              </div>
+              <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-0.5 text-amber-600" />
+            </Link>
+
             {/* ── Enlace a los dossiers de extinciones ── */}
             <Link to="/extinciones"
               className={"rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all hover:scale-[1.01] group " + (isLight ? "border-stone-200 bg-white/50 hover:border-amber-400/40" : "border-[#2a2520] bg-[#0c0b0a]/50 hover:border-amber-600/30")}>

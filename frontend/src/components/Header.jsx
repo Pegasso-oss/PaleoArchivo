@@ -44,6 +44,7 @@ const ROUTE_SUBTITLES = {
   "/era/cenozoico/cuaternario": "Cuaternario",
   "/era/cenozoico/cuaternario/pleistoceno": "Pleistoceno",
   "/era/cenozoico/cuaternario/holoceno": "Holoceno",
+  "/arbol": "Árbol de la vida",
 };
 
 const Header = () => {
@@ -394,6 +395,7 @@ const Header = () => {
           {[
             { to: "/archivo",       emoji: "🗂️", label: t.fullArchive    || "Archivo completo" },
             { to: "/buscar",        emoji: "🔎", label: st.advanced },
+            { to: "/arbol",         emoji: "🌳", label: { es: "Árbol de la vida", en: "Tree of life", fr: "Arbre du vivant", it: "Albero della vita" }[language] },
             { to: "/extinciones",   emoji: "☄️", label: ex.indexTitle },
             { to: "/mapa",          emoji: "🌍", label: t.paleogeography || "Paleogeografía"   },
             { to: "/top-favoritos", emoji: "🏆", label: t.topFavorites   || "Top Favoritos"    },

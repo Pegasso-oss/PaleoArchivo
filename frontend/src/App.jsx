@@ -13,6 +13,7 @@ const PaleoMapPage = lazy(() => import("./pages/PaleoMapPage.jsx"));
 const ComparadorPage = lazy(() => import("./pages/ComparadorPage.jsx"));
 const SugerirPage = lazy(() => import("./pages/SugerirPage.jsx"));
 const ExtinctionPage = lazy(() => import("./pages/ExtinctionPage.jsx"));
+const TreePage = lazy(() => import("./pages/TreePage.jsx"));
 const SearchPage = lazy(() => import("./pages/SearchPage.jsx"));
 const EdiacaricoPage = lazy(() => import("./pages/EdiacaricoPage.jsx"));
 const PaleozoicoPage = lazy(() => import("./pages/PaleozoicoPage.jsx"));
@@ -91,6 +92,7 @@ function App() {
           <Route path="/comparador"    element={<ComparadorPage />} />
           <Route path="/sugerir"       element={<SugerirPage />} />
           <Route path="/admin"         element={<AdminPage />} />
+          <Route path="/arbol"         element={<TreePage />} />
           <Route path="/buscar"        element={<SearchPage />} />
           <Route path="/extinciones"   element={<ExtinctionPage />} />
           <Route path="/extincion/:id" element={<ExtinctionPage />} />
@@ -133,7 +135,7 @@ function App() {
         </Suspense>
       </main>
 
-      {!hideHeader && <Footer />}
+      {!hideHeader && location.pathname !== "/arbol" && <Footer />}
 
       {/* Modal cronología — fuera del layout, se gestiona solo */}
       <TimelineModal />

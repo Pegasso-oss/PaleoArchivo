@@ -171,7 +171,7 @@ Objetivo: reforzar la base antes de ampliar el contenido. No se mezclan cambios 
 ### 📋 v0.8 — Clasificación evolutiva
 
 - [x] Normalizar la taxonomía: `tipo` sustituido por `clado`, un nodo de un árbol jerárquico (`taxonomy.js`) con nombres en 4 idiomas, validado en CI.
-- [ ] Árbol evolutivo / cladograma interactivo por grupo taxonómico.
+- [x] Cladograma de parentesco en cada ficha: el animal y sus parientes más cercanos, ampliable y enlazado al árbol.
 - [x] Árbol completo de la jerarquía (`/arbol`): todos los clados desde Vida hasta cada ficha, con zoom, arrastre, panel desplegable y fichas con foto.
 
 **Riesgo:** requiere revisión científica y un modelo taxonómico coherente antes de diseñar la visualización.

@@ -135,11 +135,11 @@ const Header = () => {
         <div className="max-w-[1920px] mx-auto px-4 md:px-8 py-3 md:py-4 flex items-center justify-between gap-2">
 
           {/* Logo */}
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 shrink-0">
             <Link to="/" className="group flex items-center gap-3 shrink-0">
               <img src={paleoLogo} alt="Logo"
                 className="h-10 md:h-20 w-auto transition-transform group-hover:scale-110" />
-              <div className="hidden md:flex flex-col">
+              <div className="hidden xl:flex flex-col">
                 <h1 className={`text-3xl font-black tracking-tighter uppercase italic ${isLight ? "text-stone-900" : "text-white"}`}>
                   Paleo<span className="text-amber-600">Archivo</span>
                 </h1>
@@ -174,7 +174,7 @@ const Header = () => {
                 ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
             >
               <Scale size={18} className={`${iconColor} md:w-6 md:h-6`} />
-              <span className={`hidden md:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
+              <span className={`hidden xl:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
                 {t.compare || "Comparar"}
               </span>
             </button>
@@ -198,7 +198,7 @@ const Header = () => {
                 ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
             >
               <Clock size={18} className={`${iconColor} md:w-6 md:h-6`} />
-              <span className={`hidden md:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
+              <span className={`hidden xl:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
                 {timelineLabel}
               </span>
             </button>
@@ -318,17 +318,17 @@ const Header = () => {
               </div>
 
             ) : (
-              <div className="flex items-center gap-1.5 md:gap-4">
+              <div className="flex items-center gap-1.5 xl:gap-4">
                 <Link to="/login"
-                  className={`border-2 px-2.5 py-2 md:px-8 md:py-4 rounded-lg transition-all flex items-center gap-2 font-black tracking-widest
+                  className={`border-2 px-2.5 py-2 xl:px-8 xl:py-4 rounded-lg transition-all flex items-center gap-2 font-black tracking-widest
                     ${isLight ? "bg-stone-100 border-stone-200 text-stone-600 hover:bg-stone-900 hover:text-white" : "bg-white/5 border-white/10 text-stone-300 hover:bg-white hover:text-black"}`}>
                   <LogIn size={14} />
-                  <span className="text-[9px] md:text-base uppercase">{t.login}</span>
+                  <span className="text-[9px] xl:text-base uppercase">{t.login}</span>
                 </Link>
                 <Link to="/register"
-                  className="bg-amber-600/10 border-2 border-amber-600/60 px-2.5 py-2 md:px-8 md:py-4 rounded-lg text-amber-500 hover:bg-amber-600 hover:text-white transition-all flex items-center gap-2 font-black shadow-lg">
+                  className="bg-amber-600/10 border-2 border-amber-600/60 px-2.5 py-2 xl:px-8 xl:py-4 rounded-lg text-amber-500 hover:bg-amber-600 hover:text-white transition-all flex items-center gap-2 font-black shadow-lg">
                   <LockOpen size={14} />
-                  <span className="text-[9px] md:text-base uppercase">{t.register}</span>
+                  <span className="text-[9px] xl:text-base uppercase">{t.register}</span>
                 </Link>
               </div>
             )}

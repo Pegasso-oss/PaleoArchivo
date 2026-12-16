@@ -8,6 +8,7 @@ import { getDietConfig, getDietLabel } from "../data/dietConfig";
 import { FolderHeart, Search, X } from "lucide-react";
 import apiClient from "../api/apiClient";
 import { useTranslation } from "../hooks/useTranslation";
+import { cladeLabel } from "../data/taxonomy";
 import { useUser } from "../context/useUser";
 
 const FavoritesPage = () => {
@@ -19,7 +20,6 @@ const FavoritesPage = () => {
   const { tSection } = useTranslation();
   const { theme, language } = useUser();   // ← language (no lang)
   const fav = tSection("favorites");
-  const typeLabels = tSection("typeLabels");
   const isLight = theme === "light";
 
   // Strings que faltan en translations.js — fallback inline por idioma
@@ -239,9 +239,9 @@ const FavoritesPage = () => {
                               </div>
                             </div>
                             <div className="flex flex-col items-end gap-1.5 shrink-0">
-                              {animal.tipo && (
+                              {animal.clado && (
                                 <span className={`text-[11px] tracking-[0.06em] uppercase px-2 py-0.5 rounded-md font-mono font-bold ${isLight ? "bg-stone-100 text-stone-500" : "bg-stone-800 text-stone-400"}`}>
-                                  {typeLabels[animal.tipo] || animal.tipo}
+                                  {cladeLabel(animal.clado, language)}
                                 </span>
                               )}
                               {animal.era && (

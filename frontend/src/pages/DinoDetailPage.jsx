@@ -25,6 +25,7 @@ import { imageFitClass } from "../data/imageFit";
 import { getExtinctionEndingPeriod } from "../data/extinctionData";
 import { getAnimalCoords } from "../data/paleomapCoords";
 import { getRelatedAnimals } from "../data/relatedAnimals";
+import { animalPath, animalColor, cladeLabel } from "../data/taxonomy";
 
 const MotionDiv = motion.div;
 
@@ -308,7 +309,6 @@ const DinoDetailPage = () => {
   const ex = tSection("extinction");
   const regionLabels = tSection("regions");
   const related = tSection("related");
-  const typeLabels = tSection("typeLabels");
   const isLight = colorTheme === "light";
   const [toast, setToast] = useState({ show: false, msg: "", type: "success" });
 
@@ -393,7 +393,7 @@ const DinoDetailPage = () => {
   );
 
   const extraFields = [
-    { label: dd.type, value: typeLabels[dino.tipo] || dino.tipo },
+    { label: dd.type, value: cladeLabel(dino.clado, language) },
     { label: dd.era,  value: eraTraducida },
     { label: regionLabels.label, value: regionLabels[getAnimalCoords(dino)?.region] },
   ].filter(f => f.value);
@@ -572,6 +572,22 @@ const DinoDetailPage = () => {
                 ))}
               </div>
             )}
+            {/* Clasificación: ruta completa en el árbol, cada nivel abre su archivo */}
+            <nav aria-label={dd.classification} className={`rounded-xl border px-4 py-3 ${isLight ? "bg-white border-stone-100" : "bg-white/[0.04] border-white/[0.06]"}`}>
+              <p className={`text-[12px] font-black uppercase tracking-[0.2em] mb-2 ${isLight ? "text-stone-400" : "text-stone-600"}`}>{dd.classification}</p>
+              <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[11px]">
+                {animalPath(dino).slice(1).map((id, i, arr) => (
+                  <li key={id} className="flex items-center gap-1.5">
+                    <Link to={`/archivo?grupo=${encodeURIComponent(id)}`}
+                      className={`hover:underline ${i === arr.length - 1 ? "font-black" : isLight ? "text-stone-500" : "text-stone-400"}`}
+                      style={i === arr.length - 1 ? { color: animalColor(dino) } : undefined}>
+                      {cladeLabel(id, language)}
+                    </Link>
+                    {i < arr.length - 1 && <span className={isLight ? "text-stone-300" : "text-stone-600"}>›</span>}
+                  </li>
+                ))}
+              </ol>
+            </nav>
             <AnimalMap animal={dino} hex={hex} />
             <button
               onClick={() => navigate(`/comparador?a=${encodeURIComponent(dino.nombre.toLowerCase())}`)}
@@ -667,7 +683,9 @@ const DinoDetailPage = () => {
                       <p className="mt-2 text-[10px] font-mono leading-snug text-stone-500">
                         {reasons.map(r => r.key === "nearby"
                           ? related.nearby.replace("{km}", new Intl.NumberFormat(language).format(Math.round(r.km / 10) * 10))
-                          : related[r.key]).join(" · ")}
+                          : r.key === "sameClade"
+                            ? related.sameClade.replace("{clade}", cladeLabel(r.clade, language))
+                            : related[r.key]).join(" · ")}
                       </p>
                     </div>
                   </Link>

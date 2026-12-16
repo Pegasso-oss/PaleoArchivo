@@ -1,7 +1,8 @@
 // src/data/relatedAnimals.js
-// Especies relacionadas: puntuación por período, dieta, tipo y cercanía del yacimiento.
+// Especies relacionadas: puntuación por período, dieta, parentesco (taxonomy.js) y cercanía del yacimiento.
 import { ERAS } from "./timelineData";
 import { getAnimalCoords } from "./paleomapCoords";
+import { animalPath, sharedDepth } from "./taxonomy";
 
 const PERIOD_INDEX = new Map(ERAS.flatMap((era) => era.periodos.map((p) => p.nombre)).map((name, i) => [name, i]));
 
@@ -25,12 +26,13 @@ function stableHash(value) {
 /**
  * Devuelve hasta `limit` especies relacionadas con `animal`, cada una con
  * { animal, score, reasons }, donde reasons son claves: samePeriod, nearPeriod,
- * sameDiet, sameType, sameSite y nearby (con `km`).
+ * sameDiet, sameClade (con `clade`, el ancestro común), sameSite y nearby (con `km`).
  */
 export function getRelatedAnimals(animal, animals, { exclude = [], limit = 4 } = {}) {
   const origin = getAnimalCoords(animal);
   const periodIdx = PERIOD_INDEX.get(animal.era);
   const excluded = new Set([animal.id, ...exclude]);
+  const ownPath = animalPath(animal);
 
   return animals
     .filter((other) => !excluded.has(other.id))
@@ -41,7 +43,13 @@ export function getRelatedAnimals(animal, animals, { exclude = [], limit = 4 } =
       if (other.era === animal.era) { score += 3; reasons.push({ key: "samePeriod" }); }
       else if (periodIdx !== undefined && Math.abs(otherIdx - periodIdx) === 1) { score += 1; reasons.push({ key: "nearPeriod" }); }
       if (other.dieta === animal.dieta) { score += 2; reasons.push({ key: "sameDiet" }); }
-      if (other.tipo && other.tipo === animal.tipo) { score += 2; reasons.push({ key: "sameType" }); }
+      // Parentesco: cuánto de la ruta taxonómica comparten (ancestro común más cercano).
+      const shared = sharedDepth(animal, other);
+      const closeness = shared / ownPath.length;
+      if (closeness >= 0.6) {
+        score += closeness >= 0.9 ? 3 : closeness >= 0.75 ? 2 : 1;
+        reasons.push({ key: "sameClade", clade: ownPath[shared - 1] });
+      }
       const coords = getAnimalCoords(other);
       if (origin && coords) {
         const km = distanceKm(origin, coords);

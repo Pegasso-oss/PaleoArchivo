@@ -9,7 +9,7 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
   id: 10,                          // Número único, correlativo al total del catálogo
   nombre: "ALLOSAURUS",            // Mayúsculas, sin acentos en el id de URL
   subName: "Lagarto extraño",      // Apodo o traducción literal
-  tipo: "Theropod",                // Ver lista de tipos válidos más abajo
+  clado: "Tyrannosauroidea",       // Clado más concreto; ver "Clasificación" más abajo
   dieta: "Carnívoro",              // Debe coincidir exactamente con una key de dietConfig.js
   longitud: "8.5 metros",          // String libre — el parser acepta cm, rangos y decimales
   altura: "4 metros",
@@ -37,7 +37,7 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
 1. **Elige el archivo de periodo** (`jurasico.js`, `cretacico.js`, etc.).
 2. **Asigna un `id`** — debe ser el siguiente número correlativo al mayor existente en los archivos de `src/data/`. No presupongas el último ID indicado en documentación antigua: compruébalo antes de añadir la ficha.
 3. **Comprueba que `dieta`** coincide exactamente con una key de `dietConfig.js` (con tilde si la tiene: `"Carnívoro"`, `"Herbívoro"`...).
-4. **Comprueba que `tipo`** está en la lista de tipos válidos (ver sección más abajo). Si es un tipo nuevo, añádelo también en `typeLabels` de `translations.js`.
+4. **Asigna `clado`**: el clado más concreto de `src/data/taxonomy.js` al que pertenece. Si no existe, añádelo al árbol con su `parent` y sus nombres en los 4 idiomas.
 5. **Añade la imagen** — URL pública directa a un `.jpg` o `.png`.
 6. **`allData.js` no necesita tocarse** — ya importa todos los archivos de periodo con spread.
 
@@ -91,40 +91,16 @@ Las reglas viven en `frontend/src/data/catalogValidation.js`, que comparten el s
 
 ---
 
-## Lista de tipos válidos
+## Clasificación
 
-| Key | Label ES |
-|---|---|
-| `Theropod` | Terópodo |
-| `Sauropod` | Saurópodo |
-| `Avialae` | Ave primitiva |
-| `Thyreophoran` | Tireoforo |
-| `Plesiosaur` | Plesiosaurio |
-| `Chondrichthyes` | Condrictio |
-| `Basal_arthropod` | Artrópodo basal |
-| `Basal_chordate` | Cordado basal |
-| `Mollusca` | Molusco |
-| `Arthropoda` | Artrópodo |
-| `Agnatha` | Agnato |
-| `Saurischia` | Saurisquio |
-| `Abelisauridae` | Abelisáurido |
-| `Squamata` | Escamoso |
-| `Mammalia` | Mamífero |
-| `Crocodylomorpha` | Crocodilomorfo |
-| `Synapsida` | Sinápsido |
-| `Therapsida` | Terápside |
-| `Reptilia` | Reptil |
-| `Placodermi` | Placoderme |
-| `Tetrapoda` | Tetrápodo |
-| `Meganisoptera` | Meganisóptero |
-| `Diplopoda` | Diplopodo |
-| `Elpistostegalia` | Elpistostegalia |
-| `Sarcopterygii` | Sarcopterigio |
-| `Anaspida` | Anáspido |
-| `Rhyniopsida` | Rinoipsida |
-| `Graptolithina` | Graptolito |
+La clasificación vive en `src/data/taxonomy.js`: un árbol de clados (`CLADES`), cada uno con `parent`, su nombre en los 4 idiomas y, en los grandes grupos, `group: true` y un color. Cada ficha guarda solo su clado más concreto en `clado`; la ruta completa (Vida → Animales → … → clado) se calcula subiendo por `parent`, así que nunca se repite en los datos.
 
-Si añades un tipo nuevo, recuerda añadir su traducción en las 4 secciones `typeLabels` de `translations.js`.
+- **Filtros rápidos y colores:** usan los grandes grupos (`group: true`); los temas de Tailwind están en `src/data/groupThemes.js`.
+- **Búsqueda avanzada y archivo:** filtran por cualquier clado (`/archivo?grupo=Theropoda`, `/buscar?grupo=Mammalia`), incluidas todas las fichas que cuelgan de él.
+- **Relacionados:** puntúan por la profundidad del ancestro común (`sharedDepth`).
+- Los nodos con `grade: true` son grupos divulgativos que no son clados estrictos (p. ej. "Peces sin mandíbula" o "Biota de Ediacara").
+
+El validador rechaza un `clado` que no exista en el árbol y cualquier ficha que aún use `tipo`.
 
 ---
 
@@ -208,7 +184,7 @@ Cuando el usuario activa un filtro en la LandingPage, aparece un shortcut que ll
 | Filtro | URL |
 |---|---|
 | Dieta | `/archivo?diet=Carnívoro` |
-| Tipo | `/archivo?tipo=Theropod` |
+| Grupo | `/archivo?grupo=Theropoda` |
 | Tamaño | `/archivo?size=gigante` |
 
 La página `ArchivoPage.jsx` lee el parámetro y filtra `allAnimals` en consecuencia. Las descripciones de cada categoría se leen de `translations.js` → `archivo.diets`, `archivo.types` o `archivo.sizes`.

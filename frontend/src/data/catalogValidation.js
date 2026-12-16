@@ -2,13 +2,15 @@
 // Reglas editoriales del catálogo. Única fuente de verdad: la usan
 // scripts/validate-catalog.mjs (CI) y la pestaña Animales de /admin.
 
+import { getClade } from "./taxonomy";
+
 const REQUIRED_STRING_FIELDS = [
   "nombre",
   "subName",
   "descripcion",
   "imagen",
   "dieta",
-  "tipo",
+  "clado",
   "longitud",
   "estado",
   "era",
@@ -75,6 +77,14 @@ export function validateCatalog({ animals, dietConfig, eras, coords, regions }) 
 
     if (hasText(animal.dieta) && !Object.hasOwn(dietConfig, animal.dieta)) {
       issue(errors, animal, `Dieta desconocida "${animal.dieta}".`);
+    }
+
+    if (hasText(animal.clado) && !getClade(animal.clado)) {
+      issue(errors, animal, `Clado desconocido "${animal.clado}" (no está en taxonomy.js).`);
+    }
+
+    if (animal.tipo !== undefined) {
+      issue(errors, animal, `"tipo" ya no se usa: la clasificación va en "clado".`);
     }
 
     if (hasText(animal.era) && !knownPeriods.has(animal.era)) {

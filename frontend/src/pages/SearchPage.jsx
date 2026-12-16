@@ -12,8 +12,9 @@ import { ERAS } from "../data/timelineData";
 import { REGIONS, getAnimalCoords } from "../data/paleomapCoords";
 import { getSizeCategory, parseSizeMeters } from "../data/sizeUtils";
 import DinoCard from "../components/DinoCard";
+import { cladeLabel, isInClade, usedClades } from "../data/taxonomy";
 
-const FILTER_KEYS = ["q", "dieta", "tipo", "tamano", "periodo", "estado", "conservacion", "region", "orden"];
+const FILTER_KEYS = ["q", "dieta", "grupo", "tamano", "periodo", "estado", "conservacion", "region", "orden"];
 
 // Períodos en orden cronológico (más antiguo primero), con su nombre en español como valor.
 const PERIODS = ERAS.flatMap(era => era.periodos.map(p => p.nombre));
@@ -34,7 +35,7 @@ function filterAnimals(animals, f) {
   return animals.filter(a =>
     (!term || normalize(`${a.nombre} ${a.subName}`).includes(term)) &&
     (!f.dieta || a.dieta === f.dieta) &&
-    (!f.tipo || a.tipo === f.tipo) &&
+    (!f.grupo || isInClade(a, f.grupo)) &&
     (!f.tamano || getSizeCategory(a.longitud) === f.tamano) &&
     (!f.periodo || a.era === f.periodo) &&
     (!f.estado || a.estado === f.estado) &&
@@ -55,7 +56,6 @@ export default function SearchPage() {
   const { tSection } = useTranslation();
   const t = tSection("search");
   const dd = tSection("dinoDetail");
-  const typeLabels = tSection("typeLabels");
   const regionLabels = tSection("regions");
   const periodNames = tSection("periodNames");
   const isLight = theme === "light";
@@ -73,12 +73,13 @@ export default function SearchPage() {
   const activeCount = FILTER_KEYS.filter(k => k !== "orden" && f[k]).length;
 
   const usedDiets = Object.keys(DIET_CONFIG).filter(d => allAnimals.some(a => a.dieta === d));
-  const usedTypes = [...new Set(allAnimals.map(a => a.tipo).filter(Boolean))]
-    .sort((a, b) => (typeLabels[a] || a).localeCompare(typeLabels[b] || b, language));
+  // Todos los clados con fichas, en orden de árbol y sangrados por nivel (sin la raíz "Vida").
+  const groupOptions = usedClades(allAnimals).filter(c => c.depth > 0)
+    .map(c => [c.id, `${"\u00a0\u00a0".repeat(c.depth - 1)}${cladeLabel(c.id, language)}`]);
 
   const selects = [
     { key: "dieta", label: t.diet, options: usedDiets.map(d => [d, getDietLabel(d, language)]) },
-    { key: "tipo", label: t.type, options: usedTypes.map(x => [x, typeLabels[x] || x]) },
+    { key: "grupo", label: t.type, options: groupOptions },
     { key: "tamano", label: t.size, options: [["pequeño", t.small], ["mediano", t.medium], ["grande", t.large], ["gigante", t.giant]] },
     { key: "periodo", label: t.period, options: PERIODS.map(p => [p, periodNames[p] || p]) },
     { key: "estado", label: t.status, options: [["EXTINTO", dd.extinct || "Extinto"], ["VIVO", dd.alive || "Vivo"]] },

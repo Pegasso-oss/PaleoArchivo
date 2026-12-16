@@ -14,6 +14,7 @@ import { DIET_CONFIG } from "../data/dietConfig";
 import { ERAS } from "../data/timelineData";
 import { ANIMAL_COORDS, REGIONS } from "../data/paleomapCoords";
 import { validateCatalog } from "../data/catalogValidation";
+import { animalPath, cladeLabel } from "../data/taxonomy";
 
 const ADMIN_URL = import.meta.env.DEV ? "http://localhost:5000/api/admin" : "https://paleoarchivo.onrender.com/api/admin";
 
@@ -580,7 +581,7 @@ function AnimalsTab({ isLight }) {
   const filtered = useMemo(() => {
     const term = query.trim().toLocaleLowerCase("es");
     return catalog.filter(animal => {
-      const searchable = [animal.nombre, animal.subName, animal.tipo, animal.dieta, animal.era]
+      const searchable = [animal.nombre, animal.subName, ...animalPath(animal).map(id => cladeLabel(id, "es")), animal.dieta, animal.era]
         .filter(Boolean).join(" ").toLocaleLowerCase("es");
       return (!term || searchable.includes(term)) &&
         (!era || animal.era === era) &&
@@ -633,7 +634,7 @@ function AnimalsTab({ isLight }) {
             <label className={`flex items-center gap-2 flex-1 rounded-xl border px-3 py-2.5 ${isLight ? "border-stone-200 bg-stone-50" : "border-[#2a2520] bg-[#0c0b0a]"}`}>
               <Search size={15} className={muted} />
               <input value={query} onChange={event => setQuery(event.target.value)}
-                placeholder="Buscar por nombre, dieta, tipo o período"
+                placeholder="Buscar por nombre, dieta, grupo o período"
                 className={`w-full bg-transparent outline-none font-mono text-[12px] ${isLight ? "text-stone-900 placeholder:text-stone-400" : "text-[#f5e6c8] placeholder:text-[#6b5e4e]"}`} />
             </label>
             <select value={era} onChange={event => setEra(event.target.value)}
@@ -672,7 +673,7 @@ function AnimalsTab({ isLight }) {
                       <span className={`font-mono text-[10px] shrink-0 ${muted}`}>#{animal.id}</span>
                       <p className={`font-mono text-[13px] font-black uppercase truncate ${isLight ? "text-stone-800" : "text-[#f5e6c8]"}`}>{animal.nombre}</p>
                     </div>
-                    <p className={`font-mono text-[10px] truncate mt-0.5 ${muted}`}>{animal.era || "Sin período"} · {animal.dieta || "Sin dieta"}{animal.tipo ? ` · ${animal.tipo}` : ""}</p>
+                    <p className={`font-mono text-[10px] truncate mt-0.5 ${muted}`}>{animal.era || "Sin período"} · {animal.dieta || "Sin dieta"}{animal.clado ? ` · ${cladeLabel(animal.clado, "es")}` : ""}</p>
                     {animalIssues.map(message => (
                       <p key={message} className="font-mono text-[10px] text-red-400 mt-0.5">✕ {message}</p>
                     ))}

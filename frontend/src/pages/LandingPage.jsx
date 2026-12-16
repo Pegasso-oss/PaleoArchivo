@@ -13,25 +13,8 @@ import apiClient from "../api/apiClient";
 import BrachioSkull from "../assets/CBrachio.png";
 import { getSizeCategory } from "../data/sizeUtils";
 import { pickRandomAnimal } from "../data/randomAnimal";
-
-const TYPE_THEMES = {
-  Theropod:        { text: "text-red-400",     bg: "bg-red-400/10",     border: "border-red-400/40",     hoverBg: "hover:bg-red-400/10",     hoverText: "hover:text-red-300",     hoverBorder: "hover:border-red-400/40"     },
-  Sauropod:        { text: "text-emerald-400", bg: "bg-emerald-400/10", border: "border-emerald-400/40", hoverBg: "hover:bg-emerald-400/10", hoverText: "hover:text-emerald-300", hoverBorder: "hover:border-emerald-400/40" },
-  Avialae:         { text: "text-sky-400",     bg: "bg-sky-400/10",     border: "border-sky-400/40",     hoverBg: "hover:bg-sky-400/10",     hoverText: "hover:text-sky-300",     hoverBorder: "hover:border-sky-400/40"     },
-  Thyreophoran:    { text: "text-lime-400",    bg: "bg-lime-400/10",    border: "border-lime-400/40",    hoverBg: "hover:bg-lime-400/10",    hoverText: "hover:text-lime-300",    hoverBorder: "hover:border-lime-400/40"    },
-  Plesiosaur:      { text: "text-teal-400",    bg: "bg-teal-400/10",    border: "border-teal-400/40",    hoverBg: "hover:bg-teal-400/10",    hoverText: "hover:text-teal-300",    hoverBorder: "hover:border-teal-400/40"    },
-  Chondrichthyes:  { text: "text-cyan-400",    bg: "bg-cyan-400/10",    border: "border-cyan-400/40",    hoverBg: "hover:bg-cyan-400/10",    hoverText: "hover:text-cyan-300",    hoverBorder: "hover:border-cyan-400/40"    },
-  Basal_arthropod: { text: "text-orange-400",  bg: "bg-orange-400/10",  border: "border-orange-400/40",  hoverBg: "hover:bg-orange-400/10",  hoverText: "hover:text-orange-300",  hoverBorder: "hover:border-orange-400/40"  },
-  Basal_chordate:  { text: "text-violet-400",  bg: "bg-violet-400/10",  border: "border-violet-400/40",  hoverBg: "hover:bg-violet-400/10",  hoverText: "hover:text-violet-300",  hoverBorder: "hover:border-violet-400/40"  },
-  Mollusca:        { text: "text-pink-400",    bg: "bg-pink-400/10",    border: "border-pink-400/40",    hoverBg: "hover:bg-pink-400/10",    hoverText: "hover:text-pink-300",    hoverBorder: "hover:border-pink-400/40"    },
-  Arthropoda:      { text: "text-amber-400",   bg: "bg-amber-400/10",   border: "border-amber-400/40",   hoverBg: "hover:bg-amber-400/10",   hoverText: "hover:text-amber-300",   hoverBorder: "hover:border-amber-400/40"   },
-  Agnatha:         { text: "text-stone-400",   bg: "bg-stone-400/10",   border: "border-stone-400/40",   hoverBg: "hover:bg-stone-400/10",   hoverText: "hover:text-stone-300",   hoverBorder: "hover:border-stone-400/40"   },
-  Saurischia:      { text: "text-rose-400",    bg: "bg-rose-400/10",    border: "border-rose-400/40",    hoverBg: "hover:bg-rose-400/10",    hoverText: "hover:text-rose-300",    hoverBorder: "hover:border-rose-400/40"    },
-  Abelisauridae:   { text: "text-red-300",     bg: "bg-red-300/10",     border: "border-red-300/40",     hoverBg: "hover:bg-red-300/10",     hoverText: "hover:text-red-200",     hoverBorder: "hover:border-red-300/40"     },
-  Squamata:        { text: "text-yellow-400",  bg: "bg-yellow-400/10",  border: "border-yellow-400/40",  hoverBg: "hover:bg-yellow-400/10",  hoverText: "hover:text-yellow-300",  hoverBorder: "hover:border-yellow-400/40"  },
-  Mammalia:        { text: "text-indigo-400",  bg: "bg-indigo-400/10",  border: "border-indigo-400/40",  hoverBg: "hover:bg-indigo-400/10",  hoverText: "hover:text-indigo-300",  hoverBorder: "hover:border-indigo-400/40"  },
-  Crocodylomorpha: { text: "text-green-400",   bg: "bg-green-400/10",   border: "border-green-400/40",   hoverBg: "hover:bg-green-400/10",   hoverText: "hover:text-green-300",   hoverBorder: "hover:border-green-400/40"   },
-};
+import { MAJOR_GROUPS, cladeLabel, isInClade } from "../data/taxonomy";
+import { groupTheme } from "../data/groupThemes";
 
 const SIZE_CATEGORIES = [
   { id: "pequeño", label: { es: "Pequeño", en: "Small",  fr: "Petit", it: "Piccolo" }, emoji: "🔬", theme: { text: "text-green-400",  bg: "bg-green-400/10",  border: "border-green-400/40",  hoverBg: "hover:bg-green-400/10",  hoverText: "hover:text-green-300",  hoverBorder: "hover:border-green-400/40"  } },
@@ -175,21 +158,21 @@ const DatoCurioso = ({ isLight, lang }) => {
 };
 
 // ArchivoShortcut
-const ArchivoShortcut = ({ activeDiet, activeType, activeSize, isLight, lang, typeLabels }) => {
+const ArchivoShortcut = ({ activeDiet, activeType, activeSize, isLight, lang }) => {
   if (!activeDiet && !activeType && !activeSize) return null;
   const isDiet = !!activeDiet;
   const isTipo = !!activeType;
   const dietCfg = activeDiet ? getDietConfig(activeDiet) : null;
-  const typeCfg = activeType ? (TYPE_THEMES[activeType] || { text: "text-amber-400", bg: "bg-amber-400/10", border: "border-amber-400/40" }) : null;
+  const typeCfg = activeType ? groupTheme(activeType) : null;
   const sizeCfgFull = activeSize ? SIZE_CATEGORIES.find(s => s.id === activeSize) : null;
   const color = isDiet ? dietCfg.color : isTipo ? typeCfg : sizeCfgFull?.theme;
   const emoji = isDiet ? dietCfg.emoji : isTipo ? "🦕" : (sizeCfgFull?.emoji || "📏");
-  const label = isDiet ? getDietLabel(activeDiet, lang) : isTipo ? (typeLabels[activeType] || activeType) : (sizeCfgFull?.label[lang] || sizeCfgFull?.label.es || activeSize);
-  const href = isDiet ? `/archivo?diet=${encodeURIComponent(activeDiet)}` : isTipo ? `/archivo?tipo=${encodeURIComponent(activeType)}` : `/archivo?size=${encodeURIComponent(activeSize)}`;
-  const filterType = isDiet ? "Dieta" : isTipo ? "Tipo" : ({ es: "Tamaño", en: "Size", fr: "Taille", it: "Dimensione" }[lang] || "Tamaño");
+  const label = isDiet ? getDietLabel(activeDiet, lang) : isTipo ? cladeLabel(activeType, lang) : (sizeCfgFull?.label[lang] || sizeCfgFull?.label.es || activeSize);
+  const href = isDiet ? `/archivo?diet=${encodeURIComponent(activeDiet)}` : isTipo ? `/archivo?grupo=${encodeURIComponent(activeType)}` : `/archivo?size=${encodeURIComponent(activeSize)}`;
+  const filterType = isDiet ? "Dieta" : isTipo ? ({ es: "Grupo", en: "Group", fr: "Groupe", it: "Gruppo" }[lang] || "Grupo") : ({ es: "Tamaño", en: "Size", fr: "Taille", it: "Dimensione" }[lang] || "Tamaño");
   const count = allAnimals.filter(a => {
     if (isDiet) return a.dieta === activeDiet;
-    if (isTipo) return a.tipo === activeType;
+    if (isTipo) return isInClade(a, activeType);
     return getSizeCategory(a.longitud) === activeSize;
   }).length;
   return (
@@ -369,7 +352,6 @@ const LandingPage = () => {
   const lnd = tSection("landing");
   const srch = tSection("search");
   const extn = tSection("extinction");
-  const typeLabels = tSection("typeLabels");
 
   const [headerHeight, setHeaderHeight] = useState(112);
   const [footerHeight, setFooterHeight] = useState(0);
@@ -419,7 +401,7 @@ const LandingPage = () => {
     { id: "cenozoico",  name: "CENOZOICO",  age: "66 m.a. - " + (lnd.today || "Hoy"), image: "https://i.pinimg.com/736x/fa/50/eb/fa50eb31911ad031402b4d316d3e9f80.jpg", desc: lnd.eras?.cenozoico?.desc },
   ];
 
-  const availableTypes = [...new Set(allAnimals.map((a) => a.tipo).filter(Boolean))].sort();
+  const availableTypes = MAJOR_GROUPS.filter(g => allAnimals.some(a => isInClade(a, g.id))).map(g => g.id);
 
   const filteredDinos = Array.from(
     new Map(allAnimals.map((dino) => [dino.nombre.toLowerCase(), dino])).values()
@@ -427,14 +409,14 @@ const LandingPage = () => {
     const search = searchTerm.toLowerCase().trim();
     const matchSearch = !search || dino.nombre.toLowerCase().startsWith(search);
     const matchDiet = !activeDiet || dino.dieta === activeDiet;
-    const matchType = !activeType || dino.tipo === activeType;
+    const matchType = !activeType || isInClade(dino, activeType);
     const matchSize = !activeSize || getSizeCategory(dino.longitud) === activeSize;
     return matchSearch && matchDiet && matchType && matchSize;
   }).sort((a, b) => a.nombre.localeCompare(b.nombre)).slice(0, 8);
 
   // Lleva los filtros actuales a la búsqueda avanzada.
   const advancedSearchPath = "/buscar?" + new URLSearchParams(
-    Object.entries({ q: searchTerm, dieta: activeDiet, tipo: activeType, tamano: activeSize }).filter(([, v]) => v)
+    Object.entries({ q: searchTerm, dieta: activeDiet, grupo: activeType, tamano: activeSize }).filter(([, v]) => v)
   ).toString();
 
   const showResults = showDropdown && (searchTerm || activeDiet || activeType || activeSize);
@@ -648,7 +630,7 @@ const LandingPage = () => {
             </div>
             {hasFilter && (
               <div className="shrink-0 w-52 hidden sm:block">
-                <ArchivoShortcut activeDiet={activeDiet} activeType={activeType} activeSize={activeSize} isLight={isLight} lang={lang} typeLabels={typeLabels} />
+                <ArchivoShortcut activeDiet={activeDiet} activeType={activeType} activeSize={activeSize} isLight={isLight} lang={lang} />
               </div>
             )}
           </div>
@@ -662,10 +644,10 @@ const LandingPage = () => {
                   return (<button key={dieta} onClick={() => { setActiveDiet(isActive ? "" : dieta); setDietOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className="text-base shrink-0">{cfg.emoji}</span><span>{getDietLabel(dieta, lang)}</span></button>);
                 })}
               </FilterDropdown>
-              <FilterDropdown label={lnd.filterTypes || "Tipos"} emoji="🦕" active={activeType ? TYPE_THEMES[activeType] : null} activeLabel={typeLabels[activeType] || activeType} onClear={() => setActiveType("")} isOpen={typeOpen} onToggle={() => { setTypeOpen(t => !t); setDietOpen(false); setSizeOpen(false); }} isLight={isLight}>
+              <FilterDropdown label={lnd.filterTypes || "Tipos"} emoji="🦕" active={activeType ? groupTheme(activeType) : null} activeLabel={activeType ? cladeLabel(activeType, lang) : ""} onClear={() => setActiveType("")} isOpen={typeOpen} onToggle={() => { setTypeOpen(t => !t); setDietOpen(false); setSizeOpen(false); }} isLight={isLight}>
                 {availableTypes.map((tipo) => {
-                  const th = TYPE_THEMES[tipo] || { text: "text-stone-400", bg: "bg-stone-400/10", border: "border-stone-400/40", hoverBg: "hover:bg-stone-400/10", hoverText: "hover:text-stone-300", hoverBorder: "hover:border-stone-400/40" }; const isActive = activeType === tipo;
-                  return (<button key={tipo} onClick={() => { setActiveType(isActive ? "" : tipo); setTypeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} /><span>{typeLabels[tipo] || tipo}</span></button>);
+                  const th = groupTheme(tipo); const isActive = activeType === tipo;
+                  return (<button key={tipo} onClick={() => { setActiveType(isActive ? "" : tipo); setTypeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} /><span>{cladeLabel(tipo, lang)}</span></button>);
                 })}
               </FilterDropdown>
               <FilterDropdown label={({ es: "Tamaño", en: "Size", fr: "Taille", it: "Dimensione" }[lang] || "Tamaño")} emoji="📏" active={activeSizeCfg ? activeSizeCfg.theme : null} activeLabel={activeSizeCfg ? (activeSizeCfg.label[lang] || activeSizeCfg.label.es) : ""} onClear={() => setActiveSize("")} isOpen={sizeOpen} onToggle={() => { setSizeOpen(s => !s); setDietOpen(false); setTypeOpen(false); }} isLight={isLight}>
@@ -690,7 +672,7 @@ const LandingPage = () => {
           {/* ArchivoShortcut móvil */}
           {hasFilter && (
             <div className="sm:hidden mb-6">
-              <ArchivoShortcut activeDiet={activeDiet} activeType={activeType} activeSize={activeSize} isLight={isLight} lang={lang} typeLabels={typeLabels} />
+              <ArchivoShortcut activeDiet={activeDiet} activeType={activeType} activeSize={activeSize} isLight={isLight} lang={lang} />
             </div>
           )}
 

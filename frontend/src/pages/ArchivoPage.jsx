@@ -8,25 +8,8 @@ import DinoCard from "../components/DinoCard";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { getSizeCategory } from "../data/sizeUtils";
-
-const TYPE_THEMES = {
-  Theropod:        { text: "text-red-400",     bg: "bg-red-400/10",     border: "border-red-400/40"     },
-  Sauropod:        { text: "text-emerald-400", bg: "bg-emerald-400/10", border: "border-emerald-400/40" },
-  Avialae:         { text: "text-sky-400",     bg: "bg-sky-400/10",     border: "border-sky-400/40"     },
-  Thyreophoran:    { text: "text-lime-400",    bg: "bg-lime-400/10",    border: "border-lime-400/40"    },
-  Plesiosaur:      { text: "text-teal-400",    bg: "bg-teal-400/10",    border: "border-teal-400/40"    },
-  Chondrichthyes:  { text: "text-cyan-400",    bg: "bg-cyan-400/10",    border: "border-cyan-400/40"    },
-  Basal_arthropod: { text: "text-orange-400",  bg: "bg-orange-400/10",  border: "border-orange-400/40"  },
-  Basal_chordate:  { text: "text-violet-400",  bg: "bg-violet-400/10",  border: "border-violet-400/40"  },
-  Mollusca:        { text: "text-pink-400",    bg: "bg-pink-400/10",    border: "border-pink-400/40"    },
-  Arthropoda:      { text: "text-amber-400",   bg: "bg-amber-400/10",   border: "border-amber-400/40"   },
-  Agnatha:         { text: "text-stone-400",   bg: "bg-stone-400/10",   border: "border-stone-400/40"   },
-  Saurischia:      { text: "text-rose-400",    bg: "bg-rose-400/10",    border: "border-rose-400/40"    },
-  Abelisauridae:   { text: "text-red-300",     bg: "bg-red-300/10",     border: "border-red-300/40"     },
-  Squamata:        { text: "text-yellow-400",  bg: "bg-yellow-400/10",  border: "border-yellow-400/40"  },
-  Mammalia:        { text: "text-indigo-400",  bg: "bg-indigo-400/10",  border: "border-indigo-400/40"  },
-  Crocodylomorpha: { text: "text-green-400",   bg: "bg-green-400/10",   border: "border-green-400/40"   },
-};
+import { cladeLabel, cladePath, isInClade } from "../data/taxonomy";
+import { groupTheme } from "../data/groupThemes";
 
 const SIZE_THEMES = {
   pequeño: { text: "text-green-400",  bg: "bg-green-400/10",  border: "border-green-400/40"  },
@@ -49,12 +32,11 @@ const ArchivoPage = () => {
   const navigate = useNavigate();
   const { theme, language } = useUser();
   const { tSection } = useTranslation();
-  const typeLabels = tSection("typeLabels");
   const archivo = tSection("archivo");
   const isLight = theme === "light";
 
   const diet = params.get("diet") || "";
-  const tipo = params.get("tipo") || "";
+  const tipo = params.get("grupo") || "";
   const size = params.get("size") || "";
 
   // Strings hardcodeados traducidos
@@ -69,7 +51,7 @@ const ArchivoPage = () => {
     allSpecies: { es: "Todas las especies",   en: "All species",      fr: "Toutes les espèces",it: "Tutte le specie"   },
     fullArchive:{ es: "Archivo completo",     en: "Full archive",     fr: "Archive complète",  it: "Archivio completo" },
     diet:       { es: "Dieta",                en: "Diet",             fr: "Régime",            it: "Dieta"             },
-    type:       { es: "Tipo",                 en: "Type",             fr: "Type",              it: "Tipo"              },
+    type:       { es: "Grupo",                en: "Group",            fr: "Groupe",            it: "Gruppo"            },
     size:       { es: "Tamaño",               en: "Size",             fr: "Taille",            it: "Dimensione"        },
   };
   const s = (key) => i18n[key]?.[language] ?? i18n[key]?.es ?? key;
@@ -79,7 +61,7 @@ const ArchivoPage = () => {
       new Map(allAnimals.map(a => [a.nombre.toLowerCase(), a])).values()
     ).filter(a => {
       if (diet) return a.dieta === diet;
-      if (tipo) return a.tipo === tipo;
+      if (tipo) return isInClade(a, tipo);
       if (size) return getSizeCategory(a.longitud) === size;
       return true;
     }).sort((a, b) => a.nombre.localeCompare(b.nombre));
@@ -91,7 +73,7 @@ const ArchivoPage = () => {
   const noFilter = !isDiet && !isTipo && !isSize;
 
   const dietCfg = diet ? getDietConfig(diet) : null;
-  const typeCfg = tipo ? (TYPE_THEMES[tipo] || { text: "text-amber-400", bg: "bg-amber-400/10", border: "border-amber-400/40" }) : null;
+  const typeCfg = tipo ? groupTheme(tipo) : null;
   const sizeCfg = size ? (SIZE_THEMES[size] || { text: "text-amber-400", bg: "bg-amber-400/10", border: "border-amber-400/40" }) : null;
 
   const activeColor = dietCfg ? dietCfg.color : isTipo ? typeCfg : isSize ? sizeCfg : { text: "text-amber-500", bg: "bg-amber-500/10", border: "border-amber-500/40" };
@@ -101,7 +83,7 @@ const ArchivoPage = () => {
     : diet
       ? getDietLabel(diet, language)
       : isTipo
-        ? (typeLabels[tipo] || tipo)
+        ? cladeLabel(tipo, language)
         : (SIZE_LABELS[size]?.[language] || SIZE_LABELS[size]?.es || size);
 
   const filterLabel = noFilter
@@ -116,7 +98,7 @@ const ArchivoPage = () => {
   const description = isDiet
     ? archivo?.diets?.[diet]
     : isTipo
-      ? archivo?.types?.[tipo]
+      ? cladePath(tipo).slice(1).map(id => cladeLabel(id, language)).join(" › ")
       : archivo?.sizes?.[size];
 
   return (

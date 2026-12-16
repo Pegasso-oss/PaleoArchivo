@@ -26,6 +26,7 @@ import { getExtinctionEndingPeriod } from "../data/extinctionData";
 import { getAnimalCoords } from "../data/paleomapCoords";
 import { getRelatedAnimals } from "../data/relatedAnimals";
 import { animalPath, animalColor, cladeLabel } from "../data/taxonomy";
+import KinshipCladogram from "../components/KinshipCladogram";
 
 const MotionDiv = motion.div;
 
@@ -588,6 +589,7 @@ const DinoDetailPage = () => {
                 ))}
               </ol>
             </nav>
+            <KinshipCladogram key={dino.id} animal={dino} language={language} isLight={isLight} />
             <AnimalMap animal={dino} hex={hex} />
             <button
               onClick={() => navigate(`/comparador?a=${encodeURIComponent(dino.nombre.toLowerCase())}`)}

@@ -2,7 +2,7 @@
 // Árbol completo de la jerarquía: panel de grupos a la izquierda y árbol con zoom y arrastre a la derecha.
 // Las fichas de un clado solo aparecen al pulsar ese clado en el árbol; pulsar una ficha abre su página.
 import React, { useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { Search, Maximize2, Plus, Minus, ChevronRight, PanelLeftClose, PanelLeftOpen, Bone } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { allAnimals } from "../data/allData";
@@ -100,13 +100,18 @@ const TreePage = () => {
   const animRef = useRef(0);
   const [headerHeight] = useState(() => document.querySelector("header").offsetHeight);
   const [view, setView] = useState({ s: 1, tx: 0, ty: 0 });
-  const [openIds, setOpenIds] = useState(() => new Set());
-  const [selected, setSelected] = useState(null);
-  const [focusId, setFocusId] = useState(null);
+  // Desde una ficha se llega con ?foco=<clado>&ficha=<nombre>: el árbol abre ese clado y resalta la ficha.
+  const [params] = useSearchParams();
+  const focusParam = params.get("foco");
+  const fichaParam = params.get("ficha");
+  const [openIds, setOpenIds] = useState(() => new Set(focusParam ? [focusParam] : []));
+  const [selected, setSelected] = useState(focusParam);
+  const [focusId, setFocusId] = useState(focusParam);
+  const [highlight] = useState(() => allAnimals.find((a) => a.nombre.toLowerCase() === fichaParam) || null);
   const [query, setQuery] = useState("");
   const [panelOpen, setPanelOpen] = useState(true);
   const [pendingAnimal, setPendingAnimal] = useState(null); // ficha pulsada, a la espera de confirmación
-  const [listOpen, setListOpen] = useState(() => new Set(["Vida", "Animalia"]));
+  const [listOpen, setListOpen] = useState(() => new Set(["Vida", "Animalia", ...(focusParam ? cladePath(focusParam) : [])]));
   const dragRef = useRef(null);
   const viewRef = useRef(view);
   useEffect(() => { viewRef.current = view; }, [view]);
@@ -305,7 +310,7 @@ const TreePage = () => {
               </g>
             ) : (
               <g key={n.id} data-node className="cursor-pointer" onClick={() => setPendingAnimal(n.animal)}>
-<rect x={n.x - 8} y={n.y - CARD_H / 2 + 4} width={CARD_W} height={CARD_H - 8} rx={8} fill={isLight ? "#ffffff" : "#1a1614"} stroke={n.color} strokeOpacity={0.7} />
+<rect x={n.x - 8} y={n.y - CARD_H / 2 + 4} width={CARD_W} height={CARD_H - 8} rx={8} fill={isLight ? "#ffffff" : "#1a1614"} stroke={n.color} strokeOpacity={highlight?.id === n.animal.id ? 1 : 0.7} strokeWidth={highlight?.id === n.animal.id ? 4 : 1} />
                 <text x={n.x - 8 + CARD_W / 2} y={n.y - CARD_H / 2 + 20} textAnchor="middle" fontSize={11} fontWeight={700} fill={n.color}>{n.animal.nombre}</text>
                 <svg x={n.x - 2} y={n.y - CARD_H / 2 + 27} width={CARD_W - 12} height={CARD_H - 37}>
                   <rect width="100%" height="100%" rx={5} fill={n.animal.imagenFuente ? "#f3efe8" : isLight ? "#e7e5e4" : "#0c0b0a"} />

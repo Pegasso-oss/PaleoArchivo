@@ -125,12 +125,15 @@ export function validateCatalog({ animals, dietConfig, eras, coords, regions }) 
       return;
     }
     mappedCount += 1;
-    const { lon, lat, region } = coordinates || {};
+    const { lon, lat, region, site } = coordinates || {};
     if (!Number.isFinite(lon) || lon < -180 || lon > 180 || !Number.isFinite(lat) || lat < -90 || lat > 90) {
       issue(errors, animal, "Coordenadas fuera de rango.");
     }
     if (!regions.includes(region)) {
       issue(errors, animal, `Región de hallazgo no válida "${region}".`);
+    }
+    if (typeof site !== "string" || !site.trim()) {
+      issue(errors, animal, "Falta el yacimiento de referencia (site).");
     }
   });
 

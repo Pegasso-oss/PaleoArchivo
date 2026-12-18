@@ -27,32 +27,61 @@
 
 ---
 
-## ✨ Características Principales
+## 📍 Estado del proyecto
 
-* **🌓 Sistema de Temas Dual** — Modo Oscuro (estética de excavación nocturna) y Modo Claro (estética de archivo de museo científico) con transición animada y persistencia de sesión.
-* **🌍 Soporte Multi-idioma** — Interfaz traducida íntegramente al **Español, Inglés, Francés e Italiano** mediante un sistema de traducciones centralizado con hook propio (`useTranslation`).
-* **📑 Fichas Técnicas Detalladas** — Cada registro incluye nombre científico, subtítulo, descripción, dieta, tipo, era, dimensiones, método de hallazgo, material fósil, conservación, extinción y rivales biológicos.
-* **⚔️ Sistema de Rivalidades Biológicas** — Cada animal puede tener rivales con rol definido (depredador / presa / competidor), con borde de color diferenciado y sección propia en la ficha.
-* **⏳ Cronología Geológica Interactiva** — Panel deslizante desde el header con 17 períodos, incluido el Ediacárico, agrupados por era y con fichas de detalle, clima, extinción, especies representativas y navegación directa.
-* **🏆 Top Favoritos Global** — Ranking en tiempo real de las especies más guardadas por los investigadores del archivo, con medallas, filtros y navegación directa.
-* **🔐 Sistema de Usuarios Completo** — Registro, login con JWT, perfil editable con avatar personalizable (foto propia o avatares predefinidos), bio, cambio de contraseña y borrado de cuenta con confirmación doble.
-* **⭐ Sistema de Favoritos** — Guardado persistente en base de datos, filtrable por dieta y buscable en tiempo real, con página propia.
-* **🔍 Buscador con Filtros Combinables** — Búsqueda por texto + filtro de dieta + tipo + tamaño (pequeño / mediano / grande / gigante), combinables entre sí.
-* **📂 Páginas de Archivo por Filtro** — Cada dieta, tipo y tamaño tiene su propia URL con descripción del grupo y grid completo de animales.
-* **💡 Dato Curioso Dinámico** — 36 datos paleontológicos en los 4 idiomas con refresh animado en la landing.
-* **🎲 Animal Sorpresa** — Widget en el sidebar que selecciona un animal aleatorio del catálogo con animación de flip y botón de descubrir.
-* **🎨 Dietas Extensibles** — Cada dieta tiene color, emoji y traducción definidos en una única fuente de verdad (`dietConfig.js`).
-* **🔎 Búsqueda avanzada** — `/buscar` combina texto, dieta, tipo, tamaño, período, estado, conservación y región de hallazgo; la búsqueda se comparte con la URL.
-* **☄️ Dossiers de extinciones masivas** — Ordovícico-Silúrico, Pérmico-Triásico y K-Pg: causas, víctimas, supervivientes, pruebas y fuentes, con las fichas del archivo de antes y después.
-* **📏 Escala de tamaño** — Cada ficha dibuja al animal junto a una persona o una mano a la misma escala.
-* **🛠️ Administración editorial** — Panel protegido para revisar usuarios, logros, sugerencias y el catálogo; permite buscar fichas, filtrarlas por período y detectar campos esenciales pendientes antes de editar los datos fuente.
-* **📱 Totalmente Responsive** — Optimizado para móvil, tablet y escritorio. Disponible también como **APK Android** mediante Capacitor.
+**Versión actual: v0.8 — Clasificación evolutiva.** El archivo reúne 200 fichas de 17 períodos geológicos, organizadas en un árbol de 123 clados que va de la Vida a cada especie.
+
+La ambición del proyecto es convertirse en una referencia de divulgación paleontológica en cuatro idiomas: fichas tan completas como un artículo de enciclopedia, interfaz traducida de verdad y un catálogo editable con garantías. El [roadmap](#️-roadmap) recoge el camino.
+
+| Indicador | Hoy | Objetivo |
+|---|---|---|
+| Fichas | 200 | 200 completas antes de crecer |
+| Texto por ficha | 1-2 frases (mediana: 234 caracteres) | Artículo por secciones, sin datos repetidos |
+| Idiomas del contenido | Español; el resto, traducción automática al vuelo | Texto revisado en ES / EN / FR / IT |
+| Campos opcionales completos | Conservación 121/200 · Método 103/200 · Material 182/200 · Rivales 39/200 | 200/200 donde la ciencia lo permita |
+| Textos de interfaz sin traducir | ~170 textos con respaldo fijo en español | 0, comprobado en CI |
+
+---
+
+## ✨ Características
+
+### Explorar
+* **⏳ Cronología geológica** — Panel deslizante con los 17 períodos agrupados por era: clima, extinción, especies representativas y acceso directo.
+* **🌳 Árbol de la vida** (`/arbol`) — Toda la jerarquía, de Vida a cada ficha, con zoom, arrastre, panel desplegable y fichas con foto. Las cadenas de un solo hijo se compactan para que el árbol se lea de un vistazo.
+* **🔎 Búsqueda avanzada** (`/buscar`) — Texto, dieta, grupo, tamaño, período, estado, conservación y región de hallazgo, combinables y compartibles por URL.
+* **📂 Archivo por filtro** — Cada dieta, grupo y tamaño tiene su página con descripción y listado completo.
+* **🗺️ Mapa paleogeográfico** — Los yacimientos de referencia situados en la Tierra actual y reconstruidos en su posición antigua, con filtros por era.
+* **☄️ Dossiers de extinciones masivas** — Ordovícico-Silúrico, Pérmico-Triásico y K-Pg: causas, víctimas, supervivientes, pruebas y fuentes.
+* **🎲 Descubrimiento** — Animal aleatorio desde cualquier página, animal sorpresa en la portada y dato curioso dinámico.
+
+### Fichas
+* **📑 Ficha técnica** — Nombre, significado, descripción, dieta, clado, era, medidas, conservación, método de hallazgo, material fósil y extinción.
+* **🧬 Clasificación y parentesco** — Ruta completa en el árbol y un cladograma de sus parientes más cercanos del catálogo, ampliable y enlazado a `/arbol`.
+* **📏 Escala de tamaño** — El animal dibujado junto a una persona o una mano a la misma escala.
+* **📍 Zona de hallazgo** — Mapa del yacimiento de referencia, con su nombre y coordenadas.
+* **⚔️ Rivalidades** — Depredadores, presas y competidores, cada uno con su papel.
+* **🔗 Relacionados** — Especies cercanas por período, dieta, parentesco y distancia entre yacimientos, con el motivo visible.
+* **⚖️ Comparador** — Dos animales frente a frente, a escala.
+
+### Usuarios
+* **🔐 Cuenta** — Registro y login con JWT, perfil con avatar propio, bio, cambio de contraseña y borrado de cuenta.
+* **⭐ Favoritos** — Guardados en la base de datos, con página propia y filtros; ranking global en `/top-favoritos`.
+* **📝 Notas privadas e historial** — Notas por animal y fichas visitadas.
+* **🏅 Logros** — Insignias con medallas y estadísticas personales.
+* **💌 Sugerencias** — Formulario para proponer especies nuevas.
+
+### Plataforma
+* **🌍 Cuatro idiomas** — Español, inglés, francés e italiano (ver estado en el [roadmap](#️-roadmap)).
+* **🌓 Tema claro y oscuro** — Archivo de museo o excavación nocturna, con persistencia.
+* **🛠️ Administración editorial** — Revisión de usuarios, logros, sugerencias y catálogo, con el informe del validador.
+* **✅ Calidad en CI** — Cada cambio pasa lint, validación editorial del catálogo y compilación.
+* **📱 Responsive y Android** — Web adaptada a móvil, tablet y escritorio, y APK mediante Capacitor.
 
 ---
 
 ## 🗂️ Catálogo
 
-El archivo cuenta actualmente con **200 fichas únicas** repartidas en **17 períodos geológicos**:
+**200 fichas** en **17 períodos geológicos**:
 
 | Era | Periodos |
 |---|---|
@@ -61,9 +90,16 @@ El archivo cuenta actualmente con **200 fichas únicas** repartidas en **17 per�
 | Mesozoico | Triásico, Jurásico, Cretácico |
 | Cenozoico | Paleoceno, Eoceno, Oligoceno, Mioceno, Plioceno, Pleistoceno, Holoceno |
 
-Los animales cubren una enorme diversidad de grupos: terópodos, saurópodos, mamíferos prehistóricos, peces acorazados, artrópodos marinos, cefalópodos, aves no voladoras, reptiles marinos, anfibios primitivos, sinápsidos y mucho más.
+Cada ficha cuelga de un **clado** de `taxonomy.js`: un árbol de 123 nodos con nombres en cuatro idiomas, desde la biota de Ediacara y los artrópodos cámbricos hasta dinosaurios, aves, mamíferos y homininos.
 
-El catálogo se mantiene como datos estáticos en `frontend/src/data/` y se publica con la compilación del frontend. La pestaña **Animales** de `/admin` es una herramienta de revisión editorial; no modifica fichas en producción. Una edición persistente desde administración requerirá una migración completa y separada del catálogo a la API y MongoDB.
+El catálogo son datos estáticos en `frontend/src/data/` y se publica con el frontend. Antes de publicar, el validador editorial comprueba:
+
+- IDs y nombres únicos, y campos obligatorios.
+- Dieta, período, estado y conservación.
+- Clado dentro del árbol.
+- Imágenes, coordenadas, región y yacimiento de referencia.
+
+Las reglas están en [`docs/datos.md`](docs/datos.md).
 
 ---
 
@@ -71,125 +107,103 @@ El catálogo se mantiene como datos estáticos en `frontend/src/data/` y se publ
 
 ```
 PaleoArchivo/
-├── frontend/               # React + Vite + TailwindCSS
+├── frontend/                   # React + Vite + Tailwind
+│   ├── scripts/                # validate-catalog.mjs (CI)
 │   └── src/
-│       ├── api/            # apiClient.js — axios centralizado con JWT automático
-│       ├── assets/         # Logo y recursos estáticos
-│       ├── components/     # DinoCard, Toast, Header, TimelineModal, Footer...
-│       ├── context/        # UserContext, FavoritesContext, TimelineContext
-│       ├── data/           # Datos por periodo + dietConfig.js + translations.js
-│       │                   # + timelineData.js + allData.js
-│       ├── hooks/          # useTranslation, useTimeline
-│       └── pages/          # LandingPage, DinoDetailPage, ProfilePage,
-│                           # FavoritesPage, ArchivoPage, TopFavoritosPage...
-└── backend/                # Node.js + Express + MongoDB
-    ├── middleware/         # auth.js — verificación JWT en rutas protegidas
-    ├── models/             # User (con bio, avatar base64, favoritos)
-    └── routes/             # auth, notas, sugerencias, logros y administración
+│       ├── api/                # apiClient.js: axios con JWT
+│       ├── components/         # Header, DinoCard, AnimalMap, KinshipCladogram, SizeScale...
+│       ├── context/            # Usuario, favoritos, cronología
+│       ├── data/               # Fichas por período, taxonomy.js, paleomapCoords.js,
+│       │                       # catalogValidation.js, translations.js, extinctionData.js...
+│       ├── hooks/              # useTranslation y traducción de contenido
+│       └── pages/              # Landing, ficha, árbol, búsqueda, archivo, extinciones, admin...
+├── backend/                    # Node.js + Express + MongoDB
+│   ├── middleware/             # Verificación JWT
+│   ├── models/                 # User (perfil, favoritos, notas, logros) y Animal (aún sin uso)
+│   └── routes/                 # auth, notas, sugerencias, logros, admin, traducción
+└── docs/                       # arquitectura.md, datos.md, api.md, traducciones.md
 ```
+
+Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`](docs/api.md).
 
 ---
 
-## 🚀 Tecnologías Utilizadas
+## 🚀 Tecnologías
 
-**Frontend**
-* **React 19** — Biblioteca principal para la construcción de componentes.
-* **Vite 8** — Build tool de alta velocidad para el desarrollo frontend.
-* **Tailwind CSS** — Framework de utilidades para el estilizado y diseño adaptativo.
-* **Framer Motion** — Motor de animaciones para transiciones y efectos de UI premium.
-* **Lucide React** — Set de iconos técnicos y minimalistas.
-* **React Router 7** — Navegación con rutas dinámicas, parámetros de búsqueda y carga diferida por página.
-* **Context API** — Gestión global de tema, idioma, usuario, favoritos y cronología.
-* **Axios** — Cliente HTTP centralizado con inyección automática de JWT.
-* **Capacitor** — Empaquetado como APK Android nativo.
-
-**Backend**
-* **Node.js + Express** — Servidor REST con rutas protegidas por middleware JWT.
-* **MongoDB + Mongoose** — Base de datos de documentos para usuarios y favoritos.
-* **JSON Web Tokens (JWT)** — Autenticación stateless segura.
-* **bcryptjs** — Hash seguro de contraseñas.
-
-**Deploy**
-* **Vercel** — Frontend en producción con CI/CD automático desde GitHub.
-* **Render** — Backend en producción (free tier).
-* **MongoDB Atlas** — Cluster en la nube (DinoCluster).
+| Capa | Tecnologías |
+|---|---|
+| Frontend | React 19, Vite, Tailwind CSS, Framer Motion, React Router 7, Lucide, Axios |
+| Backend | Node.js, Express, MongoDB + Mongoose, JWT, bcryptjs |
+| Móvil | Capacitor (Android) |
+| Despliegue | Vercel (frontend), Render (backend), MongoDB Atlas |
+| Calidad | ESLint, validador editorial propio, GitHub Actions |
 
 ---
 
 ## 🗺️ Roadmap
 
-### ✅ Completado
-- [x] Catálogo con 200 fichas únicas y 17 períodos (Ediacárico → Holoceno)
-- [x] Sistema de usuarios con JWT (registro, login, perfil, borrado de cuenta)
-- [x] Avatar personalizable con foto propia desde dispositivo
-- [x] Favoritos persistentes en base de datos con página propia y filtros
-- [x] Buscador con filtros combinables de dieta, tipo y tamaño
-- [x] Páginas de archivo por dieta, tipo y tamaño con descripción del grupo
-- [x] Sistema de rivalidades biológicas (depredador / presa / competidor)
-- [x] Internacionalización completa ES / EN / FR / IT
-- [x] Dato curioso dinámico con 36 entradas en 4 idiomas
-- [x] Widget "Animal Sorpresa" en sidebar con flip animado
-- [x] Top Favoritos global con ranking en tiempo real (`/top-favoritos`)
-- [x] Cronología geológica interactiva — panel deslizante desde el header
-- [x] Comparador de tamaño entre dos animales
-- [x] Mapa paleogeográfico de hallazgos, con filtros por era
-- [x] Historial de fichas visitadas y notas privadas por animal
-- [x] Logros e insignias con medallas PNG
-- [x] Estadísticas personales y sugerencias de especies
-- [x] Panel de administración con revisión editorial del catálogo
-- [x] APK Android v0.2 mediante Capacitor
+### ✅ Hecho
 
-### 🎯 Próximo sprint — Calidad y gobierno editorial
+| Versión | Qué trajo |
+|---|---|
+| ≤ v0.5 | Catálogo base, usuarios y JWT, favoritos, buscador, rivalidades, 4 idiomas en la interfaz, cronología, comparador, mapa paleogeográfico, notas, logros, administración, APK Android |
+| Calidad | Lint a cero errores, CI (lint + validación + build), validador editorial visible en administración |
+| v0.6 | Dossiers de extinciones, escala de tamaño, catálogo a 200 fichas con imágenes de Wikimedia Commons acreditadas |
+| v0.7 | Búsqueda avanzada, filtros por estado, conservación y región, relacionados con motivo, modo aleatorio |
+| v0.8 | Taxonomía jerárquica (`clado`), árbol de la vida (`/arbol`), cladograma de parentesco en cada ficha, yacimiento validado en el mapa |
 
-Objetivo: reforzar la base antes de ampliar el contenido. No se mezclan cambios de arquitectura con la publicación de nuevas fichas.
+### 🎯 v0.9 — Traducción integral de la interfaz
 
-- [x] Corregir los errores de lint (0 errores; quedan avisos de dependencias de hooks).
-- [x] Añadir una comprobación de CI para lint, validación del catálogo y `build`.
-- [x] Crear un validador editorial del catálogo: IDs y nombres únicos, campos obligatorios, dieta, período, estado, conservación, imágenes y coordenadas.
-- [x] Mostrar los resultados del validador en el panel de administración, que seguirá siendo de revisión y no de edición.
-- [ ] Ampliar el validador a `tipo` (lista cerrada) y a fuentes de coordenadas cuando esos datos estén normalizados.
+Hoy hay unos 170 textos que, si falta la traducción, caen a un respaldo fijo en español, repartidos en 15 archivos. A eso se suman datos que se muestran tal cual en español: era, dieta, estado y conservación. El objetivo es que la página no muestre ni una palabra en otro idioma que el elegido.
 
-**Puerta de salida:** compilación y validación editorial verdes; los datos estáticos siguen siendo la única fuente pública de verdad.
+- [ ] Auditoría completa: inventario de textos fijos, claves que faltan por idioma y datos mostrados sin traducir.
+- [ ] Mover cada texto a `translations.js` y eliminar los respaldos `|| "texto en español"`, una sola vía.
+- [ ] Traducir los valores de datos (era, dieta, estado, región, etiquetas de medidas) desde su configuración, no desde la ficha.
+- [ ] Revisión de calidad de EN / FR / IT: terminología paleontológica coherente y nada de calcos.
+- [ ] Comprobación en CI: las cuatro lenguas con las mismas claves y ningún texto de interfaz fuera de `translations.js`.
 
-### ✅ v0.6 — Contenido científico y contexto
+**Puerta de salida:** recorrer toda la web en EN, FR e IT sin encontrar texto en español.
 
-- [x] Dossiers de extinciones masivas: K-Pg, Pérmico-Triásico y Ordovícico-Silúrico (`/extinciones`), enlazados desde la cronología, las fichas y la landing.
-- [x] Escalas visuales de tamaño en cada ficha, con una referencia humana (persona o mano) y descripción textual.
-- [x] Catálogo ampliado a 200 fichas, reforzando Triásico y Cretácico; las 79 nuevas usan imágenes de Wikimedia Commons con enlace a autor y licencia.
+### 📚 v0.10 — Fichas completas
 
-**Dependencia:** validador editorial. El crecimiento del catálogo no se inicia sin sus controles de calidad.
+Las descripciones actuales son de una o dos frases. Cada ficha pasa a ser un artículo breve, escrito una vez y revisado en los cuatro idiomas. No repite lo que ya dicen sus datos (medidas, dieta, era, clado) y cada sección aporta información nueva.
 
-### ✅ v0.7 — Descubrimiento y exploración
+- [ ] Nuevo modelo de contenido multilingüe por ficha (`{ es, en, fr, it }`), con secciones:
+  - **Resumen:** qué era y por qué importa.
+  - **Anatomía:** rasgos que lo distinguen de sus parientes.
+  - **Paleobiología:** alimentación, locomoción, crecimiento y comportamiento inferido.
+  - **Ecosistema:** con quién compartía hábitat, enlazando fichas del archivo.
+  - **Descubrimiento:** quién, cuándo, dónde, material tipo y la historia de su nombre.
+  - **Debates abiertos:** lo que aún no se sabe o se discute.
+- [ ] Fuentes por ficha (artículos y museos) en un bloque de referencias.
+- [ ] Completar los campos parciales: conservación, método de hallazgo, material fósil y rivales, donde la evidencia lo permita.
+- [ ] Redacción por lotes de período, de Ediacárico a Holoceno, con revisión antes de publicar cada lote.
+- [ ] Validador ampliado: secciones obligatorias, extensión mínima, los cuatro idiomas presentes y sin frases repetidas entre secciones ni entre fichas.
+- [ ] Retirar la traducción automática al vuelo (`/translate`, MyMemory): el contenido llega ya traducido.
 
-- [x] Búsqueda avanzada (`/buscar`) que combina todos los filtros y guarda la búsqueda en la URL.
-- [x] Filtros de descubrimiento por estado de extinción, conservación y región de hallazgo (continente del yacimiento, validado).
-- [x] Animales relacionados por período, dieta, tipo y distancia entre yacimientos, con el motivo visible.
-- [x] Modo aleatorio desde cualquier página (cabecera y menú móvil).
+**Dependencia:** v0.9, para que las fichas nuevas nazcan con su interfaz traducida.
 
-**Dependencia:** datos normalizados y coordenadas/fuentes validadas.
+### 🗄️ v0.11 — Plataforma editorial
 
-### 📋 v0.8 — Clasificación evolutiva
+- [ ] Diseñar la migración del catálogo estático a API y MongoDB: modelo, script de migración, permisos editoriales y plan de vuelta atrás.
+- [ ] Migrar, con el validador como guardián también en la API.
+- [ ] Edición persistente desde administración, con historial de cambios y revisión antes de publicar.
 
-- [x] Normalizar la taxonomía: `tipo` sustituido por `clado`, un nodo de un árbol jerárquico (`taxonomy.js`) con nombres en 4 idiomas, validado en CI.
-- [x] Cladograma de parentesco en cada ficha: el animal y sus parientes más cercanos, ampliable y enlazado al árbol.
-- [x] Árbol completo de la jerarquía (`/arbol`): todos los clados desde Vida hasta cada ficha, con zoom, arrastre, panel desplegable y fichas con foto.
+**Decisión de arquitectura:** no habrá edición parcial que se aparte del catálogo público; primero la migración completa.
 
-**Riesgo:** requiere revisión científica y un modelo taxonómico coherente antes de diseñar la visualización.
+### 📱 v0.12 — Offline y móvil
 
-### 📋 v0.9 — Plataforma editorial y móvil
+- [ ] Catálogo completo disponible sin conexión (PWA y Capacitor), incluidas las imágenes esenciales.
+- [ ] Rendimiento en móvil: carga diferida del catálogo y de las imágenes del árbol.
+- [ ] Preparación de la publicación en Google Play.
 
-- [ ] Diseñar la migración completa del catálogo estático a API y MongoDB, con migración, permisos editoriales y plan de reversión.
-- [ ] Habilitar edición persistente desde administración solo después de esa migración.
-- [ ] Modo offline del catálogo completo (PWA / Capacitor) y preparación de publicación móvil.
+### 🚀 v1.0 — Presentación y comunidad
 
-**Decisión de arquitectura:** este hito es independiente; no se implementará una edición parcial que diverja del catálogo público.
-
-### 📋 v1.0 — Presentación y comunidad
-
-- [ ] Modo presentación / pantalla completa y transiciones entre páginas.
-- [ ] Compartir fichas y ranking semanal de especies más visitadas.
+- [ ] Compartir fichas con vista previa e imagen social.
+- [ ] Ranking semanal de especies más visitadas.
 - [ ] Modo trivia basado en el catálogo validado.
-- [ ] Onboarding, política de privacidad, assets y versión firmada para Google Play.
+- [ ] Modo presentación a pantalla completa y transiciones entre páginas.
+- [ ] Onboarding, política de privacidad y versión firmada en Google Play.
 
 ---
 

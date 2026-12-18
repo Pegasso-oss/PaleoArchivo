@@ -153,6 +153,7 @@ export default function AnimalMap({ animal, hex }) {
 
         {!loading && (
           <div className="absolute bottom-2 left-2 bg-black/65 backdrop-blur-sm rounded-lg px-2 py-1 pointer-events-none">
+            <span className="block font-mono text-[9px] text-stone-200">{coords.site}</span>
             <span className="font-mono text-[8px]" style={{ color: hex }}>
               {Math.abs(coords.lat).toFixed(1)}°{coords.lat >= 0 ? "N" : "S"}{" "}
               {Math.abs(coords.lon).toFixed(1)}°{coords.lon >= 0 ? "E" : "W"}

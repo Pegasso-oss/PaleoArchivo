@@ -71,7 +71,7 @@ Para las fichas del Ediacárico se han usado localidades documentadas por fuente
 - **Pteridinium:** Seilacher block, Nama Group, Namibia; [IUGS Geological Heritage Site 132](https://iugs-geoheritage.org/publications-dl/IUGS-SECOND-100-SITES-WEB-BOOK.pdf).
 - **Cloudina:** Driedoornvlakte, Nama Group, Namibia; Elliott *et al.* (2024), *Journal of Paleontology*, con coordenadas de la localidad publicadas.
 
-Al añadir coordenadas, usa un yacimiento publicado y deja un comentario con la localidad. Si la identificación o la localidad de referencia es incierta, no añadas el punto hasta verificarla.
+Al añadir coordenadas, usa un yacimiento publicado y escribe la localidad en `site` (se muestra en el mapa de la ficha y el validador la exige). Si la identificación o la localidad de referencia es incierta, no añadas el punto hasta verificarla.
 
 Cada punto lleva también `region`, el continente actual del yacimiento: `africa`, `asia`, `europe`, `north-america`, `south-america`, `oceania` u `oceans` (especies sin un yacimiento continental representativo, como Megalodon). La lista está en `REGIONS` (mismo archivo) y el validador rechaza cualquier otro valor. La búsqueda avanzada filtra por ella y las especies relacionadas usan la distancia entre yacimientos.
 

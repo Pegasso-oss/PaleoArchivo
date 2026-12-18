@@ -354,7 +354,7 @@ const Header = () => {
               <div className="flex flex-col sm:flex-row gap-3">
                 <button onClick={handleLogoutConfirm}
                   className="flex-1 bg-red-600 hover:bg-red-700 text-white font-black py-4 rounded-xl uppercase tracking-widest text-xs">
-                  {t.confirm || "Confirmar"}
+                  {t.confirm}
                 </button>
                 <button onClick={() => setShowConfirm(false)}
                   className={`flex-1 font-black py-4 rounded-xl uppercase tracking-widest text-xs

@@ -115,7 +115,7 @@ const Register = () => {
 
           {/* Título */}
           <h1 className={`text-3xl font-black tracking-tight mb-1 ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>
-            {rg.title || "Crear cuenta"}{" "}
+            {rg.title}{" "}
             <span className="text-amber-600">{rg.titleAccent || ""}</span>
           </h1>
           <p className={`text-sm mb-10 ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
@@ -125,12 +125,12 @@ const Register = () => {
           <form onSubmit={handleRegister} className="space-y-5">
             {/* Username */}
             <div>
-              <label className={labelStyles}>{rg.username || "Usuario"}</label>
+              <label className={labelStyles}>{rg.username}</label>
               <div className="relative">
                 <User className={iconStyles} size={18} />
                 <input
                   type="text" required
-                  placeholder={rg.username || "dinosaurio123"}
+                  placeholder={rg.username}
                   onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                   className={`w-full border rounded-xl py-4 pl-12 pr-5 text-lg focus:outline-none font-mono transition-all ${
                     isLight
@@ -143,12 +143,12 @@ const Register = () => {
 
             {/* Email */}
             <div>
-              <label className={labelStyles}>{rg.email || "Email"}</label>
+              <label className={labelStyles}>{rg.email}</label>
               <div className="relative">
                 <Mail className={iconStyles} size={18} />
                 <input
                   type="email" required
-                  placeholder={rg.emailPlaceholder || "tu@email.com"}
+                  placeholder={rg.emailPlaceholder}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className={`w-full border rounded-xl py-4 pl-12 pr-5 text-lg focus:outline-none font-mono transition-all ${
                     isLight
@@ -161,7 +161,7 @@ const Register = () => {
 
             {/* Password */}
             <div>
-              <label className={labelStyles}>{rg.password || "Contraseña"}</label>
+              <label className={labelStyles}>{rg.password}</label>
               <div className="relative">
                 <Lock className={iconStyles} size={18} />
                 <input
@@ -178,12 +178,12 @@ const Register = () => {
 
             {/* Confirm Password */}
             <div>
-              <label className={labelStyles}>{rg.confirmPassword || "Confirmar contraseña"}</label>
+              <label className={labelStyles}>{rg.confirmPassword}</label>
               <div className="relative">
                 <Lock className={iconStyles} size={18} />
                 <input
                   type={showConfirmPassword ? "text" : "password"} required
-                  placeholder={rg.confirmPlaceholder || "••••••••"}
+                  placeholder={rg.confirmPlaceholder}
                   onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                   className={inputStyles}
                 />
@@ -199,15 +199,15 @@ const Register = () => {
               className="w-full mt-2 py-4 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-black uppercase tracking-[0.15em] text-sm transition-all flex items-center justify-center gap-3 group"
             >
               <CheckCircle2 size={18} className="group-hover:scale-110 transition-transform" />
-              <span>{rg.submit || "Registrarse"}</span>
+              <span>{rg.submit}</span>
             </button>
           </form>
 
           {/* Footer */}
           <p className={`mt-8 text-xs text-center uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
-            {rg.hasAccount || "¿Ya tienes cuenta?"}{" "}
+            {rg.hasAccount}{" "}
             <Link to="/login" className="text-amber-600 font-bold hover:underline">
-              {rg.signIn || "Iniciar sesión"}
+              {rg.signIn}
             </Link>
           </p>
 

@@ -484,7 +484,7 @@ const DinoDetailPage = () => {
                 { label: dd.length, value: formatMeasure(dino.longitud, language), icon: <Ruler size={11} />,            accentHex: "#78716c" },
                 { label: dd.height, value: formatMeasure(dino.altura, language),   icon: <ArrowsUpFromLine size={11} />, accentHex: "#78716c" },
                 { label: dd.diet,   value: getDietLabel(dino.dieta, language).toUpperCase(), icon: <Utensils size={11} />, accentHex: hex, textColor: theme.color.text },
-                { label: dd.status, value: (dino.estado === "VIVO" ? (dd.alive || "VIVO") : (dd.extinct || "EXTINTO")).toUpperCase(), icon: <Skull size={11} />,
+                { label: dd.status, value: (dino.estado === "VIVO" ? (dd.alive) : (dd.extinct)).toUpperCase(), icon: <Skull size={11} />,
                   accentHex: dino.estado === "VIVO" ? "#22d3ee" : "#ef4444",
                   textColor: dino.estado === "VIVO" ? "text-cyan-400" : "text-red-400" },
               ].map(({ label, value, icon, accentHex, textColor }) => (

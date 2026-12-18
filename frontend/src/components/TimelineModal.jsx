@@ -9,32 +9,19 @@ import { getExtinctionForTimelinePeriod } from "../data/extinctionData";
 /* ─── Fusionar datos estáticos (animales, colores) con traducciones ──────── */
 function useErasTranslated() {
   const { tSection } = useTranslation();
-  const td = tSection("timelineData"); // array con eras traducidas
+  const td = tSection("timelineData");
+  const periodNames = tSection("periodNames");
 
-  return useMemo(() => {
-    if (!td || !Array.isArray(td)) return ERAS; // fallback al original
-    return ERAS.map((eraOrig, eraIdx) => {
-      const eraTranslated = td[eraIdx];
-      return {
-        ...eraOrig,
-        era: eraTranslated?.era || eraOrig.era,
-        periodos: eraOrig.periodos.map((p, pIdx) => {
-          const pt = eraTranslated?.periodos?.[pIdx];
-          return {
-            ...p,
-            nombre:      pt?.nombre      || p.nombre,
-            descripcion: pt?.descripcion || p.descripcion,
-            clima:       pt?.clima       || p.clima,
-            extinciones: pt?.extinciones || p.extinciones,
-          };
-        }),
-      };
-    });
-  }, [td]);
+  return useMemo(() => ERAS.map((era) => ({
+    ...era,
+    era: td.eras[era.era],
+    periodos: era.periodos.map((p) => ({ ...p, nombre: periodNames[p.nombre], ...td.periods[p.id] })),
+  })), [td, periodNames]);
 }
 
 /* ─── chip de animal ─────────────────────────────────────── */
 function AnimalChip({ animal, acento, tl }) {
+  const dietLabels = useTranslation().tSection("dietLabels");
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -57,8 +44,8 @@ function AnimalChip({ animal, acento, tl }) {
       {open && (
         <div style={{ borderColor: `${acento}50`, zIndex: 10 }} className="absolute top-[calc(100%+4px)] left-0 min-w-[160px] bg-[#0f0e0c] border rounded-lg px-3 py-2">
           <p style={{ color: acento }} className="text-[10px] font-mono font-bold uppercase mb-1.5">{animal.nombre}</p>
-          <p className="text-[10px] font-mono text-[#6b5e4e]">{tl.diet || "Dieta"}: <span className="text-[#c8b89a]">{animal.dieta}</span></p>
-          <p className="text-[10px] font-mono text-[#6b5e4e]">{tl.size || "Tamaño"}: <span className="text-[#c8b89a]">{animal.tamano}</span></p>
+          <p className="text-[10px] font-mono text-[#6b5e4e]">{tl.diet}: <span className="text-[#c8b89a]">{dietLabels[animal.dieta]}</span></p>
+          <p className="text-[10px] font-mono text-[#6b5e4e]">{tl.size}: <span className="text-[#c8b89a]">{animal.tamano}</span></p>
         </div>
       )}
     </div>
@@ -72,7 +59,7 @@ function PeriodDetail({ periodo, tl, ex, onNavigate }) {
     return (
       <div className="flex-1 flex flex-col items-center justify-center gap-3 text-[#4a3f32] font-mono text-[11px] uppercase tracking-widest text-center p-8">
         <Clock size={24} strokeWidth={1} />
-        <span>{tl.selectPeriod || "Selecciona un periodo"}</span>
+        <span>{tl.selectPeriod}</span>
       </div>
     );
   }
@@ -99,14 +86,14 @@ function PeriodDetail({ periodo, tl, ex, onNavigate }) {
         <div className="bg-[#0f0e0c] border border-[#2a2520] rounded-lg p-3">
           <div className="flex items-center gap-1.5 text-[#6b5e4e] text-[9px] uppercase tracking-widest font-mono mb-1.5">
             <Thermometer size={10} strokeWidth={1.5} />
-            {tl.climate || "Clima"}
+            {tl.climate}
           </div>
           <p className="font-mono text-[10px] text-[#c8b89a] leading-relaxed">{periodo.clima}</p>
         </div>
         <div className="bg-[#0f0e0c] border border-[#cf6a6a30] rounded-lg p-3">
           <div className="flex items-center gap-1.5 text-[9px] uppercase tracking-widest font-mono mb-1.5" style={{ color: "#cf6a6a80" }}>
             <AlertTriangle size={10} strokeWidth={1.5} />
-            {tl.extinction || "Extinción"}
+            {tl.extinction}
           </div>
           <p className="font-mono text-[10px] text-[#cf8888] leading-relaxed">{periodo.extinciones}</p>
           {dossier && (
@@ -120,7 +107,7 @@ function PeriodDetail({ periodo, tl, ex, onNavigate }) {
 
       <div>
         <p className="font-mono text-[9px] uppercase tracking-widest text-[#4a3f32] mb-2.5">
-          {tl.repSpecies || "Especies representativas"} — {periodo.animales.length} {tl.records || "registros"}
+          {tl.repSpecies} — {periodo.animales.length} {tl.records}
         </p>
         <div className="flex flex-wrap gap-1.5">
           {periodo.animales.map(a => (
@@ -185,7 +172,7 @@ export default function TimelineModal() {
   const ex = tSection("extinction");
   const erasTranslated = useErasTranslated();
   const periodCount = ERAS.reduce((total, era) => total + era.periodos.length, 0);
-  const timelineSubtitle = (tl.subtitle || "{count} periodos · 635 Ma – presente")
+  const timelineSubtitle = (tl.subtitle)
     .replace("{count}", periodCount);
   const [selectedPeriodo, setSelectedPeriodo] = useState(null);
   const handleClose = useCallback(() => {
@@ -222,7 +209,7 @@ export default function TimelineModal() {
       <aside
         role="dialog"
         aria-modal="true"
-        aria-label={tl.title || "Cronología geológica"}
+        aria-label={tl.title}
         style={{
           position: "fixed", top: 0, right: 0, bottom: 0,
           width: "min(460px, 96vw)",
@@ -239,7 +226,7 @@ export default function TimelineModal() {
         <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#2a2520] shrink-0">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#f5e6c8] font-bold">
-              {tl.title || "Cronología geológica"}
+              {tl.title}
             </p>
             <p className="font-mono text-[9px] uppercase tracking-widest text-[#4a3f32] mt-0.5">
               {timelineSubtitle}
@@ -247,7 +234,7 @@ export default function TimelineModal() {
           </div>
           <button
             onClick={handleClose}
-            aria-label={tl.close || "Cerrar"}
+            aria-label={tl.close}
             className="w-7 h-7 flex items-center justify-center border border-[#2a2520] rounded text-[#6b5e4e] hover:text-[#f5e6c8] hover:border-[#4a3f32] transition-all"
           >
             <X size={13} strokeWidth={1.5} />

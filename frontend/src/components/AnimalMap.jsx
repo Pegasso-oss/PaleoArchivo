@@ -62,10 +62,10 @@ export default function AnimalMap({ animal, hex }) {
         <MapPin size={22} className={isLight ? "text-stone-300" : "text-stone-700"} />
         <div className="text-center px-4">
           <p className={`font-mono text-[11px] uppercase tracking-[0.2em] font-black ${isLight ? "text-stone-400" : "text-stone-600"}`}>
-            {am.noLocation || "Ubicación no disponible"}
+            {am.noLocation}
           </p>
           <p className={`font-mono text-[10px] uppercase tracking-widest mt-1 ${isLight ? "text-stone-300" : "text-stone-700"}`}>
-            {am.noCoords || "Coordenadas de hallazgo no registradas"}
+            {am.noCoords}
           </p>
         </div>
       </div>
@@ -106,7 +106,7 @@ export default function AnimalMap({ animal, hex }) {
         <div className="flex items-center gap-2">
           <MapPin size={12} style={{ color: hex }} />
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold" style={{ color: hex }}>
-            {am.discoveryZone || "Zona de hallazgo"}
+            {am.discoveryZone}
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -115,7 +115,7 @@ export default function AnimalMap({ animal, hex }) {
             style={{ borderColor: `${hex}40`, color: hex }}
             className="flex items-center gap-1 font-mono text-[9px] uppercase tracking-widest border rounded-lg px-2 py-1 bg-transparent hover:opacity-80 transition-all"
           >
-            <MapPin size={9} /> {am.viewFullMap || "Ver mapa completo"}
+            <MapPin size={9} /> {am.viewFullMap}
           </button>
           <a href={mapsUrl} target="_blank" rel="noopener noreferrer"
             className={`flex items-center gap-1 font-mono text-[9px] uppercase tracking-widest transition-colors

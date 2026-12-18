@@ -26,7 +26,7 @@ const interpolate = (str, vars = {}) => {
 
 export const useTranslation = () => {
   const { language } = useUser();
-  const lang = translations[language] || translations['es'];
+  const lang = translations[language];
 
   /**
    * t('header.login') → "Iniciar Sesión"
@@ -34,11 +34,8 @@ export const useTranslation = () => {
    */
   const t = (path, vars) => {
     const value = resolve(lang, path);
-    if (value === undefined) {
-      // fallback a español
-      const fallback = resolve(translations['es'], path);
-      return interpolate(fallback ?? path, vars);
-    }
+    // Todas las claves existen en los 4 idiomas (lo comprueba validate:i18n en CI).
+    if (value === undefined) throw new Error(`Falta la traducción "${path}" (${language})`);
     return interpolate(value, vars);
   };
 
@@ -52,11 +49,12 @@ export const useTranslation = () => {
       return Object.fromEntries(
         Object.entries(DIET_CONFIG).map(([key, cfg]) => [
           key,
-          cfg.labels[language] ?? cfg.labels['es'] ?? key,
+          cfg.labels[language],
         ])
       );
     }
-    return lang[section] || translations['es'][section] || {};
+    if (!lang[section]) throw new Error(`Falta la sección de traducción "${section}" (${language})`);
+    return lang[section];
   };
 
   return { t, tSection, language };

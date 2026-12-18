@@ -82,7 +82,7 @@ export default function SearchPage() {
     { key: "grupo", label: t.type, options: groupOptions },
     { key: "tamano", label: t.size, options: [["pequeño", t.small], ["mediano", t.medium], ["grande", t.large], ["gigante", t.giant]] },
     { key: "periodo", label: t.period, options: PERIODS.map(p => [p, periodNames[p] || p]) },
-    { key: "estado", label: t.status, options: [["EXTINTO", dd.extinct || "Extinto"], ["VIVO", dd.alive || "Vivo"]] },
+    { key: "estado", label: t.status, options: [["EXTINTO", dd.extinct], ["VIVO", dd.alive]] },
     { key: "conservacion", label: t.conservation, options: [["excelente", t.cExcellent], ["moderada", t.cModerate], ["fragmentaria", t.cFragmentary]] },
     { key: "region", label: t.region, options: REGIONS.map(r => [r, regionLabels[r] || r]) },
   ];

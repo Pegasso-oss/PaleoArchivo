@@ -111,7 +111,7 @@ const Login = () => {
 
           {/* Título */}
           <h1 className={`text-3xl font-black tracking-tight mb-1 ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>
-            {lg.title || "Bienvenido"}
+            {lg.title}
           </h1>
           <p className={`text-sm mb-10 ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
             Introduce tus credenciales para continuar
@@ -120,12 +120,12 @@ const Login = () => {
           <form onSubmit={handleLogin} className="space-y-5">
             {/* Identifier */}
             <div>
-              <label className={labelStyles}>{lg.userOrEmail || "Usuario o email"}</label>
+              <label className={labelStyles}>{lg.userOrEmail}</label>
               <div className="relative">
                 <User className={`absolute left-4 top-1/2 -translate-y-1/2 ${isLight ? "text-stone-300" : "text-[#4a3f32]"}`} size={18} />
                 <input
                   type="text" required
-                  placeholder={lg.userPlaceholder || "tu@email.com"}
+                  placeholder={lg.userPlaceholder}
                   onChange={(e) => setFormData({ ...formData, identifier: e.target.value })}
                   className={inputStyles}
                   style={{ paddingRight: "1.25rem" }}
@@ -135,7 +135,7 @@ const Login = () => {
 
             {/* Password */}
             <div>
-              <label className={labelStyles}>{lg.password || "Contraseña"}</label>
+              <label className={labelStyles}>{lg.password}</label>
               <div className="relative">
                 <Lock className={`absolute left-4 top-1/2 -translate-y-1/2 ${isLight ? "text-stone-300" : "text-[#4a3f32]"}`} size={18} />
                 <input
@@ -156,15 +156,15 @@ const Login = () => {
               className="w-full mt-2 py-4 bg-amber-600 hover:bg-amber-700 text-white rounded-xl font-black uppercase tracking-[0.15em] text-sm transition-all flex items-center justify-center gap-3 group"
             >
               <LogIn size={18} className="group-hover:scale-110 transition-transform" />
-              <span>{lg.submit || "Acceder"}</span>
+              <span>{lg.submit}</span>
             </button>
           </form>
 
           {/* Footer */}
           <p className={`mt-8 text-xs text-center uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
-            {lg.noAccount || "¿No tienes cuenta?"}{" "}
+            {lg.noAccount}{" "}
             <Link to="/register" className="text-amber-600 font-bold hover:underline">
-              {lg.signUp || "Registrarse"}
+              {lg.signUp}
             </Link>
           </p>
 

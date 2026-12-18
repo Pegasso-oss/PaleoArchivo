@@ -19,15 +19,11 @@ export const ERAS = [
       fin: 538,
       color: "#1a0a1a",
       acento: "#d946ef",
-      descripcion:
-        "Los primeros organismos pluricelulares complejos colonizan el fondo marino. Seres de morfología radicalmente distinta a cualquier animal moderno: discos, frondes y tapetes que absorbían nutrientes directamente del sedimento.",
-      clima: "Glaciaciones globales (Tierra Bola de Nieve) al inicio, seguidas de calentamiento",
-      extinciones: "Extinción del límite Ediacárico-Cámbrico: desaparece casi toda la biota ediacárica",
       animales: [
-        { nombre: "Dickinsonia",   dieta: "Absortivo",   tamano: "hasta 1.4 m" },
+        { nombre: "Dickinsonia",   dieta: "Absortivo",   tamano: "1.4 m" },
         { nombre: "Kimberella",    dieta: "Detritívoro", tamano: "15 cm"       },
-        { nombre: "Charnia",       dieta: "Filtrador",   tamano: "hasta 50 cm" },
-        { nombre: "Cloudina",      dieta: "Filtrador",   tamano: "hasta 15 cm" },
+        { nombre: "Charnia",       dieta: "Filtrador",   tamano: "50 cm" },
+        { nombre: "Cloudina",      dieta: "Filtrador",   tamano: "15 cm" },
         { nombre: "Spriggina",     dieta: "Carnívoro",   tamano: "5 cm"        },
       ],
     },
@@ -46,10 +42,6 @@ export const ERAS = [
         fin: 485,
         color: "#1e3d30",
         acento: "#5fc49a",
-        descripcion:
-          "Explosión de vida marina multicultural. En apenas 20 millones de años aparecen casi todos los filos animales conocidos. Los mares cálidos y someros se llenan de vida por primera vez.",
-        clima: "Cálido, sin hielo polar",
-        extinciones: "Gran extinción del Cámbrico tardío (~94% especies marinas)",
         animales: [
           { nombre: "Anomalocaris", dieta: "Carnívoro", tamano: "1 m" },
           { nombre: "Hallucigenia", dieta: "Detritívoro", tamano: "5 cm" },
@@ -66,10 +58,6 @@ export const ERAS = [
         fin: 444,
         color: "#1a2e40",
         acento: "#6aafc5",
-        descripcion:
-          "Los mares cubren Gondwana. Explosión de invertebrados marinos: briozoos, equinodermos y corales. Aparecen los primeros vertebrados sin mandíbula.",
-        clima: "Frío al final, glaciación en Gondwana",
-        extinciones: "2ª extinción masiva: ~85% de especies",
         animales: [
           { nombre: "Orthoceras", dieta: "Carnívoro", tamano: "30 cm" },
           { nombre: "Sacabambaspis", dieta: "Detritívoro", tamano: "25 cm" },
@@ -85,10 +73,6 @@ export const ERAS = [
         fin: 419,
         color: "#1a2a3d",
         acento: "#7a9fbf",
-        descripcion:
-          "Recuperación tras la extinción. Las primeras plantas vasculares colonizan la tierra firme. Los peces con mandíbulas diversifican los océanos.",
-        clima: "Cálido y estable",
-        extinciones: "Extinción del Silúrico tardío (menor escala)",
         animales: [
           { nombre: "Cooksonia", dieta: "Fotosintético", tamano: "10 cm" },
           { nombre: "Birkenia", dieta: "Filtrador", tamano: "20 cm" },
@@ -104,10 +88,6 @@ export const ERAS = [
         fin: 359,
         color: "#2e1f3d",
         acento: "#ab8ccf",
-        descripcion:
-          "La edad de los peces. Los océanos están dominados por placodermos gigantes. En tierra, los primeros bosques aparecen y los tetrápodos dan sus primeros pasos.",
-        clima: "Cálido, dióxido de carbono alto",
-        extinciones: "Extinción del Devónico tardío: ~75% de especies",
         animales: [
           { nombre: "Dunkleosteus", dieta: "Carnívoro", tamano: "8 m" },
           { nombre: "Tiktaalik", dieta: "Carnívoro", tamano: "2.7 m" },
@@ -124,12 +104,8 @@ export const ERAS = [
         fin: 299,
         color: "#2d1f10",
         acento: "#c09a6a",
-        descripcion:
-          "Bosques tropicales de licopodios gigantes cubren Euramerica. El oxígeno atmosférico alcanza el 35%, permitiendo insectos y arácnidos de tamaño descomunal.",
-        clima: "Cálido y húmedo al inicio, glaciación al final",
-        extinciones: "Extinción del Carbonífero tardío (colapso forestal)",
         animales: [
-          { nombre: "Meganeura", dieta: "Carnívoro", tamano: "70 cm (enverg.)" },
+          { nombre: "Meganeura", dieta: "Carnívoro", tamano: "70 cm" },
           { nombre: "Arthropleura", dieta: "Herbívoro", tamano: "2.3 m" },
           { nombre: "Eryops", dieta: "Carnívoro", tamano: "2 m" },
           { nombre: "Edaphosaurus", dieta: "Herbívoro", tamano: "3.5 m" },
@@ -144,10 +120,6 @@ export const ERAS = [
         fin: 252,
         color: "#3d1a1a",
         acento: "#cf8888",
-        descripcion:
-          "Los sinápsidos dominan la tierra. Pangea está completamente formada. Termina con la peor extinción de la historia: el Gran Morir elimina el 96% de las especies.",
-        clima: "Seco y extremo. Desertificación de Pangea.",
-        extinciones: "Gran Extinción Permo-Triásica: 96% de especies",
         animales: [
           { nombre: "Dimetrodon", dieta: "Carnívoro", tamano: "4.6 m" },
           { nombre: "Inostrancevia", dieta: "Carnívoro", tamano: "3.5 m" },
@@ -171,10 +143,6 @@ export const ERAS = [
         fin: 201,
         color: "#3a2a0a",
         acento: "#cfaa4a",
-        descripcion:
-          "Recuperación lenta tras el Gran Morir. Los arcosaurios se diversifican: pterosaurios, cocodrilos y los primeros dinosaurios. Los mamíferos aparecen de forma discreta.",
-        clima: "Cálido y seco. Sin glaciares.",
-        extinciones: "Extinción del Triásico-Jurásico: ~80% de especies",
         animales: [
           { nombre: "Eoraptor", dieta: "Omnívoro", tamano: "1 m" },
           { nombre: "Herrerasaurus", dieta: "Carnívoro", tamano: "6 m" },
@@ -191,10 +159,6 @@ export const ERAS = [
         fin: 145,
         color: "#0f2a0f",
         acento: "#6abf6a",
-        descripcion:
-          "Los dinosaurios dominan todos los continentes. Los saurópodos alcanzan tamaños sin precedentes. Archaeopteryx establece el vínculo entre dinosaurios y aves.",
-        clima: "Cálido y húmedo. Mares cálidos y someros.",
-        extinciones: "Extinción del Jurásico tardío (moderada)",
         animales: [
           { nombre: "Brachiosaurus", dieta: "Herbívoro", tamano: "26 m" },
           { nombre: "Stegosaurus", dieta: "Herbívoro", tamano: "9 m" },
@@ -211,10 +175,6 @@ export const ERAS = [
         fin: 66,
         color: "#3a0f0f",
         acento: "#cf6a6a",
-        descripcion:
-          "Pico de la diversidad dinosauriana. Las plantas con flores transforman los ecosistemas terrestres. Finaliza con el impacto de Chicxulub y la extinción K-Pg.",
-        clima: "Muy cálido. Sin hielo polar. Nivel del mar alto.",
-        extinciones: "Extinción K-Pg: 76% de especies. Fin de los dinosaurios no avianos.",
         animales: [
           { nombre: "Tyrannosaurus rex", dieta: "Carnívoro", tamano: "12 m" },
           { nombre: "Triceratops", dieta: "Herbívoro", tamano: "9 m" },
@@ -238,10 +198,6 @@ export const ERAS = [
         fin: 56,
         color: "#3a2a10",
         acento: "#cf9a5a",
-        descripcion:
-          "Los mamíferos ocupan los nichos ecológicos dejados por los dinosaurios. Pequeños y generalistas al principio, se diversifican rápidamente en formas nuevas.",
-        clima: "Cálido y en aumento. Bosques tropicales extensos.",
-        extinciones: "Máximo Térmico del Paleoceno-Eoceno (IETM)",
         animales: [
           { nombre: "Plesiadapis", dieta: "Omnívoro", tamano: "50 cm" },
           { nombre: "Barylambda", dieta: "Herbívoro", tamano: "2.5 m" },
@@ -257,10 +213,6 @@ export const ERAS = [
         fin: 34,
         color: "#253510",
         acento: "#9abf5a",
-        descripcion:
-          "Los cetáceos regresan al mar. Aparecen los primeros caballos, rinocerontes y tapires. El clima alcanza su punto más cálido del Cenozoico: la Gran Canícula Eocena.",
-        clima: "Máximo térmico. Selvas tropicales hasta el Ártico.",
-        extinciones: "Gran Corte Eoceno-Oligoceno: enfriamiento global",
         animales: [
           { nombre: "Basilosaurus", dieta: "Carnívoro", tamano: "20 m" },
           { nombre: "Pakicetus", dieta: "Carnívoro", tamano: "1.8 m" },
@@ -276,10 +228,6 @@ export const ERAS = [
         fin: 23,
         color: "#102030",
         acento: "#5a8abf",
-        descripcion:
-          "La Antártida se congela y los pastizales se expanden globalmente. Los mamíferos se especializan. Aparece el mayor mamífero terrestre conocido: Paraceratherium.",
-        clima: "Enfriamiento progresivo. Formación de hielo en la Antártida.",
-        extinciones: "Extinción del Oligoceno tardío (moderada)",
         animales: [
           { nombre: "Paraceratherium", dieta: "Herbívoro", tamano: "8 m" },
           { nombre: "Mesohippus", dieta: "Herbívoro", tamano: "60 cm" },
@@ -295,10 +243,6 @@ export const ERAS = [
         fin: 5.3,
         color: "#2a0a1a",
         acento: "#bf5a8a",
-        descripcion:
-          "Los pastizales dominan los continentes. Megalodon reina en los océanos. Grandes primates africanos evolucionan hacia linajes que incluyen al ser humano.",
-        clima: "Variable. Enfriamiento gradual con pulsos cálidos.",
-        extinciones: "Extinción del Mioceno tardío (moderada)",
         animales: [
           { nombre: "Megalodon", dieta: "Carnívoro", tamano: "18 m" },
           { nombre: "Moropus", dieta: "Herbívoro", tamano: "2.5 m" },
@@ -314,10 +258,6 @@ export const ERAS = [
         fin: 2.6,
         color: "#1a0a2a",
         acento: "#8a5abf",
-        descripcion:
-          "El enfriamiento global forma el corredor de hielo ártico. Los homínidos bípedos prosperan en las sabanas africanas. El Gran Intercambio Americano conecta las Américas.",
-        clima: "Frío. Inicio de los ciclos glaciales.",
-        extinciones: "Extinción del Plioceno (moderada)",
         animales: [
           { nombre: "Australopithecus", dieta: "Omnívoro", tamano: "1.5 m" },
           { nombre: "Macrauchenia", dieta: "Herbívoro", tamano: "3 m" },
@@ -333,10 +273,6 @@ export const ERAS = [
         fin: 0.012,
         color: "#0a1a1a",
         acento: "#5abfbf",
-        descripcion:
-          "Las glaciaciones modelan los continentes. La megafauna domina cada ecosistema. Homo sapiens emerge en África y se expande por todo el planeta, coincidiendo con las grandes extinciones.",
-        clima: "Ciclos glaciales-interglaciares. Hasta 3 km de hielo en Norteamérica.",
-        extinciones: "Extinción de la megafauna del Pleistoceno tardío",
         animales: [
           { nombre: "Mammuthus primigenius", dieta: "Herbívoro", tamano: "3.4 m" },
           { nombre: "Smilodon", dieta: "Carnívoro", tamano: "1.2 m" },
@@ -353,10 +289,6 @@ export const ERAS = [
         fin: 0,
         color: "#1a1a0a",
         acento: "#bfbf5a",
-        descripcion:
-          "El interglacial actual. La civilización humana transforma el planeta. La tasa de extinción supera 1000 veces la media geológica, iniciando lo que muchos científicos denominan la sexta extinción masiva.",
-        clima: "Templado y estable. Calentamiento acelerado desde 1850.",
-        extinciones: "6ª extinción masiva en curso (antropogénica)",
         animales: [
           { nombre: "Dodo", dieta: "Herbívoro", tamano: "1 m" },
           { nombre: "Tigre de Tasmania", dieta: "Carnívoro", tamano: "1.8 m" },

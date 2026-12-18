@@ -69,7 +69,7 @@ function Tooltip({ animal, eraColor, isLight, onClose, am }) {
           style={{ borderColor: `${eraColor}50`, color: eraColor }}
           className="w-full flex items-center justify-center gap-1 py-1 rounded-lg border bg-transparent font-mono text-[9px] uppercase tracking-widest hover:opacity-80 transition-all"
         >
-          {am.viewRecord || "Ver ficha"} →
+          {am.viewRecord} →
         </button>
       </div>
     </div>
@@ -86,7 +86,7 @@ function ClusterTooltip({ puntos, isLight, onClose, am }) {
     >
       <div className={`flex items-center justify-between px-3 py-2 border-b ${isLight ? "border-stone-100 bg-stone-50" : "border-[#1a1816] bg-[#0c0b0a]"}`}>
         <span className={`font-mono text-[9px] uppercase tracking-widest font-bold ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
-          {puntos.length} {puntos.length === 1 ? (am.speciesSingular || "especie") : (am.speciesPlural || "especies")}
+          {puntos.length} {puntos.length === 1 ? (am.speciesSingular) : (am.speciesPlural)}
         </span>
         <button onClick={onClose} className={`w-4 h-4 flex items-center justify-center rounded ${isLight ? "text-stone-400 hover:text-stone-700" : "text-[#4a3f32] hover:text-[#f5e6c8]"}`}>
           <X size={10} />
@@ -249,7 +249,7 @@ function EraCard({ config, count, active, onToggle, isLight, am, label }) {
         {config.ma}
       </span>
       <span style={{ color: active ? config.color : isLight ? "#a09080" : "#4a3f32" }} className="font-mono text-[10px] font-bold">
-        {count} {count === 1 ? (am.speciesSingular || "especie") : (am.speciesPlural || "especies")}
+        {count} {count === 1 ? (am.speciesSingular) : (am.speciesPlural)}
       </span>
     </button>
   );
@@ -334,8 +334,8 @@ export default function PaleoMap() {
       {/* Tarjetas de era */}
       <div className={`px-5 py-4 border-b ${isLight ? "border-stone-200" : "border-[#2a2520]"}`}>
         <p className={`font-mono text-[9px] uppercase tracking-[0.2em] mb-3 ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
-          <span className="hidden sm:inline">{am.filterByEra || "Filtrar por era"} — </span>
-          {puntosFiltrados.length} {am.of || "de"} {allHallazgos.length} {am.speciesVisible || "especies visibles"}
+          <span className="hidden sm:inline">{am.filterByEra} — </span>
+          {puntosFiltrados.length} {am.of} {allHallazgos.length} {am.speciesVisible}
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {Object.entries(ERA_CONFIG).map(([era, config]) => (
@@ -350,7 +350,7 @@ export default function PaleoMap() {
           <div className={`absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 ${isLight ? "bg-stone-50" : "bg-[#0c0b0a]"}`} style={{ minHeight: 300 }}>
             <Loader size={20} className="animate-spin text-amber-600" />
             <span className={`font-mono text-[10px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
-              {am.loadingMap || "Cargando mapa..."}
+              {am.loadingMap}
             </span>
           </div>
         )}
@@ -369,7 +369,7 @@ export default function PaleoMap() {
 
         <div className="absolute bottom-3 right-3 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm rounded-lg px-2.5 py-1.5 pointer-events-none">
           <span className="font-mono text-[10px] text-white/70">
-            {puntosFiltrados.length} {am.findingsOnMap || "hallazgos en el mapa"}
+            {puntosFiltrados.length} {am.findingsOnMap}
           </span>
         </div>
       </div>
@@ -396,7 +396,7 @@ export default function PaleoMap() {
                   style={{ borderColor: `${color}50`, color }}
                   className="font-mono text-[9px] uppercase tracking-widest px-2.5 py-1 rounded-lg border bg-transparent hover:opacity-80 transition-all shrink-0"
                 >
-                  {am.viewRecord || "Ver"} →
+                  {am.viewRecord} →
                 </button>
               </div>
             );

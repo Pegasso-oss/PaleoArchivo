@@ -64,7 +64,7 @@ export default function SugerirPage() {
   const handleSubmit = async () => {
     if (!nombre.trim() || !periodo) {
       setStatus("error");
-      setMsg(s.validation || "El nombre y el periodo son obligatorios.");
+      setMsg(s.validation);
       return;
     }
     setStatus("loading");
@@ -76,7 +76,7 @@ export default function SugerirPage() {
       setNombre(""); setPeriodo(""); setFuente(""); setFoto(null);
     } catch (err) {
       setStatus("error");
-      setMsg(err.response?.data?.msg || s.sendError || "Error al enviar. Inténtalo de nuevo.");
+      setMsg(err.response?.data?.msg || s.sendError);
     }
   };
 
@@ -84,8 +84,8 @@ export default function SugerirPage() {
     <ArchiveHeader
       eyebrow={s.breadcrumb?.split("·").pop()?.trim() || "Sugerir especie"}
       record="SG-01"
-      title={s.title || "Sugerir una"}
-      accent={s.titleAccent || "especie"}
+      title={s.title}
+      accent={s.titleAccent}
       lead={s.subtitle}
     />
   );
@@ -142,11 +142,11 @@ export default function SugerirPage() {
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] items-start">
           <div className={`rounded-2xl border p-8 ${bgCard} ${border}`}>
             <Lock size={28} className="text-amber-600 mb-4" />
-            <h2 className={`text-xl font-black uppercase tracking-tight mb-2 ${textPrimary}`}>{s.locked || "Acceso restringido"}</h2>
-            <p className={`text-[14px] leading-relaxed mb-6 ${textMuted}`}>{s.lockedDesc || "Necesitas una cuenta para sugerir especies al archivo."}</p>
+            <h2 className={`text-xl font-black uppercase tracking-tight mb-2 ${textPrimary}`}>{s.locked}</h2>
+            <p className={`text-[14px] leading-relaxed mb-6 ${textMuted}`}>{s.lockedDesc}</p>
             <div className="flex flex-col sm:flex-row gap-2">
-              <Link to="/login" className="flex-1 flex items-center justify-center py-3 rounded-xl bg-amber-600 text-[#0c0b0a] text-[12px] uppercase tracking-widest font-black hover:bg-amber-500 transition-all">{s.login || "Iniciar sesión"}</Link>
-              <Link to="/register" className={`flex-1 flex items-center justify-center py-3 rounded-xl border text-[12px] uppercase tracking-widest font-bold transition-all ${border} ${textMuted} hover:border-amber-600 hover:text-amber-600`}>{s.register || "Crear cuenta"}</Link>
+              <Link to="/login" className="flex-1 flex items-center justify-center py-3 rounded-xl bg-amber-600 text-[#0c0b0a] text-[12px] uppercase tracking-widest font-black hover:bg-amber-500 transition-all">{s.login}</Link>
+              <Link to="/register" className={`flex-1 flex items-center justify-center py-3 rounded-xl border text-[12px] uppercase tracking-widest font-bold transition-all ${border} ${textMuted} hover:border-amber-600 hover:text-amber-600`}>{s.register}</Link>
             </div>
           </div>
           {aside}
@@ -166,7 +166,7 @@ export default function SugerirPage() {
           <div className={`rounded-2xl border overflow-hidden ${bgCard} ${border}`}>
             <div className={`px-6 py-3.5 border-b flex items-center justify-between gap-3 ${isLight ? "border-stone-100 bg-stone-50" : "border-[#1a1816] bg-[#0c0b0a]"}`}>
               <span className={`text-[11px] uppercase tracking-[0.2em] ${textMuted}`}>
-                {s.sendingAs || "Enviando como"} <span className="text-amber-600 font-bold">{username}</span>
+                {s.sendingAs} <span className="text-amber-600 font-bold">{username}</span>
               </span>
               <span className="w-2 h-2 rounded-full bg-amber-600 animate-pulse" />
             </div>
@@ -174,9 +174,9 @@ export default function SugerirPage() {
             <div className={`divide-y ${isLight ? "divide-stone-100" : "divide-[#1a1816]"}`}>
               <section className="p-6">
                 {label(1, sx.section1, null)}
-                <label className={`block text-[11px] uppercase tracking-[0.2em] mb-2 ${textMuted}`}>{s.nameLabel || "Nombre de la especie"} *</label>
+                <label className={`block text-[11px] uppercase tracking-[0.2em] mb-2 ${textMuted}`}>{s.nameLabel} *</label>
                 <input value={nombre} onChange={e => setNombre(e.target.value)}
-                  placeholder={s.namePlh || "Ej: Therizinosaurus cheloniformis"} maxLength={100}
+                  placeholder={s.namePlh} maxLength={100}
                   className={`w-full px-4 py-3.5 rounded-xl border text-[15px] italic transition-all ${inputBg} ${border} ${textPrimary} ${inputFocus}`} />
                 <span className={`block mt-1.5 text-right text-[11px] ${textMuted}`}>{nombre.length}/100</span>
               </section>
@@ -203,16 +203,16 @@ export default function SugerirPage() {
               </section>
 
               <section className="p-6 flex flex-col gap-5">
-                {label(3, sx.section3, `(${s.optional || "opcional"})`)}
+                {label(3, sx.section3, `(${s.optional})`)}
                 <div>
-                  <label className={`block text-[11px] uppercase tracking-[0.2em] mb-2 ${textMuted}`}>{s.sourceLabel || "Fuente científica"}</label>
+                  <label className={`block text-[11px] uppercase tracking-[0.2em] mb-2 ${textMuted}`}>{s.sourceLabel}</label>
                   <textarea value={fuente} onChange={e => setFuente(e.target.value)}
-                    placeholder={s.sourcePlh || "Ej: Wikipedia, paper DOI, libro de referencia..."} maxLength={400} rows={3}
+                    placeholder={s.sourcePlh} maxLength={400} rows={3}
                     className={`w-full px-4 py-3.5 rounded-xl border text-[14px] transition-all resize-none ${inputBg} ${border} ${textPrimary} ${inputFocus}`} />
-                  <span className={`block mt-1.5 text-[11px] ${textMuted}`}>{fuente.length}/400 · {s.sourceHint || "Paper, libro, Wikipedia con referencias, o enlace a fuente primaria"}</span>
+                  <span className={`block mt-1.5 text-[11px] ${textMuted}`}>{fuente.length}/400 · {s.sourceHint}</span>
                 </div>
                 <div>
-                  <label className={`block text-[11px] uppercase tracking-[0.2em] mb-2 ${textMuted}`}>{s.photoLabel || "Foto de referencia"}</label>
+                  <label className={`block text-[11px] uppercase tracking-[0.2em] mb-2 ${textMuted}`}>{s.photoLabel}</label>
                   {foto ? (
                     <div className="relative w-fit">
                       <img src={foto} alt="preview" className="h-36 rounded-xl object-cover border border-amber-600/40" />
@@ -226,7 +226,7 @@ export default function SugerirPage() {
                       ${isLight ? "border-stone-200 text-stone-400 hover:border-amber-400 hover:text-amber-600 hover:bg-amber-50"
                                 : "border-[#2a2520] text-[#6b5e4e] hover:border-amber-600/50 hover:text-amber-500 hover:bg-amber-600/5"}`}>
                       <ImagePlus size={22} />
-                      <span className="text-[11px] uppercase tracking-widest">{s.photoPlh || "Subir imagen · máx. 3 MB"}</span>
+                      <span className="text-[11px] uppercase tracking-widest">{s.photoPlh}</span>
                       <input type="file" accept="image/*" className="hidden" onChange={handleFoto} />
                     </label>
                   )}
@@ -250,13 +250,13 @@ export default function SugerirPage() {
                 <button onClick={handleSubmit} disabled={status === "loading"}
                   className="flex items-center justify-center gap-2 w-full py-4 rounded-xl bg-amber-600 text-[#0c0b0a] text-[12px] uppercase tracking-widest font-black hover:bg-amber-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
                   {status === "loading" ? (
-                    <><div className="w-4 h-4 rounded-full border-2 border-black/20 border-t-black animate-spin" />{s.sending || "Enviando..."}</>
+                    <><div className="w-4 h-4 rounded-full border-2 border-black/20 border-t-black animate-spin" />{s.sending}</>
                   ) : (
-                    <><Send size={14} /> {s.submit || "Enviar sugerencia"}</>
+                    <><Send size={14} /> {s.submit}</>
                   )}
                 </button>
                 <p className={`text-[11px] leading-relaxed ${textMuted}`}>
-                  {s.disclaimer || "Las sugerencias son revisadas manualmente. No todas pueden añadirse, pero todas se valoran."}
+                  {s.disclaimer}
                 </p>
               </section>
             </div>

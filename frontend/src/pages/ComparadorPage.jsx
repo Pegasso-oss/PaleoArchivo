@@ -50,7 +50,7 @@ function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm 
               onChange={e => { setQuery(e.target.value); setOpen(true); }}
               onFocus={() => setOpen(true)}
               onBlur={() => setTimeout(() => setOpen(false), 150)}
-              placeholder={cm.searchPlh || "Buscar especie..."}
+              placeholder={cm.searchPlh}
               className={`flex-1 bg-transparent font-mono text-[11px] uppercase tracking-wide outline-none ${isLight ? "text-stone-700 placeholder:text-stone-300" : "text-[#f5e6c8] placeholder:text-[#3a3028]"}`}
             />
           </div>
@@ -145,7 +145,7 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
 
       <div style={{ position: "relative", paddingBottom: 40, paddingTop: 16, minHeight: CANVAS_H + 68 }}>
         <div style={{ position: "absolute", bottom: 40, left: LEFT_MARGIN, display: "flex", flexDirection: "column", alignItems: "center" }}>
-          <img src={humanUrl} alt="Human" style={{ height: humanPxH, width: "auto", objectFit: "contain", objectPosition: "bottom", filter: isLight ? "brightness(0) opacity(0.3)" : "brightness(0) invert(1) opacity(0.25)" }} />
+          <img src={humanUrl} alt={cm.human} style={{ height: humanPxH, width: "auto", objectFit: "contain", objectPosition: "bottom", filter: isLight ? "brightness(0) opacity(0.3)" : "brightness(0) invert(1) opacity(0.25)" }} />
           <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor, marginTop: 3 }}>1.75m</span>
         </div>
 
@@ -181,7 +181,7 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
             <div style={{ width: Math.round(lonA * PX_PER_M), height: 28, background: `${colorA}30`, border: `2px solid ${colorA}`, borderRadius: 4, display: "flex", alignItems: "center", paddingLeft: 8 }}>
               <span style={{ fontFamily: "monospace", fontSize: 9, color: colorA, fontWeight: "bold" }}>{formatMeasure(animalA.longitud, language)}</span>
             </div>
-            <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor, marginTop: 2 }}>{cm.noHeight || "Sin datos de altura"}</span>
+            <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor, marginTop: 2 }}>{cm.noHeight}</span>
           </div>
         )}
         {animalB && lonB && !altB && (
@@ -190,14 +190,14 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
             <div style={{ width: Math.round(lonB * PX_PER_M), height: 28, background: `${colorB}30`, border: `2px solid ${colorB}`, borderRadius: 4, display: "flex", alignItems: "center", paddingLeft: 8 }}>
               <span style={{ fontFamily: "monospace", fontSize: 9, color: colorB, fontWeight: "bold" }}>{formatMeasure(animalB.longitud, language)}</span>
             </div>
-            <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor, marginTop: 2 }}>{cm.noHeight || "Sin datos de altura"}</span>
+            <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor, marginTop: 2 }}>{cm.noHeight}</span>
           </div>
         )}
       </div>
 
       <div className="absolute left-0 right-0 h-[2px]" style={{ bottom: 40, background: isLight ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.08)" }} />
       <div className="absolute bottom-2 right-4 flex items-center gap-4 pointer-events-none">
-        <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor }}>{cm.scaleCaption || "↕ Alto · ↔ Largo · misma escala"}</span>
+        <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor }}>{cm.scaleLegend}</span>
       </div>
     </div>
   );
@@ -259,7 +259,7 @@ export default function ComparadorPage() {
         {/* Back */}
         <button onClick={() => navigate(-1)}
           className={`flex items-center gap-2 text-[11px] uppercase tracking-widest mb-8 transition-colors ${isLight ? "text-stone-400 hover:text-stone-700" : "text-stone-600 hover:text-stone-300"}`}>
-          <ArrowLeft size={13} /> {cm.back || "Volver"}
+          <ArrowLeft size={13} /> {cm.back}
         </button>
 
         {/* Header */}
@@ -267,11 +267,11 @@ export default function ComparadorPage() {
           <div className="flex items-center gap-3 mb-3">
             <div className="w-6 h-[3px] bg-amber-600" />
             <span className={`text-[10px] uppercase tracking-[0.2em] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
-              {cm.breadcrumb || "PaleoArchivo · Comparador de tamaño"}
+              {cm.breadcrumb}
             </span>
           </div>
           <h1 className={`text-4xl sm:text-5xl font-black tracking-tighter uppercase italic leading-none ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>
-            {cm.title || "¿Cuánto más"} <span className="text-amber-600">{cm.titleAccent || "grande"}</span>?
+            {cm.title} <span className="text-amber-600">{cm.titleAccent}</span>?
           </h1>
         </div>
 
@@ -279,7 +279,7 @@ export default function ComparadorPage() {
         <div className={`rounded-2xl border p-5 mb-6 ${isLight ? "border-stone-200 bg-white" : "border-[#2a2520] bg-[#0f0e0c]"}`}>
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-4 items-end">
             <AnimalPicker value={animalA} onChange={setAnimalA} exclude={animalB}
-              isLight={isLight} accentHex={colorA} label={cm.speciesA || "Especie A"} cm={cm} />
+              isLight={isLight} accentHex={colorA} label={cm.speciesA} cm={cm} />
             <button onClick={swap}
               className={`flex items-center justify-center w-9 h-9 rounded-lg border transition-all hover:scale-110 mx-auto
                 ${isLight ? "border-stone-200 text-stone-400 hover:border-amber-400 hover:text-amber-600"
@@ -287,7 +287,7 @@ export default function ComparadorPage() {
               <RefreshCw size={14} />
             </button>
             <AnimalPicker value={animalB} onChange={setAnimalB} exclude={animalA}
-              isLight={isLight} accentHex={colorB} label={cm.speciesB || "Especie B"} cm={cm} />
+              isLight={isLight} accentHex={colorB} label={cm.speciesB} cm={cm} />
           </div>
         </div>
 
@@ -297,7 +297,7 @@ export default function ComparadorPage() {
             <div className={`px-5 py-3 border-b flex items-center gap-2 ${isLight ? "border-stone-100 bg-stone-50" : "border-[#1a1816] bg-[#0c0b0a]"}`}>
               <Scale size={12} className="text-amber-600" />
               <span className={`font-mono text-[9px] uppercase tracking-[0.2em] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
-                {cm.scaleCaption || "Comparación a escala real · humano = 1.75 m de referencia"}
+                {cm.scaleCaption}
               </span>
             </div>
 
@@ -309,11 +309,11 @@ export default function ComparadorPage() {
               <div className={`px-6 py-4 border-t text-center ${isLight ? "border-stone-100" : "border-[#1a1816]"}`}>
                 <p className={`font-mono text-[12px] leading-relaxed ${isLight ? "text-stone-600" : "text-[#a09080]"}`}>
                   <span className="font-bold" style={{ color: comparMsg.bigColor }}>{comparMsg.bigger.nombre}</span>
-                  {" "}{cm.was || "era"}{" "}
+                  {" "}{cm.was}{" "}
                   <span className="font-black text-amber-600">{comparMsg.veces}×</span>
-                  {" "}{cm.biggerThan || "más grande que"}{" "}
+                  {" "}{cm.biggerThan}{" "}
                   <span className="font-bold" style={{ color: comparMsg.smallColor }}>{comparMsg.smaller.nombre}</span>
-                  {" "}{cm.diffOf || "— diferencia de"}{" "}
+                  {" "}{cm.diffOf}{" "}
                   <span className="font-black text-amber-600">{comparMsg.diff} m</span>
                 </p>
               </div>
@@ -326,8 +326,8 @@ export default function ComparadorPage() {
                   <span className={`font-mono text-[9px] uppercase tracking-widest ${isLight ? "text-stone-300" : "text-[#3a3028]"}`}>vs</span>
                   <span className="font-bold text-[10px] uppercase tracking-widest flex-1 text-right font-mono" style={{ color: colorB }}>{animalB.nombre}</span>
                 </div>
-                <StatRow label={dd.length || "Longitud"} valA={formatMeasure(animalA.longitud, language)} valB={formatMeasure(animalB.longitud, language)} isLight={isLight} />
-                <StatRow label={dd.height || "Altura"}   valA={formatMeasure(animalA.altura, language)}   valB={formatMeasure(animalB.altura, language)}   isLight={isLight} />
+                <StatRow label={dd.length} valA={formatMeasure(animalA.longitud, language)} valB={formatMeasure(animalB.longitud, language)} isLight={isLight} />
+                <StatRow label={dd.height}   valA={formatMeasure(animalA.altura, language)}   valB={formatMeasure(animalB.altura, language)}   isLight={isLight} />
                 <StatRow label={dd.diet   || "Dieta"}    valA={getDietLabel(animalA.dieta, language)} valB={getDietLabel(animalB.dieta, language)} isLight={isLight} />
                 <StatRow label={dd.era    || "Era"}      valA={eraA}             valB={eraB}             isLight={isLight} />
               </div>
@@ -338,10 +338,10 @@ export default function ComparadorPage() {
             <span className="text-5xl">⚖️</span>
             <div className="text-center">
               <p className={`font-mono text-[12px] uppercase tracking-[0.2em] font-black mb-1 ${isLight ? "text-stone-400" : "text-stone-600"}`}>
-                {cm.emptyTitle || "Selecciona dos especies"}
+                {cm.emptyTitle}
               </p>
               <p className={`font-mono text-[10px] uppercase tracking-widest ${isLight ? "text-stone-300" : "text-stone-700"}`}>
-                {cm.emptySub || "para comparar su tamaño"}
+                {cm.emptySub}
               </p>
             </div>
           </div>
@@ -353,14 +353,14 @@ export default function ComparadorPage() {
               <Link to={`/animal/${encodeURIComponent(animalA.nombre.toLowerCase())}`}
                 style={{ borderColor: `${colorA}40`, color: colorA }}
                 className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border font-mono text-[10px] uppercase tracking-widest hover:opacity-80 transition-all min-w-[200px]">
-                {cm.viewRecord || "Ver ficha"} → {animalA.nombre}
+                {cm.viewRecord} → {animalA.nombre}
               </Link>
             )}
             {animalB && (
               <Link to={`/animal/${encodeURIComponent(animalB.nombre.toLowerCase())}`}
                 style={{ borderColor: `${colorB}40`, color: colorB }}
                 className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl border font-mono text-[10px] uppercase tracking-widest hover:opacity-80 transition-all min-w-[200px]">
-                {cm.viewRecord || "Ver ficha"} → {animalB.nombre}
+                {cm.viewRecord} → {animalB.nombre}
               </Link>
             )}
           </div>

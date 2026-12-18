@@ -655,13 +655,13 @@ const LandingPage = () => {
           {/* Filtros */}
           <div className="mb-4" ref={filtersRef}>
             <div className="flex items-center gap-2 flex-wrap">
-              <FilterDropdown label={lnd.filterDiets || "Dietas"} emoji="🦴" active={activeDiet ? getDietConfig(activeDiet).color : null} activeLabel={getDietLabel(activeDiet, lang)} onClear={() => setActiveDiet("")} isOpen={dietOpen} onToggle={() => { setDietOpen(d => !d); setTypeOpen(false); setSizeOpen(false); }} isLight={isLight}>
+              <FilterDropdown label={lnd.filterDiets} emoji="🦴" active={activeDiet ? getDietConfig(activeDiet).color : null} activeLabel={getDietLabel(activeDiet, lang)} onClear={() => setActiveDiet("")} isOpen={dietOpen} onToggle={() => { setDietOpen(d => !d); setTypeOpen(false); setSizeOpen(false); }} isLight={isLight}>
                 {usedDiets.map((dieta) => {
                   const cfg = getDietConfig(dieta); const th = cfg.color; const isActive = activeDiet === dieta;
                   return (<button key={dieta} onClick={() => { setActiveDiet(isActive ? "" : dieta); setDietOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className="text-base shrink-0">{cfg.emoji}</span><span>{getDietLabel(dieta, lang)}</span></button>);
                 })}
               </FilterDropdown>
-              <FilterDropdown label={lnd.filterTypes || "Tipos"} emoji="🦕" active={activeType ? groupTheme(activeType) : null} activeLabel={activeType ? cladeLabel(activeType, lang) : ""} onClear={() => setActiveType("")} isOpen={typeOpen} onToggle={() => { setTypeOpen(t => !t); setDietOpen(false); setSizeOpen(false); }} isLight={isLight}>
+              <FilterDropdown label={lnd.filterTypes} emoji="🦕" active={activeType ? groupTheme(activeType) : null} activeLabel={activeType ? cladeLabel(activeType, lang) : ""} onClear={() => setActiveType("")} isOpen={typeOpen} onToggle={() => { setTypeOpen(t => !t); setDietOpen(false); setSizeOpen(false); }} isLight={isLight}>
                 {availableTypes.map((tipo) => {
                   const th = groupTheme(tipo); const isActive = activeType === tipo;
                   return (<button key={tipo} onClick={() => { setActiveType(isActive ? "" : tipo); setTypeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} /><span>{cladeLabel(tipo, lang)}</span></button>);
@@ -680,7 +680,7 @@ const LandingPage = () => {
               {anyFilter && (
                 <button onClick={() => { setActiveDiet(""); setActiveType(""); setActiveSize(""); if (!searchTerm) setShowDropdown(false); }}
                   className={"flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all " + (isLight ? "text-stone-400 hover:text-stone-600" : "text-[#4a3f32] hover:text-[#6b5e4e]")}>
-                  <X size={14} /> {lnd.clearFilters || "Limpiar"}
+                  <X size={14} /> {lnd.clearFilters}
                 </button>
               )}
             </div>

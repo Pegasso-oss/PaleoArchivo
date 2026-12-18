@@ -40,5 +40,8 @@ jobs:
       - name: Validate catalog
         run: npm run validate:catalog
 
+      - name: Validate translations
+        run: npm run validate:i18n
+
       - name: Build frontend
         run: npm run build

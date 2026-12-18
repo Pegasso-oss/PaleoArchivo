@@ -31,6 +31,14 @@ import KinshipCladogram from "../components/KinshipCladogram";
 const MotionDiv = motion.div;
 
 
+// { ma } → "hace 66 Ma"; { year } → "1936" o "1650 a. C." (año negativo).
+const formatExtinction = ({ ma, year }, dd, language) => {
+  if (ma !== undefined) return dd.extinctionMa.replace("{ma}", ma.toLocaleString(language));
+  return year < 0
+    ? dd.extinctionYearBC.replace("{year}", (-year).toLocaleString(language))
+    : dd.extinctionYearAD.replace("{year}", String(year));
+};
+
 const RIVAL_STYLE = {
   presa:      { border: "border-blue-500/40",   bg: "bg-blue-500/5",   text: "text-blue-400" },
   depredador: { border: "border-red-500/40",    bg: "bg-red-500/5",    text: "text-red-400" },
@@ -357,9 +365,9 @@ const DinoDetailPage = () => {
   );
 
   const fossilFields = [
-    { label: dd.method,     value: dino.metodo,    icon: <FlaskConical size={11} /> },
+    { label: dd.method,     value: dino.metodo && tSection("fossilMethods")[dino.metodo], icon: <FlaskConical size={11} /> },
     { label: dd.material,   value: dino.material,  icon: <Layers size={11} /> },
-    { label: dd.extinction, value: dino.extincion, icon: <Clock size={11} /> },
+    { label: dd.extinction, value: dino.extincion && formatExtinction(dino.extincion, dd, language), icon: <Clock size={11} /> },
   ].filter(f => f.value);
 
   const conservacionLabel =

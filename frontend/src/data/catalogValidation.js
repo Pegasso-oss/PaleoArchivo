@@ -3,6 +3,7 @@
 // scripts/validate-catalog.mjs (CI) y la pestaña Animales de /admin.
 
 import { getClade } from "./taxonomy";
+import { FOSSIL_METHODS } from "./fossilMethods";
 
 const REQUIRED_STRING_FIELDS = [
   "nombre",
@@ -93,6 +94,21 @@ export function validateCatalog({ animals, dietConfig, eras, coords, regions }) 
 
     if (hasText(animal.estado) && !VALID_STATES.has(animal.estado)) {
       issue(errors, animal, `Estado no válido "${animal.estado}".`);
+    }
+
+    if (animal.metodo !== undefined && !FOSSIL_METHODS.includes(animal.metodo)) {
+      issue(errors, animal, `Método de conservación desconocido "${animal.metodo}".`);
+    }
+
+    // Extinción: las especies vivas no la llevan; las extintas, { ma } (millones de años) o { year } (año; negativo = a. C.).
+    if (animal.estado === "VIVO" && animal.extincion !== undefined) {
+      issue(errors, animal, "Una especie viva no lleva fecha de extinción.");
+    }
+    if (animal.estado === "EXTINTO") {
+      const { ma, year } = animal.extincion || {};
+      const validMa = Number.isFinite(ma) && ma >= 0 && year === undefined;
+      const validYear = Number.isInteger(year) && ma === undefined;
+      if (!validMa && !validYear) issue(errors, animal, "La extinción debe ser { ma: número } o { year: entero }.");
     }
 
     const conservation = Number(animal.conservacion);

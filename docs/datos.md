@@ -16,9 +16,9 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
   estado: "EXTINTO",               // "EXTINTO" o "VIVO"
   era: "Jurásico",                 // Nombre del periodo geológico
   conservacion: "88",              // Porcentaje de 0 a 100 (string o número)
-  metodo: "Permineralización",     // Opcional
+  metodo: "permineralizacion",     // Opcional — clave de FOSSIL_METHODS (fossilMethods.js)
   material: "Arenisca",            // Opcional
-  extincion: "145 m.a.",           // Opcional — "---" si sigue vivo
+  extincion: { ma: 145 },          // Extintas: { ma } o { year } (negativo = a. C.); vivas: sin campo
   imagen: "https://...",           // URL pública de imagen
   descripcion: "...",              // Texto largo en español (las traducciones van en translations.js)
 
@@ -47,7 +47,7 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
 
 Las fichas nuevas usan solo imágenes de **Wikimedia Commons**, que exige licencias libres. Se enlazan con la dirección estable `https://commons.wikimedia.org/wiki/Special:FilePath/<archivo>?width=800` y cada ficha guarda en `imagenFuente` la página del archivo (`https://commons.wikimedia.org/wiki/File:<archivo>`), donde constan autor y licencia; la ficha la muestra bajo la imagen como atribución. Las imágenes con `imagenFuente` se muestran enteras (`object-contain`) porque suelen ser reconstrucciones sobre fondo claro. Antes de añadir una, comprueba que el archivo existe y que muestra al animal correcto.
 
-`conservacion`, `metodo` y `material` son opcionales: si no hay un dato publicado, se dejan fuera en lugar de estimarlos.
+`conservacion`, `metodo` y `material` son opcionales: si no hay un dato publicado, se dejan fuera en lugar de estimarlos. `metodo` usa una lista cerrada (`frontend/src/data/fossilMethods.js`) cuyos nombres en los cuatro idiomas están en `translations.js` → `fossilMethods`; el validador rechaza cualquier otro valor. `extincion` es `{ ma: 66 }` para fechas geológicas o `{ year: 1936 }` para extinciones históricas (`{ year: -1650 }` = 1650 a. C.); la ficha lo muestra en el idioma elegido.
 
 ---
 

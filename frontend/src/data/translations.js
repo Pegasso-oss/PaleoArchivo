@@ -565,6 +565,20 @@ export const translations = {
       INVALID_TOKEN: "Tu sesión ha caducado. Vuelve a iniciar sesión.",
     },
 
+    fossilMethods: {
+      permineralizacion: "Permineralización",
+      reemplazo: "Reemplazo mineral",
+      recristalizacion: "Recristalización",
+      molde: "Molde",
+      impresion: "Impresión",
+      compresion: "Compresión",
+      carbonizacion: "Carbonización",
+      icnofosil: "Icnofósil (huella)",
+      congelacion: "Congelación",
+      momificacion: "Momificación natural",
+      ejemplarMuseo: "Ejemplares de museo",
+    },
+
     eraPage: {
       backToEras: "Volver a las eras",
       backToPeriods: "Volver a periodos",
@@ -666,6 +680,9 @@ export const translations = {
 
     // ── DINO DETAIL ───────────────────────────────────────────────────────
     dinoDetail: {
+      extinctionMa: "hace {ma} Ma",
+      extinctionYearAD: "{year}",
+      extinctionYearBC: "{year} a. C.",
       rivalText: {
         presa: "{rival} era una presa habitual de",
         depredador: "{rival} cazaba activamente a",
@@ -1415,6 +1432,20 @@ export const translations = {
       INVALID_TOKEN: "Your session has expired. Please log in again.",
     },
 
+    fossilMethods: {
+      permineralizacion: "Permineralisation",
+      reemplazo: "Mineral replacement",
+      recristalizacion: "Recrystallisation",
+      molde: "Mould",
+      impresion: "Impression",
+      compresion: "Compression",
+      carbonizacion: "Carbonisation",
+      icnofosil: "Trace fossil",
+      congelacion: "Freezing",
+      momificacion: "Natural mummification",
+      ejemplarMuseo: "Museum specimens",
+    },
+
     eraPage: {
       backToEras: "Back to eras",
       backToPeriods: "Back to periods",
@@ -1509,6 +1540,9 @@ export const translations = {
     },
 
     dinoDetail: {
+      extinctionMa: "{ma} Ma ago",
+      extinctionYearAD: "{year}",
+      extinctionYearBC: "{year} BC",
       rivalText: {
         presa: "{rival} was regular prey for",
         depredador: "{rival} actively hunted",
@@ -2250,6 +2284,20 @@ export const translations = {
       INVALID_TOKEN: "Votre session a expiré. Reconnectez-vous.",
     },
 
+    fossilMethods: {
+      permineralizacion: "Perminéralisation",
+      reemplazo: "Remplacement minéral",
+      recristalizacion: "Recristallisation",
+      molde: "Moule",
+      impresion: "Empreinte",
+      compresion: "Compression",
+      carbonizacion: "Carbonisation",
+      icnofosil: "Ichnofossile (trace)",
+      congelacion: "Congélation",
+      momificacion: "Momification naturelle",
+      ejemplarMuseo: "Spécimens de musée",
+    },
+
     eraPage: {
       backToEras: "Retour aux ères",
       backToPeriods: "Retour aux périodes",
@@ -2344,6 +2392,9 @@ export const translations = {
     },
 
     dinoDetail: {
+      extinctionMa: "il y a {ma} Ma",
+      extinctionYearAD: "{year}",
+      extinctionYearBC: "{year} av. J.-C.",
       rivalText: {
         presa: "{rival} était une proie habituelle de",
         depredador: "{rival} chassait activement",
@@ -3086,6 +3137,20 @@ export const translations = {
       INVALID_TOKEN: "La sessione è scaduta. Accedi di nuovo.",
     },
 
+    fossilMethods: {
+      permineralizacion: "Permineralizzazione",
+      reemplazo: "Sostituzione minerale",
+      recristalizacion: "Ricristallizzazione",
+      molde: "Modello",
+      impresion: "Impronta",
+      compresion: "Compressione",
+      carbonizacion: "Carbonizzazione",
+      icnofosil: "Icnofossile (traccia)",
+      congelacion: "Congelamento",
+      momificacion: "Mummificazione naturale",
+      ejemplarMuseo: "Esemplari museali",
+    },
+
     eraPage: {
       backToEras: "Torna alle ere",
       backToPeriods: "Torna ai periodi",
@@ -3180,6 +3245,9 @@ export const translations = {
     },
 
     dinoDetail: {
+      extinctionMa: "{ma} Ma fa",
+      extinctionYearAD: "{year}",
+      extinctionYearBC: "{year} a.C.",
       rivalText: {
         presa: "{rival} era una preda abituale di",
         depredador: "{rival} cacciava attivamente",

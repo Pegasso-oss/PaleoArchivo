@@ -17,7 +17,7 @@ const AVATARS = [
   { id: "av1", url: "https://i.ytimg.com/vi/7j8krOd0-KA/maxresdefault.jpg", label: "Eoraptor" },
   { id: "av2", url: "https://images.dinosaurpictures.org/Allosaurus/Allosaurus_f614bc6d.jpg", label: "Allosaurus" },
   { id: "av3", url: "https://www.mundoprehistorico.com/wp-content/uploads/Archaeopteryx-01.jpg", label: "Archaeopteryx" },
-  { id: "av4", url: "https://www.mundoprehistorico.com/wp-content/uploads/Stegosaurus-01.jpg", label: "Estegosaurus" },
+  { id: "av4", url: "https://www.mundoprehistorico.com/wp-content/uploads/Stegosaurus-01.jpg", label: "Stegosaurus" },
   { id: "av5", url: "https://www.mundoprehistorico.com/wp-content/uploads/Diplodocus-01.jpg", label: "Diplodocus" },
   { id: "av6", url: "https://images.newscientist.com/wp-content/uploads/2023/09/27132703/SEI_173479939.jpg", label: "Trilobite" },
   { id: "av7", url: "https://static.wikia.nocookie.net/life-on-our-planet/images/a/a0/Cameroceras.jpg", label: "Cameroceras" },
@@ -86,6 +86,7 @@ const Field = ({ label, value, onChange, type = "text", placeholder, isLight, ma
 };
 
 function EraBar({ label, counts, total, isLight }) {
+  const eraNames = useTranslation().tSection("eraNames");
   const eras = ["Paleozoico", "Mesozoico", "Cenozoico"];
   return (
     <div>
@@ -104,7 +105,7 @@ function EraBar({ label, counts, total, isLight }) {
               <motion.div key={era} initial={{ width: 0 }} animate={{ width: `${pct}%` }}
                 transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
                 style={{ backgroundColor: ERA_COLORS[era].color }} className="h-full"
-                title={`${era}: ${counts[era] || 0}`} />
+                title={`${eraNames[era]}: ${counts[era] || 0}`} />
             );
           })}
         </div>
@@ -117,7 +118,7 @@ function EraBar({ label, counts, total, isLight }) {
             return (
               <div key={era} className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: ERA_COLORS[era].color }} />
-                <span className={`font-mono text-[11px] ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>{era} · {n}</span>
+                <span className={`font-mono text-[11px] ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>{eraNames[era]} · {n}</span>
               </div>
             );
           })}
@@ -128,6 +129,7 @@ function EraBar({ label, counts, total, isLight }) {
 }
 
 function StatsSection({ user, favAnimals, isLight, pr }) {
+  const eraNames = useTranslation().tSection("eraNames");
   const history = user?.history || [];
   const notes   = user?.notes   || [];
 
@@ -161,9 +163,9 @@ function StatsSection({ user, favAnimals, isLight, pr }) {
 
   const hasData = favAnimals.length > 0 || history.length > 0;
   const cards = [
-    { icon: <Star size={14} />,     label: pr.section?.favorites_label || "Favoritos", value: favAnimals.length, color: "#cf9a5a" },
-    { icon: <Clock size={14} />,    label: pr.section?.visited         || "Visitadas",  value: history.length,    color: "#6aafc5" },
-    { icon: <BookOpen size={14} />, label: pr.section?.notes           || "Notas",      value: notes.length,      color: "#6abf6a" },
+    { icon: <Star size={14} />,     label: pr.section.favorites_label, value: favAnimals.length, color: "#cf9a5a" },
+    { icon: <Clock size={14} />,    label: pr.section.visited,  value: history.length,    color: "#6aafc5" },
+    { icon: <BookOpen size={14} />, label: pr.section.notes,      value: notes.length,      color: "#6abf6a" },
   ];
 
   return (
@@ -186,22 +188,22 @@ function StatsSection({ user, favAnimals, isLight, pr }) {
           style={{ borderColor: ERA_COLORS[eraFavorita].border, background: ERA_COLORS[eraFavorita].bg }}>
           <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: ERA_COLORS[eraFavorita].color }} />
           <span className={`font-mono text-[11px] uppercase tracking-widest ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>
-            {pr.section?.eraFavorite || "Era favorita"}
+            {pr.section.eraFavorite}
           </span>
           <span className="font-mono text-[14px] font-black uppercase tracking-wide ml-auto" style={{ color: ERA_COLORS[eraFavorita].color }}>
-            {eraFavorita}
+            {eraNames[eraFavorita]}
           </span>
         </div>
       )}
       {hasData ? (
         <div className={`flex flex-col gap-5 p-4 rounded-xl border ${isLight ? "bg-stone-50 border-stone-100" : "bg-black/20 border-white/[0.06]"}`}>
-          <EraBar label={pr.section?.favsByEra    || "Favoritos por era"} counts={favByEra}  total={favAnimals.length} isLight={isLight} />
+          <EraBar label={pr.section.favsByEra} counts={favByEra}  total={favAnimals.length} isLight={isLight} />
           <div className={`h-px ${isLight ? "bg-stone-100" : "bg-white/5"}`} />
-          <EraBar label={pr.section?.visitedByEra || "Visitadas por era"} counts={histByEra} total={history.length}    isLight={isLight} />
+          <EraBar label={pr.section.visitedByEra} counts={histByEra} total={history.length}    isLight={isLight} />
         </div>
       ) : (
         <p className={`font-mono text-[11px] uppercase tracking-widest ${isLight ? "text-stone-300" : "text-stone-700"}`}>
-          {pr.section?.emptyStats || "Explora el archivo para ver tus estadísticas."}
+          {pr.section.emptyStats}
         </p>
       )}
     </div>
@@ -209,13 +211,15 @@ function StatsSection({ user, favAnimals, isLight, pr }) {
 }
 
 function HistorySection({ history, isLight, pr }) {
+  const { language } = useUser();
+  const periodNames = useTranslation().tSection("periodNames");
   const navigate = useNavigate();
   const [visible, setVisible] = useState(8);
 
   if (!history || history.length === 0) {
     return (
       <p className={`font-mono text-[12px] uppercase tracking-widest ${isLight ? "text-stone-300" : "text-stone-700"}`}>
-        {pr.section?.emptyHistory || "Aún no has visitado ninguna ficha."}
+        {pr.section.emptyHistory}
       </p>
     );
   }
@@ -227,11 +231,11 @@ function HistorySection({ history, isLight, pr }) {
     const diffMin = Math.floor(diffMs / 60000);
     const diffH   = Math.floor(diffMs / 3600000);
     const diffD   = Math.floor(diffMs / 86400000);
-    if (diffMin < 1)  return "Ahora";
-    if (diffMin < 60) return `Hace ${diffMin}m`;
-    if (diffH < 24)   return `Hace ${diffH}h`;
-    if (diffD < 7)    return `Hace ${diffD}d`;
-    return d.toLocaleDateString("es-ES", { day: "numeric", month: "short" });
+    const rtf = new Intl.RelativeTimeFormat(language, { numeric: "auto", style: "short" });
+    if (diffMin < 60) return rtf.format(-diffMin, "minute");
+    if (diffH < 24)   return rtf.format(-diffH, "hour");
+    if (diffD < 7)    return rtf.format(-diffD, "day");
+    return d.toLocaleDateString(language, { day: "numeric", month: "short" });
   };
 
   const shown = history.slice(0, visible);
@@ -256,7 +260,7 @@ function HistorySection({ history, isLight, pr }) {
                 <p className={`font-mono text-sm font-bold uppercase tracking-wide truncate leading-tight mb-1 ${isLight ? "text-stone-800" : "text-[#f5e6c8]"}`}>
                   {animal.nombre}
                 </p>
-                <p className={`font-mono text-[11px] truncate ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{animal.era}</p>
+                <p className={`font-mono text-[11px] truncate ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{periodNames[animal.era]}</p>
               </div>
               <span className={`font-mono text-[11px] shrink-0 ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
                 {formatDate(entry.visitedAt)}
@@ -270,7 +274,7 @@ function HistorySection({ history, isLight, pr }) {
           className={`mt-3 w-full py-3 rounded-xl border font-mono text-[11px] uppercase tracking-widest transition-all
             ${isLight ? "border-stone-200 text-stone-400 hover:border-stone-400 hover:text-stone-600"
                       : "border-[#2a2520] text-[#4a3f32] hover:border-[#3a3028] hover:text-[#6b5e4e]"}`}>
-          {Math.min(8, history.length - visible)} {pr.section?.showMore || "más"} · {history.length - visible - Math.min(8, history.length - visible)} restantes
+          {Math.min(8, history.length - visible)} {pr.section.showMore} · {history.length - visible - Math.min(8, history.length - visible)} {pr.section.remaining}
         </button>
       )}
     </div>
@@ -281,28 +285,28 @@ function HistorySection({ history, isLight, pr }) {
 // Únicos: un solo tier. Lineales: serie de bronce→plata→oro con mismo icono.
 const ACHIEVEMENTS_CONFIG = [
   // ── Únicos ──
-  { id: "first_visit",      emoji: "🦶", tier: null, name: { es: "Primera visita",     en: "First visit",       fr: "Première visite",    it: "Prima visita"      }, desc: { es: "Abre tu primera ficha",           en: "Open your first record",        fr: "Ouvre ta première fiche",         it: "Apri la tua prima scheda"        }, total: 1,  field: "history"    },
-  { id: "first_fav",        emoji: "⭐", tier: null, name: { es: "Primer favorito",    en: "First favorite",    fr: "Premier favori",     it: "Primo preferito"   }, desc: { es: "Añade tu primer favorito",        en: "Add your first favorite",       fr: "Ajoute ton premier favori",       it: "Aggiungi il tuo primo preferito" }, total: 1,  field: "favorites"  },
-  { id: "first_note",       emoji: "✍️", tier: null, name: { es: "Primera nota",       en: "First note",        fr: "Première note",      it: "Prima nota"        }, desc: { es: "Escribe tu primera nota",         en: "Write your first note",         fr: "Écris ta première note",          it: "Scrivi la tua prima nota"        }, total: 1,  field: "notes"      },
-  { id: "time_traveler",    emoji: "⏳", tier: null, name: { es: "Viajero del tiempo", en: "Time traveler",     fr: "Voyageur du temps",  it: "Viaggiatore"       }, desc: { es: "Visita animales de las 3 eras",   en: "Visit animals from all 3 eras", fr: "Visite des animaux des 3 ères",   it: "Visita animali delle 3 ere"      }, total: 3,  field: "eras"       },
-  { id: "carnivore_fan",    emoji: "🦷", tier: null, name: { es: "Fan carnívoros",     en: "Carnivore fan",     fr: "Fan carnivores",     it: "Fan carnivori"     }, desc: { es: "5 carnívoros en favoritos",       en: "5 carnivores in favorites",     fr: "5 carnivores en favoris",         it: "5 carnivori nei preferiti"       }, total: 5,  field: "carnivores" },
-  { id: "herbivore_fan",    emoji: "🌿", tier: null, name: { es: "Fan herbívoros",     en: "Herbivore fan",     fr: "Fan herbivores",     it: "Fan erbivori"      }, desc: { es: "5 herbívoros en favoritos",       en: "5 herbivores in favorites",     fr: "5 herbivores en favoris",         it: "5 herbivori nei preferiti"       }, total: 5,  field: "herbivores" },
-  { id: "contributor",      emoji: "💡", tier: null, name: { es: "Contribuidor",       en: "Contributor",       fr: "Contributeur",       it: "Contributore"      }, desc: { es: "Envía una sugerencia de especie", en: "Send a species suggestion",     fr: "Envoie une suggestion d'espèce",  it: "Invia un suggerimento di specie" }, total: 1,  field: "suggestions"},
+  { id: "first_visit",      emoji: "🦶", tier: null, total: 1,  field: "history"    },
+  { id: "first_fav",        emoji: "⭐", tier: null, total: 1,  field: "favorites"  },
+  { id: "first_note",       emoji: "✍️", tier: null, total: 1,  field: "notes"      },
+  { id: "time_traveler",    emoji: "⏳", tier: null, total: 3,  field: "eras"       },
+  { id: "carnivore_fan",    emoji: "🦷", tier: null, total: 5,  field: "carnivores" },
+  { id: "herbivore_fan",    emoji: "🌿", tier: null, total: 5,  field: "herbivores" },
+  { id: "contributor",      emoji: "💡", tier: null, total: 1,  field: "suggestions"},
 
   // ── Exploración lineal ──
-  { id: "explorer_bronze",  emoji: "🧭", tier: "bronze", group: "explorer", name: { es: "Explorador",   en: "Explorer",   fr: "Explorateur",    it: "Esploratore"  }, desc: { es: "Visita 10 fichas",  en: "Visit 10 records",  fr: "Visite 10 fiches",  it: "Visita 10 schede"  }, total: 10, field: "history"   },
-  { id: "explorer_silver",  emoji: "🧭", tier: "silver", group: "explorer", name: { es: "Explorador",   en: "Explorer",   fr: "Explorateur",    it: "Esploratore"  }, desc: { es: "Visita 25 fichas",  en: "Visit 25 records",  fr: "Visite 25 fiches",  it: "Visita 25 schede"  }, total: 25, field: "history"   },
-  { id: "explorer_gold",    emoji: "🧭", tier: "gold",   group: "explorer", name: { es: "Explorador",   en: "Explorer",   fr: "Explorateur",    it: "Esploratore"  }, desc: { es: "Visita 50 fichas",  en: "Visit 50 records",  fr: "Visite 50 fiches",  it: "Visita 50 schede"  }, total: 50, field: "history"   },
+  { id: "explorer_bronze",  emoji: "🧭", tier: "bronze", group: "explorer", total: 10, field: "history"   },
+  { id: "explorer_silver",  emoji: "🧭", tier: "silver", group: "explorer", total: 25, field: "history"   },
+  { id: "explorer_gold",    emoji: "🧭", tier: "gold",   group: "explorer", total: 50, field: "history"   },
 
   // ── Favoritos lineal ──
-  { id: "collector_bronze", emoji: "📦", tier: "bronze", group: "collector", name: { es: "Coleccionista", en: "Collector",  fr: "Collectionneur", it: "Collezionista"}, desc: { es: "10 favoritos",      en: "10 favorites",      fr: "10 favoris",        it: "10 preferiti"      }, total: 10, field: "favorites" },
-  { id: "collector_silver", emoji: "📦", tier: "silver", group: "collector", name: { es: "Coleccionista", en: "Collector",  fr: "Collectionneur", it: "Collezionista"}, desc: { es: "25 favoritos",      en: "25 favorites",      fr: "25 favoris",        it: "25 preferiti"      }, total: 25, field: "favorites" },
-  { id: "collector_gold",   emoji: "📦", tier: "gold",   group: "collector", name: { es: "Coleccionista", en: "Collector",  fr: "Collectionneur", it: "Collezionista"}, desc: { es: "50 favoritos",      en: "50 favorites",      fr: "50 favoris",        it: "50 preferiti"      }, total: 50, field: "favorites" },
+  { id: "collector_bronze", emoji: "📦", tier: "bronze", group: "collector", total: 10, field: "favorites" },
+  { id: "collector_silver", emoji: "📦", tier: "silver", group: "collector", total: 25, field: "favorites" },
+  { id: "collector_gold",   emoji: "📦", tier: "gold",   group: "collector", total: 50, field: "favorites" },
 
   // ── Notas lineal ──
-  { id: "notes_bronze",     emoji: "📝", tier: "bronze", group: "notes", name: { es: "Anotador",      en: "Annotator",  fr: "Annotateur",     it: "Annotatore"   }, desc: { es: "3 notas escritas",  en: "3 notes written",   fr: "3 notes écrites",   it: "3 note scritte"    }, total: 3,  field: "notes"     },
-  { id: "notes_silver",     emoji: "📝", tier: "silver", group: "notes", name: { es: "Anotador",      en: "Annotator",  fr: "Annotateur",     it: "Annotatore"   }, desc: { es: "10 notas escritas", en: "10 notes written",  fr: "10 notes écrites",  it: "10 note scritte"   }, total: 10, field: "notes"     },
-  { id: "notes_gold",       emoji: "📝", tier: "gold",   group: "notes", name: { es: "Anotador",      en: "Annotator",  fr: "Annotateur",     it: "Annotatore"   }, desc: { es: "25 notas escritas", en: "25 notes written",  fr: "25 notes écrites",  it: "25 note scritte"   }, total: 25, field: "notes"     },
+  { id: "notes_bronze",     emoji: "📝", tier: "bronze", group: "notes", total: 3,  field: "notes"     },
+  { id: "notes_silver",     emoji: "📝", tier: "silver", group: "notes", total: 10, field: "notes"     },
+  { id: "notes_gold",       emoji: "📝", tier: "gold",   group: "notes", total: 25, field: "notes"     },
 ];
 
 // Para los grupos lineales, mostrar solo el tier más alto desbloqueado (o el bronce si ninguno)
@@ -345,7 +349,8 @@ function getProgress(achievement, user, favAnimals) {
 
 
 // ── Grid de medallas ──────────────────────────────────────────────────────
-function MedallasGrid({ user, favAnimals, isLight, language }) {
+function MedallasGrid({ user, favAnimals, isLight }) {
+  const achT = useTranslation().tSection("achievements");
   const [open, setOpen] = useState(false);
   const unlockedCount = (user?.achievements || []).length;
 
@@ -359,7 +364,7 @@ function MedallasGrid({ user, favAnimals, isLight, language }) {
         <div className={`w-14 h-14 rounded-full flex items-center justify-center transition-all
           ${unlocked ? "opacity-100" : "opacity-30 grayscale"}`}>
           {unlocked ? (
-            <img src={`/achievements/${ach.id}.png`} alt={ach.name.es}
+            <img src={`/achievements/${ach.id}.png`} alt={achT[ach.id].name}
               className="w-14 h-14 object-contain " />
           ) : (
             <div className={`w-14 h-14 rounded-full flex items-center justify-center text-2xl
@@ -377,17 +382,17 @@ function MedallasGrid({ user, favAnimals, isLight, language }) {
           <div className="flex items-center justify-between mb-1">
             <p className={`font-mono text-[11px] font-black uppercase tracking-wide
               ${unlocked ? "text-amber-500" : isLight ? "text-stone-500" : "text-stone-400"}`}>
-              {ach.name[language] || ach.name.es}
+              {achT[ach.id].name}
             </p>
             {ach.tier && (
               <span className={`text-[9px] font-black px-1.5 py-0.5 rounded-md ml-2 shrink-0
                 ${ach.tier === "bronze" ? "bg-amber-800/40 text-amber-600" : ach.tier === "silver" ? "bg-stone-500/30 text-stone-300" : "bg-yellow-500/30 text-yellow-400"}`}>
-                {{"es":"Nivel","en":"Level","fr":"Niveau","it":"Livello"}[language] || "Nivel"} {ach.tier === "bronze" ? "1" : ach.tier === "silver" ? "2" : "3"}
+                {achT.level} {ach.tier === "bronze" ? "1" : ach.tier === "silver" ? "2" : "3"}
               </span>
             )}
           </div>
           <p className={`font-mono text-[10px] mb-1.5 ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
-            {ach.desc[language] || ach.desc.es}
+            {achT[ach.id].desc}
           </p>
           <p className={`font-mono text-[10px] font-bold ${unlocked ? "text-amber-500" : isLight ? "text-stone-500" : "text-stone-500"}`}>
             {unlocked ? "✓ Desbloqueado" : `${progress} / ${ach.total}`}
@@ -406,7 +411,7 @@ function MedallasGrid({ user, favAnimals, isLight, language }) {
         onClick={() => setOpen(o => !o)}
       >
         <span className="font-mono text-[10px] uppercase tracking-widest">
-          🏅 Logros · {unlockedCount}/{ACHIEVEMENTS_CONFIG.length}
+          🏅 {achT.title} · {unlockedCount}/{ACHIEVEMENTS_CONFIG.length}
         </span>
         <span className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}>▾</span>
       </button>
@@ -427,7 +432,7 @@ function MedallasGrid({ user, favAnimals, isLight, language }) {
                 <div className={`w-10 h-10 shrink-0 flex items-center justify-center transition-all
                   ${unlocked ? "opacity-100" : "opacity-40 grayscale"}`}>
                   {unlocked ? (
-                    <img src={`/achievements/${ach.id}.png`} alt={ach.name.es}
+                    <img src={`/achievements/${ach.id}.png`} alt={achT[ach.id].name}
                       className="w-10 h-10 object-contain drop-shadow-lg" />
                   ) : (
                     <span className="text-xl">{ach.emoji}</span>
@@ -436,7 +441,7 @@ function MedallasGrid({ user, favAnimals, isLight, language }) {
                 <div className="flex-1 min-w-0">
                   <p className={`font-mono text-[11px] font-black uppercase tracking-wide
                     ${unlocked ? isLight ? "text-amber-700" : "text-amber-500" : isLight ? "text-stone-500" : "text-stone-400"}`}>
-                    {ach.name[language] || ach.name.es}
+                    {achT[ach.id].name}
                   </p>
                   {!unlocked && (
                     <>
@@ -526,8 +531,8 @@ const ProfilePage = () => {
     setUploadError("");
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!file.type.startsWith("image/")) { setUploadError("El archivo debe ser una imagen."); return; }
-    if (file.size > MAX_FILE_SIZE) { setUploadError("La imagen no puede superar los 3 MB."); return; }
+    if (!file.type.startsWith("image/")) { setUploadError(pr.toast.notImage); return; }
+    if (file.size > MAX_FILE_SIZE) { setUploadError(pr.toast.imageTooBig); return; }
     const reader = new FileReader();
     reader.onload = (ev) => setUploadPreview(ev.target.result);
     reader.readAsDataURL(file);
@@ -625,7 +630,7 @@ const ProfilePage = () => {
             {/* Medallas */}
             <MedallasGrid
               user={user} favAnimals={myFavAnimals}
-              isLight={isLight} language={language}
+              isLight={isLight}
             />
             <div className={`mt-auto pt-5 border-t flex flex-col gap-4 ${isLight ? "border-stone-200" : "border-[#2a2520]"}`}>
               <div>
@@ -634,11 +639,11 @@ const ProfilePage = () => {
               </div>
               <div>
                 <p className="text-2xl font-black text-amber-600">{user?.history?.length || 0}</p>
-                <p className={`text-[12px] tracking-[0.16em] uppercase mt-0.5 ${isLight ? "text-stone-400" : "text-stone-600"}`}>{pr.section?.visited || "Visitadas"}</p>
+                <p className={`text-[12px] tracking-[0.16em] uppercase mt-0.5 ${isLight ? "text-stone-400" : "text-stone-600"}`}>{pr.section.visited}</p>
               </div>
               <div>
                 <p className="text-2xl font-black text-amber-600">{user?.notes?.length || 0}</p>
-                <p className={`text-[12px] tracking-[0.16em] uppercase mt-0.5 ${isLight ? "text-stone-400" : "text-stone-600"}`}>{pr.section?.notes || "Notas"}</p>
+                <p className={`text-[12px] tracking-[0.16em] uppercase mt-0.5 ${isLight ? "text-stone-400" : "text-stone-600"}`}>{pr.section.notes}</p>
               </div>
               <p className={`text-[12px] tracking-[0.1em] uppercase leading-relaxed ${isLight ? "text-stone-400" : "text-stone-600"}`}>
                 {pr.memberSince}<br />{joinDate}
@@ -652,7 +657,7 @@ const ProfilePage = () => {
             {/* Perfil */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
               <Field label={pr.field?.username} value={username} onChange={setUsername} placeholder={pr.field?.usernamePlaceholder} isLight={isLight} />
-              <Field label={pr.field?.email}    value={email}    onChange={setEmail}    placeholder="tu@email.com" isLight={isLight} />
+              <Field label={pr.field?.email}    value={email}    onChange={setEmail}    placeholder={pr.field.emailPlaceholder} isLight={isLight} />
             </div>
             <div className="mb-4">
               <Field label={pr.field?.bio} value={bio} onChange={setBio} placeholder={pr.field?.bioPlaceholder} isLight={isLight} maxLength={300} />
@@ -677,17 +682,17 @@ const ProfilePage = () => {
             </button>
             
             {/* Estadísticas */}
-            <Divider label={pr.section?.stats || "Estadísticas"} isLight={isLight} />
+            <Divider label={pr.section.stats} isLight={isLight} />
             <div className="flex items-center gap-2 mb-4">
               <BarChart2 size={14} className="text-amber-600" />
               <span className={`font-mono text-[12px] uppercase tracking-widest font-bold ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>
-                {pr.section?.statsSubtitle || "Tu actividad en el archivo"}
+                {pr.section.statsSubtitle}
               </span>
             </div>
             <StatsSection user={user} favAnimals={myFavAnimals} isLight={isLight} pr={pr} />
 
             {/* Historial */}
-            <Divider label={pr.section?.history || "Historial de visitados"} isLight={isLight} />
+            <Divider label={pr.section.history} isLight={isLight} />
             <button
               onClick={() => setShowHistory(h => !h)}
               className={`w-full flex items-center justify-between px-4 py-3 rounded-xl border mb-4 transition-all
@@ -696,8 +701,8 @@ const ProfilePage = () => {
                 <Clock size={14} className="text-amber-600" />
                 <span className={`font-mono text-[12px] uppercase tracking-widest font-bold ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>
                   {showHistory
-                    ? (pr.section?.historyHide || "Ocultar historial")
-                    : (pr.section?.historyShow || "Mostrar historial")}
+                    ? (pr.section.historyHide)
+                    : (pr.section.historyShow)}
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -742,13 +747,13 @@ const ProfilePage = () => {
               </div>
               <div className="p-5 flex flex-col gap-5">
                 <div>
-                  <p className={`text-[10px] tracking-[0.2em] uppercase mb-3 font-bold ${isLight ? "text-stone-400" : "text-stone-600"}`}>Tu foto</p>
+                  <p className={`text-[10px] tracking-[0.2em] uppercase mb-3 font-bold ${isLight ? "text-stone-400" : "text-stone-600"}`}>{pr.section.yourPhoto}</p>
                   <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={handleFileChange} />
                   {uploadPreview ? (
                     <div className="flex items-center gap-4">
                       <img src={uploadPreview} alt="preview" className="w-16 h-16 rounded-full object-cover border-2 border-amber-500" />
                       <div className="flex flex-col gap-2 flex-1">
-                        <p className={`text-xs ${isLight ? "text-stone-500" : "text-stone-400"}`}>Vista previa — ¿usar esta foto?</p>
+                        <p className={`text-xs ${isLight ? "text-stone-500" : "text-stone-400"}`}>{pr.section.previewQuestion}</p>
                         <div className="flex gap-2">
                           <button onClick={handleConfirmUpload}
                             className="flex items-center gap-1.5 px-3 py-2 bg-amber-600 hover:bg-amber-700 text-white text-[10px] uppercase tracking-widest font-black rounded-lg transition-all">
@@ -768,14 +773,14 @@ const ProfilePage = () => {
                         ${isLight ? "border-stone-200 text-stone-400 hover:border-amber-400 hover:text-amber-600 hover:bg-amber-50"
                                   : "border-[#2a2520] text-stone-600 hover:border-amber-600/50 hover:text-amber-500 hover:bg-amber-600/5"}`}>
                       <ImagePlus size={18} />
-                      <span className="text-[11px] uppercase tracking-[0.15em] font-bold">Subir imagen · máx. 3 MB</span>
+                      <span className="text-[11px] uppercase tracking-[0.15em] font-bold">{pr.section.uploadImage}</span>
                     </button>
                   )}
                   {uploadError && <p className="text-[11px] text-red-500 font-mono mt-2">{uploadError}</p>}
                 </div>
                 <div className="flex items-center gap-3">
                   <div className={`flex-1 h-px ${isLight ? "bg-stone-100" : "bg-white/5"}`} />
-                  <span className={`text-[10px] tracking-[0.2em] uppercase ${isLight ? "text-stone-300" : "text-stone-700"}`}>o elige uno</span>
+                  <span className={`text-[10px] tracking-[0.2em] uppercase ${isLight ? "text-stone-300" : "text-stone-700"}`}>{pr.section.orPickOne}</span>
                   <div className={`flex-1 h-px ${isLight ? "bg-stone-100" : "bg-white/5"}`} />
                 </div>
                 <div className="grid grid-cols-4 gap-3">

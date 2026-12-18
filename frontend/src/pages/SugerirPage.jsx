@@ -24,7 +24,7 @@ const COVERAGE = PERIODOS.flatMap(({ era, periodos }) =>
 const MAX_COVERAGE = Math.max(...COVERAGE.map(c => c.count));
 
 export default function SugerirPage() {
-  const { theme, language } = useUser();
+  const { theme } = useUser();
   const { tSection } = useTranslation();
   const s = tSection("suggest");
   const sx = tSection("suggestExtra");
@@ -32,7 +32,7 @@ export default function SugerirPage() {
   const isLight = theme === "light";
   const token    = localStorage.getItem("token");
   const username = localStorage.getItem("username") || "";
-  const showAchievement = useAchievementToast(language);
+  const showAchievement = useAchievementToast();
 
   const [nombre,  setNombre]  = useState("");
   const [periodo, setPeriodo] = useState("");
@@ -82,7 +82,7 @@ export default function SugerirPage() {
 
   const header = (
     <ArchiveHeader
-      eyebrow={s.breadcrumb?.split("·").pop()?.trim() || "Sugerir especie"}
+      eyebrow={s.eyebrow}
       record="SG-01"
       title={s.title}
       accent={s.titleAccent}

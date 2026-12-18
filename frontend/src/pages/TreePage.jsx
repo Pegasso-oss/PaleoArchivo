@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Search, Maximize2, Plus, Minus, ChevronRight, PanelLeftClose, PanelLeftOpen, Bone } from "lucide-react";
 import { useUser } from "../context/useUser";
+import { useTranslation } from "../hooks/useTranslation";
 import { allAnimals } from "../data/allData";
 import { CLADES, animalPath, cladeLabel, cladePath, getClade, usedClades } from "../data/taxonomy";
 
@@ -13,20 +14,6 @@ const CARD_H = 112;  // alto de la tarjeta de una ficha (nombre + foto)
 const CARD_W = 150;
 const LEVEL_W = 190; // separación horizontal entre niveles
 const FALLBACK_COLOR = "#78716c";
-
-const I18N = {
-  title:   { es: "Árbol de la vida", en: "Tree of life", fr: "Arbre du vivant", it: "Albero della vita" },
-  hint:    { es: "Pulsa un grupo para viajar a él. En el árbol, pulsa un clado para ver sus fichas.", en: "Pick a group to fly to it. In the tree, click a clade to show its records.", fr: "Choisissez un groupe pour y aller. Dans l'arbre, cliquez un clade pour voir ses fiches.", it: "Scegli un gruppo per raggiungerlo. Nell'albero, clicca un clade per vederne le schede." },
-  search:  { es: "Buscar grupo", en: "Search group", fr: "Chercher un groupe", it: "Cerca gruppo" },
-  hidePanel: { es: "Ocultar panel", en: "Hide panel", fr: "Masquer le panneau", it: "Nascondi pannello" },
-  showPanel: { es: "Mostrar panel", en: "Show panel", fr: "Afficher le panneau", it: "Mostra pannello" },
-  showRecords: { es: "Ver todas las fichas", en: "Show all records", fr: "Voir toutes les fiches", it: "Vedi tutte le schede" },
-  goQuestion: { es: "¿Ir a la ficha?", en: "Open the record?", fr: "Ouvrir la fiche ?", it: "Aprire la scheda?" },
-  yes: { es: "Sí", en: "Yes", fr: "Oui", it: "Sì" },
-  no: { es: "No", en: "No", fr: "Non", it: "No" },
-  hideRecords: { es: "Ocultar fichas", en: "Hide records", fr: "Masquer les fiches", it: "Nascondi schede" },
-  fitAll:  { es: "Ver todo", en: "Show all", fr: "Tout voir", it: "Vedi tutto" },
-};
 
 // Color del gran grupo más cercano por encima del clado.
 function cladeColor(id) {
@@ -94,7 +81,8 @@ const TreePage = () => {
   const navigate = useNavigate();
   const { theme, language } = useUser();
   const isLight = theme === "light";
-  const s = (key) => I18N[key][language] ?? I18N[key].es;
+  const tp = useTranslation().tSection("treePage");
+  const s = (key) => tp[key];
 
   const svgRef = useRef(null);
   const animRef = useRef(0);

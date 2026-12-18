@@ -4,6 +4,6 @@ import { dinosaurios } from '../data/ordovicico';
 import PeriodPage from './PeriodPage';
 
 const OrdovicicoPage = () => (
-  <PeriodPage data={dinosaurios} title="Ordovícicos" accentColor="text-blue-600" accentHex="#2563eb" />
+  <PeriodPage data={dinosaurios} period="Ordovícico" accentColor="text-blue-600" accentHex="#2563eb" />
 );
 export default OrdovicicoPage;

@@ -2,17 +2,16 @@
 import React from 'react';
 import { useUser } from '../context/useUser';
 import { useTranslation } from '../hooks/useTranslation';
-import useTranslatedSubName from '../hooks/useTranslatedSubName';
 import DinoCard from '../components/DinoCard';
 import { motion } from 'framer-motion';
 
-const PeriodPage = ({ data = [], title = "", accentColor = "text-amber-600", accentHex = "#d97706" }) => {
-  const { theme, language } = useUser();
+const PeriodPage = ({ data, period, accentColor = "text-amber-600", accentHex = "#d97706" }) => {
+  const { theme } = useUser();
   const { tSection } = useTranslation();
   const ep = tSection('eraPage');
   const isLight = theme === 'light';
 
-  const { translated: titleTraducido } = useTranslatedSubName(title, language);
+  const title = tSection('periodNames')[period];
 
   return (
     <motion.div
@@ -35,10 +34,8 @@ const PeriodPage = ({ data = [], title = "", accentColor = "text-amber-600", acc
         </button>
 
         <h1 className={`text-6xl md:text-8xl font-black italic uppercase tracking-tighter leading-none transition-colors ${isLight ? 'text-stone-900' : 'text-white'}`}>
-          {language === 'es' || language === 'fr' || language === 'it'
-            ? <>{ep.recordsOf} <span className={`font-black ${accentColor}`}>{titleTraducido}</span></>
-            : <><span className={`font-black ${accentColor}`}>{titleTraducido}</span> {ep.recordsOf}</>
-          }
+          <span className={`block text-xl md:text-2xl not-italic tracking-[0.3em] mb-2 ${isLight ? 'text-stone-400' : 'text-stone-500'}`}>{ep.recordsOf}</span>
+          <span className={`font-black ${accentColor}`}>{title}</span>
         </h1>
 
         <div className="flex items-center gap-4 mt-4">

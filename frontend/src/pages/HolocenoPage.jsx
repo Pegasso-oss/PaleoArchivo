@@ -4,6 +4,6 @@ import { dinosaurios } from '../data/holoceno';
 import PeriodPage from './PeriodPage';
 
 const HolocenoPage = () => (
-  <PeriodPage data={dinosaurios} title="Holocenos" accentColor="text-sky-400" accentHex="#38bdf8" />
+  <PeriodPage data={dinosaurios} period="Holoceno" accentColor="text-sky-400" accentHex="#38bdf8" />
 );
 export default HolocenoPage;

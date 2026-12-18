@@ -9,12 +9,14 @@ const CenozoicoPage = () => {
   const { theme } = useUser();
   const { tSection } = useTranslation();
   const ep = tSection('eraPage');
+  const eraNames = tSection('eraNames');
+  const today = tSection('landing').today;
   const isLight = theme === 'light';
 
   const periodos = [
-    { id: 'paleogeno',   name: 'PALEÓGENO',   age: '66 - 23 m.a.',       image: 'https://dinosauriacreatures.com/cdn/shop/articles/Paleogeno.jpg?v=1678198294', desc: ep.cenozoico?.paleogeno?.desc },
-    { id: 'neogeno',     name: 'NEÓGENO',     age: '23 - 2.5 m.a.',      image: 'https://www.mundoprehistorico.com/wp-content/uploads/Phorusrhacos-01.jpg', desc: ep.cenozoico?.neogeno?.desc },
-    { id: 'cuaternario', name: 'CUATERNARIO', age: '2.5 m.a. - Hoy', image: 'https://geologicalmanblog.wordpress.com/wp-content/uploads/2016/10/glaciaciones.jpg', desc: ep.cenozoico?.cuaternario?.desc },
+    { id: 'paleogeno',   name: eraNames['Paleógeno'].toUpperCase(),   age: '66 – 23 Ma',       image: 'https://dinosauriacreatures.com/cdn/shop/articles/Paleogeno.jpg?v=1678198294', desc: ep.cenozoico?.paleogeno?.desc },
+    { id: 'neogeno',     name: eraNames['Neógeno'].toUpperCase(),     age: '23 – 2.6 Ma',      image: 'https://www.mundoprehistorico.com/wp-content/uploads/Phorusrhacos-01.jpg', desc: ep.cenozoico?.neogeno?.desc },
+    { id: 'cuaternario', name: eraNames['Cuaternario'].toUpperCase(), age: '2.6 Ma – ' + today, image: 'https://geologicalmanblog.wordpress.com/wp-content/uploads/2016/10/glaciaciones.jpg', desc: ep.cenozoico?.cuaternario?.desc },
   ];
 
   return (
@@ -27,7 +29,7 @@ const CenozoicoPage = () => {
           <span className="text-lg group-hover:-translate-x-1 transition-transform">←</span> {ep.backToEras}
         </button>
         <h1 className={`text-5xl md:text-7xl font-black tracking-tighter italic leading-none uppercase transition-colors ${isLight ? 'text-stone-900' : 'text-white'}`}>
-          {ep.periodsOf} <span className="text-amber-600">CENOZOICO</span>
+          {ep.periodsOf} <span className="text-amber-600">{eraNames['Cenozoico'].toUpperCase()}</span>
         </h1>
         <div className="flex items-center gap-4 mt-4">
           <div className="h-0.5 w-12 bg-amber-600"></div>

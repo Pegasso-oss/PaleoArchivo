@@ -11,6 +11,20 @@ export const translations = {
   es: {
     // ── HEADER ────────────────────────────────────────────────────────────
     header: {
+      myProfile: "Mi perfil",
+      cronologia: "Cronología",
+      comparator: "Comparador",
+      compare: "Comparar",
+      fullArchive: "Archivo completo",
+      treeOfLife: "Árbol de la vida",
+      paleogeography: "Paleogeografía",
+      topFavorites: "Top favoritos",
+      suggestSpecies: "Sugerir especie",
+      randomAnimal: "Animal sorpresa",
+      darkMode: "Modo oscuro",
+      lightMode: "Modo claro",
+      langShort: "Idioma",
+      researcher: "Investigador",
       login: "Iniciar Sesión",
       register: "Registrarse",
       logout: "Cerrar Sesión",
@@ -27,9 +41,6 @@ export const translations = {
       profile: "Mi Perfil",
     },
 
-    mapEras: {
-      precambrian: "Precámbrico",
-    },
 
     timeline: {
       climate: "Clima",
@@ -86,6 +97,39 @@ export const translations = {
 
     // ── LANDING ───────────────────────────────────────────────────────────
     landing: {
+      eyebrow: "Archivo paleontológico",
+      browseArchive: "Ver archivo de",
+      eraDescEdiacarico: "Los primeros animales complejos: seres blandos en forma de disco y fronda sobre fondos marinos sin depredadores.",
+      eraDescPaleozoico: "De la explosión cámbrica a la Gran Mortandad: trilobites, peces acorazados, los primeros bosques y la conquista de la tierra.",
+      eraDescMesozoico: "La era de los reptiles: dinosaurios, pterosaurios y reptiles marinos dominan el planeta hasta el impacto de Chicxulub.",
+      eraDescCenozoico: "La era de los mamíferos: de los supervivientes del K-Pg a la megafauna de las glaciaciones y el ser humano.",
+      present: "presente",
+      timeScale: "Escala temporal",
+      funFact: "Dato curioso",
+      diet: "Dieta",
+      group: "Grupo",
+      size: "Tamaño",
+      random: "Aleatorio",
+      discover: "Descubrir",
+      again: "Otra vez",
+      topTitle: "Top favoritos",
+      topEmpty: "Sin datos aún",
+      topViewAll: "Ver todos",
+      topUsers: "usuarios",
+      tagline: "Registro digital de vida prehistórica",
+      theArchive: "El archivo",
+      statSpecies: "especies catalogadas",
+      statPeriods: "periodos geológicos",
+      statDiets: "tipos de dieta",
+      statYears: "años de historia",
+      mapSubtitle: "Mapa de la Tierra prehistórica",
+      treeSubtitle: "Toda la jerarquía, navegable",
+      suggestSubtitle: "¿Echas algo en falta?",
+      archive: "Archivo",
+      abbrSpecies: "spp.",
+      abbrPeriods: "per.",
+      selectEra: "Selecciona una era",
+      today: "Hoy",
       heroTitle: "Explora",
       heroTitleAccent: "el pasado",
       heroSubtitle:
@@ -99,20 +143,6 @@ export const translations = {
       logoutSub: "Acceso restringido",
 
       // Eras
-      eras: {
-        ediacarico: {
-          desc: "Los primeros seres pluricelulares complejos. Dickinsonia, Charnia y los albores de la vida animal hace 635 millones de años.",
-        },
-        paleozoico: {
-          desc: "El origen de la vida compleja. Trilobites, bosques de helechos gigantes y los primeros anfibios.",
-        },
-        mesozoico: {
-          desc: "La era de los dinosaurios. Triásico, Jurásico y Cretácico. El reinado de los reptiles gigantes.",
-        },
-        cenozoico: {
-          desc: "El ascenso de los mamíferos. Megafauna, glaciaciones y la evolución de los primates.",
-        },
-      },
     },
 
     // ── PÁGINAS DE ERAS / PERIODOS ────────────────────────────────────────
@@ -243,6 +273,7 @@ export const translations = {
       now: "Hoy",
     },
     suggest: {
+      eyebrow: "Sugerir especie",
       locked: "Acceso restringido",
       lockedDesc: "Necesitas una cuenta para sugerir especies al archivo.",
       login: "Iniciar sesión",
@@ -300,6 +331,10 @@ export const translations = {
     },
 
     animalMap: {
+      zoomIn: "Acercar mapa",
+      zoomOut: "Alejar mapa",
+      resetMap: "Restablecer mapa",
+      today: "hoy",
       discoveryZone: "Zona de hallazgo",
       viewFullMap: "Ver mapa completo",
       noLocation: "Ubicación no disponible",
@@ -315,12 +350,6 @@ export const translations = {
     },
 
     timelineData: {
-      eras: {
-        "Precámbrico": "Precámbrico",
-        "Paleozoico": "Paleozoico",
-        "Mesozoico": "Mesozoico",
-        "Cenozoico": "Cenozoico",
-      },
       periods: {
         ediacarico: { descripcion: "Los primeros organismos pluricelulares complejos colonizan el fondo marino. Seres de forma radicalmente distinta a cualquier animal moderno: discos, frondes y tapetes que absorbían nutrientes directamente del sedimento.", clima: "Glaciaciones globales (Tierra bola de nieve) al inicio, seguidas de calentamiento", extinciones: "Límite Ediacárico-Cámbrico: desaparece casi toda la biota ediacárica" },
         cambrico: { descripcion: "La explosión cámbrica: en unos 20 millones de años aparecen casi todos los filos animales conocidos. Los mares cálidos y someros se llenan de vida por primera vez.", clima: "Cálido, sin hielo polar", extinciones: "Extinciones del Cámbrico tardío, que golpean sobre todo a los trilobites" },
@@ -342,10 +371,182 @@ export const translations = {
       },
     },
 
+    eraNames: {
+      "Precámbrico": "Precámbrico",
+      "Paleozoico": "Paleozoico",
+      "Mesozoico": "Mesozoico",
+      "Cenozoico": "Cenozoico",
+      "Paleógeno": "Paleógeno",
+      "Neógeno": "Neógeno",
+      "Cuaternario": "Cuaternario",
+    },
+
+    sizeNames: {
+      pequeño: "Pequeño",
+      mediano: "Mediano",
+      grande: "Grande",
+      gigante: "Gigante",
+    },
+
+    achievements: {
+      title: "Logros",
+      notes_gold: {
+        name: "Anotador",
+        desc: "25 notas escritas",
+      },
+      notes_silver: {
+        name: "Anotador",
+        desc: "10 notas escritas",
+      },
+      notes_bronze: {
+        name: "Anotador",
+        desc: "3 notas escritas",
+      },
+      collector_gold: {
+        name: "Coleccionista",
+        desc: "50 favoritos",
+      },
+      collector_silver: {
+        name: "Coleccionista",
+        desc: "25 favoritos",
+      },
+      collector_bronze: {
+        name: "Coleccionista",
+        desc: "10 favoritos",
+      },
+      explorer_gold: {
+        name: "Explorador",
+        desc: "Visita 50 fichas",
+      },
+      explorer_silver: {
+        name: "Explorador",
+        desc: "Visita 25 fichas",
+      },
+      explorer_bronze: {
+        name: "Explorador",
+        desc: "Visita 10 fichas",
+      },
+      contributor: {
+        name: "Contribuidor",
+        desc: "Envía una sugerencia de especie",
+      },
+      herbivore_fan: {
+        name: "Fan de los herbívoros",
+        desc: "5 herbívoros en favoritos",
+      },
+      carnivore_fan: {
+        name: "Fan de los carnívoros",
+        desc: "5 carnívoros en favoritos",
+      },
+      time_traveler: {
+        name: "Viajero del tiempo",
+        desc: "Visita animales de las 3 eras",
+      },
+      first_note: {
+        name: "Primera nota",
+        desc: "Escribe tu primera nota",
+      },
+      first_fav: {
+        name: "Primer favorito",
+        desc: "Añade tu primer favorito",
+      },
+      first_visit: {
+        name: "Primera visita",
+        desc: "Abre tu primera ficha",
+      },
+      unlocked: "¡Logro desbloqueado!",
+      level: "Nivel",
+    },
+
+    archivePage: {
+      back: "Volver",
+      records: "ficha",
+      recordsP: "fichas",
+      noRecords: "No hay fichas para este filtro",
+      aboutDiet: "Sobre esta dieta",
+      aboutType: "Sobre este grupo",
+      aboutSize: "Sobre este tamaño",
+      allSpecies: "Todas las especies",
+      fullArchive: "Archivo completo",
+      diet: "Dieta",
+      type: "Grupo",
+      size: "Tamaño",
+    },
+
+    topFavorites: {
+      title: "Top favoritos",
+      subtitle: "Ranking global de las especies más guardadas por los investigadores del archivo",
+      back: "Volver",
+      rank: "Rango",
+      species: "Especie",
+      diet: "Dieta",
+      era: "Era",
+      users: "investigadores",
+      loading: "Cargando ranking...",
+      empty: "Sin datos aún",
+      goSheet: "Ver ficha",
+      total: "especies en el ranking",
+      headingTop: "Top",
+      headingAccent: "favoritos",
+      refresh: "Actualizar",
+    },
+
+    treePage: {
+      title: "Árbol de la vida",
+      hint: "Pulsa un grupo para viajar a él. En el árbol, pulsa un clado para ver sus fichas.",
+      search: "Buscar grupo",
+      hidePanel: "Ocultar panel",
+      showPanel: "Mostrar panel",
+      showRecords: "Ver todas las fichas",
+      goQuestion: "¿Ir a la ficha?",
+      yes: "Sí",
+      no: "No",
+      hideRecords: "Ocultar fichas",
+      fitAll: "Ver todo",
+    },
+
+    kinship: {
+      title: "Parentesco",
+      near: "Cercanos",
+      wider: "Ampliar",
+      inTree: "Ver en el árbol",
+      hint: "Pulsa un clado para centrar el cladograma en él; pulsa un nombre para abrir su ficha.",
+    },
+
+    favoritesPage: {
+      back: "← Volver",
+      specimens: "especímenes",
+      filter: "Filtrar",
+      all: "Todos",
+      eras: "Eras",
+      noResults: "Sin resultados",
+      searchPlh: "BUSCAR EN MIS FAVORITOS...",
+    },
+
+    literature: {
+      title: "Literatura Científica",
+      loading: "Buscando...",
+      empty: "No se encontraron publicaciones indexadas.",
+      scholar: "Ver en Google Scholar",
+      authors: "et al.",
+      noAuthors: "Autor desconocido",
+      btn: "Literatura científica",
+      lockedTitle: "Acceso restringido",
+      lockedMsg: "Inicia sesión para acceder a la literatura científica indexada.",
+      lockedBtn: "Entendido",
+      showVerb: "mostrar",
+      showMore: "más",
+      citations: "citas",
+    },
+
+    footer: {
+      copyright: "Registros digitales de la biosfera",
+    },
+
     eraPage: {
       backToEras: "Volver a las eras",
       backToPeriods: "Volver a periodos",
-      recordsOf: "REGISTROS",
+      recordsOf: "Registros",
       periodsOf: "PERIODOS DEL",
       epochsOf: "ÉPOCAS DEL",
       classifiedAnimals: "Animales clasificados",
@@ -443,6 +644,21 @@ export const translations = {
 
     // ── DINO DETAIL ───────────────────────────────────────────────────────
     dinoDetail: {
+      rivalText: {
+        presa: "{rival} era una presa habitual de",
+        depredador: "{rival} cazaba activamente a",
+        competidor: "{rival} competía por los mismos recursos que",
+      },
+      rivalRole: {
+        presa: "Presa",
+        depredador: "Depredador",
+        competidor: "Rival",
+      },
+      biologicalRivalry: "Rivalidad biológica",
+      noTitle: "Sin título",
+      loginToAccess: "Iniciar sesión",
+      literatureEnglishOnly: "Los artículos científicos solo están disponibles en inglés.",
+      compareWith: "Comparar con otra especie",
       backToRecords: "Volver a registros",
       imageSource: "Imagen: Wikimedia Commons (autor y licencia)",
       classification: "Clasificación",
@@ -494,6 +710,25 @@ export const translations = {
       loading: "Cargando perfil...",
       memberSince: "Miembro desde",
       section: {
+        uploadImage: "Subir imagen · máx. 3 MB",
+        favorites_label: "Favoritos",
+        visited: "Visitadas",
+        notes: "Notas",
+        eraFavorite: "Era favorita",
+        favsByEra: "Favoritos por era",
+        visitedByEra: "Visitadas por era",
+        emptyStats: "Explora el archivo para ver tus estadísticas.",
+        emptyHistory: "Aún no has visitado ninguna ficha.",
+        showMore: "más",
+        remaining: "restantes",
+        stats: "Estadísticas",
+        statsSubtitle: "Tu actividad en el archivo",
+        history: "Historial de visitas",
+        historyHide: "Ocultar historial",
+        historyShow: "Mostrar historial",
+        yourPhoto: "Tu foto",
+        previewQuestion: "Vista previa — ¿usar esta foto?",
+        orPickOne: "o elige uno",
         profileInfo: "Información del perfil",
         favorites: "Mis favoritos",
         language: "Idioma",
@@ -501,6 +736,7 @@ export const translations = {
         dangerZone: "Zona de peligro",
       },
       field: {
+        emailPlaceholder: "tu@email.com",
         username: "Nombre de usuario",
         email: "Email",
         bio: "Biografía",
@@ -530,6 +766,8 @@ export const translations = {
         cancel: "Cancelar",
       },
       toast: {
+        notImage: "El archivo debe ser una imagen.",
+        imageTooBig: "La imagen no puede superar los 3 MB.",
         profileUpdated: "Perfil actualizado",
         saveError: "Error al guardar",
         passwordUpdated: "Contraseña actualizada",
@@ -543,6 +781,11 @@ export const translations = {
 
     // ── LOGIN ─────────────────────────────────────────────────────────────
     login: {
+      heroTitle: "635 Ma\nde historia",
+      heroText: "Accede a tu archivo\nde investigación.",
+      intro: "Introduce tus credenciales para continuar",
+      noUserId: "El servidor no devolvió tu usuario. Inténtalo de nuevo.",
+      connectionError: "Error de conexión",
       title: "Inicio de Sesión",
       userOrEmail: "Usuario o Correo",
       userPlaceholder: "Usuario o Email",
@@ -554,6 +797,12 @@ export const translations = {
 
     // ── REGISTER ──────────────────────────────────────────────────────────
     register: {
+      heroTitle: "Únete al\narchivo\nfósil",
+      heroText: "Crea tu cuenta y comienza\ntu expedición.",
+      intro: "Completa los campos para registrarte",
+      passwordMismatch: "Las contraseñas no coinciden.",
+      success: "Acceso concedido: investigador registrado.",
+      error: "Error en el registro.",
       title: "Registro de",
       titleAccent: "Nuevo Usuario",
       username: "Nombre de Usuario",
@@ -600,6 +849,20 @@ export const translations = {
   // ════════════════════════════════════════════════════════════════════════
   en: {
     header: {
+      myProfile: "My profile",
+      cronologia: "Timeline",
+      comparator: "Size comparison",
+      compare: "Compare",
+      fullArchive: "Full archive",
+      treeOfLife: "Tree of life",
+      paleogeography: "Paleogeography",
+      topFavorites: "Top favourites",
+      suggestSpecies: "Suggest a species",
+      randomAnimal: "Surprise animal",
+      darkMode: "Dark mode",
+      lightMode: "Light mode",
+      langShort: "Language",
+      researcher: "Researcher",
       login: "Log In",
       register: "Sign Up",
       logout: "Log Out",
@@ -616,9 +879,6 @@ export const translations = {
       profile: "My Profile",
     },
 
-    mapEras: {
-      precambrian: "Precambrian",
-    },
 
     timeline: {
       climate: "Climate",
@@ -674,6 +934,39 @@ export const translations = {
     ],
 
     landing: {
+      eyebrow: "Paleontological archive",
+      browseArchive: "Browse",
+      eraDescEdiacarico: "The first complex animals: soft-bodied discs and fronds on seafloors without predators.",
+      eraDescPaleozoico: "From the Cambrian explosion to the Great Dying: trilobites, armoured fishes, the first forests and the conquest of land.",
+      eraDescMesozoico: "The age of reptiles: dinosaurs, pterosaurs and marine reptiles rule the planet until the Chicxulub impact.",
+      eraDescCenozoico: "The age of mammals: from the K-Pg survivors to Ice Age megafauna and humans.",
+      present: "present",
+      timeScale: "Time scale",
+      funFact: "Fun fact",
+      diet: "Diet",
+      group: "Group",
+      size: "Size",
+      random: "Random",
+      discover: "Discover",
+      again: "Again",
+      topTitle: "Top favourites",
+      topEmpty: "No data yet",
+      topViewAll: "View all",
+      topUsers: "users",
+      tagline: "Digital record of prehistoric life",
+      theArchive: "The archive",
+      statSpecies: "catalogued species",
+      statPeriods: "geological periods",
+      statDiets: "diet types",
+      statYears: "years of history",
+      mapSubtitle: "Map of prehistoric Earth",
+      treeSubtitle: "The whole hierarchy, explorable",
+      suggestSubtitle: "Missing something?",
+      archive: "Archive",
+      abbrSpecies: "spp.",
+      abbrPeriods: "per.",
+      selectEra: "Select an era",
+      today: "Today",
       heroTitle: "Explore",
       heroTitleAccent: "the past",
       heroSubtitle:
@@ -686,20 +979,6 @@ export const translations = {
       logoutTitle: "Session Closed",
       logoutSub: "Access restricted",
 
-      eras: {
-        ediacarico: {
-          desc: "The first complex multicellular beings. Dickinsonia, Charnia and the dawn of animal life 635 million years ago.",
-        },
-        paleozoico: {
-          desc: "The origin of complex life. Trilobites, giant fern forests and the first amphibians.",
-        },
-        mesozoico: {
-          desc: "The age of dinosaurs. Triassic, Jurassic and Cretaceous. The reign of giant reptiles.",
-        },
-        cenozoico: {
-          desc: "The rise of mammals. Megafauna, ice ages and the evolution of primates.",
-        },
-      },
     },
 
     extinction: {
@@ -829,6 +1108,7 @@ export const translations = {
       now: "Today",
     },
     suggest: {
+      eyebrow: "Suggest a species",
       locked: "Restricted access",
       lockedDesc: "You need an account to suggest species for the archive.",
       login: "Log in",
@@ -886,6 +1166,10 @@ export const translations = {
     },
 
     animalMap: {
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      resetMap: "Reset map",
+      today: "today",
       discoveryZone: "Discovery site",
       viewFullMap: "View full map",
       noLocation: "Location not available",
@@ -901,12 +1185,6 @@ export const translations = {
     },
 
     timelineData: {
-      eras: {
-        "Precámbrico": "Precambrian",
-        "Paleozoico": "Paleozoic",
-        "Mesozoico": "Mesozoic",
-        "Cenozoico": "Cenozoic",
-      },
       periods: {
         ediacarico: { descripcion: "The first complex multicellular organisms colonise the seafloor. Their body plans are radically unlike any modern animal: discs, fronds and mats that absorbed nutrients straight from the sediment.", clima: "Global glaciations (Snowball Earth) at the start, followed by warming", extinciones: "Ediacaran–Cambrian boundary: almost all of the Ediacaran biota disappears" },
         cambrico: { descripcion: "The Cambrian explosion: in about 20 million years nearly every known animal phylum appears. Warm, shallow seas fill with life for the first time.", clima: "Warm, with no polar ice", extinciones: "Late Cambrian extinctions, hitting trilobites hardest" },
@@ -928,10 +1206,182 @@ export const translations = {
       },
     },
 
+    eraNames: {
+      "Precámbrico": "Precambrian",
+      "Paleozoico": "Paleozoic",
+      "Mesozoico": "Mesozoic",
+      "Cenozoico": "Cenozoic",
+      "Paleógeno": "Paleogene",
+      "Neógeno": "Neogene",
+      "Cuaternario": "Quaternary",
+    },
+
+    sizeNames: {
+      pequeño: "Small",
+      mediano: "Medium",
+      grande: "Large",
+      gigante: "Giant",
+    },
+
+    achievements: {
+      title: "Achievements",
+      notes_gold: {
+        name: "Annotator",
+        desc: "25 notes written",
+      },
+      notes_silver: {
+        name: "Annotator",
+        desc: "10 notes written",
+      },
+      notes_bronze: {
+        name: "Annotator",
+        desc: "3 notes written",
+      },
+      collector_gold: {
+        name: "Collector",
+        desc: "50 favourites",
+      },
+      collector_silver: {
+        name: "Collector",
+        desc: "25 favourites",
+      },
+      collector_bronze: {
+        name: "Collector",
+        desc: "10 favourites",
+      },
+      explorer_gold: {
+        name: "Explorer",
+        desc: "Visit 50 records",
+      },
+      explorer_silver: {
+        name: "Explorer",
+        desc: "Visit 25 records",
+      },
+      explorer_bronze: {
+        name: "Explorer",
+        desc: "Visit 10 records",
+      },
+      contributor: {
+        name: "Contributor",
+        desc: "Send a species suggestion",
+      },
+      herbivore_fan: {
+        name: "Herbivore fan",
+        desc: "5 herbivores in favourites",
+      },
+      carnivore_fan: {
+        name: "Carnivore fan",
+        desc: "5 carnivores in favourites",
+      },
+      time_traveler: {
+        name: "Time traveller",
+        desc: "Visit animals from all 3 eras",
+      },
+      first_note: {
+        name: "First note",
+        desc: "Write your first note",
+      },
+      first_fav: {
+        name: "First favourite",
+        desc: "Add your first favourite",
+      },
+      first_visit: {
+        name: "First visit",
+        desc: "Open your first record",
+      },
+      unlocked: "Achievement unlocked!",
+      level: "Level",
+    },
+
+    archivePage: {
+      back: "Back",
+      records: "record",
+      recordsP: "records",
+      noRecords: "No records for this filter",
+      aboutDiet: "About this diet",
+      aboutType: "About this group",
+      aboutSize: "About this size",
+      allSpecies: "All species",
+      fullArchive: "Full archive",
+      diet: "Diet",
+      type: "Group",
+      size: "Size",
+    },
+
+    topFavorites: {
+      title: "Top favourites",
+      subtitle: "Global ranking of the species most saved by the archive's researchers",
+      back: "Back",
+      rank: "Rank",
+      species: "Species",
+      diet: "Diet",
+      era: "Era",
+      users: "researchers",
+      loading: "Loading ranking...",
+      empty: "No data yet",
+      goSheet: "View record",
+      total: "species in ranking",
+      headingTop: "Top",
+      headingAccent: "favourites",
+      refresh: "Refresh",
+    },
+
+    treePage: {
+      title: "Tree of life",
+      hint: "Pick a group to fly to it. In the tree, click a clade to show its records.",
+      search: "Search group",
+      hidePanel: "Hide panel",
+      showPanel: "Show panel",
+      showRecords: "Show all records",
+      goQuestion: "Open the record?",
+      yes: "Yes",
+      no: "No",
+      hideRecords: "Hide records",
+      fitAll: "Show all",
+    },
+
+    kinship: {
+      title: "Kinship",
+      near: "Closest",
+      wider: "Widen",
+      inTree: "View in tree",
+      hint: "Click a clade to centre on it; click a name to open its record.",
+    },
+
+    favoritesPage: {
+      back: "← Back",
+      specimens: "specimens",
+      filter: "Filter",
+      all: "All",
+      eras: "Eras",
+      noResults: "No results",
+      searchPlh: "SEARCH MY FAVOURITES...",
+    },
+
+    literature: {
+      title: "Scientific Literature",
+      loading: "Searching...",
+      empty: "No indexed publications found.",
+      scholar: "View on Google Scholar",
+      authors: "et al.",
+      noAuthors: "Unknown author",
+      btn: "Scientific literature",
+      lockedTitle: "Restricted access",
+      lockedMsg: "Log in to access indexed scientific literature.",
+      lockedBtn: "Got it",
+      showVerb: "show",
+      showMore: "more",
+      citations: "citations",
+    },
+
+    footer: {
+      copyright: "Digital records of the biosphere",
+    },
+
     eraPage: {
       backToEras: "Back to eras",
       backToPeriods: "Back to periods",
-      recordsOf: "RECORDS",
+      recordsOf: "Records",
       periodsOf: "PERIODS OF",
       epochsOf: "EPOCHS OF",
       classifiedAnimals: "Animals classified",
@@ -1022,6 +1472,21 @@ export const translations = {
     },
 
     dinoDetail: {
+      rivalText: {
+        presa: "{rival} was regular prey for",
+        depredador: "{rival} actively hunted",
+        competidor: "{rival} competed for the same resources as",
+      },
+      rivalRole: {
+        presa: "Prey",
+        depredador: "Predator",
+        competidor: "Rival",
+      },
+      biologicalRivalry: "Biological rivalry",
+      noTitle: "Untitled",
+      loginToAccess: "Log in",
+      literatureEnglishOnly: "",
+      compareWith: "Compare with another species",
       backToRecords: "Back to records",
       imageSource: "Image: Wikimedia Commons (author and licence)",
       classification: "Classification",
@@ -1071,6 +1536,25 @@ export const translations = {
       loading: "Loading profile...",
       memberSince: "Member since",
       section: {
+        uploadImage: "Upload image · max. 3 MB",
+        favorites_label: "Favourites",
+        visited: "Visited",
+        notes: "Notes",
+        eraFavorite: "Favourite era",
+        favsByEra: "Favourites by era",
+        visitedByEra: "Visited by era",
+        emptyStats: "Explore the archive to see your statistics.",
+        emptyHistory: "You haven't visited any records yet.",
+        showMore: "more",
+        remaining: "remaining",
+        stats: "Statistics",
+        statsSubtitle: "Your activity in the archive",
+        history: "Visit history",
+        historyHide: "Hide history",
+        historyShow: "Show history",
+        yourPhoto: "Your photo",
+        previewQuestion: "Preview — use this photo?",
+        orPickOne: "or pick one",
         profileInfo: "Profile information",
         favorites: "My favorites",
         language: "Language",
@@ -1078,6 +1562,7 @@ export const translations = {
         dangerZone: "Danger zone",
       },
       field: {
+        emailPlaceholder: "you@email.com",
         username: "Username",
         email: "Email",
         bio: "Bio",
@@ -1106,6 +1591,8 @@ export const translations = {
         cancel: "Cancel",
       },
       toast: {
+        notImage: "The file must be an image.",
+        imageTooBig: "The image cannot exceed 3 MB.",
         profileUpdated: "Profile updated",
         saveError: "Error saving",
         passwordUpdated: "Password updated",
@@ -1118,6 +1605,11 @@ export const translations = {
     },
 
     login: {
+      heroTitle: "635 Ma\nof history",
+      heroText: "Open your\nresearch archive.",
+      intro: "Enter your credentials to continue",
+      noUserId: "The server did not return your user. Please try again.",
+      connectionError: "Connection error",
       title: "Sign In",
       userOrEmail: "Username or Email",
       userPlaceholder: "Username or Email",
@@ -1128,6 +1620,12 @@ export const translations = {
     },
 
     register: {
+      heroTitle: "Join the\nfossil\narchive",
+      heroText: "Create your account and start\nyour expedition.",
+      intro: "Fill in the fields to sign up",
+      passwordMismatch: "The passwords do not match.",
+      success: "Access granted: researcher registered.",
+      error: "Sign-up failed.",
       title: "Register",
       titleAccent: "New User",
       username: "Username",
@@ -1171,6 +1669,20 @@ export const translations = {
   // ════════════════════════════════════════════════════════════════════════
   fr: {
     header: {
+      myProfile: "Mon profil",
+      cronologia: "Chronologie",
+      comparator: "Comparateur",
+      compare: "Comparer",
+      fullArchive: "Archive complète",
+      treeOfLife: "Arbre du vivant",
+      paleogeography: "Paléogéographie",
+      topFavorites: "Top favoris",
+      suggestSpecies: "Suggérer une espèce",
+      randomAnimal: "Animal surprise",
+      darkMode: "Mode sombre",
+      lightMode: "Mode clair",
+      langShort: "Langue",
+      researcher: "Chercheur",
       login: "Se Connecter",
       register: "S'inscrire",
       logout: "Déconnexion",
@@ -1187,9 +1699,6 @@ export const translations = {
       profile: "Mon Profil",
     },
 
-    mapEras: {
-      precambrian: "Précambrien",
-    },
 
     timeline: {
       climate: "Climat",
@@ -1245,6 +1754,39 @@ export const translations = {
     ],
 
     landing: {
+      eyebrow: "Archives paléontologiques",
+      browseArchive: "Voir les archives :",
+      eraDescEdiacarico: "Les premiers animaux complexes : des disques et des frondes au corps mou sur des fonds marins sans prédateurs.",
+      eraDescPaleozoico: "De l'explosion cambrienne à la Grande Extinction : trilobites, poissons cuirassés, premières forêts et conquête de la terre ferme.",
+      eraDescMesozoico: "L'ère des reptiles : dinosaures, ptérosaures et reptiles marins dominent la planète jusqu'à l'impact de Chicxulub.",
+      eraDescCenozoico: "L'ère des mammifères : des survivants du K-Pg à la mégafaune glaciaire et à l'être humain.",
+      present: "présent",
+      timeScale: "Échelle des temps",
+      funFact: "Le saviez-vous ?",
+      diet: "Régime",
+      group: "Groupe",
+      size: "Taille",
+      random: "Au hasard",
+      discover: "Découvrir",
+      again: "Encore",
+      topTitle: "Top favoris",
+      topEmpty: "Pas encore de données",
+      topViewAll: "Tout voir",
+      topUsers: "utilisateurs",
+      tagline: "Registre numérique de la vie préhistorique",
+      theArchive: "Les archives",
+      statSpecies: "espèces cataloguées",
+      statPeriods: "périodes géologiques",
+      statDiets: "types de régime",
+      statYears: "ans d'histoire",
+      mapSubtitle: "Carte de la Terre préhistorique",
+      treeSubtitle: "Toute la hiérarchie, à explorer",
+      suggestSubtitle: "Il manque quelque chose ?",
+      archive: "Archives",
+      abbrSpecies: "esp.",
+      abbrPeriods: "pér.",
+      selectEra: "Choisissez une ère",
+      today: "Aujourd'hui",
       heroTitle: "Explorer",
       heroTitleAccent: "le passé",
       heroSubtitle:
@@ -1257,20 +1799,6 @@ export const translations = {
       logoutTitle: "Session Fermée",
       logoutSub: "Accès restreint",
 
-      eras: {
-        ediacarico: {
-          desc: "Les premiers êtres multicellulaires complexes. Dickinsonia, Charnia et l'aube de la vie animale il y a 635 millions d'années.",
-        },
-        paleozoico: {
-          desc: "L'origine de la vie complexe. Trilobites, forêts de fougères géantes et les premiers amphibiens.",
-        },
-        mesozoico: {
-          desc: "L'ère des dinosaures. Trias, Jurassique et Crétacé. Le règne des grands reptiles.",
-        },
-        cenozoico: {
-          desc: "La montée des mammifères. Mégafaune, glaciations et l'évolution des primates.",
-        },
-      },
     },
 
     extinction: {
@@ -1400,6 +1928,7 @@ export const translations = {
       now: "Aujourd'hui",
     },
     suggest: {
+      eyebrow: "Suggérer une espèce",
       locked: "Accès restreint",
       lockedDesc: "Vous avez besoin d'un compte pour suggérer des espèces à l'archive.",
       login: "Se connecter",
@@ -1457,6 +1986,10 @@ export const translations = {
     },
 
     animalMap: {
+      zoomIn: "Zoom avant",
+      zoomOut: "Zoom arrière",
+      resetMap: "Réinitialiser la carte",
+      today: "aujourd'hui",
       discoveryZone: "Site de découverte",
       viewFullMap: "Voir la carte complète",
       noLocation: "Localisation indisponible",
@@ -1472,12 +2005,6 @@ export const translations = {
     },
 
     timelineData: {
-      eras: {
-        "Precámbrico": "Précambrien",
-        "Paleozoico": "Paléozoïque",
-        "Mesozoico": "Mésozoïque",
-        "Cenozoico": "Cénozoïque",
-      },
       periods: {
         ediacarico: { descripcion: "Les premiers organismes pluricellulaires complexes colonisent le fond marin. Leurs formes ne ressemblent à aucun animal moderne : disques, frondes et tapis qui absorbaient les nutriments directement du sédiment.", clima: "Glaciations globales (Terre boule de neige) au début, puis réchauffement", extinciones: "Limite Édiacarien-Cambrien : presque tout le biote édiacarien disparaît" },
         cambrico: { descripcion: "L'explosion cambrienne : en une vingtaine de millions d'années apparaissent presque tous les embranchements animaux connus. Les mers chaudes et peu profondes se remplissent de vie pour la première fois.", clima: "Chaud, sans glace polaire", extinciones: "Extinctions du Cambrien supérieur, qui frappent surtout les trilobites" },
@@ -1499,10 +2026,182 @@ export const translations = {
       },
     },
 
+    eraNames: {
+      "Precámbrico": "Précambrien",
+      "Paleozoico": "Paléozoïque",
+      "Mesozoico": "Mésozoïque",
+      "Cenozoico": "Cénozoïque",
+      "Paleógeno": "Paléogène",
+      "Neógeno": "Néogène",
+      "Cuaternario": "Quaternaire",
+    },
+
+    sizeNames: {
+      pequeño: "Petit",
+      mediano: "Moyen",
+      grande: "Grand",
+      gigante: "Géant",
+    },
+
+    achievements: {
+      title: "Succès",
+      notes_gold: {
+        name: "Annotateur",
+        desc: "25 notes écrites",
+      },
+      notes_silver: {
+        name: "Annotateur",
+        desc: "10 notes écrites",
+      },
+      notes_bronze: {
+        name: "Annotateur",
+        desc: "3 notes écrites",
+      },
+      collector_gold: {
+        name: "Collectionneur",
+        desc: "50 favoris",
+      },
+      collector_silver: {
+        name: "Collectionneur",
+        desc: "25 favoris",
+      },
+      collector_bronze: {
+        name: "Collectionneur",
+        desc: "10 favoris",
+      },
+      explorer_gold: {
+        name: "Explorateur",
+        desc: "Visite 50 fiches",
+      },
+      explorer_silver: {
+        name: "Explorateur",
+        desc: "Visite 25 fiches",
+      },
+      explorer_bronze: {
+        name: "Explorateur",
+        desc: "Visite 10 fiches",
+      },
+      contributor: {
+        name: "Contributeur",
+        desc: "Envoie une suggestion d'espèce",
+      },
+      herbivore_fan: {
+        name: "Fan des herbivores",
+        desc: "5 herbivores en favoris",
+      },
+      carnivore_fan: {
+        name: "Fan des carnivores",
+        desc: "5 carnivores en favoris",
+      },
+      time_traveler: {
+        name: "Voyageur du temps",
+        desc: "Visite des animaux des 3 ères",
+      },
+      first_note: {
+        name: "Première note",
+        desc: "Écris ta première note",
+      },
+      first_fav: {
+        name: "Premier favori",
+        desc: "Ajoute ton premier favori",
+      },
+      first_visit: {
+        name: "Première visite",
+        desc: "Ouvre ta première fiche",
+      },
+      unlocked: "Succès débloqué !",
+      level: "Niveau",
+    },
+
+    archivePage: {
+      back: "Retour",
+      records: "fiche",
+      recordsP: "fiches",
+      noRecords: "Aucune fiche pour ce filtre",
+      aboutDiet: "À propos de ce régime",
+      aboutType: "À propos de ce groupe",
+      aboutSize: "À propos de cette taille",
+      allSpecies: "Toutes les espèces",
+      fullArchive: "Archives complètes",
+      diet: "Régime",
+      type: "Groupe",
+      size: "Taille",
+    },
+
+    topFavorites: {
+      title: "Top favoris",
+      subtitle: "Classement mondial des espèces les plus enregistrées par les chercheurs des archives",
+      back: "Retour",
+      rank: "Rang",
+      species: "Espèce",
+      diet: "Régime",
+      era: "Ère",
+      users: "chercheurs",
+      loading: "Chargement du classement...",
+      empty: "Aucune donnée",
+      goSheet: "Voir la fiche",
+      total: "espèces au classement",
+      headingTop: "Top",
+      headingAccent: "favoris",
+      refresh: "Actualiser",
+    },
+
+    treePage: {
+      title: "Arbre du vivant",
+      hint: "Choisissez un groupe pour y aller. Dans l'arbre, cliquez un clade pour voir ses fiches.",
+      search: "Chercher un groupe",
+      hidePanel: "Masquer le panneau",
+      showPanel: "Afficher le panneau",
+      showRecords: "Voir toutes les fiches",
+      goQuestion: "Ouvrir la fiche ?",
+      yes: "Oui",
+      no: "Non",
+      hideRecords: "Masquer les fiches",
+      fitAll: "Tout voir",
+    },
+
+    kinship: {
+      title: "Parenté",
+      near: "Proches",
+      wider: "Élargir",
+      inTree: "Voir dans l'arbre",
+      hint: "Cliquez un clade pour centrer dessus ; cliquez un nom pour ouvrir sa fiche.",
+    },
+
+    favoritesPage: {
+      back: "← Retour",
+      specimens: "spécimens",
+      filter: "Filtrer",
+      all: "Tous",
+      eras: "Ères",
+      noResults: "Sans résultats",
+      searchPlh: "CHERCHER DANS MES FAVORIS...",
+    },
+
+    literature: {
+      title: "Littérature Scientifique",
+      loading: "Recherche...",
+      empty: "Aucune publication indexée trouvée.",
+      scholar: "Voir sur Google Scholar",
+      authors: "et al.",
+      noAuthors: "Auteur inconnu",
+      btn: "Littérature scientifique",
+      lockedTitle: "Accès restreint",
+      lockedMsg: "Connectez-vous pour accéder à la littérature scientifique indexée.",
+      lockedBtn: "Compris",
+      showVerb: "afficher",
+      showMore: "de plus",
+      citations: "citations",
+    },
+
+    footer: {
+      copyright: "Registres numériques de la biosphère",
+    },
+
     eraPage: {
       backToEras: "Retour aux ères",
       backToPeriods: "Retour aux périodes",
-      recordsOf: "REGISTRES",
+      recordsOf: "Fiches",
       periodsOf: "PÉRIODES DU",
       epochsOf: "ÉPOQUES DU",
       classifiedAnimals: "Animaux classifiés",
@@ -1593,6 +2292,21 @@ export const translations = {
     },
 
     dinoDetail: {
+      rivalText: {
+        presa: "{rival} était une proie habituelle de",
+        depredador: "{rival} chassait activement",
+        competidor: "{rival} était en compétition pour les mêmes ressources que",
+      },
+      rivalRole: {
+        presa: "Proie",
+        depredador: "Prédateur",
+        competidor: "Rival",
+      },
+      biologicalRivalry: "Rivalité biologique",
+      noTitle: "Sans titre",
+      loginToAccess: "Se connecter",
+      literatureEnglishOnly: "Les articles scientifiques ne sont disponibles qu'en anglais.",
+      compareWith: "Comparer avec une autre espèce",
       backToRecords: "Retour aux registres",
       imageSource: "Image : Wikimedia Commons (auteur et licence)",
       classification: "Classification",
@@ -1642,6 +2356,25 @@ export const translations = {
       loading: "Chargement du profil...",
       memberSince: "Membre depuis",
       section: {
+        uploadImage: "Importer une image · 3 Mo max.",
+        favorites_label: "Favoris",
+        visited: "Visitées",
+        notes: "Notes",
+        eraFavorite: "Ère favorite",
+        favsByEra: "Favoris par ère",
+        visitedByEra: "Visitées par ère",
+        emptyStats: "Explorez les archives pour voir vos statistiques.",
+        emptyHistory: "Vous n'avez encore visité aucune fiche.",
+        showMore: "de plus",
+        remaining: "restantes",
+        stats: "Statistiques",
+        statsSubtitle: "Votre activité dans les archives",
+        history: "Historique des visites",
+        historyHide: "Masquer l'historique",
+        historyShow: "Afficher l'historique",
+        yourPhoto: "Votre photo",
+        previewQuestion: "Aperçu — utiliser cette photo ?",
+        orPickOne: "ou choisissez-en un",
         profileInfo: "Informations du profil",
         favorites: "Mes favoris",
         language: "Langue",
@@ -1649,6 +2382,7 @@ export const translations = {
         dangerZone: "Zone de danger",
       },
       field: {
+        emailPlaceholder: "vous@email.com",
         username: "Nom d'utilisateur",
         email: "Email",
         bio: "Biographie",
@@ -1678,6 +2412,8 @@ export const translations = {
         cancel: "Annuler",
       },
       toast: {
+        notImage: "Le fichier doit être une image.",
+        imageTooBig: "L'image ne peut pas dépasser 3 Mo.",
         profileUpdated: "Profil mis à jour",
         saveError: "Erreur lors de la sauvegarde",
         passwordUpdated: "Mot de passe mis à jour",
@@ -1690,6 +2426,11 @@ export const translations = {
     },
 
     login: {
+      heroTitle: "635 Ma\nd'histoire",
+      heroText: "Accédez à vos\narchives de recherche.",
+      intro: "Saisissez vos identifiants pour continuer",
+      noUserId: "Le serveur n'a pas renvoyé votre utilisateur. Réessayez.",
+      connectionError: "Erreur de connexion",
       title: "Connexion",
       userOrEmail: "Utilisateur ou Email",
       userPlaceholder: "Utilisateur ou Email",
@@ -1700,6 +2441,12 @@ export const translations = {
     },
 
     register: {
+      heroTitle: "Rejoignez\nles archives\nfossiles",
+      heroText: "Créez votre compte et commencez\nvotre expédition.",
+      intro: "Remplissez les champs pour vous inscrire",
+      passwordMismatch: "Les mots de passe ne correspondent pas.",
+      success: "Accès accordé : chercheur inscrit.",
+      error: "Échec de l'inscription.",
       title: "Inscription",
       titleAccent: "Nouvel Utilisateur",
       username: "Nom d'utilisateur",
@@ -1743,6 +2490,20 @@ export const translations = {
   // ════════════════════════════════════════════════════════════════════════
   it: {
     header: {
+      myProfile: "Il mio profilo",
+      cronologia: "Cronologia",
+      comparator: "Confronto",
+      compare: "Confronta",
+      fullArchive: "Archivio completo",
+      treeOfLife: "Albero della vita",
+      paleogeography: "Paleogeografia",
+      topFavorites: "Top preferiti",
+      suggestSpecies: "Suggerisci una specie",
+      randomAnimal: "Animale a sorpresa",
+      darkMode: "Modalità scura",
+      lightMode: "Modalità chiara",
+      langShort: "Lingua",
+      researcher: "Ricercatore",
       login: "Accedi",
       register: "Registrati",
       logout: "Disconnetti",
@@ -1759,9 +2520,6 @@ export const translations = {
       profile: "Il Mio Profilo",
     },
 
-    mapEras: {
-      precambrian: "Precambriano",
-    },
 
     timeline: {
       climate: "Clima",
@@ -1817,6 +2575,39 @@ export const translations = {
     ],
 
     landing: {
+      eyebrow: "Archivio paleontologico",
+      browseArchive: "Vedi archivio:",
+      eraDescEdiacarico: "I primi animali complessi: dischi e fronde dal corpo molle su fondali marini senza predatori.",
+      eraDescPaleozoico: "Dall'esplosione cambriana alla Grande Moria: trilobiti, pesci corazzati, le prime foreste e la conquista della terraferma.",
+      eraDescMesozoico: "L'era dei rettili: dinosauri, pterosauri e rettili marini dominano il pianeta fino all'impatto di Chicxulub.",
+      eraDescCenozoico: "L'era dei mammiferi: dai sopravvissuti al K-Pg alla megafauna delle glaciazioni e all'essere umano.",
+      present: "presente",
+      timeScale: "Scala dei tempi",
+      funFact: "Lo sapevi?",
+      diet: "Dieta",
+      group: "Gruppo",
+      size: "Dimensioni",
+      random: "Casuale",
+      discover: "Scopri",
+      again: "Di nuovo",
+      topTitle: "Top preferiti",
+      topEmpty: "Ancora nessun dato",
+      topViewAll: "Vedi tutti",
+      topUsers: "utenti",
+      tagline: "Registro digitale della vita preistorica",
+      theArchive: "L'archivio",
+      statSpecies: "specie catalogate",
+      statPeriods: "periodi geologici",
+      statDiets: "tipi di dieta",
+      statYears: "anni di storia",
+      mapSubtitle: "Mappa della Terra preistorica",
+      treeSubtitle: "Tutta la gerarchia, da esplorare",
+      suggestSubtitle: "Manca qualcosa?",
+      archive: "Archivio",
+      abbrSpecies: "spp.",
+      abbrPeriods: "per.",
+      selectEra: "Seleziona un'era",
+      today: "Oggi",
       heroTitle: "Esplora",
       heroTitleAccent: "il passato",
       heroSubtitle:
@@ -1829,20 +2620,6 @@ export const translations = {
       logoutTitle: "Sessione Chiusa",
       logoutSub: "Accesso limitato",
 
-      eras: {
-        ediacarico: {
-          desc: "I primi esseri pluricellulari complessi. Dickinsonia, Charnia e l'alba della vita animale 635 milioni di anni fa.",
-        },
-        paleozoico: {
-          desc: "L'origine della vita complessa. Trilobiti, foreste di felci giganti e i primi anfibi.",
-        },
-        mesozoico: {
-          desc: "L'era dei dinosauri. Triassico, Giurassico e Cretaceo. Il regno dei grandi rettili.",
-        },
-        cenozoico: {
-          desc: "L'ascesa dei mammiferi. Megafauna, glaciazioni e l'evoluzione dei primati.",
-        },
-      },
     },
 
     extinction: {
@@ -1972,6 +2749,7 @@ export const translations = {
       now: "Oggi",
     },
     suggest: {
+      eyebrow: "Suggerisci una specie",
       locked: "Accesso riservato",
       lockedDesc: "Ti serve un account per suggerire specie all'archivio.",
       login: "Accedi",
@@ -2029,6 +2807,10 @@ export const translations = {
     },
 
     animalMap: {
+      zoomIn: "Ingrandisci",
+      zoomOut: "Riduci",
+      resetMap: "Ripristina la mappa",
+      today: "oggi",
       discoveryZone: "Sito di ritrovamento",
       viewFullMap: "Vedi la mappa completa",
       noLocation: "Posizione non disponibile",
@@ -2044,12 +2826,6 @@ export const translations = {
     },
 
     timelineData: {
-      eras: {
-        "Precámbrico": "Precambriano",
-        "Paleozoico": "Paleozoico",
-        "Mesozoico": "Mesozoico",
-        "Cenozoico": "Cenozoico",
-      },
       periods: {
         ediacarico: { descripcion: "I primi organismi pluricellulari complessi colonizzano il fondale marino. Le loro forme non somigliano a nessun animale moderno: dischi, fronde e tappeti che assorbivano i nutrienti direttamente dal sedimento.", clima: "Glaciazioni globali (Terra palla di neve) all'inizio, poi riscaldamento", extinciones: "Limite Ediacarano-Cambriano: scompare quasi tutto il biota ediacarano" },
         cambrico: { descripcion: "L'esplosione cambriana: in circa 20 milioni di anni compaiono quasi tutti i phyla animali conosciuti. I mari caldi e poco profondi si riempiono di vita per la prima volta.", clima: "Caldo, senza ghiaccio polare", extinciones: "Estinzioni del Cambriano superiore, che colpiscono soprattutto i trilobiti" },
@@ -2071,10 +2847,182 @@ export const translations = {
       },
     },
 
+    eraNames: {
+      "Precámbrico": "Precambriano",
+      "Paleozoico": "Paleozoico",
+      "Mesozoico": "Mesozoico",
+      "Cenozoico": "Cenozoico",
+      "Paleógeno": "Paleogene",
+      "Neógeno": "Neogene",
+      "Cuaternario": "Quaternario",
+    },
+
+    sizeNames: {
+      pequeño: "Piccolo",
+      mediano: "Medio",
+      grande: "Grande",
+      gigante: "Gigante",
+    },
+
+    achievements: {
+      title: "Obiettivi",
+      notes_gold: {
+        name: "Annotatore",
+        desc: "25 note scritte",
+      },
+      notes_silver: {
+        name: "Annotatore",
+        desc: "10 note scritte",
+      },
+      notes_bronze: {
+        name: "Annotatore",
+        desc: "3 note scritte",
+      },
+      collector_gold: {
+        name: "Collezionista",
+        desc: "50 preferiti",
+      },
+      collector_silver: {
+        name: "Collezionista",
+        desc: "25 preferiti",
+      },
+      collector_bronze: {
+        name: "Collezionista",
+        desc: "10 preferiti",
+      },
+      explorer_gold: {
+        name: "Esploratore",
+        desc: "Visita 50 schede",
+      },
+      explorer_silver: {
+        name: "Esploratore",
+        desc: "Visita 25 schede",
+      },
+      explorer_bronze: {
+        name: "Esploratore",
+        desc: "Visita 10 schede",
+      },
+      contributor: {
+        name: "Contributore",
+        desc: "Invia un suggerimento di specie",
+      },
+      herbivore_fan: {
+        name: "Fan degli erbivori",
+        desc: "5 erbivori nei preferiti",
+      },
+      carnivore_fan: {
+        name: "Fan dei carnivori",
+        desc: "5 carnivori nei preferiti",
+      },
+      time_traveler: {
+        name: "Viaggiatore nel tempo",
+        desc: "Visita animali delle 3 ere",
+      },
+      first_note: {
+        name: "Prima nota",
+        desc: "Scrivi la tua prima nota",
+      },
+      first_fav: {
+        name: "Primo preferito",
+        desc: "Aggiungi il tuo primo preferito",
+      },
+      first_visit: {
+        name: "Prima visita",
+        desc: "Apri la tua prima scheda",
+      },
+      unlocked: "Obiettivo sbloccato!",
+      level: "Livello",
+    },
+
+    archivePage: {
+      back: "Indietro",
+      records: "scheda",
+      recordsP: "schede",
+      noRecords: "Nessuna scheda per questo filtro",
+      aboutDiet: "Su questa dieta",
+      aboutType: "Su questo gruppo",
+      aboutSize: "Su queste dimensioni",
+      allSpecies: "Tutte le specie",
+      fullArchive: "Archivio completo",
+      diet: "Dieta",
+      type: "Gruppo",
+      size: "Dimensioni",
+    },
+
+    topFavorites: {
+      title: "Top preferiti",
+      subtitle: "Classifica globale delle specie più salvate dai ricercatori dell'archivio",
+      back: "Indietro",
+      rank: "Posizione",
+      species: "Specie",
+      diet: "Dieta",
+      era: "Era",
+      users: "ricercatori",
+      loading: "Caricamento della classifica...",
+      empty: "Nessun dato",
+      goSheet: "Vedi la scheda",
+      total: "specie in classifica",
+      headingTop: "Top",
+      headingAccent: "preferiti",
+      refresh: "Aggiorna",
+    },
+
+    treePage: {
+      title: "Albero della vita",
+      hint: "Scegli un gruppo per raggiungerlo. Nell'albero, clicca un clade per vederne le schede.",
+      search: "Cerca gruppo",
+      hidePanel: "Nascondi pannello",
+      showPanel: "Mostra pannello",
+      showRecords: "Vedi tutte le schede",
+      goQuestion: "Aprire la scheda?",
+      yes: "Sì",
+      no: "No",
+      hideRecords: "Nascondi schede",
+      fitAll: "Vedi tutto",
+    },
+
+    kinship: {
+      title: "Parentela",
+      near: "Vicini",
+      wider: "Allarga",
+      inTree: "Vedi nell'albero",
+      hint: "Clicca un clade per centrarlo; clicca un nome per aprirne la scheda.",
+    },
+
+    favoritesPage: {
+      back: "← Indietro",
+      specimens: "esemplari",
+      filter: "Filtra",
+      all: "Tutti",
+      eras: "Ere",
+      noResults: "Nessun risultato",
+      searchPlh: "CERCA NEI MIEI PREFERITI...",
+    },
+
+    literature: {
+      title: "Letteratura Scientifica",
+      loading: "Ricerca...",
+      empty: "Nessuna pubblicazione indicizzata trovata.",
+      scholar: "Vedi su Google Scholar",
+      authors: "et al.",
+      noAuthors: "Autore sconosciuto",
+      btn: "Letteratura scientifica",
+      lockedTitle: "Accesso limitato",
+      lockedMsg: "Accedi per visualizzare la letteratura scientifica indicizzata.",
+      lockedBtn: "Capito",
+      showVerb: "mostra",
+      showMore: "in più",
+      citations: "citazioni",
+    },
+
+    footer: {
+      copyright: "Registri digitali della biosfera",
+    },
+
     eraPage: {
       backToEras: "Torna alle ere",
       backToPeriods: "Torna ai periodi",
-      recordsOf: "REGISTRI",
+      recordsOf: "Schede",
       periodsOf: "PERIODI DEL",
       epochsOf: "EPOCHE DEL",
       classifiedAnimals: "Animali classificati",
@@ -2165,6 +3113,21 @@ export const translations = {
     },
 
     dinoDetail: {
+      rivalText: {
+        presa: "{rival} era una preda abituale di",
+        depredador: "{rival} cacciava attivamente",
+        competidor: "{rival} competeva per le stesse risorse di",
+      },
+      rivalRole: {
+        presa: "Preda",
+        depredador: "Predatore",
+        competidor: "Rivale",
+      },
+      biologicalRivalry: "Rivalità biologica",
+      noTitle: "Senza titolo",
+      loginToAccess: "Accedi",
+      literatureEnglishOnly: "Gli articoli scientifici sono disponibili solo in inglese.",
+      compareWith: "Confronta con un'altra specie",
       backToRecords: "Torna ai registri",
       imageSource: "Immagine: Wikimedia Commons (autore e licenza)",
       classification: "Classificazione",
@@ -2214,6 +3177,25 @@ export const translations = {
       loading: "Caricamento profilo...",
       memberSince: "Membro da",
       section: {
+        uploadImage: "Carica immagine · max 3 MB",
+        favorites_label: "Preferiti",
+        visited: "Visitate",
+        notes: "Note",
+        eraFavorite: "Era preferita",
+        favsByEra: "Preferiti per era",
+        visitedByEra: "Visitate per era",
+        emptyStats: "Esplora l'archivio per vedere le tue statistiche.",
+        emptyHistory: "Non hai ancora visitato nessuna scheda.",
+        showMore: "in più",
+        remaining: "rimanenti",
+        stats: "Statistiche",
+        statsSubtitle: "La tua attività nell'archivio",
+        history: "Cronologia delle visite",
+        historyHide: "Nascondi cronologia",
+        historyShow: "Mostra cronologia",
+        yourPhoto: "La tua foto",
+        previewQuestion: "Anteprima — usare questa foto?",
+        orPickOne: "o scegline uno",
         profileInfo: "Informazioni profilo",
         favorites: "I miei preferiti",
         language: "Lingua",
@@ -2221,6 +3203,7 @@ export const translations = {
         dangerZone: "Zona pericolo",
       },
       field: {
+        emailPlaceholder: "tu@email.com",
         username: "Nome utente",
         email: "Email",
         bio: "Biografia",
@@ -2250,6 +3233,8 @@ export const translations = {
         cancel: "Annulla",
       },
       toast: {
+        notImage: "Il file deve essere un'immagine.",
+        imageTooBig: "L'immagine non può superare i 3 MB.",
         profileUpdated: "Profilo aggiornato",
         saveError: "Errore nel salvataggio",
         passwordUpdated: "Password aggiornata",
@@ -2262,6 +3247,11 @@ export const translations = {
     },
 
     login: {
+      heroTitle: "635 Ma\ndi storia",
+      heroText: "Accedi al tuo\narchivio di ricerca.",
+      intro: "Inserisci le tue credenziali per continuare",
+      noUserId: "Il server non ha restituito il tuo utente. Riprova.",
+      connectionError: "Errore di connessione",
       title: "Accesso",
       userOrEmail: "Utente o Email",
       userPlaceholder: "Utente o Email",
@@ -2272,6 +3262,12 @@ export const translations = {
     },
 
     register: {
+      heroTitle: "Unisciti\nall'archivio\nfossile",
+      heroText: "Crea il tuo account e inizia\nla tua spedizione.",
+      intro: "Compila i campi per registrarti",
+      passwordMismatch: "Le password non coincidono.",
+      success: "Accesso consentito: ricercatore registrato.",
+      error: "Registrazione non riuscita.",
       title: "Registrazione",
       titleAccent: "Nuovo Utente",
       username: "Nome utente",

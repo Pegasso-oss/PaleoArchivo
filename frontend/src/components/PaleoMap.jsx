@@ -9,10 +9,10 @@ import { allAnimals } from "../data/allData";
 import { getHallazgosForAnimals } from "../data/paleomapCoords";
 
 const ERA_CONFIG = {
-  Precámbrico: { color: "#9b7bd6", bg: "rgba(155,123,214,0.15)", border: "rgba(155,123,214,0.5)", labelKey: "precambrian", label: "Precámbrico", ma: "635–538 Ma" },
-  Paleozoico: { color: "#6aafc5", bg: "rgba(106,175,197,0.15)", border: "rgba(106,175,197,0.5)", label: "Paleozoico", ma: "538–252 Ma" },
-  Mesozoico:  { color: "#6abf6a", bg: "rgba(106,191,106,0.15)", border: "rgba(106,191,106,0.5)", label: "Mesozoico",  ma: "252–66 Ma"  },
-  Cenozoico:  { color: "#cf9a5a", bg: "rgba(207,154,90,0.15)",  border: "rgba(207,154,90,0.5)",  label: "Cenozoico",  ma: "66 Ma–hoy" },
+  Precámbrico: { color: "#9b7bd6", bg: "rgba(155,123,214,0.15)", border: "rgba(155,123,214,0.5)", ma: "635–538 Ma" },
+  Paleozoico: { color: "#6aafc5", bg: "rgba(106,175,197,0.15)", border: "rgba(106,175,197,0.5)", ma: "538–252 Ma" },
+  Mesozoico:  { color: "#6abf6a", bg: "rgba(106,191,106,0.15)", border: "rgba(106,191,106,0.5)",  ma: "252–66 Ma"  },
+  Cenozoico:  { color: "#cf9a5a", bg: "rgba(207,154,90,0.15)",  border: "rgba(207,154,90,0.5)",   ma: "66 Ma–" },
 };
 
 const ERA_MAP = {
@@ -42,6 +42,7 @@ async function fetchWorld() {
 // ── Tooltip individual ────────────────────────────────────────────────────────
 function Tooltip({ animal, eraColor, isLight, onClose, am }) {
   const navigate = useNavigate();
+  const periodNames = useTranslation().tSection("periodNames");
   return (
     <div
       style={{ borderColor: `${eraColor}60`, background: isLight ? "#fff" : "#0f0e0c", boxShadow: "0 8px 32px rgba(0,0,0,0.5)" }}
@@ -55,7 +56,7 @@ function Tooltip({ animal, eraColor, isLight, onClose, am }) {
             <X size={9} />
           </button>
           <span style={{ background: `${eraColor}cc`, color: "#fff" }} className="absolute bottom-1.5 left-1.5 font-mono text-[8px] uppercase tracking-wide px-1.5 py-0.5 rounded">
-            {animal.era}
+            {periodNames[animal.era]}
           </span>
         </div>
       )}
@@ -121,6 +122,7 @@ function ClusterTooltip({ puntos, isLight, onClose, am }) {
 
 // ── Mapa SVG ──────────────────────────────────────────────────────────────────
 function GeoMap({ geojson, puntos, isLight, onPointClick, activeCluster, svgRef, zoomRef, projRef }) {
+  const am = useTranslation().tSection("animalMap");
   const containerRef = useRef(null);
   const gRef = useRef(null);
   const [W, setW] = useState(900);
@@ -200,17 +202,17 @@ function GeoMap({ geojson, puntos, isLight, onPointClick, activeCluster, svgRef,
       </svg>
 
       <div className="absolute top-3 right-3 flex flex-col gap-1">
-        <button onClick={() => handleZoom(1.5)} aria-label="Acercar mapa"
+        <button onClick={() => handleZoom(1.5)} aria-label={am.zoomIn}
           className="w-7 h-7 flex items-center justify-center rounded-lg bg-black/60 backdrop-blur-sm text-white hover:bg-black/80 transition-all font-mono font-bold"
           style={{ fontSize: 16 }}>
           +
         </button>
-        <button onClick={() => handleZoom(1 / 1.5)} aria-label="Alejar mapa"
+        <button onClick={() => handleZoom(1 / 1.5)} aria-label={am.zoomOut}
           className="w-7 h-7 flex items-center justify-center rounded-lg bg-black/60 backdrop-blur-sm text-white hover:bg-black/80 transition-all font-mono font-bold"
           style={{ fontSize: 16 }}>
           −
         </button>
-        <button onClick={handleReset} aria-label="Restablecer mapa"
+        <button onClick={handleReset} aria-label={am.resetMap}
           className="w-7 h-7 flex items-center justify-center rounded-lg bg-black/60 backdrop-blur-sm text-white hover:bg-black/80 transition-all font-mono font-bold"
           style={{ fontSize: 10 }}>
           ↺
@@ -246,7 +248,7 @@ function EraCard({ config, count, active, onToggle, isLight, am, label }) {
         </span>
       </div>
       <span style={{ color: isLight ? "#a09080" : "#4a3f32" }} className="hidden sm:block font-mono text-[9px] uppercase tracking-widest">
-        {config.ma}
+        {config.ma}{config.ma.endsWith("–") && am.today}
       </span>
       <span style={{ color: active ? config.color : isLight ? "#a09080" : "#4a3f32" }} className="font-mono text-[10px] font-bold">
         {count} {count === 1 ? (am.speciesSingular) : (am.speciesPlural)}
@@ -260,7 +262,7 @@ export default function PaleoMap() {
   const { theme } = useUser();
   const { tSection } = useTranslation();
   const am = tSection("animalMap");
-  const mapEras = tSection("mapEras");
+  const eraNames = tSection("eraNames");
   const isLight = theme === "light";
   const svgRef  = useRef(null);
   const zoomRef = useRef(null);
@@ -339,7 +341,7 @@ export default function PaleoMap() {
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
           {Object.entries(ERA_CONFIG).map(([era, config]) => (
-            <EraCard key={era} config={config} label={mapEras[config.labelKey] || config.label} count={countByEra[era] || 0} active={activeEras[era]} onToggle={() => toggleEra(era)} isLight={isLight} am={am} />
+            <EraCard key={era} config={config} label={eraNames[era]} count={countByEra[era] || 0} active={activeEras[era]} onToggle={() => toggleEra(era)} isLight={isLight} am={am} />
           ))}
         </div>
       </div>

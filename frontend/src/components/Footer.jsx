@@ -1,6 +1,7 @@
 // src/components/Footer.jsx
 import React from "react";
 import { useUser } from "../context/useUser";
+import { useTranslation } from "../hooks/useTranslation";
 
 const TwitterIcon = ({ size = 16 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
@@ -14,21 +15,14 @@ const GitHubIcon = ({ size = 16 }) => (
   </svg>
 );
 
-const FOOTER_COPYRIGHT = {
-  es: "Registros Digitales de la Biosfera",
-  en: "Digital Records of the Biosphere",
-  fr: "Registres Numériques de la Biosphère",
-  it: "Registri Digitali della Biosfera",
-};
-
 const Footer = () => {
-  const { theme, language } = useUser();
+  const { theme } = useUser();
   const isLight = theme === "light";
 
   const linkClass = `flex items-center gap-3 font-mono font-black uppercase tracking-[0.2em] text-sm transition-colors
     ${isLight ? "text-stone-500 hover:text-amber-600" : "text-stone-500 hover:text-amber-500"}`;
 
-  const copyright = FOOTER_COPYRIGHT[language] || FOOTER_COPYRIGHT.es;
+  const copyright = useTranslation().tSection("footer").copyright;
 
   return (
     <footer className={`py-10 font-mono transition-colors duration-500

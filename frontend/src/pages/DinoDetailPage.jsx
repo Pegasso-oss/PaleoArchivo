@@ -30,20 +30,11 @@ import KinshipCladogram from "../components/KinshipCladogram";
 
 const MotionDiv = motion.div;
 
-const getRivalText = (dino, rival, language) => {
-  const texts = {
-    es: { presa: `${rival.nombre} era una presa habitual de`, depredador: `${rival.nombre} cazaba activamente a`, competidor: `${rival.nombre} competía por los mismos recursos que` },
-    en: { presa: `${rival.nombre} was regular prey for`, depredador: `${rival.nombre} actively hunted`, competidor: `${rival.nombre} competed for resources with` },
-    fr: { presa: `${rival.nombre} était une proie habituelle de`, depredador: `${rival.nombre} chassait activement`, competidor: `${rival.nombre} était en compétition avec` },
-    it: { presa: `${rival.nombre} era una preda abituale di`, depredador: `${rival.nombre} cacciava attivamente`, competidor: `${rival.nombre} competeva per le risorse con` },
-  };
-  return (texts[language] || texts.es)[rival.rol] || texts.es[rival.rol];
-};
 
 const RIVAL_STYLE = {
-  presa:      { border: "border-blue-500/40",   bg: "bg-blue-500/5",   text: "text-blue-400",   label: { es: "PRESA", en: "PREY", fr: "PROIE", it: "PREDA" } },
-  depredador: { border: "border-red-500/40",    bg: "bg-red-500/5",    text: "text-red-400",    label: { es: "DEPREDADOR", en: "PREDATOR", fr: "PRÉDATEUR", it: "PREDATORE" } },
-  competidor: { border: "border-amber-500/40",  bg: "bg-amber-500/5",  text: "text-amber-400",  label: { es: "RIVAL", en: "RIVAL", fr: "RIVAL", it: "RIVALE" } },
+  presa:      { border: "border-blue-500/40",   bg: "bg-blue-500/5",   text: "text-blue-400" },
+  depredador: { border: "border-red-500/40",    bg: "bg-red-500/5",    text: "text-red-400" },
+  competidor: { border: "border-amber-500/40",  bg: "bg-amber-500/5",  text: "text-amber-400" },
 };
 
 const Sparkles = ({ isFav, fill }) => {
@@ -70,7 +61,7 @@ const Sparkles = ({ isFav, fill }) => {
 };
 
 // ── Papers científicos ────────────────────────────────────────────────────
-const PapersSection = ({ nombreAnimal, hex, isLight, language, dd }) => {
+const PapersSection = ({ nombreAnimal, hex, isLight, dd }) => {
   const [papers, setPapers]               = useState([]);
   const [loading, setLoading]             = useState(false);
   const [expanded, setExpanded]           = useState(false);
@@ -81,13 +72,7 @@ const PapersSection = ({ nombreAnimal, hex, isLight, language, dd }) => {
 
   const isLoggedIn = localStorage.getItem("auth") === "true";
 
-  const labels = {
-    es: { title: "Literatura Científica", loading: "Buscando...", empty: "No se encontraron publicaciones indexadas.", scholar: "Ver en Google Scholar", authors: "et al.", noAuthors: "Autor desconocido", btn: "Literatura científica", lockedTitle: "Acceso restringido", lockedMsg: "Inicia sesión para acceder a la literatura científica indexada.", lockedBtn: "Entendido", showVerb: "mostrar", showMore: "más", citations: "citas" },
-    en: { title: "Scientific Literature",    loading: "Searching...", empty: "No indexed publications found.",             scholar: "View on Google Scholar",  authors: "et al.", noAuthors: "Unknown author",    btn: "Scientific literature",  lockedTitle: "Restricted access",  lockedMsg: "Log in to access indexed scientific literature.",                    lockedBtn: "Got it",   showVerb: "show",     showMore: "more",    citations: "citations" },
-    fr: { title: "Littérature Scientifique", loading: "Recherche...", empty: "Aucune publication indexée trouvée.",         scholar: "Voir sur Google Scholar",  authors: "et al.", noAuthors: "Auteur inconnu",    btn: "Littérature scientifique", lockedTitle: "Accès restreint",    lockedMsg: "Connectez-vous pour accéder à la littérature scientifique indexée.", lockedBtn: "Compris",  showVerb: "afficher", showMore: "de plus", citations: "citations" },
-    it: { title: "Letteratura Scientifica",  loading: "Ricerca...",   empty: "Nessuna pubblicazione indicizzata trovata.", scholar: "Vedi su Google Scholar",   authors: "et al.", noAuthors: "Autore sconosciuto", btn: "Letteratura scientifica",  lockedTitle: "Accesso limitato",   lockedMsg: "Accedi per visualizzare la letteratura scientifica indicizzata.",    lockedBtn: "Capito",  showVerb: "mostra",   showMore: "in più",  citations: "citazioni" },
-  };
-  const l = labels[language] || labels.es;
+  const l = useTranslation().tSection("literature");
 
   const searchName = nombreAnimal.trim().toLowerCase();
   const scholarUrl = `https://scholar.google.com/scholar?q=${encodeURIComponent(searchName + " paleontology fossil")}`;
@@ -109,7 +94,7 @@ const PapersSection = ({ nombreAnimal, hex, isLight, language, dd }) => {
     const SPAM_FIELDS  = ["marketing", "machine learning", "deep learning", "neural network", "covid", "cancer", "drug", "clinical", "patient", "hospital", "nursing", "surgery", "cryptocurrency", "blockchain", "social media", "twitter", "facebook", "e-commerce", "supply chain", "algorithm", "cloud computing"];
 
     const parseWork = work => ({
-      title:        work.title || dd.noTitle || "Sin título",
+      title:        work.title || dd.noTitle,
       year:         work.publication_year || null,
       authors:      work.authorships?.slice(0, 3).map(a => a.author?.display_name).filter(Boolean) || [],
       totalAuthors: work.authorships?.length || 0,
@@ -190,7 +175,7 @@ const PapersSection = ({ nombreAnimal, hex, isLight, language, dd }) => {
                   <Link to="/login" onClick={() => setShowLoginModal(false)}
                     className="px-5 py-2.5 rounded-xl border-2 font-black text-[11px] uppercase tracking-widest transition-all hover:opacity-80"
                     style={{ borderColor: hex, color: hex }}>
-                    {dd.loginToAccess || "Login"}
+                    {dd.loginToAccess}
                   </Link>
                 </div>
               </div>
@@ -228,7 +213,7 @@ const PapersSection = ({ nombreAnimal, hex, isLight, language, dd }) => {
             <div className="mt-4">
               <div className="flex items-center justify-between mb-3">
                 <p className={`text-[10px] font-mono uppercase tracking-widest ${isLight ? "text-stone-400" : "text-stone-600"}`}>
-                  {language !== "en" ? (dd.literatureEnglishOnly || "😅 Solo disponible en inglés, lo sentimos.") : ""}
+                  {dd.literatureEnglishOnly}
                 </p>
                 <a href={scholarUrl} target="_blank" rel="noopener noreferrer"
                   className={`flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest transition-colors
@@ -305,7 +290,7 @@ const DinoDetailPage = () => {
   const { isFavorite, setFavorites } = useFavorites();
   const { theme: colorTheme, language } = useUser();
   const { tSection } = useTranslation();
-  const showAchievement = useAchievementToast(language);
+  const showAchievement = useAchievementToast();
   const dd = tSection("dinoDetail");
   const ex = tSection("extinction");
   const regionLabels = tSection("regions");
@@ -331,7 +316,6 @@ const DinoDetailPage = () => {
 
   const { translated: descripcionTraducida, loading: loadingDesc } = useTranslatedDescription(dino?.descripcion ?? null, language);
   const { translated: subNameTraducido } = useTranslatedSubName(dino?.subName ?? null, language);
-  const { translated: eraTraducida } = useTranslatedSubName(dino?.era ?? null, language);
   const isFav = dino ? isFavorite(dino.id) : false;
   const theme = useMemo(() => getDietConfig(dino?.dieta), [dino]);
   const hex = theme.fill;
@@ -395,7 +379,7 @@ const DinoDetailPage = () => {
 
   const extraFields = [
     { label: dd.type, value: cladeLabel(dino.clado, language) },
-    { label: dd.era,  value: eraTraducida },
+    { label: dd.era,  value: tSection("periodNames")[dino.era] },
     { label: regionLabels.label, value: regionLabels[getAnimalCoords(dino)?.region] },
   ].filter(f => f.value);
 
@@ -596,7 +580,7 @@ const DinoDetailPage = () => {
               style={{ borderColor: `${hex}40`, color: hex }}
               className="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl border font-mono text-[10px] uppercase tracking-widest hover:opacity-80 transition-all"
             >
-              <Scale size={13} /> {dd.compareWith || "Comparar con otra especie"}
+              <Scale size={13} /> {dd.compareWith}
             </button>
             {endingExtinction && (
               <Link to={`/extincion/${endingExtinction.id}`}
@@ -628,14 +612,14 @@ const DinoDetailPage = () => {
                       <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
                       <div className={`absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[9px] font-black uppercase tracking-widest border backdrop-blur-md
                         ${style.border} ${style.bg} ${style.text}`}>
-                        {style.label[language] || style.label.es}
+                        {dd.rivalRole[rival.rol]}
                       </div>
                     </div>
                     <div className="p-4">
                       <h4 className={`text-base font-black italic uppercase leading-tight mb-1 group-hover:text-amber-500 transition-colors
                         ${isLight ? "text-stone-900" : "text-white"}`}>{rival.nombre}</h4>
                       <p className={`text-[11px] font-mono leading-relaxed mb-3 ${isLight ? "text-stone-500" : "text-stone-400"}`}>
-                        {getRivalText(dino, rival, language)}{" "}
+                        {dd.rivalText[rival.rol].replace("{rival}", rival.nombre)}{" "}
                         <span className={`font-black ${style.text}`}>{dino.nombre}</span>.
                       </p>
                       <div className="flex items-center justify-between">
@@ -654,7 +638,7 @@ const DinoDetailPage = () => {
         )}
 
         {/* LITERATURA CIENTÍFICA */}
-        <PapersSection key={dino.nombre} nombreAnimal={dino.nombre} hex={hex} isLight={isLight} language={language} dd={dd} />
+        <PapersSection key={dino.nombre} nombreAnimal={dino.nombre} hex={hex} isLight={isLight} dd={dd} />
 
         {/* ESPECIES RELACIONADAS */}
         {recommendations.length > 0 && (

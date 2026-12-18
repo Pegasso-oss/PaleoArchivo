@@ -18,13 +18,6 @@ const SIZE_THEMES = {
   gigante: { text: "text-red-400",    bg: "bg-red-400/10",    border: "border-red-400/40"    },
 };
 
-const SIZE_LABELS = {
-  pequeño: { es: "Pequeño", en: "Small",  fr: "Petit", it: "Piccolo" },
-  mediano: { es: "Mediano", en: "Medium", fr: "Moyen", it: "Medio"   },
-  grande:  { es: "Grande",  en: "Large",  fr: "Grand", it: "Grande"  },
-  gigante: { es: "Gigante", en: "Giant",  fr: "Géant", it: "Gigante" },
-};
-
 const SIZE_EMOJIS = { pequeño: "🔬", mediano: "📏", grande: "📐", gigante: "🦕" };
 
 const ArchivoPage = () => {
@@ -40,21 +33,9 @@ const ArchivoPage = () => {
   const size = params.get("size") || "";
 
   // Strings hardcodeados traducidos
-  const i18n = {
-    back:       { es: "Volver",               en: "Back",             fr: "Retour",            it: "Indietro"          },
-    records:    { es: "registro",             en: "record",           fr: "enregistrement",    it: "registro"          },
-    recordsP:   { es: "registros",            en: "records",          fr: "enregistrements",   it: "registri"          },
-    noRecords:  { es: "No hay registros para este filtro", en: "No records for this filter", fr: "Aucun enregistrement pour ce filtre", it: "Nessun registro per questo filtro" },
-    aboutDiet:  { es: "Sobre esta dieta",     en: "About this diet",  fr: "Sur ce régime",     it: "Su questa dieta"   },
-    aboutType:  { es: "Sobre este grupo",     en: "About this group", fr: "Sur ce groupe",     it: "Su questo gruppo"  },
-    aboutSize:  { es: "Sobre este tamaño",    en: "About this size",  fr: "Sur cette taille",  it: "Su questa taglia"  },
-    allSpecies: { es: "Todas las especies",   en: "All species",      fr: "Toutes les espèces",it: "Tutte le specie"   },
-    fullArchive:{ es: "Archivo completo",     en: "Full archive",     fr: "Archive complète",  it: "Archivio completo" },
-    diet:       { es: "Dieta",                en: "Diet",             fr: "Régime",            it: "Dieta"             },
-    type:       { es: "Grupo",                en: "Group",            fr: "Groupe",            it: "Gruppo"            },
-    size:       { es: "Tamaño",               en: "Size",             fr: "Taille",            it: "Dimensione"        },
-  };
-  const s = (key) => i18n[key]?.[language] ?? i18n[key]?.es ?? key;
+  const ap = tSection("archivePage");
+
+  const s = (key) => ap[key];
 
   const filteredAnimals = useMemo(() => {
     return Array.from(
@@ -84,7 +65,7 @@ const ArchivoPage = () => {
       ? getDietLabel(diet, language)
       : isTipo
         ? cladeLabel(tipo, language)
-        : (SIZE_LABELS[size]?.[language] || SIZE_LABELS[size]?.es || size);
+        : tSection("sizeNames")[size];
 
   const filterLabel = noFilter
     ? s("fullArchive")

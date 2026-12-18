@@ -4,6 +4,6 @@ import { dinosaurios } from '../data/permico';
 import PeriodPage from './PeriodPage';
 
 const PermicoPage = () => (
-  <PeriodPage data={dinosaurios} title="Pérmicos" accentColor="text-blue-600" accentHex="#2563eb" />
+  <PeriodPage data={dinosaurios} period="Pérmico" accentColor="text-blue-600" accentHex="#2563eb" />
 );
 export default PermicoPage;

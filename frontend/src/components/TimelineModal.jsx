@@ -11,12 +11,13 @@ function useErasTranslated() {
   const { tSection } = useTranslation();
   const td = tSection("timelineData");
   const periodNames = tSection("periodNames");
+  const eraNames = tSection("eraNames");
 
   return useMemo(() => ERAS.map((era) => ({
     ...era,
-    era: td.eras[era.era],
+    era: eraNames[era.era],
     periodos: era.periodos.map((p) => ({ ...p, nombre: periodNames[p.nombre], ...td.periods[p.id] })),
-  })), [td, periodNames]);
+  })), [td, periodNames, eraNames]);
 }
 
 /* ─── chip de animal ─────────────────────────────────────── */

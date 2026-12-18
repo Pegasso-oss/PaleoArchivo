@@ -1,5 +1,8 @@
-// Comprueba que los cuatro idiomas de translations.js tienen exactamente las mismas claves.
-// Sale con código 1 si falta o sobra alguna (lo usa el workflow de CI).
+// Comprueba que los cuatro idiomas de translations.js tienen exactamente las mismas claves
+// y que cada `x.clave` usado en el código, con `const x = tSection("sección")`, existe.
+// Sale con código 1 si hay problemas (lo usa el workflow de CI). El panel de administración queda fuera.
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
 
@@ -29,6 +32,32 @@ for (const lang of LANGS) {
     missing.forEach((key) => console.log(`- ${key}`));
   }
 }
+// Uso en el código: const x = tSection("sec") … x.clave / x?.clave
+const ADMIN = /AdminPage\.jsx$/;
+const sourceFiles = [];
+(function walk(dir) {
+  for (const name of readdirSync(dir)) {
+    const path = join(dir, name);
+    if (statSync(path).isDirectory()) walk(path);
+    else if (/\.jsx?$/.test(name) && !ADMIN.test(path)) sourceFiles.push(path);
+  }
+})(join(frontendRoot, "src"));
+
+const DYNAMIC = new Set(["dietLabels"]);
+for (const file of sourceFiles) {
+  const src = readFileSync(file, "utf8");
+  for (const [, variable, section] of src.matchAll(/const (\w+) = (?:useTranslation\(\)\.)?tSection\(["'](\w+)["']\)/g)) {
+    if (DYNAMIC.has(section)) continue;
+    const used = new Set([...src.matchAll(new RegExp(`\\b${variable}\\??\\.(\\w+)`, "g"))].map((m) => m[1]));
+    for (const key of used) {
+      if (translations.es[section]?.[key] === undefined) {
+        problems += 1;
+        console.log(`- ${file.slice(frontendRoot.length)}: ${variable}.${key} no existe en "${section}"`);
+      }
+    }
+  }
+}
+
 if (problems) {
   console.log(`\nTraducciones incompletas: ${problems} claves.`);
   process.exit(1);

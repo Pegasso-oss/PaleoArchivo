@@ -4,6 +4,6 @@ import { dinosaurios } from '../data/triasico';
 import PeriodPage from './PeriodPage';
 
 const TriasicoPage = () => (
-  <PeriodPage data={dinosaurios} title="Triásicos" accentColor="text-amber-600" accentHex="#d97706" />
+  <PeriodPage data={dinosaurios} period="Triásico" accentColor="text-amber-600" accentHex="#d97706" />
 );
 export default TriasicoPage;

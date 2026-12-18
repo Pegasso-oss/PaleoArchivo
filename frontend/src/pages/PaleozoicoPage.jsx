@@ -8,15 +8,17 @@ const PaleozoicoPage = () => {
   const { theme } = useUser();
   const { tSection } = useTranslation();
   const ep = tSection('eraPage');
+  const periodNames = tSection('periodNames');
+  const eraNames = tSection('eraNames');
   const isLight = theme === 'light';
 
   const periodos = [
-    { id: 'cambrico',    name: 'CÁMBRICO',    age: '541 - 485 m.a.', image: 'https://content.nationalgeographic.com.es/medio/2020/10/31/reconstruccion-artistica-de-kylinxia-zhangi-en-su-ambiente_415cb01b_1280x584.jpg', desc: ep.paleozoico?.cambrico?.desc },
-    { id: 'ordovicico',  name: 'ORDOVÍCICO',  age: '485 - 444 m.a.', image: 'https://www.vistaalmar.es/images/stories/imagenes/ordovicico-oceano.jpg', desc: ep.paleozoico?.ordovicico?.desc },
-    { id: 'silurico',    name: 'SILÚRICO',    age: '444 - 419 m.a.', image: 'https://www.mundoprehistorico.com/wp-content/uploads/Fauna-Silúrico-ID.jpg', desc: ep.paleozoico?.silurico?.desc },
-    { id: 'devonico',    name: 'DEVÓNICO',    age: '419 - 359 m.a.', image: 'https://dinosauriacreatures.com/cdn/shop/articles/devonico_ffd0234d-feea-4a39-b299-f352e4a9707e.jpg?v=1677325746', desc: ep.paleozoico?.devonico?.desc },
-    { id: 'carbonifero', name: 'CARBONÍFERO', age: '359 - 299 m.a.', image: 'https://preview.redd.it/the-carboniferous-period-the-time-when-arthropods-were-the-v0-6801ls1e5gxf1.png?auto=webp&s=d63f7549aa3a44af9da9bc2d53226edc9f0f8ee7', desc: ep.paleozoico?.carbonifero?.desc },
-    { id: 'permico',     name: 'PÉRMICO',     age: '299 - 252 m.a.', image: 'https://quo.eldiario.es/wp-content/uploads/2025/07/Mays-EPE-scene-press-release-smaller-1024x640-1.jpg', desc: ep.paleozoico?.permico?.desc },
+    { id: 'cambrico',    name: periodNames['Cámbrico'].toUpperCase(),    age: '538 – 485 Ma', image: 'https://content.nationalgeographic.com.es/medio/2020/10/31/reconstruccion-artistica-de-kylinxia-zhangi-en-su-ambiente_415cb01b_1280x584.jpg', desc: ep.paleozoico?.cambrico?.desc },
+    { id: 'ordovicico',  name: periodNames['Ordovícico'].toUpperCase(),  age: '485 – 444 Ma', image: 'https://www.vistaalmar.es/images/stories/imagenes/ordovicico-oceano.jpg', desc: ep.paleozoico?.ordovicico?.desc },
+    { id: 'silurico',    name: periodNames['Silúrico'].toUpperCase(),    age: '444 – 419 Ma', image: 'https://www.mundoprehistorico.com/wp-content/uploads/Fauna-Silúrico-ID.jpg', desc: ep.paleozoico?.silurico?.desc },
+    { id: 'devonico',    name: periodNames['Devónico'].toUpperCase(),    age: '419 – 359 Ma', image: 'https://dinosauriacreatures.com/cdn/shop/articles/devonico_ffd0234d-feea-4a39-b299-f352e4a9707e.jpg?v=1677325746', desc: ep.paleozoico?.devonico?.desc },
+    { id: 'carbonifero', name: periodNames['Carbonífero'].toUpperCase(), age: '359 – 299 Ma', image: 'https://preview.redd.it/the-carboniferous-period-the-time-when-arthropods-were-the-v0-6801ls1e5gxf1.png?auto=webp&s=d63f7549aa3a44af9da9bc2d53226edc9f0f8ee7', desc: ep.paleozoico?.carbonifero?.desc },
+    { id: 'permico',     name: periodNames['Pérmico'].toUpperCase(),     age: '299 – 252 Ma', image: 'https://quo.eldiario.es/wp-content/uploads/2025/07/Mays-EPE-scene-press-release-smaller-1024x640-1.jpg', desc: ep.paleozoico?.permico?.desc },
   ];
 
   return (
@@ -29,7 +31,7 @@ const PaleozoicoPage = () => {
           <span className="text-lg group-hover:-translate-x-1 transition-transform">←</span> {ep.backToEras}
         </button>
         <h1 className={`text-5xl md:text-7xl font-black tracking-tighter italic leading-none transition-colors ${isLight ? 'text-stone-900' : 'text-white'}`}>
-          {ep.periodsOf} <span className="text-amber-600">PALEOZOICO</span>
+          {ep.periodsOf} <span className="text-amber-600">{eraNames['Paleozoico'].toUpperCase()}</span>
         </h1>
         <div className="flex items-center gap-4 mt-4">
           <div className="h-0.5 w-12 bg-amber-600"></div>

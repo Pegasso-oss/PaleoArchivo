@@ -26,7 +26,7 @@ const DinoCard = ({ dino }) => {
   const isFav = isFavorite(dino.id);
   const { theme, language } = useUser();
   const { tSection } = useTranslation();
-  const showAchievement = useAchievementToast(language);
+  const showAchievement = useAchievementToast();
   const dc = tSection("dinoCard");
   const isLight = theme === "light";
   const [toast, setToast] = useState({ show: false, msg: "", type: "success" });

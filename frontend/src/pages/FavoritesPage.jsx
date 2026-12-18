@@ -23,16 +23,8 @@ const FavoritesPage = () => {
   const isLight = theme === "light";
 
   // Strings que faltan en translations.js — fallback inline por idioma
-  const i18n = {
-    back:        { es: "← Volver",      en: "← Back",      fr: "← Retour",    it: "← Indietro"   },
-    specimens:   { es: "especímenes",   en: "specimens",   fr: "spécimens",   it: "esemplari"    },
-    filter:      { es: "Filtrar",       en: "Filter",      fr: "Filtrer",     it: "Filtra"       },
-    all:         { es: "Todos",         en: "All",         fr: "Tous",        it: "Tutti"        },
-    eras:        { es: "Eras",          en: "Eras",        fr: "Ères",        it: "Ere"          },
-    noResults:   { es: "Sin resultados",en: "No results",  fr: "Sans résultats", it: "Nessun risultato" },
-    searchPlh:   { es: "BUSCAR EN MIS REGISTROS...", en: "SEARCH MY RECORDS...", fr: "CHERCHER DANS MES REGISTRES...", it: "CERCA NEI MIEI ARCHIVI..." },
-  };
-  const s = (key) => i18n[key]?.[language] ?? i18n[key]?.es ?? key;
+  const fp = tSection("favoritesPage");
+  const s = (key) => fp[key];
 
   // ── Carga y sincronización de favoritos ──────────────────────────────────
   useEffect(() => {
@@ -246,7 +238,7 @@ const FavoritesPage = () => {
                               )}
                               {animal.era && (
                                 <span className={`text-[11px] tracking-[0.06em] uppercase px-2 py-0.5 rounded-md font-mono font-bold ${isLight ? "bg-amber-100 text-amber-700" : "bg-amber-900/30 text-amber-500"}`}>
-                                  {animal.era}
+                                  {tSection("periodNames")[animal.era]}
                                 </span>
                               )}
                             </div>

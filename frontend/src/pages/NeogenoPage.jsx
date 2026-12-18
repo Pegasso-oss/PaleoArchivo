@@ -9,11 +9,13 @@ const NeogenoPage = () => {
   const { theme } = useUser();
   const { tSection } = useTranslation();
   const ep = tSection('eraPage');
+  const periodNames = tSection('periodNames');
+  const eraNames = tSection('eraNames');
   const isLight = theme === 'light';
 
   const periodos = [
-    { id: 'mioceno',  name: 'MIOCENO',  age: '23 - 5.3 m.a.', image: 'https://i.pinimg.com/1200x/4d/d4/54/4dd45419df842b161525b72ac8fef5f6.jpg', desc: ep.neogeno?.mioceno?.desc },
-    { id: 'plioceno', name: 'PLIOCENO', age: '5.3 - 2.6 m.a.', image: 'https://i.pinimg.com/1200x/50/1c/6f/501c6f69456196fc3e8e79cc155a2c41.jpg', desc: ep.neogeno?.plioceno?.desc },
+    { id: 'mioceno',  name: periodNames['Mioceno'].toUpperCase(),  age: '23 – 5.3 Ma', image: 'https://i.pinimg.com/1200x/4d/d4/54/4dd45419df842b161525b72ac8fef5f6.jpg', desc: ep.neogeno?.mioceno?.desc },
+    { id: 'plioceno', name: periodNames['Plioceno'].toUpperCase(), age: '5.3 – 2.6 Ma', image: 'https://i.pinimg.com/1200x/50/1c/6f/501c6f69456196fc3e8e79cc155a2c41.jpg', desc: ep.neogeno?.plioceno?.desc },
   ];
 
   return (
@@ -26,7 +28,7 @@ const NeogenoPage = () => {
           <span className="text-lg group-hover:-translate-x-1 transition-transform">←</span> {ep.backToEras}
         </button>
         <h1 className={`text-5xl md:text-7xl font-black tracking-tighter italic leading-none transition-colors ${isLight ? 'text-stone-900' : 'text-white'}`}>
-          {ep.epochsOf} <span className="text-lime-500">NEÓGENO</span>
+          {ep.epochsOf} <span className="text-lime-500">{eraNames['Neógeno'].toUpperCase()}</span>
         </h1>
         <div className="flex items-center gap-4 mt-4">
           <div className="h-0.5 w-12 bg-lime-500"></div>

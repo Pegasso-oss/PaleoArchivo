@@ -32,13 +32,13 @@ const Login = () => {
         localStorage.setItem("username", response.data.username.toUpperCase());
         localStorage.setItem("userId", idFinal);
         localStorage.setItem("avatar", response.data.avatar || "");
-        window.location.href = "/";
+        window.location.assign("/");
       } else {
-        alert("Error: El servidor no envió el ID de usuario.");
+        alert(lg.noUserId);
       }
     } catch (err) {
       console.error("Error en login:", err);
-      alert(err.response?.data?.msg || "Error de conexión");
+      alert(err.response?.data?.msg || lg.connectionError);
     }
   };
 
@@ -77,10 +77,10 @@ const Login = () => {
         {/* Centro */}
         <div>
           <p className={`text-5xl font-black leading-[1.1] tracking-tight mb-4 ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>
-            250M<br />años<br />de historia
+            {lg.heroTitle.split("\n").map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)}
           </p>
           <p className={`text-sm leading-relaxed ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
-            Accede a tu archivo<br />de investigación.
+            {lg.heroText.split("\n").map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)}
           </p>
         </div>
 
@@ -114,7 +114,7 @@ const Login = () => {
             {lg.title}
           </h1>
           <p className={`text-sm mb-10 ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
-            Introduce tus credenciales para continuar
+            {lg.intro}
           </p>
 
           <form onSubmit={handleLogin} className="space-y-5">

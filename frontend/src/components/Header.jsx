@@ -20,31 +20,32 @@ const LANGUAGES = [
   { code: "it", label: "Italiano", flag: "🇮🇹" },
 ];
 
+// Subtítulo por ruta: [sección de traducción, clave]
 const ROUTE_SUBTITLES = {
-  "/era/ediacarico": "Ediacarico",
-  "/era/paleozoico": "Paleozoico",
-  "/era/paleozoico/cambrico": "Cámbrico",
-  "/era/paleozoico/ordovicico": "Ordovícico",
-  "/era/paleozoico/silurico": "Silúrico",
-  "/era/paleozoico/devonico": "Devónico",
-  "/era/paleozoico/carbonifero": "Carbonífero",
-  "/era/paleozoico/permico": "Pérmico",
-  "/era/mesozoico": "Mesozoico",
-  "/era/mesozoico/triasico": "Triásico",
-  "/era/mesozoico/jurasico": "Jurásico",
-  "/era/mesozoico/cretacico": "Cretácico",
-  "/era/cenozoico": "Cenozoico",
-  "/era/cenozoico/paleogeno": "Paleogeno",
-  "/era/cenozoico/paleogeno/paleoceno": "Paleoceno",
-  "/era/cenozoico/paleogeno/eoceno": "Eoceno",
-  "/era/cenozoico/paleogeno/oligoceno": "Oligoceno",
-  "/era/cenozoico/neogeno": "Neogeno",
-  "/era/cenozoico/neogeno/mioceno": "Mioceno",
-  "/era/cenozoico/neogeno/plioceno": "Plioceno",
-  "/era/cenozoico/cuaternario": "Cuaternario",
-  "/era/cenozoico/cuaternario/pleistoceno": "Pleistoceno",
-  "/era/cenozoico/cuaternario/holoceno": "Holoceno",
-  "/arbol": "Árbol de la vida",
+  "/era/ediacarico": ["periodNames", "Ediacárico"],
+  "/era/paleozoico": ["eraNames", "Paleozoico"],
+  "/era/paleozoico/cambrico": ["periodNames", "Cámbrico"],
+  "/era/paleozoico/ordovicico": ["periodNames", "Ordovícico"],
+  "/era/paleozoico/silurico": ["periodNames", "Silúrico"],
+  "/era/paleozoico/devonico": ["periodNames", "Devónico"],
+  "/era/paleozoico/carbonifero": ["periodNames", "Carbonífero"],
+  "/era/paleozoico/permico": ["periodNames", "Pérmico"],
+  "/era/mesozoico": ["eraNames", "Mesozoico"],
+  "/era/mesozoico/triasico": ["periodNames", "Triásico"],
+  "/era/mesozoico/jurasico": ["periodNames", "Jurásico"],
+  "/era/mesozoico/cretacico": ["periodNames", "Cretácico"],
+  "/era/cenozoico": ["eraNames", "Cenozoico"],
+  "/era/cenozoico/paleogeno": ["eraNames", "Paleógeno"],
+  "/era/cenozoico/paleogeno/paleoceno": ["periodNames", "Paleoceno"],
+  "/era/cenozoico/paleogeno/eoceno": ["periodNames", "Eoceno"],
+  "/era/cenozoico/paleogeno/oligoceno": ["periodNames", "Oligoceno"],
+  "/era/cenozoico/neogeno": ["eraNames", "Neógeno"],
+  "/era/cenozoico/neogeno/mioceno": ["periodNames", "Mioceno"],
+  "/era/cenozoico/neogeno/plioceno": ["periodNames", "Plioceno"],
+  "/era/cenozoico/cuaternario": ["eraNames", "Cuaternario"],
+  "/era/cenozoico/cuaternario/pleistoceno": ["periodNames", "Pleistoceno"],
+  "/era/cenozoico/cuaternario/holoceno": ["periodNames", "Holoceno"],
+  "/arbol": ["header", "treeOfLife"],
 };
 
 const Header = () => {
@@ -66,12 +67,13 @@ const Header = () => {
   const t = tSection("header");
   const st = tSection("search");
   const ex = tSection("extinction");
+  const eraNames = tSection("eraNames");
   const isLight = theme === "light";
   const iconColor = isLight ? "text-blue-500" : "text-amber-500";
 
   const currentLang = LANGUAGES.find((l) => l.code === language) ?? LANGUAGES[0];
   const isLoggedIn = localStorage.getItem("auth") === "true";
-  const username = isLoggedIn ? (localStorage.getItem("username") || "INVESTIGADOR") : "";
+  const username = isLoggedIn ? (localStorage.getItem("username") || t.researcher.toUpperCase()) : "";
   const avatar = isLoggedIn ? (localStorage.getItem("avatar") || "") : "";
 
   useEffect(() => {
@@ -118,10 +120,11 @@ const Header = () => {
       );
       return animal ? animal.nombre : decodeURIComponent(animalMatch.params.id);
     }
-    return ROUTE_SUBTITLES[location.pathname] || t.subtitleDefault;
+    const route = ROUTE_SUBTITLES[location.pathname];
+    return route ? tSection(route[0])[route[1]] : t.subtitleDefault;
   };
 
-  const timelineLabel = t.cronologia || "Cronología";
+  const timelineLabel = t.cronologia;
 
   // Modo aleatorio desde cualquier página: nunca repite la ficha que se está viendo.
   const goToRandomAnimal = () => {
@@ -170,13 +173,13 @@ const Header = () => {
             {/* Comparador */}
             <button
               onClick={() => navigate("/comparador")}
-              aria-label={t.comparator || "Comparador"}
+              aria-label={t.comparator}
               className={`hidden md:flex items-center gap-2 border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
                 ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
             >
               <Scale size={18} className={`${iconColor} md:w-6 md:h-6`} />
               <span className={`hidden xl:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
-                {t.compare || "Comparar"}
+                {t.compare}
               </span>
             </button>
 
@@ -228,7 +231,7 @@ const Header = () => {
                   ${isLight ? "bg-white border-stone-200" : "bg-[#1a1614] border-white/10"}`}>
                   <div className="px-3 py-2 border-b border-white/5 bg-amber-600/5">
                     <p className="text-[9px] font-black text-amber-500 uppercase tracking-[0.25em]">
-                      Idioma / Language
+                      {t.lang}
                     </p>
                   </div>
                   <div className="p-2 grid grid-cols-2 gap-1.5">
@@ -305,7 +308,7 @@ const Header = () => {
                         className={`flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors
                           ${isLight ? "hover:bg-blue-500/10 text-stone-700" : "hover:bg-white/5 text-stone-300"}`}>
                         <User size={15} className={iconColor} />
-                        <span className="text-[10px] font-black uppercase tracking-widest">{t.myProfile || t.profile}</span>
+                        <span className="text-[10px] font-black uppercase tracking-widest">{t.myProfile}</span>
                       </Link>
                       <div className={`h-px mx-2 my-1 ${isLight ? "bg-stone-100" : "bg-white/5"}`} />
                       <button onClick={() => { setIsMenuOpen(false); setShowConfirm(true); }}
@@ -393,14 +396,14 @@ const Header = () => {
 
         <div className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
           {[
-            { to: "/archivo",       emoji: "🗂️", label: t.fullArchive    || "Archivo completo" },
+            { to: "/archivo",       emoji: "🗂️", label: t.fullArchive },
             { to: "/buscar",        emoji: "🔎", label: st.advanced },
-            { to: "/arbol",         emoji: "🌳", label: { es: "Árbol de la vida", en: "Tree of life", fr: "Arbre du vivant", it: "Albero della vita" }[language] },
+            { to: "/arbol",         emoji: "🌳", label: t.treeOfLife },
             { to: "/extinciones",   emoji: "☄️", label: ex.indexTitle },
-            { to: "/mapa",          emoji: "🌍", label: t.paleogeography || "Paleogeografía"   },
-            { to: "/top-favoritos", emoji: "🏆", label: t.topFavorites   || "Top Favoritos"    },
-            { to: "/comparador",    emoji: "⚖️",  label: t.comparator    || "Comparador"       },
-            { to: "/sugerir",       emoji: "💡", label: t.suggestSpecies || "Sugerir especie"  },
+            { to: "/mapa",          emoji: "🌍", label: t.paleogeography   },
+            { to: "/top-favoritos", emoji: "🏆", label: t.topFavorites    },
+            { to: "/comparador",    emoji: "⚖️",  label: t.comparator       },
+            { to: "/sugerir",       emoji: "💡", label: t.suggestSpecies  },
           ].map(({ to, emoji, label }) => (
             <Link key={to} to={to} onClick={() => setIsDrawerOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all font-mono text-[11px] uppercase tracking-wide font-bold
@@ -414,7 +417,7 @@ const Header = () => {
           <button onClick={() => { goToRandomAnimal(); setIsDrawerOpen(false); }}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-xl w-full text-left transition-all font-mono text-[11px] uppercase tracking-wide font-bold
               ${isLight ? "text-stone-600 hover:bg-amber-50 hover:text-amber-700" : "text-[#c8b89a] hover:bg-amber-600/10 hover:text-amber-500"}`}>
-            <span className="text-base w-5 text-center">🎲</span>{t.randomAnimal || "Animal sorpresa"}
+            <span className="text-base w-5 text-center">🎲</span>{t.randomAnimal}
           </button>
 
           <button onClick={() => { openTimeline(); setIsDrawerOpen(false); }}
@@ -426,9 +429,9 @@ const Header = () => {
           <div className={`my-2 h-px ${isLight ? "bg-stone-200" : "bg-[#2a2520]"}`} />
 
           {[
-            { to: "/era/paleozoico", label: "Paleozoico", color: "#6aafc5" },
-            { to: "/era/mesozoico",  label: "Mesozoico",  color: "#6abf6a" },
-            { to: "/era/cenozoico",  label: "Cenozoico",  color: "#cf9a5a" },
+            { to: "/era/paleozoico", label: eraNames.Paleozoico, color: "#6aafc5" },
+            { to: "/era/mesozoico",  label: eraNames.Mesozoico,  color: "#6abf6a" },
+            { to: "/era/cenozoico",  label: eraNames.Cenozoico,  color: "#cf9a5a" },
           ].map(({ to, label, color }) => (
             <Link key={to} to={to} onClick={() => setIsDrawerOpen(false)}
               className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-all font-mono text-[10px] uppercase tracking-widest ${isLight ? "hover:bg-stone-100" : "hover:bg-white/5"}`}>
@@ -445,13 +448,13 @@ const Header = () => {
             className={`flex items-center gap-3 px-3 py-2.5 rounded-xl w-full transition-all font-mono text-[11px] uppercase tracking-wide font-bold
               ${isLight ? "text-stone-600 hover:bg-amber-50" : "text-[#c8b89a] hover:bg-amber-600/10"}`}>
             {isLight ? <Moon size={15} /> : <Sun size={15} />}
-            {isLight ? (t.darkMode || "Modo oscuro") : (t.lightMode || "Modo claro")}
+            {isLight ? (t.darkMode) : (t.lightMode)}
           </button>
 
           {/* Idioma — fila de banderas */}
           <div className="flex items-center gap-2 px-2">
             <span className={`font-mono text-[9px] uppercase tracking-widest shrink-0 ${isLight ? "text-stone-400" : "text-stone-500"}`}>
-              Lang
+              {t.langShort}
             </span>
             <div className="flex items-center gap-1">
               {LANGUAGES.map(({ code, flag }) => (

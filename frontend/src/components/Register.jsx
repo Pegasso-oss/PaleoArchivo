@@ -23,7 +23,7 @@ const Register = () => {
   const handleRegister = async (e) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
-      alert("ERROR: Las contraseñas no coinciden.");
+      alert(rg.passwordMismatch);
       return;
     }
     try {
@@ -36,11 +36,11 @@ const Register = () => {
       localStorage.setItem("auth", "true");
       localStorage.setItem("username", response.data.username);
       localStorage.setItem("userId", response.data.userId);
-      alert("ACCESO CONCEDIDO: Investigador registrado.");
+      alert(rg.success);
       navigate("/");
       window.location.reload();
     } catch (err) {
-      alert(err.response?.data?.msg || "Error en el registro.");
+      alert(err.response?.data?.msg || rg.error);
     }
   };
 
@@ -81,10 +81,10 @@ const Register = () => {
         {/* Centro */}
         <div>
           <p className={`text-5xl font-black leading-[1.1] tracking-tight mb-4 ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>
-            Únete al<br />archivo<br />fósil
+            {rg.heroTitle.split("\n").map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)}
           </p>
           <p className={`text-sm leading-relaxed ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
-            Crea tu cuenta y comienza<br />tu expedición.
+            {rg.heroText.split("\n").map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)}
           </p>
         </div>
 
@@ -116,10 +116,10 @@ const Register = () => {
           {/* Título */}
           <h1 className={`text-3xl font-black tracking-tight mb-1 ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>
             {rg.title}{" "}
-            <span className="text-amber-600">{rg.titleAccent || ""}</span>
+            <span className="text-amber-600">{rg.titleAccent}</span>
           </h1>
           <p className={`text-sm mb-10 ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
-            Completa los campos para registrarte
+            {rg.intro}
           </p>
 
           <form onSubmit={handleRegister} className="space-y-5">

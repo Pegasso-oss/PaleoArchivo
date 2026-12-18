@@ -5,6 +5,7 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { GitBranch, ZoomOut, Crosshair } from "lucide-react";
+import { useTranslation } from "../hooks/useTranslation";
 import { allAnimals } from "../data/allData";
 import { CLADES, animalColor, animalPath, cladeLabel, getClade, isInClade } from "../data/taxonomy";
 
@@ -13,14 +14,6 @@ const SMALL_GROUP = 3;   // un clado fuera de la rama con estas fichas o menos s
 const ROW_H = 24;
 const COL_W = 105;
 const GRAY = "#78716c";
-
-const I18N = {
-  title:  { es: "Parentesco", en: "Kinship", fr: "Parenté", it: "Parentela" },
-  near:   { es: "Cercanos", en: "Closest", fr: "Proches", it: "Vicini" },
-  wider:  { es: "Ampliar", en: "Widen", fr: "Élargir", it: "Allarga" },
-  inTree: { es: "Ver en el árbol", en: "View in tree", fr: "Voir dans l'arbre", it: "Vedi nell'albero" },
-  hint:   { es: "Pulsa un clado para centrar el cladograma en él; pulsa un nombre para abrir su ficha.", en: "Click a clade to centre on it; click a name to open its record.", fr: "Cliquez un clade pour centrer dessus ; cliquez un nom pour ouvrir sa fiche.", it: "Clicca un clade per centrarlo; clicca un nome per aprirne la scheda." },
-};
 
 const countIn = (id) => allAnimals.filter((a) => isInClade(a, id)).length;
 const usedChildren = (id) => CLADES.filter((c) => c.parent === id && countIn(c.id) > 0).map((c) => c.id);
@@ -63,7 +56,8 @@ function layout(root) {
 }
 
 const KinshipCladogram = ({ animal, language, isLight }) => {
-  const s = (key) => I18N[key][language] ?? I18N[key].es;
+  const kt = useTranslation().tSection("kinship");
+  const s = (key) => kt[key];
   const near = nearRoot(animal);
   const [rootId, setRootId] = useState(near);
   const tree = useMemo(() => layout(buildTree(rootId, animal)), [rootId, animal]);

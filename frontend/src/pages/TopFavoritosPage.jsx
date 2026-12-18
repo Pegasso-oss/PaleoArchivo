@@ -6,6 +6,7 @@ import { useUser } from "../context/useUser";
 import { allAnimals } from "../data/allData";
 import { getDietConfig, getDietLabel } from "../data/dietConfig";
 import apiClient from "../api/apiClient";
+import { useTranslation } from "../hooks/useTranslation";
 
 const MEDAL = { 1: "🥇", 2: "🥈", 3: "🥉" };
 
@@ -15,26 +16,14 @@ const ERA_COLOR = {
   Cenozoico:  "text-violet-400",
 };
 
-const i18n = {
-  title:    { es: "Top Favoritos",          en: "Top Favorites",         fr: "Top Favoris",          it: "Top Preferiti"        },
-  subtitle: { es: "Ranking global de especies más guardadas por los investigadores del archivo", en: "Global ranking of species most saved by archive researchers", fr: "Classement mondial des espèces les plus sauvegardées", it: "Classifica globale delle specie più salvate" },
-  back:     { es: "Volver",                 en: "Back",                  fr: "Retour",                it: "Indietro"             },
-  rank:     { es: "Rango",                  en: "Rank",                  fr: "Rang",                  it: "Posizione"            },
-  species:  { es: "Especie",                en: "Species",               fr: "Espèce",                it: "Specie"               },
-  diet:     { es: "Dieta",                  en: "Diet",                  fr: "Régime",                it: "Dieta"                },
-  era:      { es: "Era",                    en: "Era",                   fr: "Ère",                   it: "Era"                  },
-  users:    { es: "investigadores",         en: "researchers",           fr: "chercheurs",            it: "ricercatori"          },
-  loading:  { es: "Cargando ranking...",    en: "Loading ranking...",    fr: "Chargement...",         it: "Caricamento..."       },
-  empty:    { es: "Sin datos aún",          en: "No data yet",           fr: "Aucune donnée",         it: "Nessun dato"          },
-  goSheet:  { es: "Ver ficha",              en: "View record",           fr: "Voir la fiche",         it: "Vedi scheda"          },
-  total:    { es: "especies en el ranking", en: "species in ranking",    fr: "espèces au classement", it: "specie in classifica" },
-};
-const s = (key, lang) => i18n[key]?.[lang] ?? i18n[key]?.es ?? key;
 
 export default function TopFavoritosPage() {
   const navigate = useNavigate();
   const { theme, language } = useUser();
   const isLight = theme === "light";
+  const { tSection } = useTranslation();
+  const tf = tSection("topFavorites");
+  const periodNames = tSection("periodNames");
 
   const [ranking, setRanking] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -76,7 +65,7 @@ export default function TopFavoritosPage() {
 
   if (loading) return (
     <div className={`min-h-screen flex items-center justify-center font-mono text-sm italic tracking-[0.4em] ${isLight ? "bg-[#f5f2ed] text-stone-400" : "bg-[#0c0b0a] text-amber-600"}`}>
-      {s("loading", language)}
+      {tf.loading}
     </div>
   );
 
@@ -87,7 +76,7 @@ export default function TopFavoritosPage() {
         {/* Back */}
         <button onClick={() => navigate(-1)}
           className={`flex items-center gap-2 text-[11px] uppercase tracking-widest mb-8 transition-colors ${isLight ? "text-stone-400 hover:text-stone-700" : "text-stone-600 hover:text-stone-300"}`}>
-          <ArrowLeft size={13} /> {s("back", language)}
+          <ArrowLeft size={13} /> {tf.back}
         </button>
 
         {/* Header */}
@@ -97,14 +86,14 @@ export default function TopFavoritosPage() {
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-6 h-[3px] bg-amber-600" />
                 <span className={`text-[10px] uppercase tracking-[0.2em] ${textSecondary}`}>
-                  PaleoArchivo · {s("title", language)}
+                  PaleoArchivo · {tf.title}
                 </span>
               </div>
               <h1 className={`text-4xl sm:text-5xl font-black tracking-tighter uppercase italic leading-none mb-2 ${textPrimary}`}>
-                Top <span className="text-amber-600">Favoritos</span>
+                {tf.headingTop} <span className="text-amber-600">{tf.headingAccent}</span>
               </h1>
               <p className={`text-[11px] leading-relaxed max-w-lg ${textSecondary}`}>
-                {s("subtitle", language)}
+                {tf.subtitle}
               </p>
             </div>
             <button
@@ -114,7 +103,7 @@ export default function TopFavoritosPage() {
                 ${isLight ? "border-stone-200 text-stone-400 hover:border-amber-400 hover:text-amber-600" : "border-[#2a2520] text-[#6b5e4e] hover:border-amber-600/40 hover:text-amber-500"}`}
             >
               <RefreshCw size={12} className={refreshing ? "animate-spin" : ""} />
-              {!refreshing && <span className="hidden sm:inline">Actualizar</span>}
+              {!refreshing && <span className="hidden sm:inline">{tf.refresh}</span>}
             </button>
           </div>
 
@@ -123,14 +112,14 @@ export default function TopFavoritosPage() {
             <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border ${isLight ? "border-stone-200 bg-stone-50" : "border-[#2a2520] bg-[#0f0e0c]"}`}>
               <Trophy size={12} className="text-amber-500" />
               <span className={`text-[10px] uppercase tracking-widest font-bold ${textSecondary}`}>
-                {ranking.length} {s("total", language)}
+                {ranking.length} {tf.total}
               </span>
             </div>
             {ranking[0] && (
               <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border ${isLight ? "border-amber-200 bg-amber-50" : "border-amber-600/20 bg-amber-600/5"}`}>
                 <span className="text-[11px]">🥇</span>
                 <span className="text-[10px] uppercase tracking-widest font-bold text-amber-600">
-                  {ranking[0].nombre} · {ranking[0].count} {s("users", language)}
+                  {ranking[0].nombre} · {ranking[0].count} {tf.users}
                 </span>
               </div>
             )}
@@ -140,19 +129,19 @@ export default function TopFavoritosPage() {
         {/* Tabla */}
         {ranking.length === 0 ? (
           <div className={`text-center py-24 text-sm uppercase tracking-widest ${textSecondary}`}>
-            {s("empty", language)}
+            {tf.empty}
           </div>
         ) : (
           <div className={`rounded-2xl border overflow-hidden ${border}`}>
 
             {/* Cabecera de tabla */}
             <div className={`grid grid-cols-[48px_1fr_auto] sm:grid-cols-[48px_1fr_120px_80px_100px] items-center px-4 py-2.5 border-b ${border} ${thBg}`}>
-              <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText}`}>{s("rank", language)}</span>
-              <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText}`}>{s("species", language)}</span>
-              <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText} hidden sm:block`}>{s("diet", language)}</span>
-              <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText} hidden sm:block`}>{s("era", language)}</span>
+              <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText}`}>{tf.rank}</span>
+              <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText}`}>{tf.species}</span>
+              <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText} hidden sm:block`}>{tf.diet}</span>
+              <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText} hidden sm:block`}>{tf.era}</span>
               <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText} text-right`}>
-                <Users size={10} className="inline mr-1" />{s("users", language)}
+                <Users size={10} className="inline mr-1" />{tf.users}
               </span>
             </div>
 
@@ -207,7 +196,7 @@ export default function TopFavoritosPage() {
                     {/* Era — solo desktop */}
                     <div className="hidden sm:flex items-center">
                       <span className={`text-[10px] font-bold uppercase tracking-wide ${eraColor}`}>
-                        {animal.era}
+                        {periodNames[animal.era]}
                       </span>
                     </div>
 

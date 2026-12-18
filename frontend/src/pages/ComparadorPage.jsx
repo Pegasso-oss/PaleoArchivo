@@ -6,12 +6,12 @@ import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { allAnimals } from "../data/allData";
 import { getDietConfig, getDietLabel } from "../data/dietConfig";
-import useTranslatedSubName from "../hooks/useTranslatedSubName";
 import { parseSizeMeters, formatMeasure } from "../data/sizeUtils";
 
 const HUMAN_HEIGHT_M = 1.75;
 
 function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm }) {
+  const periodNames = useTranslation().tSection("periodNames");
   const { language } = useUser();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -65,7 +65,7 @@ function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm 
                     <img src={a.imagen} alt={a.nombre} className="w-9 h-9 rounded-lg object-cover shrink-0" />
                     <div className="flex-1 min-w-0">
                       <p className={`font-mono text-[11px] font-bold uppercase truncate ${isLight ? "text-stone-800" : "text-[#f5e6c8]"}`}>{a.nombre}</p>
-                      <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{a.era}</p>
+                      <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{periodNames[a.era]}</p>
                     </div>
                     <span className={`text-[9px] font-bold px-2 py-0.5 rounded-md border uppercase shrink-0 ${cfg.color.bg} ${cfg.color.text} ${cfg.color.border}`}>{cfg.emoji}</span>
                   </button>
@@ -247,8 +247,9 @@ export default function ComparadorPage() {
     return { bigger, smaller, veces, diff, bigColor, smallColor };
   }, [metrosA, metrosB]);
 
-  const { translated: eraA } = useTranslatedSubName(animalA?.era ?? null, language);
-  const { translated: eraB } = useTranslatedSubName(animalB?.era ?? null, language);
+  const periodNames = tSection("periodNames");
+  const eraA = animalA && periodNames[animalA.era];
+  const eraB = animalB && periodNames[animalB.era];
 
   const swap = () => { setAnimalA(animalB); setAnimalB(animalA); };
 
@@ -328,8 +329,8 @@ export default function ComparadorPage() {
                 </div>
                 <StatRow label={dd.length} valA={formatMeasure(animalA.longitud, language)} valB={formatMeasure(animalB.longitud, language)} isLight={isLight} />
                 <StatRow label={dd.height}   valA={formatMeasure(animalA.altura, language)}   valB={formatMeasure(animalB.altura, language)}   isLight={isLight} />
-                <StatRow label={dd.diet   || "Dieta"}    valA={getDietLabel(animalA.dieta, language)} valB={getDietLabel(animalB.dieta, language)} isLight={isLight} />
-                <StatRow label={dd.era    || "Era"}      valA={eraA}             valB={eraB}             isLight={isLight} />
+                <StatRow label={dd.diet}    valA={getDietLabel(animalA.dieta, language)} valB={getDietLabel(animalB.dieta, language)} isLight={isLight} />
+                <StatRow label={dd.era}      valA={eraA}             valB={eraB}             isLight={isLight} />
               </div>
             )}
           </div>

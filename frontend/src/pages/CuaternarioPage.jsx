@@ -9,11 +9,14 @@ const CuaternarioPage = () => {
   const { theme } = useUser();
   const { tSection } = useTranslation();
   const ep = tSection('eraPage');
+  const periodNames = tSection('periodNames');
+  const eraNames = tSection('eraNames');
+  const today = tSection('landing').today;
   const isLight = theme === 'light';
 
   const periodos = [
-    { id: 'pleistoceno', name: 'PLEISTOCENO', age: '2.6 m.a. - 11.700 a.C.', image: 'https://i.pinimg.com/736x/d9/df/59/d9df59ccd11a5fbb8543c34efecea2a8.jpg', desc: ep.cuaternario?.pleistoceno?.desc },
-    { id: 'holoceno',    name: 'HOLOCENO',    age: '11.700 a.C. - Hoy', image: 'https://pymstatic.com/94419/conversions/holoceno-social.jpg', desc: ep.cuaternario?.holoceno?.desc },
+    { id: 'pleistoceno', name: periodNames['Pleistoceno'].toUpperCase(), age: '2.6 – 0.012 Ma', image: 'https://i.pinimg.com/736x/d9/df/59/d9df59ccd11a5fbb8543c34efecea2a8.jpg', desc: ep.cuaternario?.pleistoceno?.desc },
+    { id: 'holoceno',    name: periodNames['Holoceno'].toUpperCase(),    age: '0.012 Ma – ' + today, image: 'https://pymstatic.com/94419/conversions/holoceno-social.jpg', desc: ep.cuaternario?.holoceno?.desc },
   ];
 
   return (
@@ -26,7 +29,7 @@ const CuaternarioPage = () => {
           <span className="text-lg group-hover:-translate-x-1 transition-transform">←</span> {ep.backToEras}
         </button>
         <h1 className={`text-5xl md:text-7xl font-black tracking-tighter italic leading-none transition-colors ${isLight ? 'text-stone-900' : 'text-white'}`}>
-          {ep.epochsOf} <span className="text-sky-400">CUATERNARIO</span>
+          {ep.epochsOf} <span className="text-sky-400">{eraNames['Cuaternario'].toUpperCase()}</span>
         </h1>
         <div className="flex items-center gap-4 mt-4">
           <div className="h-0.5 w-12 bg-sky-400"></div>

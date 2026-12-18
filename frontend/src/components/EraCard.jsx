@@ -1,17 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useUser } from '../context/useUser';
-import useTranslatedSubName from '../hooks/useTranslatedSubName';
 
 const EraCard = ({ name, age, image, children, id }) => {
   const navigate = useNavigate();
-  const { theme, language } = useUser();
+  const { theme } = useUser();
   const isLight = theme === 'light';
-
-  const { translated: childrenTraducido } = useTranslatedSubName(
-    typeof children === 'string' ? children : null,
-    language
-  );
 
   const bgCard        = isLight ? '#ffffff'  : '#1a1816';
   const textPrimary   = isLight ? '#1c1917'  : '#fef3c7';
@@ -58,7 +52,7 @@ const EraCard = ({ name, age, image, children, id }) => {
         <div className="h-px w-full bg-amber-500/20 mb-5" />
 
         <div className="text-sm leading-relaxed font-light italic" style={{ color: textSecondary }}>
-          {childrenTraducido || children}
+          {children}
         </div>
       </div>
 

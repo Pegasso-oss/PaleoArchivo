@@ -58,6 +58,21 @@ for (const file of sourceFiles) {
   }
 }
 
+// Códigos de error del backend ({ code: "X" }): cada uno necesita su texto en serverErrors.
+const backendRoot = join(frontendRoot, "..", "backend");
+for (const dir of ["routes", "middleware"]) {
+  for (const name of readdirSync(join(backendRoot, dir))) {
+    if (name === "admin.js" || name === "adminAuth.js") continue;
+    const src = readFileSync(join(backendRoot, dir, name), "utf8");
+    for (const [, code] of src.matchAll(/code: ['"]([A-Z_]+)['"]/g)) {
+      if (translations.es.serverErrors[code] === undefined) {
+        problems += 1;
+        console.log(`- backend/${dir}/${name}: el código ${code} no tiene texto en "serverErrors"`);
+      }
+    }
+  }
+}
+
 if (problems) {
   console.log(`\nTraducciones incompletas: ${problems} claves.`);
   process.exit(1);

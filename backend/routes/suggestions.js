@@ -18,9 +18,9 @@ router.post('/', authMiddleware, async (req, res) => {
   const { nombre, periodo, fuente, foto } = req.body;
 
   if (!nombre || !nombre.trim())
-    return res.status(400).json({ msg: 'El nombre es obligatorio.' });
+    return res.status(400).json({ code: 'NAME_REQUIRED' });
   if (!periodo || !PERIODOS_VALIDOS.includes(periodo))
-    return res.status(400).json({ msg: 'Periodo geológico no válido.' });
+    return res.status(400).json({ code: 'INVALID_PERIOD' });
 
   let usuario = 'Desconocido';
   try {
@@ -74,10 +74,10 @@ router.post('/', authMiddleware, async (req, res) => {
       }
     } catch (_) {}
 
-    res.json({ msg: 'Sugerencia enviada correctamente. ¡Gracias!', newAchievements });
+    res.json({ newAchievements });
   } catch (err) {
     console.error('Error Resend:', err);
-    res.status(500).json({ msg: 'Error al enviar la sugerencia. Inténtalo de nuevo.' });
+    res.status(500).json({ code: 'SUGGESTION_FAILED' });
   }
 });
 

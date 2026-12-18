@@ -7,6 +7,8 @@ import BrachioSkull from "../assets/CBrachio.png";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";
+import { serverErrorMessage } from "../api/serverError";
+import Toast from "./Toast";
 
 const Register = () => {
   const [formData, setFormData] = useState({
@@ -18,12 +20,14 @@ const Register = () => {
   const { theme } = useUser();
   const { tSection } = useTranslation();
   const rg = tSection('register');
+  const serverErrors = tSection("serverErrors");
+  const [error, setError] = useState("");
   const isLight = theme === "light";
 
   const handleRegister = async (e) => {
     e.preventDefault();
     if (formData.password !== formData.confirmPassword) {
-      alert(rg.passwordMismatch);
+      setError(rg.passwordMismatch);
       return;
     }
     try {
@@ -36,11 +40,10 @@ const Register = () => {
       localStorage.setItem("auth", "true");
       localStorage.setItem("username", response.data.username);
       localStorage.setItem("userId", response.data.userId);
-      alert(rg.success);
       navigate("/");
       window.location.reload();
     } catch (err) {
-      alert(err.response?.data?.msg || rg.error);
+      setError(serverErrorMessage(err, serverErrors));
     }
   };
 
@@ -221,6 +224,7 @@ const Register = () => {
           </p>
         </motion.div>
       </div>
+      <Toast message={error} type="error" isVisible={!!error} onClose={() => setError("")} />
     </div>
   );
 };

@@ -8,25 +8,25 @@ const User = require('../models/User');
 router.get('/:animalId', authMiddleware, async (req, res) => {
   try {
     const user = await User.findById(req.user.id);
-    if (!user) return res.status(404).json({ msg: 'Usuario no encontrado' });
+    if (!user) return res.status(404).json({ code: 'USER_NOT_FOUND' });
 
     const note = (user.notes || []).find(n => n.animalId === req.params.animalId);
     res.json({ text: note?.text || "", updatedAt: note?.updatedAt || null });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ msg: 'Error de servidor' });
+    res.status(500).json({ code: 'SERVER_ERROR' });
   }
 });
 
 // PUT /api/auth/notes/:animalId — guardar o actualizar nota
 router.put('/:animalId', authMiddleware, async (req, res) => {
   const { text, animalNombre } = req.body;
-  if (text === undefined) return res.status(400).json({ msg: 'Texto requerido' });
-  if (text.length > 1000) return res.status(400).json({ msg: 'Máximo 1000 caracteres' });
+  if (text === undefined) return res.status(400).json({ code: 'NOTE_TEXT_REQUIRED' });
+  if (text.length > 1000) return res.status(400).json({ code: 'NOTE_TOO_LONG' });
 
   try {
     const user = await User.findById(req.user.id);
-    if (!user) return res.status(404).json({ msg: 'Usuario no encontrado' });
+    if (!user) return res.status(404).json({ code: 'USER_NOT_FOUND' });
 
     if (!user.notes) user.notes = [];
 
@@ -44,10 +44,10 @@ router.put('/:animalId', authMiddleware, async (req, res) => {
     }
 
     await user.save();
-    res.json({ msg: 'Nota guardada', text, updatedAt: now });
+    res.json({ text, updatedAt: now });
   } catch (err) {
     console.error(err);
-    res.status(500).json({ msg: 'Error de servidor' });
+    res.status(500).json({ code: 'SERVER_ERROR' });
   }
 });
 

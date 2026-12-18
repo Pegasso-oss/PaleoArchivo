@@ -83,11 +83,11 @@ async function checkAchievements(user, extraData = {}) {
 router.get('/', authMiddleware, async (req, res) => {
   try {
     const user = await User.findById(req.user.id).select('achievements');
-    if (!user) return res.status(404).json({ msg: 'Usuario no encontrado' });
+    if (!user) return res.status(404).json({ code: 'USER_NOT_FOUND' });
     res.json(user.achievements);
   } catch (err) {
     console.error(err);
-    res.status(500).json({ msg: 'Error de servidor' });
+    res.status(500).json({ code: 'SERVER_ERROR' });
   }
 });
 

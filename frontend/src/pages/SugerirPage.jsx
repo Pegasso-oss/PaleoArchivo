@@ -5,6 +5,7 @@ import { Send, CheckCircle, AlertCircle, Lock, ImagePlus, X, ClipboardCheck, Lig
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";
+import { serverErrorMessage } from "../api/serverError";
 import { useAchievementToast } from "../hooks/useAchievementToast";
 import ArchiveHeader, { ArchivePanel } from "../components/ArchiveHeader";
 import { allAnimals } from "../data/allData";
@@ -71,12 +72,12 @@ export default function SugerirPage() {
     try {
       const res = await apiClient.post("/suggestions", { nombre, periodo, fuente, foto });
       setStatus("ok");
-      setMsg(res.data.msg);
+      setMsg(s.sent);
       if (res.data.newAchievements?.length) showAchievement(res.data.newAchievements);
       setNombre(""); setPeriodo(""); setFuente(""); setFoto(null);
     } catch (err) {
       setStatus("error");
-      setMsg(err.response?.data?.msg || s.sendError);
+      setMsg(serverErrorMessage(err, tSection("serverErrors")));
     }
   };
 

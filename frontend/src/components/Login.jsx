@@ -7,6 +7,8 @@ import BrachioSkull from "../assets/CBrachio.png";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";
+import { serverErrorMessage } from "../api/serverError";
+import Toast from "./Toast";
 
 const Login = () => {
   const [formData, setFormData] = useState({ identifier: "", password: "" });
@@ -15,30 +17,26 @@ const Login = () => {
   const { theme } = useUser();
   const { tSection } = useTranslation();
   const lg = tSection('login');
+  const serverErrors = tSection("serverErrors");
+  const [error, setError] = useState("");
   const isLight = theme === "light";
 
   const handleLogin = async (e) => {
     e.preventDefault();
     try {
-      localStorage.clear();
+      ["token", "auth", "username", "userId", "avatar"].forEach((key) => localStorage.removeItem(key));
       const response = await apiClient.post("/login", {
         identifier: formData.identifier,
         password: formData.password,
       });
-      if (response.data.userId || response.data.user?._id) {
-        const idFinal = response.data.userId || response.data.user._id;
-        localStorage.setItem("token", response.data.token);
-        localStorage.setItem("auth", "true");
-        localStorage.setItem("username", response.data.username.toUpperCase());
-        localStorage.setItem("userId", idFinal);
-        localStorage.setItem("avatar", response.data.avatar || "");
-        window.location.assign("/");
-      } else {
-        alert(lg.noUserId);
-      }
+      localStorage.setItem("token", response.data.token);
+      localStorage.setItem("auth", "true");
+      localStorage.setItem("username", response.data.username.toUpperCase());
+      localStorage.setItem("userId", response.data.userId);
+      localStorage.setItem("avatar", response.data.avatar || "");
+      window.location.assign("/");
     } catch (err) {
-      console.error("Error en login:", err);
-      alert(err.response?.data?.msg || lg.connectionError);
+      setError(serverErrorMessage(err, serverErrors));
     }
   };
 
@@ -178,6 +176,7 @@ const Login = () => {
           </p>
         </motion.div>
       </div>
+      <Toast message={error} type="error" isVisible={!!error} onClose={() => setError("")} />
     </div>
   );
 };

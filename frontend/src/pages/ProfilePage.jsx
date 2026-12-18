@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useUser } from "../context/useUser";
 import { useFavorites } from "../context/useFavorites";
 import { useTranslation } from "../hooks/useTranslation";
+import { serverErrorMessage } from "../api/serverError";
 import { allAnimals } from "../data/allData";
 import apiClient from "../api/apiClient";
 import Toast from "../components/Toast";
@@ -479,6 +480,7 @@ const ProfilePage = () => {
   const { favorites, clearFavorites } = useFavorites();
   const { tSection } = useTranslation();
   const pr = tSection("profile");
+  const serverErrors = tSection("serverErrors");
   const isLight = colorTheme === "light";
 
   const [user, setUser]         = useState(null);
@@ -557,7 +559,7 @@ const ProfilePage = () => {
       localStorage.setItem("username", res.data.username.toUpperCase());
       localStorage.setItem("avatar", res.data.avatar || "");
       showToast(pr.toast?.profileUpdated);
-    } catch (err) { showToast(err.response?.data?.msg || pr.toast?.saveError, "error"); }
+    } catch (err) { showToast(serverErrorMessage(err, serverErrors), "error"); }
   };
 
   const handleChangePassword = async () => {
@@ -567,7 +569,7 @@ const ProfilePage = () => {
       await apiClient.put(`/user/${userId}/password`, { currentPassword: currentPass, newPassword: newPass });
       setCurrentPass(""); setNewPass(""); setConfirmPass("");
       showToast(pr.toast?.passwordUpdated);
-    } catch (err) { showToast(err.response?.data?.msg || pr.toast?.passwordError, "error"); }
+    } catch (err) { showToast(serverErrorMessage(err, serverErrors), "error"); }
   };
 
   const handleDeleteAccount = async () => {
@@ -576,7 +578,7 @@ const ProfilePage = () => {
       await apiClient.delete(`/user/${userId}`, { data: { password: deletePass } });
       clearFavorites(); localStorage.clear();
       navigate("/", { replace: true }); window.location.reload();
-    } catch (err) { showToast(err.response?.data?.msg || pr.toast?.deleteError, "error"); }
+    } catch (err) { showToast(serverErrorMessage(err, serverErrors), "error"); }
   };
 
   if (loading) return (

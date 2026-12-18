@@ -6,7 +6,7 @@ const authMiddleware = (req, res, next) => {
   const token = authHeader && authHeader.split(' ')[1]; // Formato: "Bearer <token>"
 
   if (!token) {
-    return res.status(401).json({ msg: 'Acceso denegado: token no proporcionado' });
+    return res.status(401).json({ code: 'NO_TOKEN' });
   }
 
   try {
@@ -14,7 +14,7 @@ const authMiddleware = (req, res, next) => {
     req.user = decoded.user; // { id: "..." }
     next();
   } catch (err) {
-    return res.status(401).json({ msg: 'Token inválido o expirado' });
+    return res.status(401).json({ code: 'INVALID_TOKEN' });
   }
 };
 

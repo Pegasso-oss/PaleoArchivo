@@ -703,7 +703,7 @@ const LandingPage = () => {
           </div>
 
           {/* Era Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-5 max-w-9xl">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5 max-w-9xl">
             {eras.map((era) => (
               <EraCard key={era.id} id={era.id} name={era.name} age={era.age} image={era.image}>{era.desc}</EraCard>
             ))}

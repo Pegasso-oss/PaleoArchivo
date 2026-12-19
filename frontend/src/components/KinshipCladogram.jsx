@@ -2,7 +2,7 @@
 // Cladograma pequeño de la ficha: el animal y sus parientes del catálogo dentro de un clado raíz.
 // Se despliegan los clados de la rama del animal; el resto se muestra plegado (con su número de fichas)
 // salvo que sean pequeños. Pulsar un clado lo convierte en raíz; pulsar un animal abre su ficha.
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { GitBranch, ZoomOut, Crosshair } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
@@ -12,7 +12,9 @@ import { CLADES, animalColor, animalPath, cladeLabel, getClade, isInClade } from
 const NEAR_MIN = 5;      // el nivel "cercanos" es el clado más concreto con al menos tantas fichas
 const SMALL_GROUP = 3;   // un clado fuera de la rama con estas fichas o menos se muestra abierto
 const ROW_H = 24;
-const COL_W = 105;
+const COL_W = 105;       // ancho de columna máximo
+const MIN_COL_W = 56;    // por debajo, el cladograma se desplaza en horizontal
+const LEAF_W = 160;      // espacio para el nombre de cada ficha
 const GRAY = "#78716c";
 
 const countIn = (id) => allAnimals.filter((a) => isInClade(a, id)).length;
@@ -42,7 +44,7 @@ function buildTree(rootId, animal) {
   return build(rootId, true);
 }
 
-function layout(root) {
+function layout(root, colW) {
   const items = [];
   let row = 0; let maxDepth = 0;
   const walk = (n, depth) => {
@@ -52,7 +54,7 @@ function layout(root) {
     items.push(n);
   };
   walk(root, 0);
-  return { items, rows: row, leafX: (maxDepth + 1) * COL_W };
+  return { items, rows: row, maxDepth, leafX: 12 + (maxDepth + 1) * colW };
 }
 
 const KinshipCladogram = ({ animal, language, isLight }) => {
@@ -60,11 +62,23 @@ const KinshipCladogram = ({ animal, language, isLight }) => {
   const s = (key) => kt[key];
   const near = nearRoot(animal);
   const [rootId, setRootId] = useState(near);
-  const tree = useMemo(() => layout(buildTree(rootId, animal)), [rootId, animal]);
+  const boxRef = useRef(null);
+  const [boxW, setBoxW] = useState(0);
+  useEffect(() => {
+    const box = boxRef.current;
+    const observer = new ResizeObserver(([entry]) => setBoxW(entry.contentRect.width));
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, []);
+  const built = useMemo(() => buildTree(rootId, animal), [rootId, animal]);
+  const depth = useMemo(() => layout(built, COL_W).maxDepth, [built]);
+  // Las columnas se estrechan para que los nombres quepan en el ancho disponible.
+  const colW = Math.max(MIN_COL_W, Math.min(COL_W, (boxW - LEAF_W - 12) / (depth + 1)));
+  const tree = useMemo(() => layout(built, colW), [built, colW]);
   const color = animalColor(animal);
   const parentId = getClade(rootId).parent;
 
-  const x = (n) => (n.kind === "clade" ? 12 + n.depth * COL_W : tree.leafX);
+  const x = (n) => (n.kind === "clade" ? 12 + n.depth * colW : tree.leafX);
   const y = (n) => 16 + n.row * ROW_H;
   const muted = isLight ? "#78716c" : "#a8a29e";
   const btn = `flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border font-mono text-[10px] uppercase tracking-widest font-bold transition-colors ${isLight ? "border-stone-200 text-stone-500 hover:text-stone-900" : "border-white/10 text-stone-400 hover:text-amber-500"}`;
@@ -81,8 +95,8 @@ const KinshipCladogram = ({ animal, language, isLight }) => {
         </div>
       </div>
 
-      <div className="overflow-x-auto">
-        <svg width={tree.leafX + 180} height={tree.rows * ROW_H + 12} className="block">
+      <div ref={boxRef} className="overflow-x-auto">
+        <svg width={tree.leafX + LEAF_W} height={tree.rows * ROW_H + 12} className="block">
           {tree.items.filter((n) => n.kind === "clade").flatMap((n) => n.kids.map((k) => (
             <path key={`${n.id}-${k.kind === "animal" ? k.animal.id : k.id}`} fill="none" strokeWidth={2}
               stroke={k.me ? color : GRAY} strokeOpacity={k.me ? 1 : 0.45}

@@ -14,7 +14,7 @@ const EraCard = ({ name, age, image, children, id }) => {
   return (
     <div
       className="relative overflow-hidden group rounded-[1.25em] border border-amber-500/30 max-w-[450px] transition-all duration-500 hover:border-amber-500 hover:-translate-y-2 shadow-sm hover:shadow-xl flex flex-col cursor-pointer"
-      style={{ aspectRatio: '2/3', backgroundColor: bgCard }}
+      style={{ aspectRatio: '2/3', backgroundColor: bgCard, containerType: 'inline-size' }}
       onClick={() => navigate(`/era/${id}`)}
     >
       {/* Imagen */}
@@ -36,8 +36,8 @@ const EraCard = ({ name, age, image, children, id }) => {
       <div className="p-8 pt-4 relative z-10 -mt-[1px]" style={{ backgroundColor: bgCard }}>
         <div className="mb-4">
           <h3
-            className="text-4xl font-black font-mono tracking-tighter leading-none group-hover:text-amber-600 transition-colors uppercase italic"
-            style={{ color: textPrimary }}
+            className="font-black font-mono tracking-tighter leading-none group-hover:text-amber-600 transition-colors uppercase italic"
+            style={{ color: textPrimary, fontSize: 'min(2.25rem, calc((100cqw - 4rem) / 6.5))' }}
           >
             {name}
           </h3>

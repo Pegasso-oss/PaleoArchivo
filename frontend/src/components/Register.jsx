@@ -219,7 +219,7 @@ const Register = () => {
               onClick={() => navigate("/")}
               className={`text-[11px] uppercase tracking-widest transition-colors ${isLight ? "text-stone-300 hover:text-stone-500" : "text-[#2a2520] hover:text-[#4a3f32]"}`}
             >
-              ← Volver al inicio
+              ← {tSection("login").backHome}
             </button>
           </p>
         </motion.div>

@@ -12,6 +12,7 @@ export const CLADES = [
   C("Fungi", "Vida", "Hongos", "Fungi", "Champignons", "Funghi", { group: true, color: "#a8a29e" }),
   C("Plantae", "Vida", "Plantas", "Plants", "Plantes", "Piante", { group: true, color: "#a3e635" }),
   C("Tracheophyta", "Plantae", "Plantas vasculares", "Vascular plants", "Plantes vasculaires", "Piante vascolari"),
+  C("Protista", "Vida", "Protistas", "Protists", "Protistes", "Protisti", { group: true, color: "#22d3ee", grade: true }),
   C("Animalia", "Vida", "Animales", "Animals", "Animaux", "Animali"),
   C("Ediacara", "Animalia", "Biota de Ediacara", "Ediacaran biota", "Biote de l'Édiacarien", "Biota di Ediacara", { group: true, color: "#e879f9", grade: true }),
   C("Bilateria", "Animalia", "Bilaterales", "Bilaterians", "Bilatériens", "Bilateri"),

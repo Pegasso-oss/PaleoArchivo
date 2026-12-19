@@ -6,6 +6,7 @@ import { animalGroup } from "./taxonomy";
 export const GROUP_THEMES = {
   Fungi: { text: "text-stone-400", bg: "bg-stone-400/10", border: "border-stone-400/40", hoverBg: "hover:bg-stone-400/10", hoverText: "hover:text-stone-300", hoverBorder: "hover:border-stone-400/40" },
   Plantae: { text: "text-lime-400", bg: "bg-lime-400/10", border: "border-lime-400/40", hoverBg: "hover:bg-lime-400/10", hoverText: "hover:text-lime-300", hoverBorder: "hover:border-lime-400/40" },
+  Protista: { text: "text-cyan-400", bg: "bg-cyan-400/10", border: "border-cyan-400/40", hoverBg: "hover:bg-cyan-400/10", hoverText: "hover:text-cyan-300", hoverBorder: "hover:border-cyan-400/40" },
   Ediacara: { text: "text-fuchsia-400", bg: "bg-fuchsia-400/10", border: "border-fuchsia-400/40", hoverBg: "hover:bg-fuchsia-400/10", hoverText: "hover:text-fuchsia-300", hoverBorder: "hover:border-fuchsia-400/40" },
   Arthropoda: { text: "text-orange-400", bg: "bg-orange-400/10", border: "border-orange-400/40", hoverBg: "hover:bg-orange-400/10", hoverText: "hover:text-orange-300", hoverBorder: "hover:border-orange-400/40" },
   Mollusca: { text: "text-pink-400", bg: "bg-pink-400/10", border: "border-pink-400/40", hoverBg: "hover:bg-pink-400/10", hoverText: "hover:text-pink-300", hoverBorder: "hover:border-pink-400/40" },

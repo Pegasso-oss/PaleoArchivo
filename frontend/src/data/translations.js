@@ -817,6 +817,7 @@ export const translations = {
 
     // ── LOGIN ─────────────────────────────────────────────────────────────
     login: {
+      backHome: "Volver al inicio",
       heroTitle: "635 Ma\nde historia",
       heroText: "Accede a tu archivo\nde investigación.",
       intro: "Introduce tus credenciales para continuar",
@@ -1673,6 +1674,7 @@ export const translations = {
     },
 
     login: {
+      backHome: "Back to home",
       heroTitle: "635 Ma\nof history",
       heroText: "Open your\nresearch archive.",
       intro: "Enter your credentials to continue",
@@ -2526,6 +2528,7 @@ export const translations = {
     },
 
     login: {
+      backHome: "Retour à l'accueil",
       heroTitle: "635 Ma\nd'histoire",
       heroText: "Accédez à vos\narchives de recherche.",
       intro: "Saisissez vos identifiants pour continuer",
@@ -3379,6 +3382,7 @@ export const translations = {
     },
 
     login: {
+      backHome: "Torna alla home",
       heroTitle: "635 Ma\ndi storia",
       heroText: "Accedi al tuo\narchivio di ricerca.",
       intro: "Inserisci le tue credenziali per continuare",

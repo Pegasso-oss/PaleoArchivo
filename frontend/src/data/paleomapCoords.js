@@ -43,7 +43,7 @@ export const ANIMAL_COORDS = {
   "BIRKENIA":          { lon: -4,   lat: 57, region: "europe", site: "Escocia" },
   "ENTELOGNATHUS":     { lon: 105,  lat: 42, region: "asia", site: "China" },
   "CEPHALASPIS":       { lon: -4,   lat: 52, region: "europe", site: "Gales, Reino Unido" },
-  "ERKENEKOVIA":       { lon: 43,   lat: 53, region: "europe", site: "Rusia" },
+  "EURYPTERUS":        { lon: -78.9, lat: 42.9, region: "north-america", site: "Formación Bertie, Nueva York, EE. UU." },
   "MONOGRAPTUS":       { lon: 15,   lat: 50, region: "europe", site: "Europa central" },
   // ── DEVÓNICO ─────────────────────────────────────────────────────────────────
   "DUNKLEOSTEUS":      { lon: -82,  lat: 41, region: "north-america", site: "Ohio, USA" },

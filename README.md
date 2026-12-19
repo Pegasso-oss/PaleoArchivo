@@ -168,7 +168,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 Las descripciones actuales son de una o dos frases. Cada ficha pasa a ser un artículo breve, escrito una vez y revisado en los cuatro idiomas. No repite lo que ya dicen sus datos (medidas, dieta, era, clado) y cada sección aporta información nueva.
 
-Progreso: **19/200 fichas** con artículo (Ediacárico y Cámbrico).
+Progreso: **37/200 fichas** con artículo (Ediacárico, Cámbrico, Ordovícico y Silúrico).
 
 - [x] Nuevo modelo de contenido multilingüe por ficha (un archivo por idioma y período, cargado bajo demanda), con secciones:
   - **Resumen:** qué era y por qué importa.

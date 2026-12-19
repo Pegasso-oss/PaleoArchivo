@@ -20,7 +20,11 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
   material: "Arenisca",            // Opcional
   extincion: { ma: 145 },          // Extintas: { ma } o { year } (negativo = a. C.); vivas: sin campo
   imagen: "https://...",           // URL pública de imagen
-  descripcion: "...",              // Texto largo en español (las traducciones van en translations.js)
+  imagenFuente: "https://...",     // Opcional — página de la imagen en Wikimedia Commons (crédito)
+  descripcion: "...",              // Una o dos frases en español: el resumen corto de las tarjetas
+  fuentes: [                       // Obligatorio si la ficha tiene artículo (ver "Artículos")
+    { titulo: "Wikipedia (en): Allosaurus", url: "https://en.wikipedia.org/wiki/Allosaurus" },
+  ],
 
   // Opcional — solo si tiene rivales confirmados
   rival: [
@@ -77,6 +81,30 @@ Cada punto lleva también `region`, el continente actual del yacimiento: `africa
 
 ---
 
+## Artículos
+
+Cada ficha se completa con un artículo escrito en los cuatro idiomas (v0.10). Los artículos viven en `frontend/src/data/articles/<idioma>/<período>.js`, un archivo por idioma y período con el mismo nombre que el archivo de datos del período. Cada uno exporta por defecto un objeto cuyas claves son los `id` de las fichas:
+
+```js
+export default {
+  120: {
+    apodo: "The First Tube Builder",   // Solo en en, fr e it: en español el apodo es el subName de la ficha
+    resumen: "…",                      // Abre la ficha, en lugar de la descripción corta
+    anatomia: "…",
+    paleobiologia: "…",
+    ecosistema: "…",                   // [[Pteridinium]] enlaza a la ficha de ese animal
+    descubrimiento: "…",
+    debates: "…",
+  },
+};
+```
+
+La página de la ficha carga solo el archivo del idioma y período abiertos. Cada sección aporta información nueva: no repite los datos de la ficha (medidas, dieta, era) ni frases de otras secciones o de otras fichas. Los datos se comprueban en fuentes (`fuentes` en la ficha), y cada lote de período se revisa antes de publicarse.
+
+Las fichas sin artículo siguen mostrando la descripción corta con traducción automática hasta que se redacte su período.
+
+---
+
 ## Validar el catálogo
 
 Antes de publicar una modificación de `src/data/`, ejecuta:
@@ -85,7 +113,7 @@ Antes de publicar una modificación de `src/data/`, ejecuta:
 npm run validate:catalog --prefix frontend
 ```
 
-El validador carga los mismos módulos de datos que utiliza Vite y comprueba IDs únicos, nombres únicos, campos esenciales, períodos de la cronología, dietas, estado, conservación, URLs de imagen y la correspondencia/rango de las coordenadas del mapa. No hace solicitudes de red ni modifica el catálogo.
+El validador carga los mismos módulos de datos que utiliza Vite y comprueba IDs únicos, nombres únicos, campos esenciales, períodos de la cronología, dietas, estado, conservación, URLs de imagen y la correspondencia/rango de las coordenadas del mapa. También valida los artículos: los cuatro idiomas presentes, las seis secciones con al menos 250 caracteres, el apodo en en/fr/it, enlaces `[[Nombre]]` a fichas que existan, al menos dos fuentes por ficha y ninguna frase repetida entre secciones ni entre fichas. Al final indica cuántas fichas tienen ya artículo completo. No hace solicitudes de red ni modifica el catálogo.
 
 Las reglas viven en `frontend/src/data/catalogValidation.js`, que comparten el script y el panel de administración: cualquier regla nueva se añade solo ahí. El workflow `.github/workflows/catalog-quality.yml` ejecuta lint, validación y build en cada push o pull request que toque `frontend/`.
 

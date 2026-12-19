@@ -27,6 +27,8 @@ import { getAnimalCoords } from "../data/paleomapCoords";
 import { getRelatedAnimals } from "../data/relatedAnimals";
 import { animalPath, animalColor, cladeLabel } from "../data/taxonomy";
 import KinshipCladogram from "../components/KinshipCladogram";
+import ArticleSections, { RichText } from "../components/ArticleSections";
+import { useArticle } from "../hooks/useArticle";
 
 const MotionDiv = motion.div;
 
@@ -322,8 +324,13 @@ const DinoDetailPage = () => {
     }).then(res => { if (res.data.newAchievements?.length) showAchievement(res.data.newAchievements); }).catch(() => {});
   }, [dino, showAchievement]);
 
-  const { translated: descripcionTraducida, loading: loadingDesc } = useTranslatedDescription(dino?.descripcion ?? null, language);
-  const { translated: subNameTraducido } = useTranslatedSubName(dino?.subName ?? null, language);
+  // Las fichas con artículo traen su texto y su apodo en los cuatro idiomas; el resto aún usa la
+  // traducción automática hasta que su lote de período se redacte (v0.10).
+  const { article, loading: loadingArticle } = useArticle(dino, language);
+  const legacy = dino && !loadingArticle && !article;
+  const { translated: descripcionTraducida, loading: loadingDesc } = useTranslatedDescription(legacy ? dino.descripcion : null, language);
+  const { translated: subNameTraducido } = useTranslatedSubName(legacy ? dino.subName : null, language);
+  const subName = article ? (article.apodo ?? dino.subName) : legacy ? subNameTraducido : "";
   const isFav = dino ? isFavorite(dino.id) : false;
   const theme = useMemo(() => getDietConfig(dino?.dieta), [dino]);
   const hex = theme.fill;
@@ -437,7 +444,7 @@ const DinoDetailPage = () => {
                 <div className="flex items-center gap-3 min-w-0">
                   <div className="h-px w-8 shrink-0" style={{ backgroundColor: hex }} />
                   <span className="font-mono text-[14px] uppercase tracking-[0.3em] truncate" style={{ color: hex }}>
-                    {subNameTraducido}
+                    {subName}
                   </span>
                 </div>
                 <div className="flex lg:hidden items-center gap-1.5 shrink-0">
@@ -467,7 +474,7 @@ const DinoDetailPage = () => {
             {/* Descripción */}
             <p className={`text-base leading-relaxed font-light border rounded-xl p-5
               ${isLight ? "text-stone-600 bg-white border-stone-100" : "text-stone-400 bg-white/[0.03] border-white/[0.06]"}`}>
-              {loadingDesc ? "..." : descripcionTraducida}
+              {article ? <RichText text={article.resumen} hex={hex} /> : (loadingArticle || loadingDesc) ? "..." : descripcionTraducida}
             </p>
 
             {/* Stats */}
@@ -644,6 +651,9 @@ const DinoDetailPage = () => {
             </div>
           </div>
         )}
+
+        {/* ARTÍCULO */}
+        {article && <ArticleSections article={article} sources={dino.fuentes} hex={hex} isLight={isLight} />}
 
         {/* LITERATURA CIENTÍFICA */}
         <PapersSection key={dino.nombre} nombreAnimal={dino.nombre} hex={hex} isLight={isLight} dd={dd} />

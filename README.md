@@ -14,22 +14,33 @@
 ---
 
 ## 📸 Capturas de Pantalla
-<img width="1220" height="957" alt="Capture2" src="https://github.com/user-attachments/assets/eafa1e15-845e-4ada-948a-b6fd1281bafb" />
-<img width="1859" height="965" alt="Capture 1" src="https://github.com/user-attachments/assets/3df454ac-0698-48b6-b78f-582eda4c781b" />
-<img width="1856" height="962" alt="Capture 3" src="https://github.com/user-attachments/assets/7832f700-3084-4e15-bf5d-7119055daa93" />
-<img width="1875" height="966" alt="Capture 4" src="https://github.com/user-attachments/assets/68e3c5e6-7026-473f-a050-e712871001eb" />
-<img width="1857" height="777" alt="Capture 5" src="https://github.com/user-attachments/assets/83d5241c-1c80-4dfc-aff0-fe43d862eeab" />
-<img width="1836" height="558" alt="Capture  7" src="https://github.com/user-attachments/assets/abef96ac-098b-4ea2-9e1a-0341b594e316" />
-<img width="778" height="432" alt="Capture 6" src="https://github.com/user-attachments/assets/2cb2608e-88f8-4592-b28e-d7c6919d202b" />
-<img width="1852" height="970" alt="Capture 8" src="https://github.com/user-attachments/assets/c0402347-9460-4cc1-b34f-38dfeb993be7" />
-<img width="991" height="912" alt="Capture 9" src="https://github.com/user-attachments/assets/0f54331a-3b47-444b-bd22-eefd617c8f72" />
-<img width="1792" height="827" alt="Capture 10" src="https://github.com/user-attachments/assets/6ff3581b-e4ff-4915-ad27-4d5974729305" />
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/capturas/portada.jpg" alt="Portada: buscador, filtros rápidos, dato curioso y animal aleatorio"><br><sub>Portada: buscador, filtros rápidos, dato curioso y animal aleatorio</sub></td>
+    <td width="50%"><img src="docs/capturas/ficha.jpg" alt="Ficha: descripción, medidas, imagen acreditada y datos clave"><br><sub>Ficha: descripción, medidas, imagen acreditada y datos clave</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/capturas/busqueda-avanzada.jpg" alt="Búsqueda avanzada con filtros combinables"><br><sub>Búsqueda avanzada con filtros combinables</sub></td>
+    <td width="50%"><img src="docs/capturas/busqueda-resultados.jpg" alt="Resultados con imagen de cada ficha"><br><sub>Resultados con imagen de cada ficha</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/capturas/arbol-de-la-vida.jpg" alt="Árbol de la vida navegable"><br><sub>Árbol de la vida navegable</sub></td>
+    <td width="50%"><img src="docs/capturas/mapa-paleogeografico.jpg" alt="Mapa con cada ficha en su yacimiento, filtrable por era"><br><sub>Mapa con cada ficha en su yacimiento, filtrable por era</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/capturas/dossier-extincion.jpg" alt="Dossier de la extinción K-Pg"><br><sub>Dossier de la extinción K-Pg</sub></td>
+    <td width="50%"><img src="docs/capturas/especies-vinculadas.jpg" alt="Especies vinculadas, con el motivo de cada vínculo"><br><sub>Especies vinculadas, con el motivo de cada vínculo</sub></td>
+  </tr>
+</table>
+
+<p align="center"><img src="docs/capturas/portada-en.jpg" alt="Portada en inglés" width="70%"><br><sub>La misma portada en inglés: la interfaz está en cuatro idiomas</sub></p>
 
 ---
 
 ## 📍 Estado del proyecto
 
-**Versión actual: v0.8 — Clasificación evolutiva.** El archivo reúne 200 fichas de 17 períodos geológicos, organizadas en un árbol de 123 clados que va de la Vida a cada especie.
+**Versión actual: v0.9 — Interfaz en cuatro idiomas.** El archivo reúne 200 fichas de 17 períodos geológicos, organizadas en un árbol de 124 clados que va de la Vida a cada especie. Toda la interfaz está en español, inglés, francés e italiano, comprobado en cada cambio.
 
 La ambición del proyecto es convertirse en una referencia de divulgación paleontológica en cuatro idiomas: fichas tan completas como un artículo de enciclopedia, interfaz traducida de verdad y un catálogo editable con garantías. El [roadmap](#️-roadmap) recoge el camino.
 
@@ -39,7 +50,7 @@ La ambición del proyecto es convertirse en una referencia de divulgación paleo
 | Texto por ficha | 1-2 frases (mediana: 234 caracteres) | Artículo por secciones, sin datos repetidos |
 | Idiomas del contenido | Español; el resto, traducción automática al vuelo | Texto revisado en ES / EN / FR / IT |
 | Campos opcionales completos | Conservación 121/200 · Método 103/200 · Material 182/200 · Rivales 39/200 | 200/200 donde la ciencia lo permita |
-| Textos de interfaz sin traducir | ~170 textos con respaldo fijo en español | 0, comprobado en CI |
+| Textos de interfaz sin traducir | ✅ 0, comprobado en CI (`validate:i18n`) | Mantenerlo |
 
 ---
 
@@ -151,37 +162,26 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 | v0.6 | Dossiers de extinciones, escala de tamaño, catálogo a 200 fichas con imágenes de Wikimedia Commons acreditadas |
 | v0.7 | Búsqueda avanzada, filtros por estado, conservación y región, relacionados con motivo, modo aleatorio |
 | v0.8 | Taxonomía jerárquica (`clado`), árbol de la vida (`/arbol`), cladograma de parentesco en cada ficha, yacimiento validado en el mapa |
+| v0.9 | Interfaz completa en ES / EN / FR / IT sin textos de respaldo, eras, dietas, métodos de hallazgo y errores del servidor traducidos, `validate:i18n` en CI |
 
-### 🎯 v0.9 — Traducción integral de la interfaz
-
-Hoy hay unos 170 textos que, si falta la traducción, caen a un respaldo fijo en español, repartidos en 15 archivos. A eso se suman datos que se muestran tal cual en español: era, dieta, estado y conservación. El objetivo es que la página no muestre ni una palabra en otro idioma que el elegido.
-
-- [ ] Auditoría completa: inventario de textos fijos, claves que faltan por idioma y datos mostrados sin traducir.
-- [ ] Mover cada texto a `translations.js` y eliminar los respaldos `|| "texto en español"`, una sola vía.
-- [ ] Traducir los valores de datos (era, dieta, estado, región, etiquetas de medidas) desde su configuración, no desde la ficha.
-- [ ] Revisión de calidad de EN / FR / IT: terminología paleontológica coherente y nada de calcos.
-- [ ] Comprobación en CI: las cuatro lenguas con las mismas claves y ningún texto de interfaz fuera de `translations.js`.
-
-**Puerta de salida:** recorrer toda la web en EN, FR e IT sin encontrar texto en español.
-
-### 📚 v0.10 — Fichas completas
+### 🎯 v0.10 — Fichas completas
 
 Las descripciones actuales son de una o dos frases. Cada ficha pasa a ser un artículo breve, escrito una vez y revisado en los cuatro idiomas. No repite lo que ya dicen sus datos (medidas, dieta, era, clado) y cada sección aporta información nueva.
 
-- [ ] Nuevo modelo de contenido multilingüe por ficha (`{ es, en, fr, it }`), con secciones:
+Progreso: **8/200 fichas** con artículo (Ediacárico).
+
+- [x] Nuevo modelo de contenido multilingüe por ficha (un archivo por idioma y período, cargado bajo demanda), con secciones:
   - **Resumen:** qué era y por qué importa.
   - **Anatomía:** rasgos que lo distinguen de sus parientes.
   - **Paleobiología:** alimentación, locomoción, crecimiento y comportamiento inferido.
   - **Ecosistema:** con quién compartía hábitat, enlazando fichas del archivo.
   - **Descubrimiento:** quién, cuándo, dónde, material tipo y la historia de su nombre.
   - **Debates abiertos:** lo que aún no se sabe o se discute.
-- [ ] Fuentes por ficha (artículos y museos) en un bloque de referencias.
+- [x] Fuentes por ficha (artículos y museos) en un bloque de referencias.
 - [ ] Completar los campos parciales: conservación, método de hallazgo, material fósil y rivales, donde la evidencia lo permita.
 - [ ] Redacción por lotes de período, de Ediacárico a Holoceno, con revisión antes de publicar cada lote.
-- [ ] Validador ampliado: secciones obligatorias, extensión mínima, los cuatro idiomas presentes y sin frases repetidas entre secciones ni entre fichas.
+- [x] Validador ampliado: secciones obligatorias, extensión mínima, los cuatro idiomas presentes y sin frases repetidas entre secciones ni entre fichas.
 - [ ] Retirar la traducción automática al vuelo (`/translate`, MyMemory): el contenido llega ya traducido.
-
-**Dependencia:** v0.9, para que las fichas nuevas nazcan con su interfaz traducida.
 
 ### 🗄️ v0.11 — Plataforma editorial
 

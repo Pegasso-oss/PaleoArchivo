@@ -579,6 +579,16 @@ export const translations = {
       ejemplarMuseo: "Ejemplares de museo",
     },
 
+    article: {
+      title: "Artículo",
+      anatomia: "Anatomía",
+      paleobiologia: "Paleobiología",
+      ecosistema: "Ecosistema",
+      descubrimiento: "Descubrimiento",
+      debates: "Debates abiertos",
+      fuentes: "Fuentes",
+    },
+
     eraPage: {
       backToEras: "Volver a las eras",
       backToPeriods: "Volver a periodos",
@@ -1447,6 +1457,16 @@ export const translations = {
       ejemplarMuseo: "Museum specimens",
     },
 
+    article: {
+      title: "Article",
+      anatomia: "Anatomy",
+      paleobiologia: "Palaeobiology",
+      ecosistema: "Ecosystem",
+      descubrimiento: "Discovery",
+      debates: "Open questions",
+      fuentes: "Sources",
+    },
+
     eraPage: {
       backToEras: "Back to eras",
       backToPeriods: "Back to periods",
@@ -2298,6 +2318,16 @@ export const translations = {
       congelacion: "Congélation",
       momificacion: "Momification naturelle",
       ejemplarMuseo: "Spécimens de musée",
+    },
+
+    article: {
+      title: "Article",
+      anatomia: "Anatomie",
+      paleobiologia: "Paléobiologie",
+      ecosistema: "Écosystème",
+      descubrimiento: "Découverte",
+      debates: "Questions ouvertes",
+      fuentes: "Sources",
     },
 
     eraPage: {
@@ -3152,6 +3182,16 @@ export const translations = {
       congelacion: "Congelamento",
       momificacion: "Mummificazione naturale",
       ejemplarMuseo: "Esemplari museali",
+    },
+
+    article: {
+      title: "Articolo",
+      anatomia: "Anatomia",
+      paleobiologia: "Paleobiologia",
+      ecosistema: "Ecosistema",
+      descubrimiento: "Scoperta",
+      debates: "Questioni aperte",
+      fuentes: "Fonti",
     },
 
     eraPage: {

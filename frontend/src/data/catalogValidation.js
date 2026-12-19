@@ -120,6 +120,11 @@ export function validateCatalog({ animals, dietConfig, eras, coords, regions }) 
       issue(errors, animal, "La imagen debe usar una URL http(s) válida.");
     }
 
+    if (animal.fuentes !== undefined) {
+      const valid = Array.isArray(animal.fuentes)
+        && animal.fuentes.every((source) => hasText(source?.titulo) && hasHttpUrl(source?.url));
+      if (!valid) issue(errors, animal, "Las fuentes deben ser una lista de { titulo, url } con URL http(s).");
+    }
     if (animal.imagenFuente !== undefined && !hasHttpUrl(animal.imagenFuente)) {
       issue(errors, animal, "La fuente de la imagen debe ser una URL http(s) válida.");
     }

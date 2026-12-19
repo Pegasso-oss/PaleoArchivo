@@ -17,24 +17,13 @@ import { dinosaurios as plioceno }    from './plioceno';
 import { dinosaurios as pleistoceno } from './pleistoceno';
 import { dinosaurios as holoceno }    from './holoceno';
 
-export const allAnimals = [
-  ...ediacarico,
-  ...cambrico,
-  ...ordovicico,
-  ...silurico,
-  ...devonico,
-  ...carbonifero,
-  ...permico,
-  ...triasico,
-  ...jurasico,
-  ...cretacico,
-  ...paleoceno,
-  ...eoceno,
-  ...oligoceno,
-  ...mioceno,
-  ...plioceno,
-  ...pleistoceno,
-  ...holoceno,
-];
+// Archivo de período de cada ficha: los artículos (data/articles) se cargan por período.
+const PERIODS = {
+  ediacarico, cambrico, ordovicico, silurico, devonico, carbonifero, permico, triasico, jurasico,
+  cretacico, paleoceno, eoceno, oligoceno, mioceno, plioceno, pleistoceno, holoceno,
+};
+
+export const allAnimals = Object.entries(PERIODS)
+  .flatMap(([periodoArchivo, list]) => list.map((animal) => ({ ...animal, periodoArchivo })));
 
 export const totalRegistros = allAnimals.length;

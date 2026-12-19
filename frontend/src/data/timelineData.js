@@ -74,10 +74,10 @@ export const ERAS = [
         color: "#1a2a3d",
         acento: "#7a9fbf",
         animales: [
-          { nombre: "Cooksonia", dieta: "Fotosintético", tamano: "10 cm" },
-          { nombre: "Birkenia", dieta: "Filtrador", tamano: "20 cm" },
+          { nombre: "Cooksonia", dieta: "Fotosintético", tamano: "5 cm" },
+          { nombre: "Birkenia", dieta: "Filtrador", tamano: "10 cm" },
           { nombre: "Eurypterus", dieta: "Carnívoro", tamano: "20 cm" },
-          { nombre: "Pterygotus", dieta: "Carnívoro", tamano: "2.5 m" },
+          { nombre: "Pterygotus", dieta: "Carnívoro", tamano: "1.75 m" },
         ],
       },
       {
@@ -89,11 +89,11 @@ export const ERAS = [
         color: "#2e1f3d",
         acento: "#ab8ccf",
         animales: [
-          { nombre: "Dunkleosteus", dieta: "Carnívoro", tamano: "8 m" },
+          { nombre: "Dunkleosteus", dieta: "Carnívoro", tamano: "3.4 m" },
           { nombre: "Tiktaalik", dieta: "Carnívoro", tamano: "2.7 m" },
-          { nombre: "Eusthenopteron", dieta: "Carnívoro", tamano: "1.8 m" },
-          { nombre: "Hynerpeton", dieta: "Carnívoro", tamano: "1.5 m" },
-          { nombre: "Stethacanthus", dieta: "Carnívoro", tamano: "1.8 m" },
+          { nombre: "Eusthenopteron", dieta: "Carnívoro", tamano: "1.5 m" },
+          { nombre: "Hynerpeton", dieta: "Carnívoro", tamano: "70 cm" },
+          { nombre: "Stethacanthus", dieta: "Carnívoro", tamano: "1.5 m" },
         ],
       },
       {

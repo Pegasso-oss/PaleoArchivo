@@ -11,7 +11,7 @@ const LINK = /\[\[([^\]]+)\]\]/g;
 // En español el apodo es el `subName` de la ficha; los otros idiomas lo traen en su artículo.
 const needsNickname = (lang) => lang !== "es";
 
-const plain = (text) => text.replace(LINK, "$1");
+const plain = (text) => text.replace(LINK, (_, link) => link.split("|").pop());
 const sentences = (text) =>
   plain(text).split(/(?<=[.!?…])\s+/).map((s) => s.trim().toLowerCase()).filter((s) => s.length >= MIN_REPEATED_SENTENCE);
 
@@ -70,7 +70,8 @@ export function validateArticles({ animals, articles }) {
         if (text.length < MIN_SECTION_LENGTH) {
           issue(id, `[${lang}] La sección "${section}" tiene ${text.length} caracteres (mínimo ${MIN_SECTION_LENGTH}).`);
         }
-        [...text.matchAll(LINK)].forEach(([, name]) => {
+        [...text.matchAll(LINK)].forEach(([, link]) => {
+          const name = link.split("|")[0];
           const target = byName.get(name.toLowerCase());
           if (!target) issue(id, `[${lang}] "${section}" enlaza a [[${name}]], que no es ninguna ficha.`);
           else if (target.id === id) issue(id, `[${lang}] "${section}" se enlaza a sí misma.`);

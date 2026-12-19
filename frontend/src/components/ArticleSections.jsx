@@ -1,6 +1,6 @@
 // src/components/ArticleSections.jsx
 // Cuerpo del artículo de una ficha (todas las secciones salvo el resumen, que abre la ficha) y sus
-// fuentes. En el texto, [[Nombre]] enlaza a la ficha de ese animal.
+// fuentes. En el texto, [[Nombre]] enlaza a la ficha de ese animal y [[Nombre|texto]] lo hace con otro texto.
 import React from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, ExternalLink } from "lucide-react";
@@ -9,17 +9,17 @@ import { ARTICLE_SECTIONS } from "../data/articles";
 
 const LINK = /\[\[([^\]]+)\]\]/g;
 
-// Texto con enlaces [[Nombre]] a otras fichas.
+// Texto con enlaces [[Nombre]] o [[Nombre|texto]] a otras fichas.
 export function RichText({ text, hex }) {
   const parts = [];
   let last = 0;
   for (const match of text.matchAll(LINK)) {
     parts.push(text.slice(last, match.index));
-    const name = match[1];
+    const [name, label = name] = match[1].split("|");
     parts.push(
       <Link key={match.index} to={`/animal/${encodeURIComponent(name.toLowerCase())}`}
         className="font-medium underline decoration-1 underline-offset-2 hover:opacity-80" style={{ color: hex }}>
-        {name}
+        {label}
       </Link>,
     );
     last = match.index + match[0].length;

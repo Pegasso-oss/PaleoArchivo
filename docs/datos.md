@@ -92,7 +92,7 @@ export default {
     resumen: "…",                      // Abre la ficha, en lugar de la descripción corta
     anatomia: "…",
     paleobiologia: "…",
-    ecosistema: "…",                   // [[Pteridinium]] enlaza a la ficha de ese animal
+    ecosistema: "…",                   // [[Pteridinium]] enlaza a esa ficha; [[Trilobite|trilobites]], con otro texto
     descubrimiento: "…",
     debates: "…",
   },

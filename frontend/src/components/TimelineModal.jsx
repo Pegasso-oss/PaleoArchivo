@@ -5,6 +5,9 @@ import { useTranslation } from "../hooks/useTranslation";
 import { Link } from "react-router-dom";
 import { ERAS } from "../data/timelineData";
 import { getExtinctionForTimelinePeriod } from "../data/extinctionData";
+import { allAnimals } from "../data/allData";
+import { formatMeasure } from "../data/sizeUtils";
+import { useUser } from "../context/useUser";
 
 /* ─── Fusionar datos estáticos (animales, colores) con traducciones ──────── */
 function useErasTranslated() {
@@ -21,8 +24,9 @@ function useErasTranslated() {
 }
 
 /* ─── chip de animal ─────────────────────────────────────── */
-function AnimalChip({ animal, acento, tl }) {
+function AnimalChip({ animal, acento, tl, onNavigate }) {
   const dietLabels = useTranslation().tSection("dietLabels");
+  const { language } = useUser();
   const [open, setOpen] = useState(false);
   const ref = useRef(null);
 
@@ -44,9 +48,10 @@ function AnimalChip({ animal, acento, tl }) {
       </button>
       {open && (
         <div style={{ borderColor: `${acento}50`, zIndex: 10 }} className="absolute top-[calc(100%+4px)] left-0 min-w-[160px] bg-[#0f0e0c] border rounded-lg px-3 py-2">
-          <p style={{ color: acento }} className="text-[10px] font-mono font-bold uppercase mb-1.5">{animal.nombre}</p>
+          <Link to={`/animal/${encodeURIComponent(animal.nombre.toLowerCase())}`} onClick={onNavigate} style={{ color: acento }}
+            className="block text-[10px] font-mono font-bold uppercase mb-1.5 hover:underline">{animal.nombre}</Link>
           <p className="text-[10px] font-mono text-[#6b5e4e]">{tl.diet}: <span className="text-[#c8b89a]">{dietLabels[animal.dieta]}</span></p>
-          <p className="text-[10px] font-mono text-[#6b5e4e]">{tl.size}: <span className="text-[#c8b89a]">{animal.tamano}</span></p>
+          <p className="text-[10px] font-mono text-[#6b5e4e]">{tl.size}: <span className="text-[#c8b89a]">{formatMeasure(animal.longitud, language)}</span></p>
         </div>
       )}
     </div>
@@ -111,8 +116,8 @@ function PeriodDetail({ periodo, tl, ex, onNavigate }) {
           {tl.repSpecies} — {periodo.animales.length} {tl.records}
         </p>
         <div className="flex flex-wrap gap-1.5">
-          {periodo.animales.map(a => (
-            <AnimalChip key={a.nombre} animal={a} acento={periodo.acento} tl={tl} />
+          {periodo.animales.map(id => (
+            <AnimalChip key={id} animal={allAnimals.find(a => a.id === id)} acento={periodo.acento} tl={tl} onNavigate={onNavigate} />
           ))}
         </div>
       </div>

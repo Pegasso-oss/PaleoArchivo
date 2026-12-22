@@ -5,15 +5,13 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, ExternalLink } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
-import { ARTICLE_SECTIONS } from "../data/articles";
-
-const LINK = /\[\[([^\]]+)\]\]/g;
+import { ARTICLE_SECTIONS, ARTICLE_LINK } from "../data/articles";
 
 // Texto con enlaces [[Nombre]] o [[Nombre|texto]] a otras fichas.
 export function RichText({ text, hex }) {
   const parts = [];
   let last = 0;
-  for (const match of text.matchAll(LINK)) {
+  for (const match of text.matchAll(ARTICLE_LINK)) {
     parts.push(text.slice(last, match.index));
     const [name, label = name] = match[1].split("|");
     parts.push(

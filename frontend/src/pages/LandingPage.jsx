@@ -16,6 +16,7 @@ import { getSizeCategory } from "../data/sizeUtils";
 import { pickRandomAnimal } from "../data/randomAnimal";
 import { MAJOR_GROUPS, cladeLabel, isInClade } from "../data/taxonomy";
 import { groupTheme } from "../data/groupThemes";
+import AnimalNickname from "../components/AnimalNickname";
 
 const SIZE_CATEGORIES = [
   { id: "pequeño", emoji: "🔬", theme: { text: "text-green-400",  bg: "bg-green-400/10",  border: "border-green-400/40",  hoverBg: "hover:bg-green-400/10",  hoverText: "hover:text-green-300",  hoverBorder: "hover:border-green-400/40"  } },
@@ -630,7 +631,7 @@ const LandingPage = () => {
                           <img src={dino.imagen} alt={dino.nombre} className={"w-11 h-11 object-cover rounded-xl border " + (isLight ? "border-stone-200" : "border-[#2a2520]")} />
                           <div className="text-left">
                             <p className={"font-black uppercase italic group-hover/item:text-amber-500 transition-colors text-sm " + (isLight ? "text-stone-900" : "text-[#f5e6c8]")}>{dino.nombre}</p>
-                            <p className={"text-[10px] uppercase tracking-widest mt-0.5 " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{dino.subName}</p>
+                            <p className={"text-[10px] uppercase tracking-widest mt-0.5 " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}><AnimalNickname animal={dino} /></p>
                           </div>
                         </div>
                         <span className={"text-[10px] font-bold px-2.5 py-1 rounded-lg border uppercase tracking-tighter shrink-0 " + th.bg + " " + th.text + " " + th.border}>{getDietLabel(dino.dieta, lang)}</span>

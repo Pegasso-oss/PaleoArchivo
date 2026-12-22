@@ -1,7 +1,8 @@
 /**
  * timelineData.js
  * Datos de los 17 periodos geológicos para el modal de cronología.
- * Los arrays de `animales` usan los IDs de allData.js para cruzar con imágenes si se amplía en el futuro.
+ * `animales` son los IDs de las fichas representativas del periodo; su nombre, dieta y tamaño se leen
+ * de la ficha (allData.js).
  * `color` es una clase CSS definida en TimelineModal.css (o inline) que respeta el design token de PaleoArchivo.
  */
 
@@ -19,13 +20,7 @@ export const ERAS = [
       fin: 538,
       color: "#1a0a1a",
       acento: "#d946ef",
-      animales: [
-        { nombre: "Dickinsonia",   dieta: "Absortivo",   tamano: "1.4 m" },
-        { nombre: "Kimberella",    dieta: "Detritívoro", tamano: "15 cm"       },
-        { nombre: "Charnia",       dieta: "Filtrador",   tamano: "50 cm" },
-        { nombre: "Cloudina",      dieta: "Filtrador",   tamano: "15 cm" },
-        { nombre: "Spriggina",     dieta: "Carnívoro",   tamano: "5 cm"        },
-      ],
+      animales: [114, 117, 115, 120, 116],
     },
   ],
 },
@@ -42,13 +37,7 @@ export const ERAS = [
         fin: 485,
         color: "#1e3d30",
         acento: "#5fc49a",
-        animales: [
-          { nombre: "Anomalocaris", dieta: "Carnívoro", tamano: "1 m" },
-          { nombre: "Hallucigenia", dieta: "Detritívoro", tamano: "5 cm" },
-          { nombre: "Opabinia", dieta: "Carnívoro", tamano: "7 cm" },
-          { nombre: "Pikaia", dieta: "Filtrador", tamano: "5 cm" },
-          { nombre: "Wiwaxia", dieta: "Herbívoro", tamano: "5 cm" },
-        ],
+        animales: [2, 66, 3, 4, 67],
       },
       {
         id: "ordovicico",
@@ -58,12 +47,7 @@ export const ERAS = [
         fin: 444,
         color: "#1a2e40",
         acento: "#6aafc5",
-        animales: [
-          { nombre: "Orthoceras", dieta: "Carnívoro", tamano: "30 cm" },
-          { nombre: "Sacabambaspis", dieta: "Detritívoro", tamano: "25 cm" },
-          { nombre: "Cameroceras", dieta: "Carnívoro", tamano: "9 m" },
-          { nombre: "Astraspis", dieta: "Filtrador", tamano: "20 cm" },
-        ],
+        animales: [69, 70, 7, 8],
       },
       {
         id: "silurico",
@@ -73,12 +57,7 @@ export const ERAS = [
         fin: 419,
         color: "#1a2a3d",
         acento: "#7a9fbf",
-        animales: [
-          { nombre: "Cooksonia", dieta: "Fotosintético", tamano: "5 cm" },
-          { nombre: "Birkenia", dieta: "Filtrador", tamano: "10 cm" },
-          { nombre: "Eurypterus", dieta: "Carnívoro", tamano: "20 cm" },
-          { nombre: "Pterygotus", dieta: "Carnívoro", tamano: "1.75 m" },
-        ],
+        animales: [26, 28, 73, 71],
       },
       {
         id: "devonico",
@@ -88,13 +67,7 @@ export const ERAS = [
         fin: 359,
         color: "#2e1f3d",
         acento: "#ab8ccf",
-        animales: [
-          { nombre: "Dunkleosteus", dieta: "Carnívoro", tamano: "3.4 m" },
-          { nombre: "Tiktaalik", dieta: "Carnívoro", tamano: "2.7 m" },
-          { nombre: "Eusthenopteron", dieta: "Carnívoro", tamano: "1.5 m" },
-          { nombre: "Hynerpeton", dieta: "Carnívoro", tamano: "70 cm" },
-          { nombre: "Stethacanthus", dieta: "Carnívoro", tamano: "1.5 m" },
-        ],
+        animales: [30, 31, 77, 76, 162],
       },
       {
         id: "carbonifero",
@@ -104,13 +77,7 @@ export const ERAS = [
         fin: 299,
         color: "#2d1f10",
         acento: "#c09a6a",
-        animales: [
-          { nombre: "Meganeura", dieta: "Carnívoro", tamano: "70 cm" },
-          { nombre: "Arthropleura", dieta: "Herbívoro", tamano: "2.3 m" },
-          { nombre: "Eryops", dieta: "Carnívoro", tamano: "2 m" },
-          { nombre: "Edaphosaurus", dieta: "Herbívoro", tamano: "3.5 m" },
-          { nombre: "Pulmonoscorpius", dieta: "Carnívoro", tamano: "70 cm" },
-        ],
+        animales: [34, 35, 78, 37, 164],
       },
       {
         id: "permico",
@@ -120,13 +87,7 @@ export const ERAS = [
         fin: 252,
         color: "#3d1a1a",
         acento: "#cf8888",
-        animales: [
-          { nombre: "Dimetrodon", dieta: "Carnívoro", tamano: "4.6 m" },
-          { nombre: "Inostrancevia", dieta: "Carnívoro", tamano: "3.5 m" },
-          { nombre: "Estemmenosuchus", dieta: "Herbívoro", tamano: "4 m" },
-          { nombre: "Scutosaurus", dieta: "Herbívoro", tamano: "2.5 m" },
-          { nombre: "Moschops", dieta: "Herbívoro", tamano: "5 m" },
-        ],
+        animales: [38, 169, 170, 82, 39],
       },
     ],
   },
@@ -143,13 +104,7 @@ export const ERAS = [
         fin: 201,
         color: "#3a2a0a",
         acento: "#cfaa4a",
-        animales: [
-          { nombre: "Eoraptor", dieta: "Omnívoro", tamano: "1 m" },
-          { nombre: "Herrerasaurus", dieta: "Carnívoro", tamano: "6 m" },
-          { nombre: "Nothosaurus", dieta: "Carnívoro", tamano: "4 m" },
-          { nombre: "Plateosaurus", dieta: "Herbívoro", tamano: "10 m" },
-          { nombre: "Postosuchus", dieta: "Carnívoro", tamano: "6 m" },
-        ],
+        animales: [9, 122, 123, 86, 85],
       },
       {
         id: "jurasico",
@@ -159,13 +114,7 @@ export const ERAS = [
         fin: 145,
         color: "#0f2a0f",
         acento: "#6abf6a",
-        animales: [
-          { nombre: "Brachiosaurus", dieta: "Herbívoro", tamano: "26 m" },
-          { nombre: "Stegosaurus", dieta: "Herbívoro", tamano: "9 m" },
-          { nombre: "Allosaurus", dieta: "Carnívoro", tamano: "12 m" },
-          { nombre: "Archaeopteryx", dieta: "Carnívoro", tamano: "50 cm" },
-          { nombre: "Diplodocus", dieta: "Herbívoro", tamano: "27 m" },
-        ],
+        animales: [11, 13, 10, 12, 16],
       },
       {
         id: "cretacico",
@@ -175,13 +124,7 @@ export const ERAS = [
         fin: 66,
         color: "#3a0f0f",
         acento: "#cf6a6a",
-        animales: [
-          { nombre: "Tyrannosaurus rex", dieta: "Carnívoro", tamano: "12 m" },
-          { nombre: "Triceratops", dieta: "Herbívoro", tamano: "9 m" },
-          { nombre: "Spinosaurus", dieta: "Piscívoro", tamano: "15 m" },
-          { nombre: "Velociraptor", dieta: "Carnívoro", tamano: "2 m" },
-          { nombre: "Mosasaurus", dieta: "Carnívoro", tamano: "17 m" },
-        ],
+        animales: [134, 135, 137, 136, 92],
       },
     ],
   },
@@ -198,12 +141,7 @@ export const ERAS = [
         fin: 56,
         color: "#3a2a10",
         acento: "#cf9a5a",
-        animales: [
-          { nombre: "Plesiadapis", dieta: "Omnívoro", tamano: "50 cm" },
-          { nombre: "Barylambda", dieta: "Herbívoro", tamano: "2.5 m" },
-          { nombre: "Gastornis", dieta: "Herbívoro", tamano: "1.8 m" },
-          { nombre: "Coryphodon", dieta: "Herbívoro", tamano: "2.25 m" },
-        ],
+        animales: [94, 22, 23, 24],
       },
       {
         id: "eoceno",
@@ -213,12 +151,7 @@ export const ERAS = [
         fin: 34,
         color: "#253510",
         acento: "#9abf5a",
-        animales: [
-          { nombre: "Basilosaurus", dieta: "Carnívoro", tamano: "20 m" },
-          { nombre: "Pakicetus", dieta: "Carnívoro", tamano: "1.8 m" },
-          { nombre: "Uintatherium", dieta: "Herbívoro", tamano: "4 m" },
-          { nombre: "Andrewsarchus", dieta: "Carnívoro", tamano: "3.8 m" },
-        ],
+        animales: [45, 42, 43, 44],
       },
       {
         id: "oligoceno",
@@ -228,12 +161,7 @@ export const ERAS = [
         fin: 23,
         color: "#102030",
         acento: "#5a8abf",
-        animales: [
-          { nombre: "Paraceratherium", dieta: "Herbívoro", tamano: "8 m" },
-          { nombre: "Mesohippus", dieta: "Herbívoro", tamano: "60 cm" },
-          { nombre: "Entelodon", dieta: "Omnívoro", tamano: "2.1 m" },
-          { nombre: "Hyaenodon", dieta: "Carnívoro", tamano: "4 m" },
-        ],
+        animales: [46, 49, 47, 48],
       },
       {
         id: "mioceno",
@@ -243,12 +171,7 @@ export const ERAS = [
         fin: 5.3,
         color: "#2a0a1a",
         acento: "#bf5a8a",
-        animales: [
-          { nombre: "Megalodon", dieta: "Carnívoro", tamano: "18 m" },
-          { nombre: "Moropus", dieta: "Herbívoro", tamano: "2.5 m" },
-          { nombre: "Amebelodon", dieta: "Herbívoro", tamano: "3 m" },
-          { nombre: "Sivatherium", dieta: "Herbívoro", tamano: "2.3 m" },
-        ],
+        animales: [50, 103, 185, 52],
       },
       {
         id: "plioceno",
@@ -258,12 +181,7 @@ export const ERAS = [
         fin: 2.6,
         color: "#1a0a2a",
         acento: "#8a5abf",
-        animales: [
-          { nombre: "Australopithecus", dieta: "Omnívoro", tamano: "1.5 m" },
-          { nombre: "Macrauchenia", dieta: "Herbívoro", tamano: "3 m" },
-          { nombre: "Phorusrhacus", dieta: "Carnívoro", tamano: "2.5 m" },
-          { nombre: "Gigantopithecus", dieta: "Herbívoro", tamano: "3 m" },
-        ],
+        animales: [188, 105, 190, 106],
       },
       {
         id: "pleistoceno",
@@ -273,13 +191,7 @@ export const ERAS = [
         fin: 0.012,
         color: "#0a1a1a",
         acento: "#5abfbf",
-        animales: [
-          { nombre: "Mammuthus primigenius", dieta: "Herbívoro", tamano: "3.4 m" },
-          { nombre: "Smilodon", dieta: "Carnívoro", tamano: "1.2 m" },
-          { nombre: "Megatherium", dieta: "Herbívoro", tamano: "6 m" },
-          { nombre: "Doedicurus", dieta: "Herbívoro", tamano: "4 m" },
-          { nombre: "Arctodus simus", dieta: "Omnívoro", tamano: "1.5 m" },
-        ],
+        animales: [58, 60, 109, 108, 193],
       },
       {
         id: "holoceno",
@@ -289,12 +201,7 @@ export const ERAS = [
         fin: 0,
         color: "#1a1a0a",
         acento: "#bfbf5a",
-        animales: [
-          { nombre: "Dodo", dieta: "Herbívoro", tamano: "1 m" },
-          { nombre: "Tigre de Tasmania", dieta: "Carnívoro", tamano: "1.8 m" },
-          { nombre: "Pájaro elefante", dieta: "Herbívoro", tamano: "3 m" },
-          { nombre: "Alca gigante", dieta: "Piscívoro", tamano: "75 cm" },
-        ],
+        animales: [63, 64, 112, 62],
       },
     ],
   },

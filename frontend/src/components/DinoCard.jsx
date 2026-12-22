@@ -9,9 +9,9 @@ import { getDietConfig, getDietLabel } from "../data/dietConfig";
 import { allAnimals } from "../data/allData";
 import Toast from "./Toast";
 import apiClient from "../api/apiClient";
-import useTranslatedDescription from "../hooks/useTranslatedDescription";
 import { useAchievementToast } from "../hooks/useAchievementToast";
-import useTranslatedSubName from "../hooks/useTranslatedSubName";
+import { useArticle } from "../hooks/useArticle";
+import { plainText } from "../data/articles";
 import { formatMeasure } from "../data/sizeUtils";
 import { imageFitClass } from "../data/imageFit";
 
@@ -30,14 +30,13 @@ const DinoCard = ({ dino }) => {
   const dc = tSection("dinoCard");
   const isLight = theme === "light";
   const [toast, setToast] = useState({ show: false, msg: "", type: "success" });
-  const [hovered, setHovered] = useState(false);
 
-  // Solo activar traducción cuando el usuario hace hover
-  const { translated: descripcionTraducida, loading: loadingDesc } = useTranslatedDescription(
-    hovered ? dino.descripcion : null,
-    language
-  );
-  const { translated: subNameTraducido } = useTranslatedSubName(dino.subName, language);
+  // En español la tarjeta usa el apodo y la descripción de la ficha; en los demás idiomas, el apodo
+  // y el resumen del artículo.
+  const spanish = language === "es";
+  const { article } = useArticle(spanish ? null : dino, language);
+  const subName = spanish ? dino.subName : article?.apodo;
+  const descripcion = spanish ? dino.descripcion : article && plainText(article.resumen);
 
   const rivals = dino.rival
     ? dino.rival.map(r => {
@@ -63,17 +62,8 @@ const DinoCard = ({ dino }) => {
   const dietCfg = getDietConfig(dino.dieta);
   const dietClass = `${dietCfg.color.bg} ${dietCfg.color.text} ${dietCfg.color.border}`;
 
-  // Texto a mostrar: traducido si hay hover y ya llegó, sino el original
-  const descripcionMostrada = hovered && !loadingDesc && descripcionTraducida
-    ? descripcionTraducida
-    : dino.descripcion;
-
   return (
-    <div
-      className="relative group w-full"
-      onMouseEnter={() => setHovered(true)}
-      onTouchStart={() => setHovered(true)}
-    >
+    <div className="relative group w-full">
       <Toast isVisible={toast.show} message={toast.msg} type={toast.type}
         onClose={() => setToast(t => ({ ...t, show: false }))} />
 
@@ -137,7 +127,7 @@ const DinoCard = ({ dino }) => {
                 </h2>
                 <span className={`text-[12px] font-bold text-amber-500 tracking-tight uppercase break-words
                   ${isLight ? "group-hover:text-stone-700" : "group-hover:text-[#fef3c7]"}`}>
-                  "{subNameTraducido}"
+                  {subName && `"${subName}"`}
                 </span>
               </div>
               <div className={`shrink-0 px-2.5 py-1.5 rounded-xl border text-center
@@ -147,11 +137,9 @@ const DinoCard = ({ dino }) => {
               </div>
             </div>
 
-            {/* Descripción — traducida al hacer hover */}
-            <p className={`text-sm leading-relaxed line-clamp-3 font-light transition-opacity duration-200
-              ${loadingDesc ? "opacity-40" : "opacity-100"}
+            <p className={`text-sm leading-relaxed line-clamp-3 font-light
               ${isLight ? "text-stone-600" : "text-stone-400"}`}>
-              {descripcionMostrada}
+              {descripcion}
             </p>
 
             <div className="mt-auto flex flex-col gap-3">

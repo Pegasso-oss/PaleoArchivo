@@ -40,16 +40,16 @@
 
 ## 📍 Estado del proyecto
 
-**Versión actual: v0.9 — Interfaz en cuatro idiomas.** El archivo reúne 200 fichas de 17 períodos geológicos, organizadas en un árbol de 124 clados que va de la Vida a cada especie. Toda la interfaz está en español, inglés, francés e italiano, comprobado en cada cambio.
+**Versión actual: v0.10 — Fichas completas.** El archivo reúne 200 fichas de 17 períodos geológicos, organizadas en un árbol de 125 clados que va de la Vida a cada especie. Cada ficha es un artículo de seis secciones con fuentes, escrito en español, inglés, francés e italiano, y la interfaz está traducida a los cuatro idiomas, comprobado en cada cambio.
 
 La ambición del proyecto es convertirse en una referencia de divulgación paleontológica en cuatro idiomas: fichas tan completas como un artículo de enciclopedia, interfaz traducida de verdad y un catálogo editable con garantías. El [roadmap](#️-roadmap) recoge el camino.
 
 | Indicador | Hoy | Objetivo |
 |---|---|---|
 | Fichas | 200 | 200 completas antes de crecer |
-| Texto por ficha | 1-2 frases (mediana: 234 caracteres) | Artículo por secciones, sin datos repetidos |
-| Idiomas del contenido | Español; el resto, traducción automática al vuelo | Texto revisado en ES / EN / FR / IT |
-| Campos opcionales completos | Conservación 121/200 · Método 103/200 · Material 182/200 · Rivales 39/200 | 200/200 donde la ciencia lo permita |
+| Texto por ficha | ✅ Artículo de 6 secciones (mediana: 2 065 caracteres en español) | Mantenerlo al crecer |
+| Idiomas del contenido | ✅ Texto propio en ES / EN / FR / IT, sin traducción automática | Mantenerlo |
+| Campos de la ficha | Método 200/200 · Material 200/200 · Fuentes 200/200 (412) · Conservación 121/200 · Rivales 36/200 | Conservación y rivales solo con dato publicado |
 | Textos de interfaz sin traducir | ✅ 0, comprobado en CI (`validate:i18n`) | Mantenerlo |
 
 ---
@@ -66,6 +66,7 @@ La ambición del proyecto es convertirse en una referencia de divulgación paleo
 * **🎲 Descubrimiento** — Animal aleatorio desde cualquier página, animal sorpresa en la portada y dato curioso dinámico.
 
 ### Fichas
+* **📖 Artículo** — Resumen, anatomía, paleobiología, ecosistema, descubrimiento y debates abiertos, en cuatro idiomas, con enlaces a otras fichas y fuentes verificadas.
 * **📑 Ficha técnica** — Nombre, significado, descripción, dieta, clado, era, medidas, conservación, método de hallazgo, material fósil y extinción.
 * **🧬 Clasificación y parentesco** — Ruta completa en el árbol y un cladograma de sus parientes más cercanos del catálogo, ampliable y enlazado a `/arbol`.
 * **📏 Escala de tamaño** — El animal dibujado junto a una persona o una mano a la misma escala.
@@ -163,25 +164,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 | v0.7 | Búsqueda avanzada, filtros por estado, conservación y región, relacionados con motivo, modo aleatorio |
 | v0.8 | Taxonomía jerárquica (`clado`), árbol de la vida (`/arbol`), cladograma de parentesco en cada ficha, yacimiento validado en el mapa |
 | v0.9 | Interfaz completa en ES / EN / FR / IT sin textos de respaldo, eras, dietas, métodos de hallazgo y errores del servidor traducidos, `validate:i18n` en CI |
-
-### 🎯 v0.10 — Fichas completas
-
-Las descripciones actuales son de una o dos frases. Cada ficha pasa a ser un artículo breve, escrito una vez y revisado en los cuatro idiomas. No repite lo que ya dicen sus datos (medidas, dieta, era, clado) y cada sección aporta información nueva.
-
-Progreso: **49/200 fichas** con artículo (Ediacárico, Cámbrico, Ordovícico, Silúrico y Devónico).
-
-- [x] Nuevo modelo de contenido multilingüe por ficha (un archivo por idioma y período, cargado bajo demanda), con secciones:
-  - **Resumen:** qué era y por qué importa.
-  - **Anatomía:** rasgos que lo distinguen de sus parientes.
-  - **Paleobiología:** alimentación, locomoción, crecimiento y comportamiento inferido.
-  - **Ecosistema:** con quién compartía hábitat, enlazando fichas del archivo.
-  - **Descubrimiento:** quién, cuándo, dónde, material tipo y la historia de su nombre.
-  - **Debates abiertos:** lo que aún no se sabe o se discute.
-- [x] Fuentes por ficha (artículos y museos) en un bloque de referencias.
-- [ ] Completar los campos parciales: conservación, método de hallazgo, material fósil y rivales, donde la evidencia lo permita.
-- [ ] Redacción por lotes de período, de Ediacárico a Holoceno, con revisión antes de publicar cada lote.
-- [x] Validador ampliado: secciones obligatorias, extensión mínima, los cuatro idiomas presentes y sin frases repetidas entre secciones ni entre fichas.
-- [ ] Retirar la traducción automática al vuelo (`/translate`, MyMemory): el contenido llega ya traducido.
+| v0.10 | Artículo de seis secciones con fuentes en las 200 fichas y en 4 idiomas, datos de las fichas corregidos con las fuentes, método y material completos, fin de la traducción automática, cronología enlazada al catálogo |
 
 ### 🗄️ v0.11 — Plataforma editorial
 

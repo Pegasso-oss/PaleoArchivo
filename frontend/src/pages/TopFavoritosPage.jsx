@@ -7,6 +7,7 @@ import { allAnimals } from "../data/allData";
 import { getDietConfig, getDietLabel } from "../data/dietConfig";
 import apiClient from "../api/apiClient";
 import { useTranslation } from "../hooks/useTranslation";
+import AnimalNickname from "../components/AnimalNickname";
 
 const MEDAL = { 1: "🥇", 2: "🥈", 3: "🥉" };
 
@@ -180,7 +181,7 @@ export default function TopFavoritosPage() {
                           {animal.nombre}
                         </p>
                         <p className={`text-[10px] truncate ${textSecondary}`}>
-                          {animal.subName}
+                          <AnimalNickname animal={animal} />
                         </p>
                       </div>
                     </div>

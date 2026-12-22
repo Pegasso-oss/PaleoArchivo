@@ -14,8 +14,6 @@ import {
   Dna, MapPin, Swords, BookOpen, ChevronDown, ExternalLink, Scale, AlertTriangle,
 } from "lucide-react";
 import { getDietConfig, getDietLabel } from "../data/dietConfig";
-import useTranslatedDescription from "../hooks/useTranslatedDescription";
-import useTranslatedSubName from "../hooks/useTranslatedSubName";
 import { useAchievementToast } from "../hooks/useAchievementToast";
 import AnimalMap from "../components/AnimalMap";
 import AnimalNotes from "../components/AnimalNotes";
@@ -29,6 +27,7 @@ import { animalPath, animalColor, cladeLabel } from "../data/taxonomy";
 import KinshipCladogram from "../components/KinshipCladogram";
 import ArticleSections, { RichText } from "../components/ArticleSections";
 import { useArticle } from "../hooks/useArticle";
+import AnimalNickname from "../components/AnimalNickname";
 
 const MotionDiv = motion.div;
 
@@ -324,13 +323,10 @@ const DinoDetailPage = () => {
     }).then(res => { if (res.data.newAchievements?.length) showAchievement(res.data.newAchievements); }).catch(() => {});
   }, [dino, showAchievement]);
 
-  // Las fichas con artículo traen su texto y su apodo en los cuatro idiomas; el resto aún usa la
-  // traducción automática hasta que su lote de período se redacte (v0.10).
-  const { article, loading: loadingArticle } = useArticle(dino, language);
-  const legacy = dino && !loadingArticle && !article;
-  const { translated: descripcionTraducida, loading: loadingDesc } = useTranslatedDescription(legacy ? dino.descripcion : null, language);
-  const { translated: subNameTraducido } = useTranslatedSubName(legacy ? dino.subName : null, language);
-  const subName = article ? (article.apodo ?? dino.subName) : legacy ? subNameTraducido : "";
+  // El artículo trae el texto en los cuatro idiomas y el apodo en inglés, francés e italiano; en
+  // español el apodo es el subName de la ficha.
+  const { article } = useArticle(dino, language);
+  const subName = article ? (article.apodo ?? dino.subName) : "";
   const isFav = dino ? isFavorite(dino.id) : false;
   const theme = useMemo(() => getDietConfig(dino?.dieta), [dino]);
   const hex = theme.fill;
@@ -474,7 +470,7 @@ const DinoDetailPage = () => {
             {/* Descripción */}
             <p className={`text-base leading-relaxed font-light border rounded-xl p-5
               ${isLight ? "text-stone-600 bg-white border-stone-100" : "text-stone-400 bg-white/[0.03] border-white/[0.06]"}`}>
-              {article ? <RichText text={article.resumen} hex={hex} /> : (loadingArticle || loadingDesc) ? "..." : descripcionTraducida}
+              {article ? <RichText text={article.resumen} hex={hex} /> : "..."}
             </p>
 
             {/* Stats */}
@@ -679,7 +675,7 @@ const DinoDetailPage = () => {
                     </div>
                     <div className="p-3.5">
                       <h4 className={`text-sm font-black italic uppercase leading-tight mb-1 ${isLight ? "text-stone-900" : "text-white"}`}>{rec.nombre}</h4>
-                      <p className="text-stone-500 text-[9px] uppercase tracking-[0.15em] mb-2 line-clamp-1">{rec.subName}</p>
+                      <p className="text-stone-500 text-[9px] uppercase tracking-[0.15em] mb-2 line-clamp-1"><AnimalNickname animal={rec} /></p>
                       <span className="text-[9px] font-black px-2 py-0.5 rounded-md uppercase tracking-wide border"
                         style={{ color: rt.fill, borderColor: `${rt.fill}35`, backgroundColor: `${rt.fill}10` }}>
                         {getDietLabel(rec.dieta, language)}

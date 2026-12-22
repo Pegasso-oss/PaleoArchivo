@@ -1,6 +1,5 @@
 // src/hooks/useArticle.js
-// Artículo de una ficha en el idioma activo, cargado bajo demanda. `article` es null mientras carga
-// o si la ficha aún no tiene artículo (las fichas se redactan por lotes de período).
+// Artículo de una ficha en el idioma activo, cargado bajo demanda. `article` es null mientras carga.
 import { useEffect, useState } from "react";
 import { loadArticle } from "../data/articles";
 

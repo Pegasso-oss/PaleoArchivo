@@ -15,6 +15,8 @@ const REQUIRED_STRING_FIELDS = [
   "longitud",
   "estado",
   "era",
+  "metodo",
+  "material",
 ];
 const VALID_STATES = new Set(["EXTINTO", "VIVO"]);
 
@@ -157,6 +159,13 @@ export function validateCatalog({ animals, dietConfig, eras, coords, regions }) 
       issue(errors, animal, "Falta el yacimiento de referencia (site).");
     }
   });
+
+  // Especies representativas de la cronología: fichas existentes y del mismo período.
+  eras.forEach((era) => era.periodos.forEach((period) => period.animales.forEach((id) => {
+    const animal = animals.find((a) => a.id === id);
+    if (!animal) issue(errors, null, `Cronología (${period.nombre}): no existe la ficha #${id}.`);
+    else if (animal.era !== period.nombre) issue(errors, animal, `Cronología: es del ${animal.era}, no del ${period.nombre}.`);
+  })));
 
   return { errors, warnings, mappedCount };
 }

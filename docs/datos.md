@@ -15,13 +15,13 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
   altura: "4 metros",
   estado: "EXTINTO",               // "EXTINTO" o "VIVO"
   era: "Jurásico",                 // Nombre del periodo geológico
-  conservacion: "88",              // Porcentaje de 0 a 100 (string o número)
-  metodo: "permineralizacion",     // Opcional — clave de FOSSIL_METHODS (fossilMethods.js)
-  material: "Arenisca",            // Opcional
+  conservacion: "88",              // Opcional — porcentaje de 0 a 100 (string o número)
+  metodo: "permineralizacion",     // Clave de FOSSIL_METHODS (fossilMethods.js)
+  material: "Arenisca",            // Roca, formación o tipo de resto conservado
   extincion: { ma: 145 },          // Extintas: { ma } o { year } (negativo = a. C.); vivas: sin campo
   imagen: "https://...",           // URL pública de imagen
   imagenFuente: "https://...",     // Opcional — página de la imagen en Wikimedia Commons (crédito)
-  descripcion: "...",              // Una o dos frases en español: el resumen corto de las tarjetas
+  descripcion: "...",              // Una o dos frases: el texto de las tarjetas en español (en los demás idiomas, el resumen del artículo)
   fuentes: [                       // Obligatorio si la ficha tiene artículo (ver "Artículos")
     { titulo: "Wikipedia (en): Allosaurus", url: "https://en.wikipedia.org/wiki/Allosaurus" },
   ],
@@ -51,7 +51,7 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
 
 Las fichas nuevas usan solo imágenes de **Wikimedia Commons**, que exige licencias libres. Se enlazan con la dirección estable `https://commons.wikimedia.org/wiki/Special:FilePath/<archivo>?width=800` y cada ficha guarda en `imagenFuente` la página del archivo (`https://commons.wikimedia.org/wiki/File:<archivo>`), donde constan autor y licencia; la ficha la muestra bajo la imagen como atribución. Las imágenes con `imagenFuente` se muestran enteras (`object-contain`) porque suelen ser reconstrucciones sobre fondo claro. Antes de añadir una, comprueba que el archivo existe y que muestra al animal correcto.
 
-`conservacion`, `metodo` y `material` son opcionales: si no hay un dato publicado, se dejan fuera en lugar de estimarlos. `metodo` usa una lista cerrada (`frontend/src/data/fossilMethods.js`) cuyos nombres en los cuatro idiomas están en `translations.js` → `fossilMethods`; el validador rechaza cualquier otro valor. `extincion` es `{ ma: 66 }` para fechas geológicas o `{ year: 1936 }` para extinciones históricas (`{ year: -1650 }` = 1650 a. C.); la ficha lo muestra en el idioma elegido.
+`metodo` y `material` son obligatorios; `conservacion` es opcional: si no hay un dato publicado sobre lo completo del material, se deja fuera en lugar de estimarlo. `metodo` usa una lista cerrada (`frontend/src/data/fossilMethods.js`) cuyos nombres en los cuatro idiomas están en `translations.js` → `fossilMethods`; el validador rechaza cualquier otro valor. `extincion` es `{ ma: 66 }` para fechas geológicas o `{ year: 1936 }` para extinciones históricas (`{ year: -1650 }` = 1650 a. C.); la ficha lo muestra en el idioma elegido.
 
 ---
 
@@ -101,7 +101,7 @@ export default {
 
 La página de la ficha carga solo el archivo del idioma y período abiertos. Cada sección aporta información nueva: no repite los datos de la ficha (medidas, dieta, era) ni frases de otras secciones o de otras fichas. Los datos se comprueban en fuentes (`fuentes` en la ficha), y cada lote de período se revisa antes de publicarse.
 
-Las fichas sin artículo siguen mostrando la descripción corta con traducción automática hasta que se redacte su período.
+Todas las fichas tienen artículo. En inglés, francés e italiano, las tarjetas y los listados toman el apodo y el resumen del artículo; en español, `subName` y `descripcion` de la ficha. No hay traducción automática.
 
 ---
 

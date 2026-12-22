@@ -84,6 +84,7 @@ export const CLADES = [
   C("Felidae", "Carnivora", "Félidos", "Cats", "Félidés", "Felidi"),
   C("Nimravidae", "Carnivora", "Nimrávidos", "Nimravids", "Nimravidés", "Nimravidi"),
   C("Caniformia", "Carnivora", "Caniformes", "Caniforms", "Caniformes", "Caniformi"),
+  C("Amphicyonidae", "Caniformia", "Anficiónidos", "Bear-dogs", "Amphicyonidés", "Anficionidi"),
   C("Perissodactyla", "Placentalia", "Perisodáctilos", "Odd-toed ungulates", "Périssodactyles", "Perissodattili"),
   C("Equidae", "Perissodactyla", "Équidos", "Horses", "Équidés", "Equidi"),
   C("Rhinocerotoidea", "Perissodactyla", "Rinocerontes y parientes", "Rhinos and kin", "Rhinocérotoïdes", "Rinocerontoidi"),

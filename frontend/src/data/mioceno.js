@@ -173,7 +173,7 @@ export const dinosaurios = [
     id: 186,
     nombre: "PURUSSAURUS",
     subName: "Lagarto del río Purus",
-    clado: "Crocodylomorpha",
+    clado: "Crocodylia",
     dieta: "Carnívoro",
     longitud: "8 - 11 metros",
     altura: "1.5 metros",

@@ -234,7 +234,7 @@ export const dinosaurios = [
     id: 25,
     nombre: "BOVERISUCHUS",
     subName: "Cocodrilo de Pezuñas",
-    clado: "Crocodylomorpha",
+    clado: "Crocodylia",
     dieta: "Carnívoro",
     longitud: "2.2 - 3.6 metros",
     altura: "0.8 metros",

@@ -160,6 +160,18 @@ export function validateCatalog({ animals, dietConfig, eras, coords, regions }) 
     }
   });
 
+  // Rivalidades: la otra ficha existe, es del mismo período y tiene la relación inversa.
+  const INVERSE_ROLE = { presa: "depredador", depredador: "presa", competidor: "competidor" };
+  animals.forEach((animal) => (animal.rival || []).forEach(({ id, rol }) => {
+    const other = animals.find((a) => a.id === id);
+    if (!INVERSE_ROLE[rol]) issue(errors, animal, `Rivalidad con #${id}: papel desconocido "${rol}".`);
+    else if (!other || other.id === animal.id) issue(errors, animal, `Rivalidad con #${id}: ficha inexistente.`);
+    else if (other.era !== animal.era) issue(errors, animal, `Rivalidad con ${other.nombre}: es del ${other.era}, no del ${animal.era}.`);
+    else if (!(other.rival || []).some((r) => r.id === animal.id && r.rol === INVERSE_ROLE[rol])) {
+      issue(errors, animal, `Rivalidad con ${other.nombre}: falta la relación inversa ("${INVERSE_ROLE[rol]}") en su ficha.`);
+    }
+  }));
+
   // Especies representativas de la cronología: fichas existentes y del mismo período.
   eras.forEach((era) => era.periodos.forEach((period) => period.animales.forEach((id) => {
     const animal = animals.find((a) => a.id === id);

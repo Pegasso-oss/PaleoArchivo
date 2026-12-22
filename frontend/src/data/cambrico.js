@@ -15,7 +15,6 @@ export const dinosaurios = [
     extincion: { ma: 252 },
     imagen: "https://images.newscientist.com/wp-content/uploads/2023/09/27132703/SEI_173479939.jpg",
     descripcion: "Artrópodos de caparazón dividido en tres lóbulos que poblaron los mares durante casi 270 millones de años.",
-    rival: [{ id: 2, rol: "depredador" }],
     fuentes: [
       { titulo: "Wikipedia (en): Trilobite", url: "https://en.wikipedia.org/wiki/Trilobite" },
       { titulo: "Gon, S. M.: A Guide to the Orders of Trilobites", url: "https://www.trilobites.info/" },
@@ -37,7 +36,6 @@ export const dinosaurios = [
     extincion: { ma: 485 },
     imagen: "https://media.istockphoto.com/id/1144090474/es/foto/anomalocaris-criatura-prehistórica-del-período-cámbrico.jpg?s=612x612&w=0&k=20&c=9WEQ__lzJlxZIEqe-CWLDFqS5qqhk8WRfe0eWoGXtcE=",
     descripcion: "Un radiodonto de apéndices frontales espinosos y ojos con más de 24.000 lentes, gran depredador del Cámbrico.",
-    rival: [{ id: 1, rol: "presa" }],
     fuentes: [
       { titulo: "Wikipedia (en): Anomalocaris", url: "https://en.wikipedia.org/wiki/Anomalocaris" },
       { titulo: "Whittington y Briggs (1985), Phil. Trans. R. Soc. B: The largest Cambrian animal, Anomalocaris, Burgess Shale, British Columbia", url: "https://doi.org/10.1098/rstb.1985.0096" },

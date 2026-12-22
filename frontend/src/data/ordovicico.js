@@ -15,7 +15,6 @@ export const dinosaurios = [
     extincion: { ma: 252 },
     imagen: "https://upload.wikimedia.org/wikipedia/commons/3/3c/Eurypterus_Paleoart.jpg",
     descripcion: "Los escorpiones marinos: parientes de los arácnidos entre los que están los mayores artrópodos de la historia.",
-    rival: [{ id: 7, rol: "depredador" }],
     fuentes: [
       { titulo: "Wikipedia (en): Eurypterid", url: "https://en.wikipedia.org/wiki/Eurypterid" },
       { titulo: "Lamsdell (2013), Zoological Journal of the Linnean Society: Revised systematics of Palaeozoic 'horseshoe crabs' and the myth of monophyletic Xiphosura", url: "https://doi.org/10.1111/j.1096-3642.2012.00874.x" },
@@ -37,7 +36,6 @@ export const dinosaurios = [
     extincion: { ma: 443 },
     imagen: "https://static.wikia.nocookie.net/life-on-our-planet/images/a/a0/Cameroceras.jpg",
     descripcion: "Un cefalópodo de concha recta del Ordovícico, más modesto que los 9 metros que se le atribuían.",
-    rival: [{ id: 6, rol: "presa" }],
     fuentes: [
       { titulo: "Wikipedia (en): Cameroceras", url: "https://en.wikipedia.org/wiki/Cameroceras" },
       { titulo: "Kröger (2012), GFF: The 'Vaginaten': the dominant cephalopods of the Baltoscandian Mid Ordovician endocerid limestone", url: "https://doi.org/10.1080/11035897.2012.691897" },

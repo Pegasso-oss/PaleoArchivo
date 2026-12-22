@@ -163,24 +163,26 @@ Después añade la descripción en `translations.js` → sección `archivo.diets
 
 ## Añadir rivales a un animal
 
-El campo `rival` es un array de objetos con `id` y `rol`:
+El campo `rival` es un array de objetos con `id` y `rol`. `rol` es el papel del **otro** animal:
 
 ```js
+// En la ficha de Tyrannosaurus:
 rival: [
-  { id: 13, rol: "presa" },       // Este animal es presa del animal con id 13
-  { id: 17, rol: "competidor" },  // Compite por recursos con el id 17
+  { id: 135, rol: "presa" },       // Triceratops era su presa
+]
+// En la ficha de Triceratops:
+rival: [
+  { id: 134, rol: "depredador" },  // Tyrannosaurus era su depredador
 ]
 ```
 
-Los roles posibles son:
-
 | Rol | Significado | Color en badge |
 |---|---|---|
-| `"presa"` | Este animal es la presa | 🔴 Rojo |
-| `"depredador"` | Este animal es el depredador | 🔵 Azul |
-| `"competidor"` | Rivalidad sin jerarquía | 🟡 Ámbar |
+| `"presa"` | El otro animal era su presa | 🔵 Azul |
+| `"depredador"` | El otro animal lo cazaba | 🔴 Rojo |
+| `"competidor"` | Competían por los mismos recursos | 🟡 Ámbar |
 
-**Regla de consistencia:** si el animal A tiene `{ id: B, rol: "presa" }`, entonces el animal B debe tener `{ id: A, rol: "depredador" }`. Los competidores son siempre mutuos.
+Solo se añade una rivalidad con pruebas publicadas (marcas de dientes, contenido estomacal, fósiles juntos) o, para competidores, si convivían en el mismo yacimiento. El validador comprueba que la otra ficha exista, sea del mismo período y tenga la relación inversa (`presa` ↔ `depredador`, `competidor` ↔ `competidor`).
 
 ---
 

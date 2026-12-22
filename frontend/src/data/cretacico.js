@@ -473,7 +473,7 @@ export const dinosaurios = [
     id: 151,
     nombre: "DEINOSUCHUS",
     subName: "Cocodrilo Terrible",
-    clado: "Crocodylomorpha",
+    clado: "Crocodylia",
     dieta: "Carnívoro",
     longitud: "8 - 10.6 metros",
     altura: "1.5 metros",

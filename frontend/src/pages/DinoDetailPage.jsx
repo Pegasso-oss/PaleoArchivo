@@ -23,8 +23,9 @@ import { imageFitClass } from "../data/imageFit";
 import { getExtinctionEndingPeriod } from "../data/extinctionData";
 import { getAnimalCoords } from "../data/paleomapCoords";
 import { getRelatedAnimals } from "../data/relatedAnimals";
-import { animalPath, animalColor, cladeLabel } from "../data/taxonomy";
+import { cladeLabel } from "../data/taxonomy";
 import KinshipCladogram from "../components/KinshipCladogram";
+import ClassificationPath from "../components/ClassificationPath";
 import ArticleSections, { RichText } from "../components/ArticleSections";
 import { useArticle } from "../hooks/useArticle";
 import AnimalNickname from "../components/AnimalNickname";
@@ -498,6 +499,12 @@ const DinoDetailPage = () => {
 
             <SizeScale animal={dino} hex={hex} />
 
+            {/* Clasificación y parentesco */}
+            <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 items-start">
+              <ClassificationPath animal={dino} language={language} isLight={isLight} />
+              <KinshipCladogram key={dino.id} animal={dino} language={language} isLight={isLight} />
+            </div>
+
             {/* Conservación */}
             {dino.conservacion && (
               <MotionDiv initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
@@ -568,23 +575,6 @@ const DinoDetailPage = () => {
                 ))}
               </div>
             )}
-            {/* Clasificación: ruta completa en el árbol, cada nivel abre su archivo */}
-            <nav aria-label={dd.classification} className={`rounded-xl border px-4 py-3 ${isLight ? "bg-white border-stone-100" : "bg-white/[0.04] border-white/[0.06]"}`}>
-              <p className={`text-[12px] font-black uppercase tracking-[0.2em] mb-2 ${isLight ? "text-stone-400" : "text-stone-600"}`}>{dd.classification}</p>
-              <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-[11px]">
-                {animalPath(dino).slice(1).map((id, i, arr) => (
-                  <li key={id} className="flex items-center gap-1.5">
-                    <Link to={`/archivo?grupo=${encodeURIComponent(id)}`}
-                      className={`hover:underline ${i === arr.length - 1 ? "font-black" : isLight ? "text-stone-500" : "text-stone-400"}`}
-                      style={i === arr.length - 1 ? { color: animalColor(dino) } : undefined}>
-                      {cladeLabel(id, language)}
-                    </Link>
-                    {i < arr.length - 1 && <span className={isLight ? "text-stone-300" : "text-stone-600"}>›</span>}
-                  </li>
-                ))}
-              </ol>
-            </nav>
-            <KinshipCladogram key={dino.id} animal={dino} language={language} isLight={isLight} />
             <AnimalMap animal={dino} hex={hex} />
             <button
               onClick={() => navigate(`/comparador?a=${encodeURIComponent(dino.nombre.toLowerCase())}`)}

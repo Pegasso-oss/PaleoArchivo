@@ -69,7 +69,8 @@ export default function SizeScale({ animal, hex }) {
 
   const ratio = L >= ref.length ? L / ref.length : ref.length / L;
   const n = new Intl.NumberFormat(language, { maximumFractionDigits: ratio >= 10 ? 0 : 1 }).format(ratio);
-  const sentence = (L >= ref.length ? dd.scaleBigger : dd.scaleSmaller)
+  // Por debajo de 1,05 la proporción se redondearía a "1 veces": se dice que miden más o menos lo mismo.
+  const sentence = (ratio < 1.05 ? dd.scaleSimilar : L >= ref.length ? dd.scaleBigger : dd.scaleSmaller)
     .replace("{size}", formatLength(L, language))
     .replace("{n}", n)
     .replace("{ref}", refLabel);

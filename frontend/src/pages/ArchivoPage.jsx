@@ -1,5 +1,5 @@
 // src/pages/ArchivoPage.jsx
-import React, { useMemo } from "react";
+import React, { useEffect, useMemo } from "react";
 import { useSearchParams, useNavigate, Link } from "react-router-dom";
 import { ArrowLeft, GitBranch } from "lucide-react";
 import { allAnimals } from "../data/allData";
@@ -36,6 +36,8 @@ const ArchivoPage = () => {
   const diet = params.get("diet") || "";
   const tipo = params.get("grupo") || "";
   const size = params.get("size") || "";
+  // Desde la clasificación de una ficha se llega con ?ficha=<nombre>: la tarjeta se resalta y se muestra.
+  const focus = params.get("ficha") || "";
 
   // Strings hardcodeados traducidos
   const ap = tSection("archivePage");
@@ -93,6 +95,11 @@ const ArchivoPage = () => {
     : isDiet ? s("diet") : isTipo ? s("type") : s("size");
 
   const sectionLabel = isDiet ? s("aboutDiet") : isTipo ? s("aboutType") : s("aboutSize");
+
+  useEffect(() => {
+    if (!focus) return;
+    document.getElementById(`ficha-${focus}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [focus, tipo]);
 
   const recordCount = filteredAnimals.length;
   const recordWord = recordCount === 1 ? s("records") : s("recordsP");
@@ -210,9 +217,15 @@ const ArchivoPage = () => {
                   </h2>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-10">
-                  {sec.animals.map(dino => (
-                    <DinoCard key={dino.id} dino={dino} />
-                  ))}
+                  {sec.animals.map(dino => {
+                    const focused = dino.nombre.toLowerCase() === focus;
+                    return (
+                      <div key={dino.id} id={`ficha-${dino.nombre.toLowerCase()}`}
+                        className={focused ? "rounded-[1.4rem] ring-2 ring-amber-500 ring-offset-4 ring-offset-transparent" : undefined}>
+                        <DinoCard dino={dino} />
+                      </div>
+                    );
+                  })}
                 </div>
               </section>
             ))}

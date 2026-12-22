@@ -1,12 +1,13 @@
 // src/components/ClassificationPath.jsx
-// Ruta del animal en el árbol de la vida, como un raíl vertical: cada nivel abre su archivo, los
-// grandes grupos llevan su color y el clado propio de la ficha va resaltado. Con muchos niveles se
-// muestran el primero y los últimos, y los intermedios se despliegan con un botón.
+// Ruta del animal en el árbol de la vida, como un raíl vertical: cada nivel abre su archivo. Los
+// grandes grupos llevan un punto de su color; solo el gran grupo del animal y su clado propio van
+// resaltados, para que un félido no se lea como "pez" por pasar por los peces de aletas lobuladas.
+// Con muchos niveles se muestran el primero y los últimos, y los intermedios se despliegan con un botón.
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { ChevronsDown, ChevronsUp } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
-import { animalColor, animalPath, cladeLabel, getClade } from "../data/taxonomy";
+import { animalColor, animalGroup, animalPath, cladeLabel, getClade } from "../data/taxonomy";
 
 const TAIL = 5; // niveles finales siempre visibles
 
@@ -15,6 +16,7 @@ export default function ClassificationPath({ animal, language, isLight }) {
   const [expanded, setExpanded] = useState(false);
   const path = animalPath(animal).slice(1);
   const color = animalColor(animal);
+  const ownGroup = animalGroup(animal)?.id;
   const hidden = path.length - 1 - TAIL;
   const collapsed = !expanded && hidden > 1;
   const visible = collapsed ? [path[0], ...path.slice(-TAIL)] : path;
@@ -45,6 +47,7 @@ export default function ClassificationPath({ animal, language, isLight }) {
         {visible.map((id, i) => {
           const last = i === visible.length - 1;
           const group = getClade(id)?.group && getClade(id).color;
+          const highlight = group && id === ownGroup;
           return (
             <React.Fragment key={id}>
               <li className="relative flex items-center gap-3 py-1">
@@ -53,11 +56,11 @@ export default function ClassificationPath({ animal, language, isLight }) {
                     backgroundColor: last ? color : group || (isLight ? "#d6d3d1" : "#57534e"),
                     "--tw-ring-color": last ? `${color}33` : undefined,
                   }} />
-                <Link to={`/archivo?grupo=${encodeURIComponent(id)}`}
+                <Link to={`/archivo?grupo=${encodeURIComponent(id)}&ficha=${encodeURIComponent(animal.nombre.toLowerCase())}`}
                   className={`hover:underline ${last
                     ? "font-black text-sm uppercase tracking-wide"
-                    : group ? "font-bold text-[13px]" : `text-[13px] ${isLight ? "text-stone-600" : "text-stone-300"}`}`}
-                  style={last ? { color } : group ? { color: group } : undefined}>
+                    : highlight ? "font-bold text-[13px]" : `text-[13px] ${isLight ? "text-stone-600" : "text-stone-300"}`}`}
+                  style={last || highlight ? { color } : undefined}>
                   {cladeLabel(id, language)}
                 </Link>
               </li>
@@ -66,6 +69,7 @@ export default function ClassificationPath({ animal, language, isLight }) {
           );
         })}
       </ol>
+      <p className={`mt-3 text-[11px] leading-relaxed ${muted}`}>{dd.classificationHint}</p>
     </nav>
   );
 }

@@ -1,22 +1,18 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
+// Vuelve arriba al cambiar de página. Si la dirección señala una ficha (?ficha=…), la página que la
+// muestra se encarga de llevarla a la vista, así que aquí no se desplaza.
 const ScrollToTop = () => {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const focused = new URLSearchParams(search).has("ficha");
 
   useEffect(() => {
-    // Intentamos tres métodos distintos a la vez para no fallar
-    const scrollToTop = () => {
-      window.scrollTo(0, 0);
-      document.body.scrollTop = 0; // Para Safari
-      document.documentElement.scrollTop = 0; // Para Chrome, Firefox, IE y Edge
-    };
-
-    // Le damos 50ms para que la página termine de renderizar
-    const timeoutId = setTimeout(scrollToTop, 5);
-
+    if (focused) return undefined;
+    // Le damos unos milisegundos para que la página termine de renderizar
+    const timeoutId = setTimeout(() => window.scrollTo(0, 0), 5);
     return () => clearTimeout(timeoutId);
-  }, [pathname]);
+  }, [pathname, focused]);
 
   return null;
 };

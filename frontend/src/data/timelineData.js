@@ -191,7 +191,7 @@ export const ERAS = [
         fin: 0.012,
         color: "#0a1a1a",
         acento: "#5abfbf",
-        animales: [58, 60, 109, 108, 193],
+        animales: [58, 55, 54, 109, 193],
       },
       {
         id: "holoceno",

@@ -2,24 +2,6 @@
 // Artículos de las fichas del Plioceno en italiano. Formato en docs/datos.md.
 
 export default {
-  54: {
-    apodo: "Grande bestia",
-    resumen: "Megatherium è un bradipo terricolo gigante del Sud America e uno dei più grandi mammiferi terrestri del suo continente. Il genere comparve nel Pliocene, almeno 3,6 milioni di anni fa, e la sua specie più nota, M. americanum, visse da circa 400.000 anni fa fino all'estinzione circa 12.000 anni fa, alla fine del Pleistocene.",
-    anatomia: "M. americanum era lungo circa 6 metri e pesava da 3.700 a 4.000 chili, come un elefante asiatico, mentre specie andine come M. sundti erano molto più piccole. Aveva una testa piccola con un labbro superiore spesso e prensile, denti lunghissimi a crescita continua privi di smalto, e quattro dita nelle mani, tre delle quali con grandi artigli.",
-    paleobiologia: "Gli isotopi delle sue ossa indicano una dieta completamente erbivora: brucava foglie, rami e frutti, e alcuni individui mangiavano anche erba; i suoi coproliti contengono piante come Fabiana ed Ephedra. Si pensa che potesse alzarsi sulle zampe posteriori per raggiungere le foglie alte, anche se le lesioni alle clavicole suggeriscono che di solito camminasse a quattro zampe.",
-    ecosistema: "Viveva soprattutto nelle pampas, dal nord della Patagonia al sud della Bolivia, all'Uruguay, al Paraguay e al sud del Brasile, mentre altre specie abitavano le Ande. Condivideva il territorio con gliptodonti, [[Toxodon]], [[Macrauchenia]], cavalli, mastodonti e predatori come [[Smilodon]].",
-    descubrimiento: "Manuel de Torres trovò il primo esemplare nel 1787 presso il fiume Luján, nell'attuale Argentina, e lo scheletro fu inviato a Madrid, dove fu montato. Georges Cuvier nominò M. americanum nel 1796 da incisioni della descrizione madrilena e lo riconobbe come un bradipo gigante estinto. Il nome significa grande bestia.",
-    debates: "A Campo Laborde, in Argentina, un Megatherium fu ucciso e macellato circa 12.600 anni fa, l'unico sito confermato di uccisione di un bradipo gigante nelle Americhe. Si discutono la causa della sua estinzione, caccia, cambiamento climatico o entrambi, la capacità di camminare su due zampe, la presenza di pelo e l'affidabilità di alcune date dell'Olocene.",
-  },
-  55: {
-    apodo: "Dente a sciabola",
-    resumen: "Smilodon è il più famoso dei felini dai denti a sciabola, un predatore americano vissuto da circa 2,5 milioni di anni fa fino a circa 10.000 anni fa. Anche se è chiamato tigre dai denti a sciabola, non è strettamente imparentato con le tigri né con altri felini attuali: la sua linea si separò circa 20 milioni di anni fa.",
-    anatomia: "C'erano tre specie: S. gracilis, la più piccola, di 55-100 chili; S. fatalis, di 160-280 chili, soprattutto in Nord America; e S. populator, la più grande, di 220-oltre 400 chili, in Sud America. I canini superiori raggiungevano circa 28 centimetri in S. populator, ed erano sottili e fragili. Aveva zampe anteriori molto potenti e una coda corta.",
-    paleobiologia: "Probabilmente teneva ferme le prede con le zampe anteriori e poi le mordeva, soprattutto alla gola. Poteva aprire la bocca oltre 110 gradi, contro circa 65 del leone, anche se il morso era più debole. Si discute se vivesse in gruppi: lo sostengono le ferite cicatrizzate e gli individui malati sopravvissuti, lo contraddicono il cervello piccolo e la caccia all'agguato.",
-    ecosistema: "Viveva in praterie, boschi e macchie del Nord e del Sud America, dove cacciava grandi erbivori come bisonti, cavalli, cammelli, bradipi terricoli come [[Megatherium]] e giovani proboscidati. Nei pozzi di catrame di La Brea, a Los Angeles, sono stati scavati oltre 166.000 resti di S. fatalis, la più grande collezione dei suoi fossili.",
-    descubrimiento: "Il naturalista danese Peter Wilhelm Lund trovò i suoi fossili nelle grotte di Lagoa Santa, in Brasile, e nominò il genere nel 1842. Il nome unisce le parole greche per coltello a doppio taglio e dente. Da allora sono stati descritti migliaia di esemplari, soprattutto di La Brea, dove gli animali restavano intrappolati nell'asfalto.",
-    debates: "S. gracilis discendeva probabilmente da [[Megantereon]], e le altre due specie da S. gracilis. Si discutono il comportamento sociale, se mordesse la gola o il ventre, il colore del mantello, di cui non si sa nulla, e la causa dell'estinzione: perdita delle grandi prede, cambiamento climatico o pressione degli esseri umani appena arrivati.",
-  },
   56: {
     apodo: "Gatto terribile",
     resumen: "Dinofelis è un felino dai denti a sciabola della tribù dei metailurini vissuto in Europa, Asia, Africa e Nord America dal Miocene superiore al Pleistocene inferiore, circa 7-1,4 milioni di anni fa. I canini erano un po' allungati, a metà strada tra quelli dei felini attuali e quelli dei grandi denti a sciabola.",

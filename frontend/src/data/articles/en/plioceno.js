@@ -2,24 +2,6 @@
 // Artículos de las fichas del Plioceno en inglés. Formato en docs/datos.md.
 
 export default {
-  54: {
-    apodo: "Great Beast",
-    resumen: "Megatherium is a giant ground sloth from South America and one of the largest land mammals of its continent. The genus appeared in the Pliocene, at least 3.6 million years ago, and its best-known species, M. americanum, lived from about 400,000 years ago until its extinction some 12,000 years ago, at the end of the Pleistocene.",
-    anatomia: "M. americanum was about 6 metres long and weighed 3,700 to 4,000 kilograms, like an Asian elephant, while Andean species such as M. sundti were much smaller. It had a small head with a thick, prehensile upper lip, very long ever-growing teeth without enamel, and four fingers on its hands, three of them with large claws.",
-    paleobiologia: "The isotopes in its bones point to an entirely herbivorous diet: it browsed leaves, twigs and fruit, and some individuals also ate grass; its coprolites contain plants such as Fabiana and Ephedra. It is thought to have been able to rear up on its hind legs to reach high leaves, although injuries to its collarbones suggest that it usually walked on all fours.",
-    ecosistema: "It lived mainly on the pampas, from northern Patagonia to southern Bolivia, Uruguay, Paraguay and southern Brazil, while other species lived in the Andes. It shared the land with glyptodonts, [[Toxodon]], [[Macrauchenia]], horses, mastodons and predators such as [[Smilodon]].",
-    descubrimiento: "Manuel de Torres found the first specimen in 1787 by the Luján River, in present-day Argentina, and the skeleton was sent to Madrid, where it was mounted. Georges Cuvier named M. americanum in 1796 from engravings of the Madrid description and recognised it as an extinct giant sloth. The name means great beast.",
-    debates: "At Campo Laborde, in Argentina, a Megatherium was killed and butchered about 12,600 years ago, the only confirmed giant ground sloth kill site in the Americas. Whether its extinction was due to hunting, climate change or both, whether it could walk on two legs, whether it had fur and the reliability of some Holocene dates are all debated.",
-  },
-  55: {
-    apodo: "Sabre Tooth",
-    resumen: "Smilodon is the most famous of the sabre-toothed cats, an American predator that lived from about 2.5 million years ago until about 10,000 years ago. Although it is called the sabre-toothed tiger, it is not closely related to tigers or other living cats: its lineage split off about 20 million years ago.",
-    anatomia: "There were three species: S. gracilis, the smallest, at 55 to 100 kilograms; S. fatalis, at 160 to 280 kilograms, mainly in North America; and S. populator, the largest, at 220 to over 400 kilograms, in South America. Its upper canines reached about 28 centimetres in S. populator, and they were slender and fragile. It had very powerful front legs and a short tail.",
-    paleobiologia: "It probably held its prey down with its front legs and then bit it, mainly in the throat. It could open its mouth more than 110 degrees, against about 65 in the lion, although its bite was weaker. Whether it lived in groups is debated: healed wounds and sick individuals that survived support it, while its small brain and ambush hunting argue against it.",
-    ecosistema: "It lived in grasslands, woodlands and scrub in North and South America, where it hunted large herbivores such as bison, horses, camels, ground sloths like [[Megatherium]] and young proboscideans. At the La Brea tar pits in Los Angeles, more than 166,000 remains of S. fatalis have been excavated, the largest collection of its fossils.",
-    descubrimiento: "The Danish naturalist Peter Wilhelm Lund found its fossils in the Lagoa Santa caves in Brazil and named the genus in 1842. The name combines the Greek words for a two-edged knife and tooth. Thousands of specimens have since been described, mostly from La Brea, where animals became trapped in the asphalt.",
-    debates: "S. gracilis probably descended from [[Megantereon]], and the other two species from S. gracilis. Its social behaviour, whether it bit the throat or the belly, the colour of its coat, of which nothing is known, and the cause of its extinction, whether loss of large prey, climate change or pressure from newly arrived humans, are all debated.",
-  },
   56: {
     apodo: "Terrible Cat",
     resumen: "Dinofelis is a sabre-toothed cat of the metailurine tribe that lived in Europe, Asia, Africa and North America from the late Miocene to the early Pleistocene, some 7 to 1.4 million years ago. Its canines were somewhat elongated, halfway between those of living cats and those of the great sabre-tooths.",

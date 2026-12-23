@@ -53,6 +53,7 @@ const ROUTE_SUBTITLES = {
   "/mitos": ["header", "myths"],
   "/rutas": ["header", "routes"],
   "/glosario": ["header", "glossary"],
+  "/reconstrucciones": ["header", "reconstructions"],
 };
 
 const Header = () => {
@@ -417,6 +418,7 @@ const Header = () => {
             { to: "/mitos",         emoji: "❓", label: t.myths           },
             { to: "/rutas",         emoji: "🧭", label: t.routes          },
             { to: "/glosario",      emoji: "📖", label: t.glossary        },
+            { to: "/reconstrucciones", emoji: "🖼️", label: t.reconstructions },
             { to: "/sugerir",       emoji: "💡", label: t.suggestSpecies  },
           ].map(({ to, emoji, label }) => (
             <Link key={to} to={to} onClick={() => setIsDrawerOpen(false)}

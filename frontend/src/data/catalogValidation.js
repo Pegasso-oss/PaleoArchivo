@@ -5,6 +5,7 @@
 import { getClade } from "./taxonomy";
 import { FOSSIL_METHODS } from "./fossilMethods";
 import { IMAGE_HOSTS } from "./imageHosts";
+import { MATERIALS } from "./materials";
 
 const REQUIRED_STRING_FIELDS = [
   "nombre",
@@ -121,6 +122,9 @@ export function validateCatalog({ animals, dietConfig, eras, coords, regions }) 
 
     if (hasText(animal.imagen) && !hasHttpUrl(animal.imagen)) {
       issue(errors, animal, "La imagen debe usar una URL http(s) válida.");
+    }
+    if (hasText(animal.material) && !MATERIALS[animal.material]) {
+      issue(errors, animal, `El material "${animal.material}" no tiene traducción en data/materials.js.`);
     }
     if (hasHttpUrl(animal.imagen) && !IMAGE_HOSTS.includes(new URL(animal.imagen).hostname)) {
       issue(errors, animal, `El servidor de la imagen (${new URL(animal.imagen).hostname}) no está en data/imageHosts.js: el proxy de imágenes del PDF no la serviría.`);
@@ -254,6 +258,30 @@ export function validateAlbums({ animals, albums }) {
     if (new Set(files).size !== files.length) errors.push({ nombre: animal.nombre, message: "El álbum repite una foto." });
     const cover = decodeURIComponent(animal.imagen.split("?")[0].split("/").pop());
     if (files.includes(cover)) errors.push({ nombre: animal.nombre, message: "El álbum repite la imagen principal." });
+  });
+  return errors;
+}
+
+// Reconstrucciones históricas: fichas existentes, al menos dos pasos, la última es la de hoy (label null)
+// y todas las anteriores tienen fecha; textos en los 4 idiomas.
+export function validateReconstructions({ animals, reconstructions }) {
+  const errors = [];
+  const ids = new Set(animals.map((a) => a.id));
+  const seen = new Set();
+  reconstructions.forEach(({ id, steps }) => {
+    const label = `Reconstrucciones de la ficha ${id}`;
+    if (!ids.has(id)) errors.push({ nombre: label, message: "No hay ninguna ficha con ese id." });
+    if (seen.has(id)) errors.push({ nombre: label, message: "Ficha repetida." });
+    seen.add(id);
+    if (steps.length < 2) errors.push({ nombre: label, message: "Necesita al menos dos reconstrucciones." });
+    steps.forEach((step, i) => {
+      const last = i === steps.length - 1;
+      if (last !== (step.label === null)) errors.push({ nombre: label, message: `Paso ${i + 1}: solo la última reconstrucción (la de hoy) va sin fecha.` });
+      if (!hasText(step.file)) errors.push({ nombre: label, message: `Paso ${i + 1}: falta el archivo de Commons.` });
+      ["es", "en", "fr", "it"].forEach((lang) => {
+        if (!hasText(step.text[lang])) errors.push({ nombre: label, message: `Paso ${i + 1}: falta el texto en ${lang}.` });
+      });
+    });
   });
   return errors;
 }

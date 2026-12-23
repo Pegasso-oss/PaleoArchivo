@@ -8,6 +8,7 @@ import { formatMeasure } from "./sizeUtils";
 import { cladeLabel } from "./taxonomy";
 import { getAnimalCoords } from "./paleomapCoords";
 import { SITE, displayName } from "./site";
+import { materialLabel } from "./materials";
 
 // Animales enlazados en la sección "ecosistema" del artículo, con el texto con que aparecen.
 const neighbours = (article) =>
@@ -69,7 +70,7 @@ export function buildPrintRecord({ dino, photo, article, subName, extinctionText
       [regions.label, regions[getAnimalCoords(dino)?.region]],
       [dd.fossilConservation, dino.conservacion && `${dino.conservacion} %`],
       [dd.method, dino.metodo && tSection("fossilMethods")[dino.metodo]],
-      [dd.material, dino.material],
+      [dd.material, dino.material && materialLabel(dino.material, language)],
     ].filter(([, value]) => value),
     summary: plainText(article.resumen),
     sections: ARTICLE_SECTIONS.filter((s) => s !== "resumen").map((s) => ({ title: at[s], text: plainText(article[s]) })),

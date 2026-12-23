@@ -5,7 +5,7 @@ import { ALBUMS } from "./albums";
 
 const COMMONS = "https://commons.wikimedia.org/wiki/";
 
-const commonsPhoto = (file) => ({
+export const commonsPhoto = (file) => ({
   url: `${COMMONS}Special:FilePath/${encodeURIComponent(file)}?width=800`,
   fuente: `${COMMONS}File:${encodeURIComponent(file)}`,
 });

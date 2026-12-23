@@ -21,8 +21,11 @@ import SizeScale from "../components/SizeScale";
 import { formatMeasure } from "../data/sizeUtils";
 import { imageFitClass } from "../data/imageFit";
 import { animalPhotos } from "../data/photos";
+import { materialLabel } from "../data/materials";
 import PhotoCarousel from "../components/PhotoCarousel";
 import ShareButton from "../components/ShareButton";
+import ReconstructionTimeline from "../components/ReconstructionTimeline";
+import { getReconstruction } from "../data/reconstructions";
 import { animalMeta } from "../data/shareMeta";
 import { getExtinctionEndingPeriod } from "../data/extinctionData";
 import { getAnimalCoords } from "../data/paleomapCoords";
@@ -381,7 +384,7 @@ const DinoDetailPage = () => {
 
   const fossilFields = [
     { label: dd.method,     value: dino.metodo && tSection("fossilMethods")[dino.metodo], icon: <FlaskConical size={11} /> },
-    { label: dd.material,   value: dino.material,  icon: <Layers size={11} /> },
+    { label: dd.material,   value: dino.material && materialLabel(dino.material, language),  icon: <Layers size={11} /> },
     { label: dd.extinction, value: dino.extincion && formatExtinction(dino.extincion, dd, language), icon: <Clock size={11} /> },
   ].filter(f => f.value);
 
@@ -661,6 +664,12 @@ const DinoDetailPage = () => {
 
         {/* ARTÍCULO */}
         {article && <ArticleSections article={article} sources={dino.fuentes} hex={hex} isLight={isLight} />}
+        {getReconstruction(dino.id) && (
+          <section className="mt-10">
+            <h2 className={`text-[12px] font-black uppercase tracking-[0.25em] mb-4 ${isLight ? "text-stone-500" : "text-stone-400"}`}>{tSection("reconstructions").sectionTitle}</h2>
+            <ReconstructionTimeline entry={getReconstruction(dino.id)} language={language} hex={hex} isLight={isLight} />
+          </section>
+        )}
 
         {/* LITERATURA CIENTÍFICA */}
         <PapersSection key={dino.nombre} nombreAnimal={dino.nombre} hex={hex} isLight={isLight} dd={dd} />

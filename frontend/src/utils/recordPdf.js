@@ -4,7 +4,7 @@
 // Se carga bajo demanda desde PrintMenu, con jsPDF y una fuente propia (public/fonts) que cubre
 // los caracteres de los artículos que no están en las fuentes básicas de PDF (≈, →, ₂…).
 import { jsPDF } from "jspdf";
-import { SITE } from "../data/printRecord";
+import { SITE } from "../data/site";
 
 const FONT = "PaleoArchivoPDF";
 const PAGE_W = 210;

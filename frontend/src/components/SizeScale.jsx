@@ -1,8 +1,10 @@
 // src/components/SizeScale.jsx
 // Escala de tamaño de la ficha: el animal junto a una referencia humana a la misma escala.
-// Animales pequeños (< 60 cm) se comparan con una mano; el resto, con una persona.
-import React from "react";
-import { Ruler } from "lucide-react";
+// Animales pequeños (< 60 cm) se comparan con una mano; el resto, con una persona. Quien escribe su
+// altura ve la persona a su medida ("Tú frente a él"); se guarda en este navegador.
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Ruler, ArrowRight } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { parseSizeMeters } from "../data/sizeUtils";
@@ -11,10 +13,32 @@ import { parseSizeMeters } from "../data/sizeUtils";
 const PERSON = { length: 175, width: 46 };
 const HAND = { length: 19, width: 10 };
 const HAND_THRESHOLD_CM = 60;
+const HEIGHT_KEY = "paleo.userHeight";
+const MIN_HEIGHT = 50;
+const MAX_HEIGHT = 250;
 
-function PersonSilhouette({ x, fill }) {
+function readHeight() {
+  try {
+    const value = Number(localStorage.getItem(HEIGHT_KEY));
+    return value >= MIN_HEIGHT && value <= MAX_HEIGHT ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveHeight(value) {
+  try {
+    if (value) localStorage.setItem(HEIGHT_KEY, String(value));
+    else localStorage.removeItem(HEIGHT_KEY);
+  } catch {
+    // sin almacenamiento, la altura dura lo que la página
+  }
+}
+
+// La silueta está dibujada para 1,75 m; `scale` la lleva a otra altura.
+function PersonSilhouette({ x, fill, scale = 1 }) {
   return (
-    <g transform={`translate(${x} 0)`} fill={fill}>
+    <g transform={`translate(${x} 0) scale(${scale})`} fill={fill}>
       <circle cx="23" cy="-163" r="12" />
       <rect x="11" y="-149" width="24" height="62" rx="8" />
       <rect x="2" y="-146" width="8" height="58" rx="4" />
@@ -48,6 +72,20 @@ export default function SizeScale({ animal, hex }) {
   const { tSection } = useTranslation();
   const dd = tSection("dinoDetail");
   const isLight = theme === "light";
+  const [userHeight, setUserHeight] = useState(readHeight);
+  const [draft, setDraft] = useState(() => (readHeight() ? String(readHeight()) : ""));
+  const [heightError, setHeightError] = useState("");
+
+  const applyHeight = (e) => {
+    e.preventDefault();
+    if (!draft.trim()) { setUserHeight(null); saveHeight(null); setHeightError(""); return; }
+    const value = Math.round(Number(draft.replace(",", ".")));
+    if (!(value >= MIN_HEIGHT && value <= MAX_HEIGHT)) {
+      setHeightError(dd.scaleHeightError.replace("{min}", MIN_HEIGHT).replace("{max}", MAX_HEIGHT));
+      return;
+    }
+    setUserHeight(value); saveHeight(value); setHeightError(""); setDraft(String(value));
+  };
 
   const lengthM = parseSizeMeters(animal.longitud);
   if (!lengthM) return null; // el validador exige longitud; sin cifra no hay escala que dibujar
@@ -56,8 +94,11 @@ export default function SizeScale({ animal, hex }) {
   const L = lengthM * 100;
   const H = heightM ? heightM * 100 : null;
   const useHand = Math.max(L, H ?? 0) < HAND_THRESHOLD_CM;
-  const ref = useHand ? HAND : PERSON;
-  const refLabel = useHand ? dd.scaleRefHand : dd.scaleRefPerson;
+  const personScale = userHeight ? userHeight / PERSON.length : 1;
+  const person = { length: PERSON.length * personScale, width: PERSON.width * personScale };
+  const ref = useHand ? HAND : person;
+  const refLabel = useHand ? dd.scaleRefHand
+    : userHeight ? dd.scaleRefYou.replace("{size}", formatLength(userHeight, language)) : dd.scaleRefPerson;
 
   const tallest = Math.max(ref.length, H ?? 0);
   const pad = Math.max(ref.width, L) * 0.06;
@@ -86,12 +127,16 @@ export default function SizeScale({ animal, hex }) {
         <span className="font-mono text-[14px] font-black uppercase tracking-[0.25em]" style={{ color: hex }}>
           {dd.sizeScale}
         </span>
+        <Link to={`/desfile?ids=${animal.id}`}
+          className="ml-auto flex items-center gap-1 font-mono text-[10px] uppercase tracking-widest hover:underline" style={{ color: hex }}>
+          {dd.scaleParade} <ArrowRight size={11} />
+        </Link>
       </div>
       <div className="px-5 pt-5 pb-4">
         <svg role="img" aria-label={H ? sentence : `${sentence} ${dd.scaleNoHeight}`}
           viewBox={`0 ${-viewH} ${viewW} ${viewH}`} preserveAspectRatio="xMidYMax meet"
           className="w-full max-h-36" style={{ aspectRatio: `${viewW} / ${viewH}` }}>
-          {useHand ? <HandSilhouette x={pad} fill={refFill} /> : <PersonSilhouette x={pad} fill={refFill} />}
+          {useHand ? <HandSilhouette x={pad} fill={refFill} /> : <PersonSilhouette x={pad} fill={refFill} scale={personScale} />}
           <rect x={animalX} y={-barH} width={L} height={barH} rx={Math.min(L, barH) * 0.15}
             fill={`${hex}33`} stroke={hex} strokeWidth="2" vectorEffect="non-scaling-stroke"
             strokeDasharray={H ? undefined : "6 4"} />
@@ -100,6 +145,22 @@ export default function SizeScale({ animal, hex }) {
         <p className={`font-mono text-[12px] leading-relaxed mt-3 ${isLight ? "text-stone-600" : "text-stone-300"}`}>{sentence}</p>
         {!H && (
           <p className={`font-mono text-[11px] mt-1 ${isLight ? "text-stone-400" : "text-stone-600"}`}>{dd.scaleNoHeight}</p>
+        )}
+        {!useHand && (
+          <form onSubmit={applyHeight} className="flex flex-wrap items-center gap-2 mt-3">
+            <label htmlFor="user-height" className={`font-mono text-[11px] uppercase tracking-widest ${isLight ? "text-stone-500" : "text-stone-500"}`}>
+              {dd.scaleYourHeight}
+            </label>
+            <input id="user-height" type="number" inputMode="numeric" min={MIN_HEIGHT} max={MAX_HEIGHT} step="1"
+              value={draft} onChange={(e) => { setDraft(e.target.value); setHeightError(""); }}
+              placeholder="175" aria-describedby="user-height-error"
+              className={`w-20 px-2 py-1 rounded-lg border font-mono text-xs bg-transparent outline-none focus:border-current
+                ${isLight ? "border-stone-200 text-stone-800" : "border-white/10 text-stone-200"}`} style={{ color: hex }} />
+            <span className={`font-mono text-[11px] ${isLight ? "text-stone-400" : "text-stone-500"}`}>cm</span>
+            <button type="submit" className="font-mono text-[11px] uppercase tracking-widest px-2.5 py-1 rounded-lg border hover:opacity-80"
+              style={{ borderColor: `${hex}50`, color: hex }}>{dd.scaleApply}</button>
+            <span id="user-height-error" aria-live="polite" className="font-mono text-[11px] text-red-400">{heightError}</span>
+          </form>
         )}
       </div>
     </div>

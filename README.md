@@ -63,13 +63,19 @@ La ambición del proyecto es convertirse en una referencia de divulgación paleo
 * **📂 Archivo por filtro** — Cada dieta, grupo y tamaño tiene su página con descripción y listado completo.
 * **🗺️ Mapa paleogeográfico** — Los yacimientos de referencia situados en la Tierra actual y reconstruidos en su posición antigua, con filtros por era.
 * **☄️ Dossiers de extinciones masivas** — Ordovícico-Silúrico, Pérmico-Triásico y K-Pg: causas, víctimas, supervivientes, pruebas y fuentes.
+* **📏 Desfile a escala** (`/desfile`) — Hasta 8 animales en fila a la misma escala, con persona, autobús o ballena azul como referencia; la selección se comparte por URL.
+* **📍 Fósiles cerca de ti** (`/cerca`) — Con permiso de ubicación, los yacimientos del archivo más cercanos y sus animales.
+* **📊 El archivo en cifras** (`/estadisticas`) — Fichas por período, dieta y gran grupo, extremos y fuentes, calculado del catálogo.
+* **🔤 Raíces de los nombres** (`/raices`) — 45 raíces griegas y latinas con su significado y las fichas que las llevan; cada ficha muestra las de su nombre.
+* **❓ Mitos y realidades** (`/mitos`) — 16 ideas populares desmontadas con fuente, enlazadas a sus fichas.
 * **🎲 Descubrimiento** — Animal aleatorio desde cualquier página, animal sorpresa en la portada y dato curioso dinámico.
 
 ### Fichas
 * **📖 Artículo** — Resumen, anatomía, paleobiología, ecosistema, descubrimiento y debates abiertos, en cuatro idiomas, con enlaces a otras fichas y fuentes verificadas.
 * **📑 Ficha técnica** — Nombre, significado, descripción, dieta, clado, era, medidas, conservación, método de hallazgo, material fósil y extinción.
 * **🧬 Clasificación y parentesco** — Ruta completa en el árbol y un cladograma de sus parientes más cercanos del catálogo, ampliable y enlazado a `/arbol`.
-* **📏 Escala de tamaño** — El animal dibujado junto a una persona o una mano a la misma escala.
+* **📏 Escala de tamaño** — El animal dibujado junto a una persona o una mano a la misma escala; quien escribe su altura se ve a su medida.
+* **🔊 Escuchar la ficha** — Lectura en voz alta del artículo en el idioma elegido y pronunciación del nombre.
 * **📍 Zona de hallazgo** — Mapa del yacimiento de referencia, con su nombre y coordenadas.
 * **⚔️ Rivalidades** — Depredadores, presas y competidores, cada uno con su papel.
 * **🔗 Relacionados** — Especies cercanas por período, dieta, parentesco y distancia entre yacimientos, con el motivo visible.
@@ -168,7 +174,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 ### 🗄️ v0.11 — Plataforma editorial
 
-- [ ] Diseñar la migración del catálogo estático a API y MongoDB: modelo, script de migración, permisos editoriales y plan de vuelta atrás.
+- [ ] Diseñar la migración del catálogo estático a API y MongoDB: modelo, script de migración, permisos editoriales y plan de vuelta atrás. Propuesta, pendiente de revisión: [`docs/v0.11-plataforma-editorial.md`](docs/v0.11-plataforma-editorial.md).
 - [ ] Migrar, con el validador como guardián también en la API.
 - [ ] Edición persistente desde administración, con historial de cambios y revisión antes de publicar.
 - [ ] **Historial público de cada ficha:** apartado "Qué ha cambiado" con cada corrección y su fuente, empezando por las correcciones documentadas en la v0.10.
@@ -188,7 +194,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [ ] **Páginas de yacimientos:** Burgess, Solnhofen, Morrison, Hell Creek, Messel, La Brea y otros, con su edad, su ambiente, el mapa y los animales del archivo hallados allí, en los 4 idiomas.
 - [ ] **Red trófica interactiva:** grafo de quién se comía a quién por período o yacimiento, construido con las rivalidades y las dietas; al pulsar un animal se iluminan sus presas y depredadores. Requiere ampliar las rivalidades con pruebas publicadas.
 - [ ] **Su pariente vivo:** en cada ficha, el animal actual más cercano con su foto (Megatherium y los perezosos, el dodo y la paloma de Nicobar), o la indicación de que no dejó descendientes.
-- [ ] **Fósiles cerca de ti:** con permiso de ubicación, los yacimientos del archivo más cercanos y sus animales, con la distancia.
+- [x] **Fósiles cerca de ti:** con permiso de ubicación, los yacimientos del archivo más cercanos y sus animales, con la distancia.
 - [ ] **Curva de la biodiversidad:** diversidad de la vida en los últimos 540 millones de años con las cinco grandes extinciones marcadas y las fichas como puntos sobre la curva, a partir de una serie publicada.
 - [ ] **Pangea en movimiento:** deslizador de tiempo en el mapa paleogeográfico, de hace 600 millones de años a hoy, con los continentes moviéndose y los animales apareciendo en su yacimiento.
 - [ ] **Árbol de la vida en el tiempo:** el árbol con un eje de millones de años; cada rama empieza cuando aparece el grupo y se corta cuando se extingue, mostrando qué linajes sobrevivieron a cada extinción. Requiere fechas de origen para todos los clados.
@@ -197,16 +203,16 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 ### 📚 v0.14 — Aprender
 
-- [ ] **Raíces de los nombres:** diccionario de raíces griegas y latinas ("saurus", "ceras", "odon"…) con su significado y todos los animales que las llevan.
+- [x] **Raíces de los nombres:** diccionario de raíces griegas y latinas ("saurus", "ceras", "odon"…) con su significado y todos los animales que las llevan.
 - [ ] **Glosario enlazado:** los términos técnicos de los artículos (clado, permineralización, coprolito, holotipo…) muestran su definición al pasar por encima, con una página de glosario en los 4 idiomas.
-- [ ] **Rutas guiadas:** recorridos temáticos de 6 a 10 fichas con hilo narrativo ("Gigantes del mar", "Supervivientes de las extinciones", "Del pez al tetrápodo"…) y progreso.
-- [ ] **Escuchar la ficha:** botón que lee el artículo en voz alta en el idioma elegido y otro que pronuncia el nombre científico, con la síntesis de voz del navegador.
-- [ ] **Mitos y realidades:** unos 20 mitos populares desmontados con fuente (el Velociraptor del cine, el megalodón vivo…), enlazados a las fichas.
+- [x] **Rutas guiadas:** recorridos temáticos de 6 a 10 fichas con hilo narrativo ("Gigantes del mar", "Supervivientes de las extinciones", "Del pez al tetrápodo"…) y progreso.
+- [x] **Escuchar la ficha:** botón que lee el artículo en voz alta en el idioma elegido y otro que pronuncia el nombre científico, con la síntesis de voz del navegador.
+- [x] **Mitos y realidades:** unos 20 mitos populares desmontados con fuente (el Velociraptor del cine, el megalodón vivo…), enlazados a las fichas.
 - [ ] **Historia de la paleontología:** línea de tiempo de los grandes hallazgos y sus protagonistas (Mary Anning, Cuvier, la guerra de los huesos de Cope y Marsh…), enlazada a las fichas que describieron.
 - [ ] **Guía de campo de fósiles:** cómo reconocer los fósiles más comunes (ammonites, trilobites, belemnites, dientes de tiburón) y qué hacer si encuentras uno, con la normativa de patrimonio paleontológico en España.
 - [ ] **Relatos en audio por período:** un episodio corto por período que cuenta cómo era el mundo y presenta a sus animales, enlazado desde la cronología.
 - [ ] **Versión para niños:** un interruptor que cambia cada artículo por una versión sencilla para 6 a 10 años, en los 4 idiomas y con la misma validación.
-- [ ] **Fichas imprimibles para clase:** hoja A4 con foto, datos, resumen y preguntas de comprensión, en el idioma elegido.
+- [ ] **Fichas imprimibles para clase:** hoja A4 con foto, datos, resumen y preguntas de comprensión, en el idioma elegido. *Hecho: botón "Imprimir ficha" con hoja limpia en blanco y negro; faltan las preguntas de comprensión.*
 - [ ] **Modo museo:** modo quiosco para tabletas de museos y colegios, y códigos QR por ficha para imprimir junto a una vitrina o un póster.
 
 ### 🖼️ v0.15 — Imágenes, escala y museos
@@ -214,8 +220,8 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [ ] **Álbum de fotos en cada ficha:** la foto principal pasa a ser un carrusel con flechas a los lados del color de la dieta; la izquierda no aparece en la primera foto ni la derecha en la última. Varias imágenes por ficha, cada una con su crédito de Wikimedia Commons.
 - [ ] **Del fósil al animal:** deslizador entre la foto del fósil real y la reconstrucción en vida, indicando qué es hueso conservado y qué es interpretación.
 - [ ] **Cómo ha cambiado su imagen:** reconstrucciones históricas de un animal a lo largo del tiempo (el Iguanodon de 1850, el T. rex arrastrando la cola…), con ilustraciones de dominio público.
-- [ ] **Desfile a escala:** hasta 8 animales en fila a la misma escala, junto a referencias como una persona, un autobús o una ballena azul.
-- [ ] **Tú frente a él:** en la escala de tamaño, la silueta de persona toma la altura que escribas, guardada en el perfil.
+- [x] **Desfile a escala:** hasta 8 animales en fila a la misma escala, junto a referencias como una persona, un autobús o una ballena azul.
+- [x] **Tú frente a él:** en la escala de tamaño, la silueta de persona toma la altura que escribas, guardada en el navegador.
 - [ ] **Dónde verlo:** museos que exponen cada animal (fósil original o réplica) y un mapa de museos, con especial atención a España, todo con fuente.
 - [ ] **Un día en el pasado:** escenas ilustradas de un ecosistema (Hell Creek, Burgess, Messel) con puntos que abren cada animal y planta, y un recorrido narrado del amanecer a la noche. Requiere paleoarte encargado o con licencia.
 - [ ] **Modelos 3D de fósiles:** visor 3D en la ficha para girar y ampliar cráneos y esqueletos escaneados por museos (Smithsonian 3D, MorphoSource, Sketchfab con licencia libre).
@@ -235,7 +241,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [ ] **Novedades paleontológicas:** descubrimientos recientes que afectan a las fichas, enlazados a su estudio y a la ficha que cambia, revisados cada mes.
 - [ ] **Vota la próxima ficha:** los usuarios proponen animales que faltan y votan; los más votados entran en el siguiente lote, con crédito para quien los propuso.
 - [ ] **Contribuciones con revisión:** cualquier usuario propone una corrección con su fuente; un editor la revisa y, si la aprueba, se publica con crédito y queda en el historial de la ficha.
-- [ ] **Estadísticas del archivo:** página pública con cifras del catálogo (fichas por período, grupo y dieta, extremos de tamaño, fuentes citadas, palabras escritas).
+- [x] **Estadísticas del archivo:** página pública con cifras del catálogo (fichas por período, grupo y dieta, extremos de tamaño, fuentes citadas, palabras escritas).
 - [ ] **Boletín mensual:** correo para suscriptores con doble confirmación, enviado con Resend: fichas nuevas, novedades, efeméride del mes y un animal destacado.
 - [ ] Onboarding, política de privacidad y versión firmada en Google Play.
 

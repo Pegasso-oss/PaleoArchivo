@@ -15,6 +15,12 @@ const SugerirPage = lazy(() => import("./pages/SugerirPage.jsx"));
 const ExtinctionPage = lazy(() => import("./pages/ExtinctionPage.jsx"));
 const TreePage = lazy(() => import("./pages/TreePage.jsx"));
 const SearchPage = lazy(() => import("./pages/SearchPage.jsx"));
+const DesfilePage = lazy(() => import("./pages/DesfilePage.jsx"));
+const CercaPage = lazy(() => import("./pages/CercaPage.jsx"));
+const EstadisticasPage = lazy(() => import("./pages/EstadisticasPage.jsx"));
+const RaicesPage = lazy(() => import("./pages/RaicesPage.jsx"));
+const MitosPage = lazy(() => import("./pages/MitosPage.jsx"));
+const RutasPage = lazy(() => import("./pages/RutasPage.jsx"));
 const EdiacaricoPage = lazy(() => import("./pages/EdiacaricoPage.jsx"));
 const PaleozoicoPage = lazy(() => import("./pages/PaleozoicoPage.jsx"));
 const CambricoPage = lazy(() => import("./pages/CambricoPage.jsx"));
@@ -94,6 +100,13 @@ function App() {
           <Route path="/admin"         element={<AdminPage />} />
           <Route path="/arbol"         element={<TreePage />} />
           <Route path="/buscar"        element={<SearchPage />} />
+          <Route path="/desfile"       element={<DesfilePage />} />
+          <Route path="/cerca"         element={<CercaPage />} />
+          <Route path="/estadisticas"  element={<EstadisticasPage />} />
+          <Route path="/raices"        element={<RaicesPage />} />
+          <Route path="/mitos"         element={<MitosPage />} />
+          <Route path="/rutas"         element={<RutasPage />} />
+          <Route path="/rutas/:id"     element={<RutasPage />} />
           <Route path="/extinciones"   element={<ExtinctionPage />} />
           <Route path="/extincion/:id" element={<ExtinctionPage />} />
           

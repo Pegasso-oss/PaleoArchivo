@@ -181,3 +181,38 @@ export function validateCatalog({ animals, dietConfig, eras, coords, regions }) 
 
   return { errors, warnings, mappedCount };
 }
+
+// Mitos y realidades (myths.js): la ficha enlazada existe y el texto está en los cuatro idiomas.
+export function validateMyths({ animals, myths }) {
+  const errors = [];
+  const names = new Set(animals.map((a) => a.nombre));
+  myths.forEach((m) => {
+    if (m.ficha !== null && !names.has(m.ficha)) errors.push({ nombre: `Mito "${m.id}"`, message: `No existe la ficha ${m.ficha}.` });
+    ["es", "en", "fr", "it"].forEach((lang) => {
+      if (!hasText(m.myth[lang]) || !hasText(m.reality[lang])) errors.push({ nombre: `Mito "${m.id}"`, message: `Falta el texto en ${lang}.` });
+    });
+    if (!hasHttpUrl(m.source?.url)) errors.push({ nombre: `Mito "${m.id}"`, message: "Falta la fuente." });
+  });
+  return errors;
+}
+
+// Rutas guiadas: cada parada es una ficha existente, sin repetir, y todos los textos en los 4 idiomas.
+export function validateRoutes({ animals, routes }) {
+  const errors = [];
+  const ids = new Set(animals.map((a) => a.id));
+  const langs = ["es", "en", "fr", "it"];
+  routes.forEach((r) => {
+    const label = `Ruta "${r.id}"`;
+    langs.forEach((lang) => {
+      if (!hasText(r.title[lang]) || !hasText(r.intro[lang])) errors.push({ nombre: label, message: `Falta el título o la introducción en ${lang}.` });
+    });
+    const seen = new Set();
+    r.stops.forEach(([id, note]) => {
+      if (!ids.has(id)) errors.push({ nombre: label, message: `No existe la ficha #${id}.` });
+      if (seen.has(id)) errors.push({ nombre: label, message: `La ficha #${id} aparece dos veces.` });
+      seen.add(id);
+      langs.forEach((lang) => { if (!hasText(note[lang])) errors.push({ nombre: label, message: `Parada #${id}: falta el texto en ${lang}.` }); });
+    });
+  });
+  return errors;
+}

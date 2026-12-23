@@ -155,7 +155,7 @@ Objeto animal:
 DinoCard:
   → busca objetos completos en allAnimals por id
   → renderiza badge con foto en escala de grises
-  → borde: rojo (presa) | azul (depredador) | ámbar (competidor)
+  → borde: rojo (depredador) | azul (presa) | ámbar (competidor)
 
 DinoDetailPage:
   → sección "Rivalidad Biológica" con tarjeta por rival

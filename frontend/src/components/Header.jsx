@@ -46,6 +46,12 @@ const ROUTE_SUBTITLES = {
   "/era/cenozoico/cuaternario/pleistoceno": ["periodNames", "Pleistoceno"],
   "/era/cenozoico/cuaternario/holoceno": ["periodNames", "Holoceno"],
   "/arbol": ["header", "treeOfLife"],
+  "/desfile": ["header", "parade"],
+  "/cerca": ["header", "nearby"],
+  "/estadisticas": ["header", "stats"],
+  "/raices": ["header", "roots"],
+  "/mitos": ["header", "myths"],
+  "/rutas": ["header", "routes"],
 };
 
 const Header = () => {
@@ -149,7 +155,7 @@ const Header = () => {
                 </h1>
                 <div className="flex items-center gap-2 mt-2">
                   <div className="h-0.5 w-8 bg-amber-500/40" />
-                  <span className={`text-sm font-light tracking-[0.2em] uppercase italic ${isLight ? "text-stone-600" : "text-white"}`}>
+                  <span className={`text-sm font-light tracking-[0.2em] uppercase italic max-w-[15rem] 2xl:max-w-none truncate ${isLight ? "text-stone-600" : "text-white"}`}>
                     {getSubtitle()}
                   </span>
                   <div className="h-0.5 w-8 bg-amber-500/40" />
@@ -178,7 +184,7 @@ const Header = () => {
                 ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
             >
               <Scale size={18} className={`${iconColor} md:w-6 md:h-6`} />
-              <span className={`hidden xl:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
+              <span className={`hidden 2xl:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
                 {t.compare}
               </span>
             </button>
@@ -202,7 +208,7 @@ const Header = () => {
                 ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
             >
               <Clock size={18} className={`${iconColor} md:w-6 md:h-6`} />
-              <span className={`hidden xl:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
+              <span className={`hidden 2xl:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
                 {timelineLabel}
               </span>
             </button>
@@ -324,15 +330,15 @@ const Header = () => {
             ) : (
               <div className="flex items-center gap-1.5 xl:gap-4">
                 <Link to="/login"
-                  className={`border-2 px-2.5 py-2 xl:px-8 xl:py-4 rounded-lg transition-all flex items-center gap-2 font-black tracking-widest
+                  className={`border-2 px-2.5 py-2 xl:px-5 xl:py-3 2xl:px-8 2xl:py-4 rounded-lg transition-all flex items-center gap-2 font-black tracking-widest whitespace-nowrap
                     ${isLight ? "bg-stone-100 border-stone-200 text-stone-600 hover:bg-stone-900 hover:text-white" : "bg-white/5 border-white/10 text-stone-300 hover:bg-white hover:text-black"}`}>
                   <LogIn size={14} />
-                  <span className="text-[9px] xl:text-base uppercase">{t.login}</span>
+                  <span className="text-[9px] xl:text-sm 2xl:text-base uppercase">{t.login}</span>
                 </Link>
                 <Link to="/register"
-                  className="bg-amber-600/10 border-2 border-amber-600/60 px-2.5 py-2 xl:px-8 xl:py-4 rounded-lg text-amber-500 hover:bg-amber-600 hover:text-white transition-all flex items-center gap-2 font-black shadow-lg">
+                  className="bg-amber-600/10 border-2 border-amber-600/60 px-2.5 py-2 xl:px-5 xl:py-3 2xl:px-8 2xl:py-4 whitespace-nowrap rounded-lg text-amber-500 hover:bg-amber-600 hover:text-white transition-all flex items-center gap-2 font-black shadow-lg">
                   <LockOpen size={14} />
-                  <span className="text-[9px] xl:text-base uppercase">{t.register}</span>
+                  <span className="text-[9px] xl:text-sm 2xl:text-base uppercase">{t.register}</span>
                 </Link>
               </div>
             )}
@@ -403,6 +409,12 @@ const Header = () => {
             { to: "/mapa",          emoji: "🌍", label: t.paleogeography   },
             { to: "/top-favoritos", emoji: "🏆", label: t.topFavorites    },
             { to: "/comparador",    emoji: "⚖️",  label: t.comparator       },
+            { to: "/desfile",       emoji: "📏", label: t.parade          },
+            { to: "/cerca",         emoji: "📍", label: t.nearby          },
+            { to: "/estadisticas",  emoji: "📊", label: t.stats           },
+            { to: "/raices",        emoji: "🔤", label: t.roots           },
+            { to: "/mitos",         emoji: "❓", label: t.myths           },
+            { to: "/rutas",         emoji: "🧭", label: t.routes          },
             { to: "/sugerir",       emoji: "💡", label: t.suggestSpecies  },
           ].map(({ to, emoji, label }) => (
             <Link key={to} to={to} onClick={() => setIsDrawerOpen(false)}

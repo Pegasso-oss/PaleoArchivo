@@ -12,6 +12,7 @@ frontend/.env.production
 
 # Archivos de contraseñas
 *.txt
+!frontend/public/robots.txt
 contraseñas*
 
 # Build del frontend

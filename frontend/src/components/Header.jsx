@@ -384,7 +384,7 @@ const Header = () => {
       )}
 
       {/* Drawer móvil */}
-      <div className={`lg:hidden fixed top-0 left-0 h-full w-72 z-[70] flex flex-col transition-transform duration-300 ease-in-out
+      <div className={`lg:hidden print:hidden fixed top-0 left-0 h-full w-72 z-[70] flex flex-col transition-transform duration-300 ease-in-out
         ${isDrawerOpen ? "translate-x-0" : "-translate-x-full"}
         ${isLight ? "bg-[#f0ebe3] border-r border-stone-200" : "bg-[#0f0e0c] border-r border-[#2a2520]"}`}>
 

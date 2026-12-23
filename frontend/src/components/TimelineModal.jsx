@@ -213,6 +213,7 @@ export default function TimelineModal() {
       />
 
       <aside
+        className="print:!hidden"
         role="dialog"
         aria-modal="true"
         aria-label={tl.title}

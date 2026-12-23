@@ -32,6 +32,7 @@ import ArticleSections, { RichText } from "../components/ArticleSections";
 import { useArticle } from "../hooks/useArticle";
 import AnimalNickname from "../components/AnimalNickname";
 import PrintButton from "../components/PrintButton";
+import PrintSheet from "../components/PrintSheet";
 
 const MotionDiv = motion.div;
 
@@ -399,15 +400,18 @@ const DinoDetailPage = () => {
   ].filter(f => f.value);
 
   return (
+    <>
+    <PrintSheet dino={dino} article={article} subName={subName} language={language}
+      extinctionText={dino.extincion && formatExtinction(dino.extincion, dd, language)} />
     <MotionDiv initial={{ opacity: 0 }} animate={{ opacity: 1 }}
-      className={`min-h-screen transition-colors duration-500 ${isLight ? "bg-[#f5f2ed] text-stone-900" : "bg-[#1d1914] text-white"}`}>
+      className={`min-h-screen transition-colors duration-500 print:hidden ${isLight ? "bg-[#f5f2ed] text-stone-900" : "bg-[#1d1914] text-white"}`}>
       <Toast isVisible={toast.show} message={toast.msg} type={toast.type}
         onClose={() => setToast(t => ({ ...t, show: false }))} />
 
       <div className="max-w-[1920px] mx-auto px-4 lg:px-10 py-6 pb-28">
 
         {/* TOP BAR */}
-        <div className="flex items-center mb-8 print:hidden">
+        <div className="flex items-center mb-8">
           <button onClick={() => navigate(-1)}
             className="text-amber-500/80 hover:text-amber-500 font-mono text-xs uppercase tracking-[0.3em] transition-colors flex items-center gap-2 group">
             <span className="text-lg group-hover:-translate-x-1 transition-transform">←</span> {dd.backToRecords}
@@ -476,9 +480,9 @@ const DinoDetailPage = () => {
               ${isLight ? "text-stone-600 bg-white border-stone-100" : "text-stone-400 bg-white/[0.03] border-white/[0.06]"}`}>
               {article ? <RichText text={article.resumen} hex={hex} /> : "..."}
             </p>
-            <div className="flex flex-wrap gap-2 print:hidden">
+            <div className="flex flex-wrap gap-2">
               <ListenButtons animal={dino} article={article} language={language} hex={hex} isLight={isLight} />
-              <PrintButton hex={hex} isLight={isLight} />
+              <PrintButton name={dino.nombre} hex={hex} isLight={isLight} />
             </div>
             <NameRoots animal={dino} language={language} hex={hex} isLight={isLight} />
 
@@ -508,7 +512,7 @@ const DinoDetailPage = () => {
             <SizeScale animal={dino} hex={hex} />
 
             {/* Clasificación y parentesco */}
-            <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 items-start print:hidden">
+            <div className="grid grid-cols-1 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-4 items-start">
               <ClassificationPath animal={dino} language={language} isLight={isLight} />
               <KinshipCladogram key={dino.id} animal={dino} language={language} isLight={isLight} />
             </div>
@@ -561,13 +565,11 @@ const DinoDetailPage = () => {
               </MotionDiv>
             )}
 
-            <div className="print:hidden">
-              <AnimalNotes animalId={String(dino.id)} animalNombre={dino.nombre} hex={hex} />
-            </div>
+            <AnimalNotes animalId={String(dino.id)} animalNombre={dino.nombre} hex={hex} />
           </div>
 
           {/* COLUMNA DERECHA */}
-          <div className="flex flex-col gap-4 lg:sticky lg:top-24 print:hidden">
+          <div className="flex flex-col gap-4 lg:sticky lg:top-24">
             <div className="hidden lg:block">
               <div className="rounded-xl overflow-hidden border aspect-[4/3]" style={{ borderColor: `${hex}30` }}>
                 <img src={dino.imagen} alt={dino.nombre} className={`w-full h-full ${imageFitClass(dino)}`} />
@@ -604,7 +606,7 @@ const DinoDetailPage = () => {
 
         {/* RIVALIDAD */}
         {rivals.length > 0 && (
-          <div className={`mt-8 pt-6 border-t print:hidden ${isLight ? "border-stone-200" : "border-white/[0.07]"}`}>
+          <div className={`mt-8 pt-6 border-t ${isLight ? "border-stone-200" : "border-white/[0.07]"}`}>
             <p className="font-mono text-[14px] uppercase tracking-[0.3em] text-stone-500 mb-4 flex items-center gap-2">
               <Swords size={18} style={{ color: hex }} />
               {dd.biologicalRivalry}
@@ -652,11 +654,11 @@ const DinoDetailPage = () => {
         {article && <ArticleSections article={article} sources={dino.fuentes} hex={hex} isLight={isLight} />}
 
         {/* LITERATURA CIENTÍFICA */}
-        <div className="print:hidden"><PapersSection key={dino.nombre} nombreAnimal={dino.nombre} hex={hex} isLight={isLight} dd={dd} /></div>
+        <PapersSection key={dino.nombre} nombreAnimal={dino.nombre} hex={hex} isLight={isLight} dd={dd} />
 
         {/* ESPECIES RELACIONADAS */}
         {recommendations.length > 0 && (
-          <div className={`mt-8 pt-6 border-t print:hidden ${isLight ? "border-stone-200" : "border-white/[0.07]"}`}>
+          <div className={`mt-8 pt-6 border-t ${isLight ? "border-stone-200" : "border-white/[0.07]"}`}>
             <p className="font-mono text-[14px] uppercase tracking-[0.3em] text-stone-500 mb-4 flex items-center gap-2">
               <Dna size={21} style={{ color: hex }} /> {dd.relatedSpecies}
             </p>
@@ -697,6 +699,7 @@ const DinoDetailPage = () => {
 
       </div>
     </MotionDiv>
+    </>
   );
 };
 

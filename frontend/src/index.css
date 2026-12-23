@@ -66,13 +66,7 @@ html, body {
 /* Impresión de una ficha ("Imprimir ficha"): hoja limpia en blanco y negro, sin cabecera, pie ni
    elementos interactivos; las secciones que no aportan en papel se marcan con print:hidden. */
 @media print {
+  @page { size: A4; margin: 14mm 15mm; }
+  html, body { background: #fff !important; }
   header, footer { display: none !important; }
-  *, *::before, *::after {
-    color: #000 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    text-shadow: none !important;
-  }
-  body { font-size: 11pt; }
-  img { max-height: 9cm; object-fit: contain; }
 }

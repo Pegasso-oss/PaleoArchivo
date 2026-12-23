@@ -9,7 +9,10 @@
     "lint": "eslint .",
     "validate:catalog": "node scripts/validate-catalog.mjs",
     "preview": "vite preview",
-    "validate:i18n": "node scripts/validate-i18n.mjs"
+    "validate:i18n": "node scripts/validate-i18n.mjs",
+    "catalog:export": "node scripts/catalog/export.mjs",
+    "catalog:regenerate": "node scripts/catalog/regenerate.mjs",
+    "catalog:roundtrip": "node scripts/catalog/roundtrip.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.1",

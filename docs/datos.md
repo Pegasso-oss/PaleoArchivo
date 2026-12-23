@@ -44,6 +44,8 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
 4. **Asigna `clado`**: el clado más concreto de `src/data/taxonomy.js` al que pertenece. Si no existe, añádelo al árbol con su `parent` y sus nombres en los 4 idiomas.
 5. **Añade la imagen** — URL pública directa a un `.jpg` o `.png`.
 6. **`allData.js` no necesita tocarse** — ya importa todos los archivos de periodo con spread.
+7. **Añade sus coordenadas** en `animalCoords.js`, dentro de la sección de su período y en el mismo orden que las fichas.
+8. **Comprueba el formato** con `npm run catalog:roundtrip --prefix frontend` (ver más abajo).
 
 ---
 
@@ -65,7 +67,7 @@ En la versión actual es una herramienta de **revisión editorial**: los datos s
 
 ## Mapa de hallazgos
 
-Las coordenadas modernas de cada ficha viven en `frontend/src/data/paleomapCoords.js`. Representan el yacimiento o la localidad fosilífera de referencia —no la posición de un espécimen individual— y el mapa las usa únicamente para situar los hallazgos en la Tierra actual.
+Las coordenadas modernas de cada ficha viven en `frontend/src/data/animalCoords.js` (las funciones del mapa que las usan, en `paleomapCoords.js`). Representan el yacimiento o la localidad fosilífera de referencia —no la posición de un espécimen individual— y el mapa las usa únicamente para situar los hallazgos en la Tierra actual.
 
 Para las fichas del Ediacárico se han usado localidades documentadas por fuentes científicas o institucionales:
 
@@ -118,11 +120,22 @@ Antes de publicar una modificación de `src/data/`, ejecuta:
 
 ```bash
 npm run validate:catalog --prefix frontend
+npm run catalog:roundtrip --prefix frontend
 ```
 
 El validador carga con Node, sin Vite, los mismos módulos de datos que usa la web, y comprueba IDs únicos, nombres únicos, campos esenciales, períodos de la cronología, dietas, estado, conservación, URLs de imagen y la correspondencia/rango de las coordenadas del mapa. También valida los artículos: los cuatro idiomas presentes, las seis secciones con al menos 250 caracteres, el apodo en en/fr/it, enlaces `[[Nombre]]` a fichas que existan, al menos dos fuentes por ficha y ninguna frase repetida entre secciones ni entre fichas. Al final indica cuántas fichas tienen ya artículo completo. No hace solicitudes de red ni modifica el catálogo.
 
 Para que Node pueda cargarlos, los imports entre módulos de `src/data/` llevan siempre la extensión `.js` (`from "./taxonomy.js"`), y las constantes del formato de artículos están en `articles/format.js`, sin dependencias de Vite. La API de la v0.11 usará estos mismos validadores.
+
+### Catálogo editorial e ida y vuelta
+
+Desde la v0.11, las fichas, sus artículos y sus coordenadas tienen una segunda forma: un único `catalog.json`, que es lo que guardará Mongo (formato en `docs/v0.11-plataforma-editorial.md`). Los scripts de `frontend/scripts/catalog/` pasan de una forma a otra:
+
+- `npm run catalog:export [-- ruta.json]` escribe el catálogo (por defecto, `frontend/catalog.json`, que no se versiona).
+- `npm run catalog:regenerate [-- ruta.json]` reescribe desde un catálogo los archivos de período, los de `articles/` y `animalCoords.js`.
+- `npm run catalog:roundtrip` exporta, regenera en memoria y comprueba que sale **exactamente lo mismo, byte a byte**, que los archivos actuales. Lo ejecuta la CI.
+
+Por eso esos archivos siguen un formato fijo, el que produce el generador: dos espacios de sangría, comillas dobles, una ficha o un artículo por bloque, listas de más de un elemento una por línea (las `fuentes`, siempre) y coma final en todo. Si `catalog:roundtrip` falla tras una edición a mano, indica el archivo y la línea que no coincide.
 
 Las reglas viven en `frontend/src/data/catalogValidation.js`, que comparten el script y el panel de administración: cualquier regla nueva se añade solo ahí. El workflow `.github/workflows/catalog-quality.yml` ejecuta lint, validación y build en cada push o pull request que toque `frontend/`.
 

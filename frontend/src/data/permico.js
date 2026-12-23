@@ -15,7 +15,10 @@ export const dinosaurios = [
     extincion: { ma: 271 },
     imagen: "https://i.redd.it/3887bmjjdy2a1.jpg",
     descripcion: "El superdepredador del Pérmico inferior y uno de los sinápsidos más conocidos. Aunque se confunde con un dinosaurio, se extinguió 40 millones de años antes de que aparecieran y está más emparentado con los mamíferos. La función de su vela dorsal sigue discutiéndose: hoy se duda de que sirviera para regular la temperatura.",
-    rival: [{ id: 81, rol: "competidor" }, { id: 168, rol: "presa" }],
+    rival: [
+      { id: 81, rol: "competidor" },
+      { id: 168, rol: "presa" },
+    ],
     fuentes: [
       { titulo: "Wikipedia (en): Dimetrodon", url: "https://en.wikipedia.org/wiki/Dimetrodon" },
       { titulo: "Brink y Reisz (2014), Nat. Commun.: Hidden dental diversity in the oldest terrestrial apex predator Dimetrodon", url: "https://doi.org/10.1038/ncomms4269" },
@@ -56,7 +59,7 @@ export const dinosaurios = [
     metodo: "permineralizacion",
     material: "Capas de Beaufort",
     extincion: { ma: 254 },
-    imagen: "https://i.imgur.com/VcdpPDg.png",    
+    imagen: "https://i.imgur.com/VcdpPDg.png",
     descripcion: "El gorgonópsido que da nombre al grupo, un terápsido depredador de hasta 2 metros con caninos de unos 12 centímetros, capaces de atravesar la piel de los pareiasaurios. Pariente lejano de los mamíferos, tenía una postura semierguida y fue uno de los primeros terápsidos descubiertos, en 1876.",
     fuentes: [
       { titulo: "Wikipedia (en): Gorgonops", url: "https://en.wikipedia.org/wiki/Gorgonops" },

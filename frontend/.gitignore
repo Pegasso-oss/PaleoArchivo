@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Catálogo exportado (npm run catalog:export); aún no se versiona (v0.11)
+/catalog.json
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

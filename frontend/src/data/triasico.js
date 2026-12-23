@@ -59,7 +59,11 @@ export const dinosaurios = [
     extincion: { ma: 203 },
     imagen: "https://imgur.com/nsAXbmV.png",
     descripcion: "Uno de los mayores depredadores del Triásico superior de Norteamérica, un pariente de los cocodrilos de 5 a 6 metros con dientes en forma de daga y probablemente bípedo. Cazaba grandes herbívoros como el dicinodonte Placerias y el aetosaurio Desmatosuchus, cuyos huesos aparecen en su vientre.",
-    rival: [{ id: 84, rol: "competidor" }, { id: 127, rol: "presa" }, { id: 126, rol: "presa" }],
+    rival: [
+      { id: 84, rol: "competidor" },
+      { id: 127, rol: "presa" },
+      { id: 126, rol: "presa" },
+    ],
     fuentes: [
       { titulo: "Wikipedia (en): Postosuchus", url: "https://en.wikipedia.org/wiki/Postosuchus" },
       { titulo: "Peyer et al. (2008), J. Vertebr. Paleontol.: A new suchian archosaur from the Upper Triassic of North Carolina", url: "https://doi.org/10.1671/0272-4634(2008)28[363:ANSAFT]2.0.CO;2" },

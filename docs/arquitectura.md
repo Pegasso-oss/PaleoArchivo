@@ -47,7 +47,8 @@ PaleoArchivo/
 │       │   ├── allData.js            # Agrega todos los periodos en un array
 │       │   ├── dietConfig.js         # Fuente de verdad de dietas
 │       │   ├── catalogValidation.js  # Reglas editoriales (CI + /admin)
-│       │   ├── paleomapCoords.js     # Coordenadas y región de hallazgo de cada ficha
+│       │   ├── animalCoords.js       # Coordenadas y región de cada ficha (generado desde el catálogo)
+│       │   ├── paleomapCoords.js     # Funciones del mapa sobre esas coordenadas
 │       │   ├── sizeUtils.js          # Medidas de texto → metros y categorías de tamaño
 │       │   ├── extinctionData.js     # Dossiers de extinciones masivas (4 idiomas)
 │       │   ├── relatedAnimals.js     # Puntuación de especies relacionadas

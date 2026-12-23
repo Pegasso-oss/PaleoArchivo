@@ -40,6 +40,9 @@ jobs:
       - name: Validate catalog
         run: npm run validate:catalog
 
+      - name: Catalog round trip
+        run: npm run catalog:roundtrip
+
       - name: Validate translations
         run: npm run validate:i18n
 

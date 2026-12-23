@@ -31,8 +31,9 @@ import NameRoots from "../components/NameRoots";
 import ArticleSections, { RichText } from "../components/ArticleSections";
 import { useArticle } from "../hooks/useArticle";
 import AnimalNickname from "../components/AnimalNickname";
-import PrintButton from "../components/PrintButton";
+import PrintMenu from "../components/PrintMenu";
 import PrintSheet from "../components/PrintSheet";
+import { buildPrintRecord } from "../data/printRecord";
 
 const MotionDiv = motion.div;
 
@@ -311,6 +312,7 @@ const DinoDetailPage = () => {
   const related = tSection("related");
   const isLight = colorTheme === "light";
   const [toast, setToast] = useState({ show: false, msg: "", type: "success" });
+  const [printQuestions, setPrintQuestions] = useState(false);
 
   useEffect(() => { window.scrollTo(0, 0); }, [id]);
 
@@ -399,10 +401,14 @@ const DinoDetailPage = () => {
     { label: regionLabels.label, value: regionLabels[getAnimalCoords(dino)?.region] },
   ].filter(f => f.value);
 
+  const printRecord = article && buildPrintRecord({
+    dino, article, subName, language, tSection,
+    extinctionText: dino.extincion && formatExtinction(dino.extincion, dd, language),
+  });
+
   return (
     <>
-    <PrintSheet dino={dino} article={article} subName={subName} language={language}
-      extinctionText={dino.extincion && formatExtinction(dino.extincion, dd, language)} />
+    {printRecord && <PrintSheet record={printRecord} withQuestions={printQuestions} />}
     <MotionDiv initial={{ opacity: 0 }} animate={{ opacity: 1 }}
       className={`min-h-screen transition-colors duration-500 print:hidden ${isLight ? "bg-[#f5f2ed] text-stone-900" : "bg-[#1d1914] text-white"}`}>
       <Toast isVisible={toast.show} message={toast.msg} type={toast.type}
@@ -482,7 +488,7 @@ const DinoDetailPage = () => {
             </p>
             <div className="flex flex-wrap gap-2">
               <ListenButtons animal={dino} article={article} language={language} hex={hex} isLight={isLight} />
-              <PrintButton name={dino.nombre} hex={hex} isLight={isLight} />
+              <PrintMenu record={printRecord} onPrintQuestions={setPrintQuestions} hex={hex} isLight={isLight} />
             </div>
             <NameRoots animal={dino} language={language} hex={hex} isLight={isLight} />
 

@@ -21,6 +21,10 @@ export const ANIMAL_COORDS = {
   "PTERIDINIUM":      { lon: 16.4997, lat: -26.7322, region: "africa", site: "Nama Group (Seilacher block), Namibia" },
   "CLOUDINA":         { lon: 16.664167, lat: -23.860489, region: "africa", site: "Driedoornvlakte, Nama Group, Namibia" },
   "PALAEOPASCICHNUS": { lon: 39.705,  lat: 65.51, region: "europe", site: "Yelovy Creek, Zimnie Gory, Rusia" },
+  "IKARIA":           { lon: 138.1348, lat: -30.8057, region: "oceania", site: "Nilpena Ediacara, Flinders Ranges, Australia" },
+  "YORGIA":           { lon: 39.7667, lat: 65.55, region: "europe", site: "Zimnie Gory, costa del Mar Blanco, Rusia" },
+  "FRACTOFUSUS":      { lon: -53.16139, lat: 46.62556, region: "north-america", site: "Mistaken Point, Terranova, Canadá" },
+  "FUNISIA":          { lon: 138.1348, lat: -30.8057, region: "oceania", site: "Nilpena Ediacara, Flinders Ranges, Australia" },
   // ── CÁMBRICO ────────────────────────────────────────────────────────────────
   "TRILOBITE":         { lon: 103,  lat: 25, region: "asia", site: "Chengjiang, Yunnan, China" },
   "ANOMALOCARIS":      { lon: 103,  lat: 25, region: "asia", site: "Chengjiang, China (también Burgess Shale)" },

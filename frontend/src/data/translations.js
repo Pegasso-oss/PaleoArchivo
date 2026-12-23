@@ -539,7 +539,7 @@ export const translations = {
     trivia: {
       kicker: "Pon a prueba lo que sabes",
       title: "Trivia",
-      intro: "Diez preguntas sacadas de las 200 fichas del archivo: períodos, dietas, tamaños y extinciones. Cada respuesta enlaza a su ficha.",
+      intro: "Diez preguntas sacadas de las 204 fichas del archivo: períodos, dietas, tamaños y extinciones. Cada respuesta enlaza a su ficha.",
       start: "Empezar",
       progress: "Pregunta {n} de {total}",
       score: "Aciertos: {n}",
@@ -1629,7 +1629,7 @@ export const translations = {
     trivia: {
       kicker: "Test what you know",
       title: "Trivia",
-      intro: "Ten questions drawn from the archive's 200 records: periods, diets, sizes and extinctions. Each answer links to its record.",
+      intro: "Ten questions drawn from the archive's 204 records: periods, diets, sizes and extinctions. Each answer links to its record.",
       start: "Start",
       progress: "Question {n} of {total}",
       score: "Score: {n}",
@@ -2704,7 +2704,7 @@ export const translations = {
     trivia: {
       kicker: "Teste tes connaissances",
       title: "Quiz",
-      intro: "Dix questions tirées des 200 fiches de l'archive : périodes, régimes, tailles et extinctions. Chaque réponse renvoie à sa fiche.",
+      intro: "Dix questions tirées des 204 fiches de l'archive : périodes, régimes, tailles et extinctions. Chaque réponse renvoie à sa fiche.",
       start: "Commencer",
       progress: "Question {n} sur {total}",
       score: "Bonnes réponses : {n}",
@@ -3780,7 +3780,7 @@ export const translations = {
     trivia: {
       kicker: "Metti alla prova quello che sai",
       title: "Quiz",
-      intro: "Dieci domande tratte dalle 200 schede dell'archivio: periodi, diete, dimensioni ed estinzioni. Ogni risposta rimanda alla sua scheda.",
+      intro: "Dieci domande tratte dalle 204 schede dell'archivio: periodi, diete, dimensioni ed estinzioni. Ogni risposta rimanda alla sua scheda.",
       start: "Inizia",
       progress: "Domanda {n} di {total}",
       score: "Risposte giuste: {n}",

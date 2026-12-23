@@ -9,6 +9,9 @@ export const ALBUMS = {
   117: ["Kimberella.jpg"], // KIMBERELLA
   118: ["Tribrachidium_heraldicum_e.JPG"], // TRIBRACHIDIUM
   120: ["Cloudina_fossil.png"], // CLOUDINA
+  202: ["Yorgia_trace.jpg", "Yorgia_waggoneri_recon.jpg", "Yorgia_sketch.png"], // YORGIA
+  203: ["Spindle.jpg", "Fractofusus.jpg"], // FRACTOFUSUS
+  204: ["Funisia_Size_Chart.png", "Funisia_growth_stages.png"], // FUNISIA
   1: ["Trilobite_Walliserops_trifurcatus.jpg", "Worlds_largest_trilobite.jpg"], // TRILOBITE
   2: ["Anomalocaris_ecological.png"], // ANOMALOCARIS
   4: ["USNM_PAL_57628_Pikaia_gracilens.jpg", "Pikaia.png"], // PIKAIA

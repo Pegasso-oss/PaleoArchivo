@@ -73,6 +73,9 @@ Para las fichas del Ediacárico se han usado localidades documentadas por fuente
 - **Charnia:** Bradgate Park, Charnwood Forest, Reino Unido; [British Geological Survey](https://www.bgs.ac.uk/discovering-geology/maps-and-resources/office-geology/bradgate-park-leicestershire/).
 - **Kimberella y Palaeopascichnus (antes Yelovichnus):** Zimnie Gory / Yelovy Creek, costa del Mar Blanco, Rusia; Fedonkin *et al.* (2007), guía de campo de Zimnie Gory, y Popov *et al.* (2002), *Journal of Geophysical Research*.
 - **Pteridinium:** Seilacher block, Nama Group, Namibia; [IUGS Geological Heritage Site 132](https://iugs-geoheritage.org/publications-dl/IUGS-SECOND-100-SITES-WEB-BOOK.pdf).
+- **Ikaria y Funisia:** Parque Nacional Nilpena Ediacara, Flinders Ranges, Australia; [Wikipedia: Nilpena Ediacara National Park](https://en.wikipedia.org/wiki/Nilpena_Ediacara_National_Park), con las coordenadas del parque, y Evans *et al.* (2020), *PNAS*, y Surprenant y Droser (2025), *Journal of Paleontology*, que sitúan allí los fósiles.
+- **Yorgia:** Zimnie Gory, costa del Mar Blanco, Rusia; el mismo punto que *Kimberella*, en la costa de Invierno donde Ivantsov (1999) describió el género.
+- **Fractofusus:** Mistaken Point, Terranova, Canadá; [Wikipedia: Mistaken Point Ecological Reserve](https://en.wikipedia.org/wiki/Mistaken_Point_Ecological_Reserve), con las coordenadas del cabo, y Mitchell *et al.* (2015), *Nature*, que estudia sus superficies "D" y "E".
 - **Cloudina:** Driedoornvlakte, Nama Group, Namibia; Elliott *et al.* (2024), *Journal of Paleontology*, con coordenadas de la localidad publicadas.
 
 Al añadir coordenadas, usa un yacimiento publicado y escribe la localidad en `site` (se muestra en el mapa de la ficha y el validador la exige). Si la identificación o la localidad de referencia es incierta, no añadas el punto hasta verificarla.

@@ -2,7 +2,7 @@
 // Etiquetas de vista previa (Open Graph y X/Twitter) de cada ficha; las de la portada están en index.html.
 // Las usa el middleware de Vercel (middleware.js) para que, al compartir /animal/<nombre>, la red social
 // muestre el nombre, la descripción y la foto del animal en vez de la portada genérica.
-import { displayName, SITE } from "./site";
+import { displayName, SITE } from "./site.js";
 
 const MAX_DESCRIPTION = 200;
 

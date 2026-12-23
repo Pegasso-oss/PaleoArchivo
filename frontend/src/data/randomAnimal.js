@@ -1,5 +1,5 @@
 // src/data/randomAnimal.js
-import { allAnimals } from "./allData";
+import { allAnimals } from "./allData.js";
 
 // Ficha al azar distinta de `exclude` (una ficha o null). Única implementación del modo aleatorio.
 export function pickRandomAnimal(exclude) {

@@ -3,16 +3,9 @@
 // por defecto un objeto { [id de la ficha]: artículo }. Se cargan bajo demanda, solo el del idioma y
 // período de la ficha abierta. Formato y reglas en docs/datos.md.
 
-export const ARTICLE_LANGUAGES = ["es", "en", "fr", "it"];
+import { ARTICLE_LANGUAGES } from "./format.js";
 
-// Secciones en orden de lectura. El resumen abre la ficha; el resto forma el artículo.
-export const ARTICLE_SECTIONS = ["resumen", "anatomia", "paleobiologia", "ecosistema", "descubrimiento", "debates"];
-
-// Enlace a otra ficha dentro del texto: [[Nombre]] o [[Nombre|texto]].
-export const ARTICLE_LINK = /\[\[([^\]]+)\]\]/g;
-
-// El texto sin el marcado de enlaces, para vistas que no los enlazan (las tarjetas).
-export const plainText = (text) => text.replace(ARTICLE_LINK, (_, link) => link.split("|").pop());
+export { ARTICLE_LANGUAGES, ARTICLE_SECTIONS, ARTICLE_LINK, plainText } from "./format.js";
 
 const MODULES = import.meta.glob("./*/*.js");
 

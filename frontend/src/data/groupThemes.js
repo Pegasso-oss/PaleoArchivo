@@ -1,7 +1,7 @@
 // src/data/groupThemes.js
 // Clases de Tailwind por gran grupo taxonómico (taxonomy.js → `group`). Escritas enteras para que
 // Tailwind las detecte. Única fuente de colores de grupo en filtros y archivo.
-import { animalGroup } from "./taxonomy";
+import { animalGroup } from "./taxonomy.js";
 
 export const GROUP_THEMES = {
   Fungi: { text: "text-stone-400", bg: "bg-stone-400/10", border: "border-stone-400/40", hoverBg: "hover:bg-stone-400/10", hoverText: "hover:text-stone-300", hoverBorder: "hover:border-stone-400/40" },

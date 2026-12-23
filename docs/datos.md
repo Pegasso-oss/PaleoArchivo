@@ -120,7 +120,9 @@ Antes de publicar una modificación de `src/data/`, ejecuta:
 npm run validate:catalog --prefix frontend
 ```
 
-El validador carga los mismos módulos de datos que utiliza Vite y comprueba IDs únicos, nombres únicos, campos esenciales, períodos de la cronología, dietas, estado, conservación, URLs de imagen y la correspondencia/rango de las coordenadas del mapa. También valida los artículos: los cuatro idiomas presentes, las seis secciones con al menos 250 caracteres, el apodo en en/fr/it, enlaces `[[Nombre]]` a fichas que existan, al menos dos fuentes por ficha y ninguna frase repetida entre secciones ni entre fichas. Al final indica cuántas fichas tienen ya artículo completo. No hace solicitudes de red ni modifica el catálogo.
+El validador carga con Node, sin Vite, los mismos módulos de datos que usa la web, y comprueba IDs únicos, nombres únicos, campos esenciales, períodos de la cronología, dietas, estado, conservación, URLs de imagen y la correspondencia/rango de las coordenadas del mapa. También valida los artículos: los cuatro idiomas presentes, las seis secciones con al menos 250 caracteres, el apodo en en/fr/it, enlaces `[[Nombre]]` a fichas que existan, al menos dos fuentes por ficha y ninguna frase repetida entre secciones ni entre fichas. Al final indica cuántas fichas tienen ya artículo completo. No hace solicitudes de red ni modifica el catálogo.
+
+Para que Node pueda cargarlos, los imports entre módulos de `src/data/` llevan siempre la extensión `.js` (`from "./taxonomy.js"`), y las constantes del formato de artículos están en `articles/format.js`, sin dependencias de Vite. La API de la v0.11 usará estos mismos validadores.
 
 Las reglas viven en `frontend/src/data/catalogValidation.js`, que comparten el script y el panel de administración: cualquier regla nueva se añade solo ahí. El workflow `.github/workflows/catalog-quality.yml` ejecuta lint, validación y build en cada push o pull request que toque `frontend/`.
 

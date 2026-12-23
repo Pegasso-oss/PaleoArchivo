@@ -2,13 +2,13 @@
 // Contenido de la ficha en papel: lo usan la hoja de impresión (PrintSheet) y el PDF descargable
 // (utils/recordPdf), para que las dos salidas digan exactamente lo mismo. Las fuentes van siempre;
 // las preguntas de comprensión ("trivia") se añaden solo si se piden.
-import { ARTICLE_SECTIONS, ARTICLE_LINK, plainText } from "./articles";
-import { getDietLabel } from "./dietConfig";
-import { formatMeasure } from "./sizeUtils";
-import { cladeLabel } from "./taxonomy";
-import { getAnimalCoords } from "./paleomapCoords";
-import { SITE, displayName } from "./site";
-import { materialLabel } from "./materials";
+import { ARTICLE_SECTIONS, ARTICLE_LINK, plainText } from "./articles/index.js";
+import { getDietLabel } from "./dietConfig.js";
+import { formatMeasure } from "./sizeUtils.js";
+import { cladeLabel } from "./taxonomy.js";
+import { getAnimalCoords } from "./paleomapCoords.js";
+import { SITE, displayName } from "./site.js";
+import { materialLabel } from "./materials.js";
 
 // Animales enlazados en la sección "ecosistema" del artículo, con el texto con que aparecen.
 const neighbours = (article) =>

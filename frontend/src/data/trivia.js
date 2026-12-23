@@ -1,8 +1,8 @@
 // src/data/trivia.js
 // Preguntas de trivia generadas a partir del catálogo validado: cada respuesta sale de los datos de
 // una ficha, y los distractores se eligen para que solo haya una respuesta correcta.
-import { ERAS } from "./timelineData";
-import { parseSizeMeters } from "./sizeUtils";
+import { ERAS } from "./timelineData.js";
+import { parseSizeMeters } from "./sizeUtils.js";
 
 export const TRIVIA_LENGTH = 10;
 

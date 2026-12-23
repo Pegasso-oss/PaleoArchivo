@@ -2,10 +2,10 @@
 // Reglas editoriales del catálogo. Única fuente de verdad: la usan
 // scripts/validate-catalog.mjs (CI) y la pestaña Animales de /admin.
 
-import { getClade } from "./taxonomy";
-import { FOSSIL_METHODS } from "./fossilMethods";
-import { IMAGE_HOSTS } from "./imageHosts";
-import { MATERIALS } from "./materials";
+import { getClade } from "./taxonomy.js";
+import { FOSSIL_METHODS } from "./fossilMethods.js";
+import { IMAGE_HOSTS } from "./imageHosts.js";
+import { MATERIALS } from "./materials.js";
 
 const REQUIRED_STRING_FIELDS = [
   "nombre",

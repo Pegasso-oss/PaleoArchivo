@@ -1,7 +1,7 @@
 // src/data/articleValidation.js
 // Reglas de los artículos de las fichas (data/articles). Las usa scripts/validate-catalog.mjs (CI).
 
-import { ARTICLE_LANGUAGES, ARTICLE_SECTIONS } from "./articles";
+import { ARTICLE_LANGUAGES, ARTICLE_SECTIONS } from "./articles/format.js";
 
 const MIN_SECTION_LENGTH = 250;      // caracteres por sección, enlaces incluidos
 const MIN_REPEATED_SENTENCE = 40;    // frases más cortas pueden repetirse ("Se desconoce.")

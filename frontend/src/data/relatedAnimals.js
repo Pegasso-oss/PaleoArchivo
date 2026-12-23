@@ -1,8 +1,8 @@
 // src/data/relatedAnimals.js
 // Especies relacionadas: puntuación por período, dieta, parentesco (taxonomy.js) y cercanía del yacimiento.
-import { ERAS } from "./timelineData";
-import { getAnimalCoords } from "./paleomapCoords";
-import { animalPath, sharedDepth } from "./taxonomy";
+import { ERAS } from "./timelineData.js";
+import { getAnimalCoords } from "./paleomapCoords.js";
+import { animalPath, sharedDepth } from "./taxonomy.js";
 
 const PERIOD_INDEX = new Map(ERAS.flatMap((era) => era.periodos.map((p) => p.nombre)).map((name, i) => [name, i]));
 

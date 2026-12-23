@@ -1,21 +1,21 @@
 // src/data/allData.js
-import { dinosaurios as ediacarico }    from './ediacarico';
-import { dinosaurios as cambrico }    from './cambrico';
-import { dinosaurios as ordovicico }  from './ordovicico';
-import { dinosaurios as silurico }    from './silurico';
-import { dinosaurios as devonico }    from './devonico';
-import { dinosaurios as carbonifero } from './carbonifero';
-import { dinosaurios as permico }     from './permico';
-import { dinosaurios as triasico }    from './triasico';
-import { dinosaurios as jurasico }    from './jurasico';
-import { dinosaurios as cretacico }   from './cretacico';
-import { dinosaurios as paleoceno }   from './paleoceno';
-import { dinosaurios as eoceno }      from './eoceno';
-import { dinosaurios as oligoceno }   from './oligoceno';
-import { dinosaurios as mioceno }     from './mioceno';
-import { dinosaurios as plioceno }    from './plioceno';
-import { dinosaurios as pleistoceno } from './pleistoceno';
-import { dinosaurios as holoceno }    from './holoceno';
+import { dinosaurios as ediacarico }    from './ediacarico.js';
+import { dinosaurios as cambrico }    from './cambrico.js';
+import { dinosaurios as ordovicico }  from './ordovicico.js';
+import { dinosaurios as silurico }    from './silurico.js';
+import { dinosaurios as devonico }    from './devonico.js';
+import { dinosaurios as carbonifero } from './carbonifero.js';
+import { dinosaurios as permico }     from './permico.js';
+import { dinosaurios as triasico }    from './triasico.js';
+import { dinosaurios as jurasico }    from './jurasico.js';
+import { dinosaurios as cretacico }   from './cretacico.js';
+import { dinosaurios as paleoceno }   from './paleoceno.js';
+import { dinosaurios as eoceno }      from './eoceno.js';
+import { dinosaurios as oligoceno }   from './oligoceno.js';
+import { dinosaurios as mioceno }     from './mioceno.js';
+import { dinosaurios as plioceno }    from './plioceno.js';
+import { dinosaurios as pleistoceno } from './pleistoceno.js';
+import { dinosaurios as holoceno }    from './holoceno.js';
 
 // Archivo de período de cada ficha: los artículos (data/articles) se cargan por período.
 const PERIODS = {

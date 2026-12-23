@@ -171,6 +171,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 | v0.8 | Taxonomía jerárquica (`clado`), árbol de la vida (`/arbol`), cladograma de parentesco en cada ficha, yacimiento validado en el mapa |
 | v0.9 | Interfaz completa en ES / EN / FR / IT sin textos de respaldo, eras, dietas, métodos de hallazgo y errores del servidor traducidos, `validate:i18n` en CI |
 | v0.10 | Artículo de seis secciones con fuentes en las 200 fichas y en 4 idiomas, datos de las fichas corregidos con las fuentes, método y material completos, fin de la traducción automática, cronología enlazada al catálogo |
+| Contenido | Ediacárico de 8 a 16 fichas (Ikaria, Yorgia, Fractofusus, Funisia, Parvancorina, Arkarua, Haootia y Namacalathus): catálogo a 208 fichas |
 
 ### 🗄️ v0.11 — Plataforma editorial
 
@@ -230,11 +231,10 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 ### 🎮 v0.16 — Jugar
 
 - [ ] **Excavación virtual:** minijuego de retirar capas de roca, descubrir huesos, identificarlos y revelar de qué animal son, con varios yacimientos jugables.
-- [ ] **Duelo de cartas:** juego tipo Top Trumps con las fichas como cartas (longitud, antigüedad, conservación), contra la máquina o contra un amigo en tiempo real.
 
 ### 🚀 v1.0 — Presentación y comunidad
 
-- [x] Compartir fichas con vista previa e imagen social. *Botón "Compartir" en la ficha (menú del sistema en el móvil, copiar enlace en el ordenador) y `middleware.js` en Vercel, que sirve /animal/<nombre> con título, descripción y foto del animal para X, WhatsApp, Telegram…*
+- [x] Compartir fichas con vista previa e imagen social. *Botón "Compartir" en la ficha (menú del sistema en el móvil, copiar enlace en el ordenador) y `middleware.js` en Vercel, que sirve /animal/<nombre> con título, descripción y foto del animal para X, WhatsApp, Telegram… La vista previa completa funciona en Discord; en X sale la tarjeta sin la foto, y la causa sigue sin aclarar.*
 - [ ] Ranking semanal de especies más visitadas.
 - [ ] Modo trivia basado en el catálogo validado.
 - [ ] Modo presentación a pantalla completa y transiciones entre páginas.
@@ -247,7 +247,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 ### 🌍 v1.1 — Más idiomas
 
-- [ ] Interfaz y los 200 artículos completos en **portugués, alemán, catalán, sueco y japonés**, con la misma revisión que los cuatro idiomas actuales. El japonés necesita además una tipografía con caracteres japoneses y revisar los textos que se cortan por longitud.
+- [ ] Interfaz y todos los artículos completos en **portugués, alemán, catalán, sueco y japonés**, con la misma revisión que los cuatro idiomas actuales. El japonés necesita además una tipografía con caracteres japoneses y revisar los textos que se cortan por longitud.
 
 ### 🗃️ Archivadas para más adelante
 

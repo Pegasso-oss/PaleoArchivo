@@ -22,9 +22,12 @@ export default async function handler(request) {
   if (!upstream.ok || !type.startsWith("image/")) {
     return new Response(`La imagen no está disponible (${upstream.status}, ${type || "sin tipo"})`, { status: 502 });
   }
-  return new Response(upstream.body, {
+  // Se lee entera para enviar Content-Length: el lector de X descarta las imágenes que llegan troceadas.
+  const body = await upstream.arrayBuffer();
+  return new Response(body, {
     headers: {
       "Content-Type": type,
+      "Content-Length": String(body.byteLength),
       "Access-Control-Allow-Origin": "*",
       "Cache-Control": "public, max-age=86400, s-maxage=2592000",
     },

@@ -30,4 +30,7 @@ export const metaTags = ({ title, description, url, image, card }) => [
   `<meta property="og:image" content="${escape(image)}" />`,
   `<meta name="twitter:card" content="${card}" />`,
   `<meta name="twitter:site" content="@PaleoArchivo" />`,
+  `<meta name="twitter:title" content="${escape(title)}" />`,
+  `<meta name="twitter:description" content="${escape(description)}" />`,
+  `<meta name="twitter:image" content="${escape(image)}" />`,
 ].join("\n    ");

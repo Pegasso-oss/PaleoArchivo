@@ -583,7 +583,7 @@ export const translations = {
     },
     whatsNew: {
       title: "Novedades",
-      intro: "Lo que ha llegado a PaleoArchivo desde la v0.10. Pulsa cualquiera para verlo.",
+      intro: "Lo que ha llegado a PaleoArchivo desde la v0.10. Cada enlace te lleva a la novedad.",
       gotIt: "Entendido",
       close: "Cerrar",
     },
@@ -1673,7 +1673,7 @@ export const translations = {
     },
     whatsNew: {
       title: "What's new",
-      intro: "What has arrived in PaleoArchivo since v0.10. Tap any of them to see it.",
+      intro: "What has arrived in PaleoArchivo since v0.10. Each link takes you to the new feature.",
       gotIt: "Got it",
       close: "Close",
     },
@@ -2748,7 +2748,7 @@ export const translations = {
     },
     whatsNew: {
       title: "Nouveautés",
-      intro: "Ce qui est arrivé dans PaleoArchivo depuis la v0.10. Touche-en une pour la voir.",
+      intro: "Ce qui est arrivé dans PaleoArchivo depuis la v0.10. Chaque lien te mène à la nouveauté.",
       gotIt: "Compris",
       close: "Fermer",
     },
@@ -3824,7 +3824,7 @@ export const translations = {
     },
     whatsNew: {
       title: "Novità",
-      intro: "Ciò che è arrivato su PaleoArchivo dalla v0.10. Toccane una per vederla.",
+      intro: "Ciò che è arrivato su PaleoArchivo dalla v0.10. Ogni link ti porta alla novità.",
       gotIt: "Capito",
       close: "Chiudi",
     },

@@ -1,87 +1,76 @@
 // src/data/whatsNew.js
-// Novedades desde la v0.10: lo que enseña la tarjeta "Novedades" (WhatsNew). Al publicar novedades
-// nuevas, cambia `id`: quien ya visitó la web verá la tarjeta una vez más al entrar.
+// Novedades desde la v0.10: lo que cuenta la tarjeta "Novedades" (WhatsNew), por apartados y redactado.
+// En los párrafos, [texto](/ruta) es un enlace dentro de la web. Al publicar novedades nuevas, cambia
+// `id`: quien ya visitó la web verá la tarjeta una vez más al entrar.
 export const WHATS_NEW = {
   id: "2026-12-23",
   date: "2026-12-23",
-  items: [
-    { emoji: "📷", to: "/animal/estegosaurus", title: {
-        es: "Álbum de fotos", en: "Photo album", fr: "Album photo", it: "Album di foto" }, text: {
-        es: "177 fichas tienen un carrusel de hasta seis fotos: fósiles, esqueletos y reconstrucciones.",
-        en: "177 records have a carousel of up to six photos: fossils, skeletons and reconstructions.",
-        fr: "177 fiches ont un carrousel de jusqu'à six photos : fossiles, squelettes et reconstitutions.",
-        it: "177 schede hanno un carosello fino a sei foto: fossili, scheletri e ricostruzioni." } },
-    { emoji: "🖨️", to: "/animal/opabinia", title: {
-        es: "Imprimir y PDF", en: "Print and PDF", fr: "Imprimer et PDF", it: "Stampa e PDF" }, text: {
-        es: "Imprime la ficha o descárgala en PDF, con sus fuentes y, si quieres, una página de preguntas.",
-        en: "Print a record or download it as a PDF, with its sources and, if you like, a page of questions.",
-        fr: "Imprime la fiche ou télécharge-la en PDF, avec ses sources et, si tu veux, une page de questions.",
-        it: "Stampa la scheda o scaricala in PDF, con le sue fonti e, se vuoi, una pagina di domande." } },
-    { emoji: "🔗", to: "/animal/dodo", title: {
-        es: "Compartir", en: "Share", fr: "Partager", it: "Condividi" }, text: {
-        es: "Al compartir una ficha en redes se ven su foto, su nombre y su descripción.",
-        en: "When you share a record on social media, its photo, name and description show up.",
-        fr: "Quand tu partages une fiche sur les réseaux, sa photo, son nom et sa description s'affichent.",
-        it: "Quando condividi una scheda sui social compaiono la sua foto, il nome e la descrizione." } },
-    { emoji: "🎧", to: "/animal/tyrannosaurus", title: {
-        es: "Escuchar la ficha", en: "Listen to the record", fr: "Écouter la fiche", it: "Ascolta la scheda" }, text: {
-        es: "La web lee el artículo en voz alta y pronuncia el nombre del animal.",
-        en: "The site reads the article aloud and pronounces the animal's name.",
-        fr: "Le site lit l'article à voix haute et prononce le nom de l'animal.",
-        it: "Il sito legge l'articolo ad alta voce e pronuncia il nome dell'animale." } },
-    { emoji: "🧍", to: "/animal/brachiosaurus", title: {
-        es: "Tú frente a él", en: "You next to it", fr: "Toi face à lui", it: "Tu accanto a lui" }, text: {
-        es: "Escribe tu altura y mira a qué escala te quedas junto al animal.",
-        en: "Enter your height and see how you measure up next to the animal.",
-        fr: "Indique ta taille et vois comment tu te situes à côté de l'animal.",
-        it: "Scrivi la tua altezza e guarda come ti trovi accanto all'animale." } },
-    { emoji: "🖼️", to: "/reconstrucciones", title: {
-        es: "Reconstrucciones", en: "Reconstructions", fr: "Reconstitutions", it: "Ricostruzioni" }, text: {
-        es: "Cómo ha cambiado la imagen de 11 animales, de 1834 a hoy.",
-        en: "How the image of 11 animals has changed, from 1834 to today.",
-        fr: "Comment l'image de 11 animaux a changé, de 1834 à aujourd'hui.",
-        it: "Come è cambiata l'immagine di 11 animali, dal 1834 a oggi." } },
-    { emoji: "📏", to: "/desfile", title: {
-        es: "Desfile a escala", en: "Size parade", fr: "Défilé à l'échelle", it: "Sfilata in scala" }, text: {
-        es: "Hasta 8 animales en fila, junto a una persona, un autobús o una ballena azul.",
-        en: "Up to 8 animals in a row, next to a person, a bus or a blue whale.",
-        fr: "Jusqu'à 8 animaux en file, à côté d'une personne, d'un bus ou d'une baleine bleue.",
-        it: "Fino a 8 animali in fila, accanto a una persona, un autobus o una balenottera azzurra." } },
-    { emoji: "🧭", to: "/rutas", title: {
-        es: "Rutas guiadas", en: "Guided routes", fr: "Parcours guidés", it: "Percorsi guidati" }, text: {
-        es: "Cinco recorridos por el archivo, como «Del agua a la tierra» o «Los primeros en volar».",
-        en: "Five tours of the archive, such as \"From water to land\" or \"The first to fly\".",
-        fr: "Cinq parcours dans l'archive, comme « De l'eau à la terre » ou « Les premiers à voler ».",
-        it: "Cinque percorsi nell'archivio, come «Dall'acqua alla terra» o «I primi a volare»." } },
-    { emoji: "📍", to: "/cerca", title: {
-        es: "Fósiles cerca de ti", en: "Fossils near you", fr: "Fossiles près de chez toi", it: "Fossili vicino a te" }, text: {
-        es: "Qué animales del archivo se encontraron cerca de donde estás.",
-        en: "Which animals in the archive were found near where you are.",
-        fr: "Quels animaux de l'archive ont été trouvés près de chez toi.",
-        it: "Quali animali dell'archivio sono stati trovati vicino a dove sei." } },
-    { emoji: "❓", to: "/mitos", title: {
-        es: "Mitos y realidades", en: "Myths and facts", fr: "Mythes et réalités", it: "Miti e realtà" }, text: {
-        es: "16 ideas muy repetidas que la ciencia ha desmentido o matizado, con su fuente.",
-        en: "16 popular ideas that science has disproved or qualified, with their source.",
-        fr: "16 idées très répandues que la science a réfutées ou nuancées, avec leur source.",
-        it: "16 idee molto diffuse che la scienza ha smentito o precisato, con la loro fonte." } },
-    { emoji: "📖", to: "/glosario", title: {
-        es: "Glosario", en: "Glossary", fr: "Glossaire", it: "Glossario" }, text: {
-        es: "Los términos técnicos explicados; en los artículos salen subrayados con puntos.",
-        en: "Technical terms explained; in the articles they appear with a dotted underline.",
-        fr: "Les termes techniques expliqués ; dans les articles, ils sont soulignés en pointillés.",
-        it: "I termini tecnici spiegati; negli articoli sono sottolineati a puntini." } },
-    { emoji: "🔤", to: "/raices", title: {
-        es: "Raíces de los nombres", en: "Name roots", fr: "Racines des noms", it: "Radici dei nomi" }, text: {
-        es: "Las piezas griegas y latinas de los nombres científicos: Tyrannosaurus, el lagarto tirano.",
-        en: "The Greek and Latin pieces of scientific names: Tyrannosaurus, the tyrant lizard.",
-        fr: "Les éléments grecs et latins des noms scientifiques : Tyrannosaurus, le lézard tyran.",
-        it: "I pezzi greci e latini dei nomi scientifici: Tyrannosaurus, la lucertola tiranna." } },
-    { emoji: "📊", to: "/estadisticas", title: {
-        es: "El archivo en cifras", en: "The archive in numbers", fr: "L'archive en chiffres", it: "L'archivio in cifre" }, text: {
-        es: "Lo que reúne PaleoArchivo, calculado a partir de las fichas publicadas.",
-        en: "What PaleoArchivo holds, calculated from the published records.",
-        fr: "Ce que réunit PaleoArchivo, calculé à partir des fiches publiées.",
-        it: "Ciò che raccoglie PaleoArchivo, calcolato dalle schede pubblicate." } },
+  sections: [
+    {
+      emoji: "📄",
+      title: { es: "En cada ficha", en: "On every record", fr: "Dans chaque fiche", it: "In ogni scheda" },
+      paragraphs: [
+        {
+          es: "Las fichas estrenan [álbum de fotos](/animal/estegosaurus): 177 de ellas tienen ya un carrusel de hasta seis imágenes de Wikimedia Commons, con fósiles, esqueletos montados y reconstrucciones del propio animal. Las flechas toman el color de su dieta y cada foto enlaza a su autor y su licencia.",
+          en: "Records now have a [photo album](/animal/estegosaurus): 177 of them come with a carousel of up to six Wikimedia Commons images, showing fossils, mounted skeletons and reconstructions of the animal itself. The arrows take the colour of its diet and every photo links to its author and licence.",
+          fr: "Les fiches inaugurent un [album photo](/animal/estegosaurus) : 177 d'entre elles ont déjà un carrousel de jusqu'à six images de Wikimedia Commons, avec des fossiles, des squelettes montés et des reconstitutions de l'animal lui-même. Les flèches prennent la couleur de son régime et chaque photo renvoie à son auteur et à sa licence.",
+          it: "Le schede inaugurano un [album di foto](/animal/estegosaurus): 177 di esse hanno già un carosello fino a sei immagini di Wikimedia Commons, con fossili, scheletri montati e ricostruzioni dell'animale stesso. Le frecce prendono il colore della sua dieta e ogni foto rimanda al suo autore e alla sua licenza.",
+        },
+        {
+          es: "Debajo del resumen hay botones nuevos. «Escuchar la ficha» lee el artículo en voz alta y «Pronunciar el nombre» te dice cómo suena. «Imprimir / PDF» prepara una hoja limpia, con la foto que estés viendo y siempre con las fuentes, que puedes imprimir o descargar en PDF, sola o con una página de preguntas para clase. Y «Compartir» copia el enlace: al pegarlo en redes aparecen la foto, el nombre y la descripción del animal.",
+          en: "Below the summary there are new buttons. \"Listen to the record\" reads the article aloud and \"Pronounce the name\" tells you how it sounds. \"Print / PDF\" prepares a clean sheet, with the photo you are viewing and always with the sources, which you can print or download as a PDF, on its own or with a page of questions for class. And \"Share\" copies the link: when you paste it on social media, the animal's photo, name and description show up.",
+          fr: "Sous le résumé, il y a de nouveaux boutons. « Écouter la fiche » lit l'article à voix haute et « Prononcer le nom » te dit comment il se prononce. « Imprimer / PDF » prépare une feuille propre, avec la photo que tu regardes et toujours avec les sources, que tu peux imprimer ou télécharger en PDF, seule ou avec une page de questions pour la classe. Et « Partager » copie le lien : quand tu le colles sur les réseaux, la photo, le nom et la description de l'animal s'affichent.",
+          it: "Sotto il riassunto ci sono nuovi pulsanti. «Ascolta la scheda» legge l'articolo ad alta voce e «Pronuncia il nome» ti dice come suona. «Stampa / PDF» prepara un foglio pulito, con la foto che stai guardando e sempre con le fonti, che puoi stampare o scaricare in PDF, da solo o con una pagina di domande per la classe. E «Condividi» copia il link: quando lo incolli sui social compaiono la foto, il nome e la descrizione dell'animale.",
+        },
+        {
+          es: "En la escala de tamaño, «Tú frente a él» te deja escribir tu altura para verte junto al animal.",
+          en: "In the size scale, \"You next to it\" lets you enter your height to see yourself beside the animal.",
+          fr: "Dans l'échelle de taille, « Toi face à lui » te permet d'indiquer ta taille pour te voir à côté de l'animal.",
+          it: "Nella scala delle dimensioni, «Tu accanto a lui» ti permette di scrivere la tua altezza per vederti accanto all'animale.",
+        },
+      ],
+    },
+    {
+      emoji: "🧭",
+      title: { es: "Nuevas formas de recorrer el archivo", en: "New ways to explore the archive", fr: "De nouvelles façons de parcourir l'archive", it: "Nuovi modi di esplorare l'archivio" },
+      paragraphs: [
+        {
+          es: "[Rutas guiadas](/rutas) propone cinco recorridos con un hilo común, como «Del agua a la tierra» o «Los primeros en volar», y recuerda por dónde ibas. En el [desfile a escala](/desfile) pones en fila hasta ocho animales junto a una persona, un autobús o una ballena azul. [Fósiles cerca de ti](/cerca) usa tu ubicación para decirte qué animales del archivo se encontraron más cerca, y [El archivo en cifras](/estadisticas) resume todo lo que reúne PaleoArchivo.",
+          en: "[Guided routes](/rutas) offers five tours with a common thread, such as \"From water to land\" or \"The first to fly\", and remembers where you left off. In the [size parade](/desfile) you line up to eight animals next to a person, a bus or a blue whale. [Fossils near you](/cerca) uses your location to tell you which animals in the archive were found closest, and [The archive in numbers](/estadisticas) sums up everything PaleoArchivo holds.",
+          fr: "[Parcours guidés](/rutas) propose cinq parcours avec un fil conducteur, comme « De l'eau à la terre » ou « Les premiers à voler », et se souvient d'où tu en étais. Dans le [défilé à l'échelle](/desfile), tu alignes jusqu'à huit animaux à côté d'une personne, d'un bus ou d'une baleine bleue. [Fossiles près de chez toi](/cerca) utilise ta position pour te dire quels animaux de l'archive ont été trouvés le plus près, et [L'archive en chiffres](/estadisticas) résume tout ce que réunit PaleoArchivo.",
+          it: "[Percorsi guidati](/rutas) propone cinque percorsi con un filo comune, come «Dall'acqua alla terra» o «I primi a volare», e ricorda dove eri arrivato. Nella [sfilata in scala](/desfile) metti in fila fino a otto animali accanto a una persona, un autobus o una balenottera azzurra. [Fossili vicino a te](/cerca) usa la tua posizione per dirti quali animali dell'archivio sono stati trovati più vicino, e [L'archivio in cifre](/estadisticas) riassume tutto ciò che raccoglie PaleoArchivo.",
+        },
+      ],
+    },
+    {
+      emoji: "📚",
+      title: { es: "Para aprender", en: "To learn", fr: "Pour apprendre", it: "Per imparare" },
+      paragraphs: [
+        {
+          es: "[Reconstrucciones](/reconstrucciones) cuenta cómo ha cambiado la imagen de 11 animales desde 1834: el Iguanodon con el pulgar en la nariz, el Elasmosaurus con la cabeza en la cola o el Spinosaurus antes de su cola de remo. [Mitos y realidades](/mitos) desmonta 16 ideas muy repetidas, cada una con su fuente.",
+          en: "[Reconstructions](/reconstrucciones) tells how the image of 11 animals has changed since 1834: Iguanodon with its thumb on its nose, Elasmosaurus with its head on its tail, or Spinosaurus before its paddle tail. [Myths and facts](/mitos) takes apart 16 popular ideas, each with its source.",
+          fr: "[Reconstitutions](/reconstrucciones) raconte comment l'image de 11 animaux a changé depuis 1834 : l'Iguanodon avec le pouce sur le nez, l'Elasmosaurus avec la tête au bout de la queue ou le Spinosaurus avant sa queue en pagaie. [Mythes et réalités](/mitos) démonte 16 idées très répandues, chacune avec sa source.",
+          it: "[Ricostruzioni](/reconstrucciones) racconta come è cambiata l'immagine di 11 animali dal 1834: l'Iguanodon con il pollice sul naso, l'Elasmosaurus con la testa sulla coda o lo Spinosaurus prima della sua coda a pagaia. [Miti e realtà](/mitos) smonta 16 idee molto diffuse, ognuna con la sua fonte.",
+        },
+        {
+          es: "En los artículos, los términos técnicos salen subrayados con puntos y llevan al [glosario](/glosario). Y [Raíces de los nombres](/raices) explica las piezas griegas y latinas con las que se forman los nombres científicos: Tyrannosaurus es el lagarto tirano.",
+          en: "In the articles, technical terms have a dotted underline and lead to the [glossary](/glosario). And [Name roots](/raices) explains the Greek and Latin pieces that scientific names are built from: Tyrannosaurus is the tyrant lizard.",
+          fr: "Dans les articles, les termes techniques sont soulignés en pointillés et mènent au [glossaire](/glosario). Et [Racines des noms](/raices) explique les éléments grecs et latins qui forment les noms scientifiques : Tyrannosaurus est le lézard tyran.",
+          it: "Negli articoli i termini tecnici sono sottolineati a puntini e portano al [glossario](/glosario). E [Radici dei nomi](/raices) spiega i pezzi greci e latini con cui si formano i nomi scientifici: Tyrannosaurus è la lucertola tiranna.",
+        },
+      ],
+    },
+    {
+      emoji: "✨",
+      title: { es: "Y además", en: "And also", fr: "Et aussi", it: "E inoltre" },
+      paragraphs: [
+        {
+          es: "El dato «Material» de las 200 fichas está ahora traducido a los cuatro idiomas: la Formación Morrison es la Morrison Formation en inglés.",
+          en: "The \"Material\" field of all 200 records is now translated into the four languages, so the Formación Morrison reads as the Morrison Formation.",
+          fr: "Le champ « Matériel » des 200 fiches est désormais traduit dans les quatre langues : la Formación Morrison devient la Formation de Morrison.",
+          it: "Il campo «Materiale» delle 200 schede è ora tradotto nelle quattro lingue: la Formación Morrison diventa la Formazione di Morrison.",
+        },
+      ],
+    },
   ],
 };

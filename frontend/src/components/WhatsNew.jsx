@@ -11,42 +11,60 @@ import { WHATS_NEW } from "../data/whatsNew";
 
 const SEEN_KEY = "paleo-whats-new";
 
+const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
+
+// Párrafo con enlaces [texto](/ruta) a páginas de la web.
+function Paragraph({ text, onNavigate }) {
+  const parts = [];
+  let last = 0;
+  for (const match of text.matchAll(LINK)) {
+    parts.push(text.slice(last, match.index));
+    parts.push(<Link key={match.index} to={match[2]} onClick={onNavigate} className="text-amber-500 font-semibold hover:underline">{match[1]}</Link>);
+    last = match.index + match[0].length;
+  }
+  parts.push(text.slice(last));
+  return <p>{parts}</p>;
+}
+
 export function WhatsNewCard({ onClose }) {
   const { theme, language } = useUser();
   const wn = useTranslation().tSection("whatsNew");
   const isLight = theme === "light";
-  const date = new Date(WHATS_NEW.date).toLocaleDateString(language, { day: "numeric", month: "long", year: "numeric" });
+  const date = new Date(`${WHATS_NEW.date}T12:00:00`).toLocaleDateString(language, { day: "numeric", month: "long", year: "numeric" });
 
   return (
-    <div className={`relative rounded-2xl border p-6 md:p-8 font-mono ${isLight ? "bg-white border-stone-200 text-stone-900" : "bg-[#1d1914] border-amber-500/30 text-white"}`}>
+    <div className={`relative rounded-2xl border flex flex-col min-h-0 ${isLight ? "bg-white border-stone-200 text-stone-900" : "bg-[#1d1914] border-amber-500/30 text-white"}`}>
       {onClose && (
         <button onClick={onClose} aria-label={wn.close}
           className={`absolute top-4 right-4 p-1.5 rounded-lg ${isLight ? "text-stone-400 hover:bg-stone-100" : "text-stone-500 hover:bg-white/5"}`}>
           <X size={18} />
         </button>
       )}
-      <p className="text-[11px] uppercase tracking-[0.2em] text-amber-500 flex items-center gap-2"><Sparkles size={13} /> {date}</p>
-      <h2 className={`text-3xl md:text-4xl font-black italic uppercase tracking-tighter mt-2 ${isLight ? "text-stone-900" : "text-[#fef3c7]"}`}>{wn.title}</h2>
-      <p className={`text-sm mt-2 mb-6 leading-relaxed ${isLight ? "text-stone-500" : "text-stone-400"}`}>{wn.intro}</p>
-      <ul className="grid gap-2 sm:grid-cols-2">
-        {WHATS_NEW.items.map((item) => (
-          <li key={item.to + item.emoji}>
-            <Link to={item.to} onClick={onClose}
-              className={`flex gap-3 h-full rounded-xl border px-4 py-3 transition-colors
-                ${isLight ? "border-stone-200 hover:border-amber-500 hover:bg-amber-50" : "border-white/[0.08] hover:border-amber-500/60 hover:bg-amber-500/5"}`}>
-              <span className="text-xl leading-none pt-0.5">{item.emoji}</span>
-              <span>
-                <span className="block text-[12px] font-black uppercase tracking-wider">{item.title[language]}</span>
-                <span className={`block text-[13px] leading-snug mt-0.5 font-sans ${isLight ? "text-stone-600" : "text-stone-300"}`}>{item.text[language]}</span>
-              </span>
-            </Link>
-          </li>
+      <header className="px-6 md:px-8 pt-6 md:pt-8 pb-4 font-mono">
+        <p className="text-[11px] uppercase tracking-[0.2em] text-amber-500 flex items-center gap-2"><Sparkles size={13} /> {date}</p>
+        <h2 className={`text-3xl md:text-4xl font-black italic uppercase tracking-tighter mt-2 ${isLight ? "text-stone-900" : "text-[#fef3c7]"}`}>{wn.title}</h2>
+        <p className={`text-sm mt-2 leading-relaxed ${isLight ? "text-stone-500" : "text-stone-400"}`}>{wn.intro}</p>
+      </header>
+      <div className={`overflow-y-auto min-h-0 px-6 md:px-8 pb-2 flex flex-col gap-7 text-[15px] leading-relaxed ${isLight ? "text-stone-700" : "text-stone-300"}`}>
+        {WHATS_NEW.sections.map((section) => (
+          <section key={section.emoji}>
+            <h3 className={`font-mono text-[12px] font-black uppercase tracking-[0.2em] mb-2 flex items-center gap-2 pb-1.5 border-b ${isLight ? "text-stone-900 border-stone-200" : "text-[#fef3c7] border-white/10"}`}>
+              <span className="text-base">{section.emoji}</span> {section.title[language]}
+            </h3>
+            <div className="flex flex-col gap-3">
+              {section.paragraphs.map((paragraph) => (
+                <Paragraph key={paragraph.es} text={paragraph[language]} onNavigate={onClose} />
+              ))}
+            </div>
+          </section>
         ))}
-      </ul>
+      </div>
       {onClose && (
-        <button onClick={onClose} className="mt-6 px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold uppercase tracking-widest">
-          {wn.gotIt}
-        </button>
+        <footer className={`px-6 md:px-8 py-4 border-t ${isLight ? "border-stone-100" : "border-white/[0.06]"}`}>
+          <button onClick={onClose} className="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-mono text-xs font-bold uppercase tracking-widest">
+            {wn.gotIt}
+          </button>
+        </footer>
       )}
     </div>
   );
@@ -75,10 +93,10 @@ export default function WhatsNewPopup() {
   };
 
   return (
-    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[9999] bg-black/60 flex items-start md:items-center justify-center overflow-y-auto p-4"
+    <div role="dialog" aria-modal="true" className="fixed inset-0 z-[9999] bg-black/60 flex items-center justify-center p-4"
       onClick={(e) => { if (e.target === e.currentTarget) close(); }}
       onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
-      <div className="w-full max-w-3xl my-8">
+      <div className="w-full max-w-2xl max-h-[88vh] flex flex-col">
         <WhatsNewCard onClose={close} />
       </div>
     </div>

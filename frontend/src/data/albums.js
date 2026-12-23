@@ -12,6 +12,10 @@ export const ALBUMS = {
   202: ["Yorgia_trace.jpg", "Yorgia_waggoneri_recon.jpg", "Yorgia_sketch.png"], // YORGIA
   203: ["Spindle.jpg", "Fractofusus.jpg"], // FRACTOFUSUS
   204: ["Funisia_Size_Chart.png", "Funisia_growth_stages.png"], // FUNISIA
+  205: ["Parvancorina_minchami_-_MUSE.jpg", "Parvancorina_species.png"], // PARVANCORINA
+  206: ["Arkarua_adami_pennetta.png"], // ARKARUA
+  207: ["Haootia_reconstruction_2024.jpg"], // HAOOTIA
+  208: ["Namacalathus_hermanastes.jpg"], // NAMACALATHUS
   1: ["Trilobite_Walliserops_trifurcatus.jpg", "Worlds_largest_trilobite.jpg"], // TRILOBITE
   2: ["Anomalocaris_ecological.png"], // ANOMALOCARIS
   4: ["USNM_PAL_57628_Pikaia_gracilens.jpg", "Pikaia.png"], // PIKAIA

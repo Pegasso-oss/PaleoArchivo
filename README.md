@@ -40,7 +40,7 @@
 
 ## 📍 Estado del proyecto
 
-**Versión actual: v0.10 — Fichas completas.** El archivo reúne 204 fichas de 17 períodos geológicos, organizadas en un árbol de 132 clados que va de la Vida a cada especie. Cada ficha es un artículo de seis secciones con fuentes, escrito en español, inglés, francés e italiano, y la interfaz está traducida a los cuatro idiomas, comprobado en cada cambio.
+**Versión actual: v0.10 — Fichas completas.** El archivo reúne 208 fichas de 17 períodos geológicos, organizadas en un árbol de 132 clados que va de la Vida a cada especie. Cada ficha es un artículo de seis secciones con fuentes, escrito en español, inglés, francés e italiano, y la interfaz está traducida a los cuatro idiomas, comprobado en cada cambio.
 
 La ambición del proyecto es convertirse en una referencia de divulgación paleontológica en cuatro idiomas: fichas tan completas como un artículo de enciclopedia, interfaz traducida de verdad y un catálogo editable con garantías. El [roadmap](#️-roadmap) recoge el camino.
 
@@ -99,7 +99,7 @@ La ambición del proyecto es convertirse en una referencia de divulgación paleo
 
 ## 🗂️ Catálogo
 
-**204 fichas** en **17 períodos geológicos**:
+**208 fichas** en **17 períodos geológicos**:
 
 | Era | Periodos |
 |---|---|

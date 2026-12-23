@@ -76,6 +76,10 @@ Para las fichas del Ediacárico se han usado localidades documentadas por fuente
 - **Ikaria y Funisia:** Parque Nacional Nilpena Ediacara, Flinders Ranges, Australia; [Wikipedia: Nilpena Ediacara National Park](https://en.wikipedia.org/wiki/Nilpena_Ediacara_National_Park), con las coordenadas del parque, y Evans *et al.* (2020), *PNAS*, y Surprenant y Droser (2025), *Journal of Paleontology*, que sitúan allí los fósiles.
 - **Yorgia:** Zimnie Gory, costa del Mar Blanco, Rusia; el mismo punto que *Kimberella*, en la costa de Invierno donde Ivantsov (1999) describió el género.
 - **Fractofusus:** Mistaken Point, Terranova, Canadá; [Wikipedia: Mistaken Point Ecological Reserve](https://en.wikipedia.org/wiki/Mistaken_Point_Ecological_Reserve), con las coordenadas del cabo, y Mitchell *et al.* (2015), *Nature*, que estudia sus superficies "D" y "E".
+- **Parvancorina:** Parque Nacional Nilpena Ediacara; Paterson *et al.* (2017), *Scientific Reports*, estudia sus poblaciones en el yacimiento.
+- **Arkarua:** Flinders Ranges, Australia Meridional, el mismo punto que *Dickinsonia*; Gehling (1987) lo describe en el Subgrupo Pound sin publicar una localidad más precisa.
+- **Haootia:** Back Cove, a 1,8 km de Melrose, península de Bonavista, Terranova; Liu *et al.* (2014), *Proceedings of the Royal Society B*. Se usan las coordenadas del municipio de Trinity Bay North, que incluye Melrose ([Wikipedia](https://en.wikipedia.org/wiki/Trinity_Bay_North)).
+- **Namacalathus:** Grupo Nama, Namibia; Grotzinger *et al.* (2000) lo describen en los arrecifes del centro y el sur del país. Se usa el punto de *Cloudina*, con la que aparece siempre, a falta de coordenadas publicadas de su localidad tipo.
 - **Cloudina:** Driedoornvlakte, Nama Group, Namibia; Elliott *et al.* (2024), *Journal of Paleontology*, con coordenadas de la localidad publicadas.
 
 Al añadir coordenadas, usa un yacimiento publicado y escribe la localidad en `site` (se muestra en el mapa de la ficha y el validador la exige). Si la identificación o la localidad de referencia es incierta, no añadas el punto hasta verificarla.

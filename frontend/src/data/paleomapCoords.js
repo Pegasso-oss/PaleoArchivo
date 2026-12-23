@@ -25,6 +25,10 @@ export const ANIMAL_COORDS = {
   "YORGIA":           { lon: 39.7667, lat: 65.55, region: "europe", site: "Zimnie Gory, costa del Mar Blanco, Rusia" },
   "FRACTOFUSUS":      { lon: -53.16139, lat: 46.62556, region: "north-america", site: "Mistaken Point, Terranova, Canadá" },
   "FUNISIA":          { lon: 138.1348, lat: -30.8057, region: "oceania", site: "Nilpena Ediacara, Flinders Ranges, Australia" },
+  "PARVANCORINA":     { lon: 138.1348, lat: -30.8057, region: "oceania", site: "Nilpena Ediacara, Flinders Ranges, Australia" },
+  "ARKARUA":          { lon: 138.97,  lat: -31.35, region: "oceania", site: "Flinders Ranges, Australia Meridional" },
+  "HAOOTIA":          { lon: -53.0860, lat: 48.4978, region: "north-america", site: "Back Cove, cerca de Melrose, península de Bonavista, Terranova, Canadá" },
+  "NAMACALATHUS":     { lon: 16.664167, lat: -23.860489, region: "africa", site: "Grupo Nama, Namibia" },
   // ── CÁMBRICO ────────────────────────────────────────────────────────────────
   "TRILOBITE":         { lon: 103,  lat: 25, region: "asia", site: "Chengjiang, Yunnan, China" },
   "ANOMALOCARIS":      { lon: 103,  lat: 25, region: "asia", site: "Chengjiang, China (también Burgess Shale)" },

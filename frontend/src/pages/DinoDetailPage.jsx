@@ -496,8 +496,7 @@ const DinoDetailPage = () => {
             <div className="flex flex-wrap gap-2">
               <ListenButtons animal={dino} article={article} language={language} hex={hex} isLight={isLight} />
               <PrintMenu record={printRecord} onPrintQuestions={setPrintQuestions} hex={hex} isLight={isLight} />
-              <ShareButton title={share.title} url={share.url} hex={hex} isLight={isLight}
-                onCopied={() => setToast({ show: true, msg: dd.linkCopied, type: "success" })} />
+              <ShareButton url={share.url} hex={hex} isLight={isLight} />
             </div>
             <NameRoots animal={dino} language={language} hex={hex} isLight={isLight} />
 

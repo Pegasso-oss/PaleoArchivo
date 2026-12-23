@@ -23,6 +23,7 @@ const MitosPage = lazy(() => import("./pages/MitosPage.jsx"));
 const RutasPage = lazy(() => import("./pages/RutasPage.jsx"));
 const GlosarioPage = lazy(() => import("./pages/GlosarioPage.jsx"));
 const ReconstruccionesPage = lazy(() => import("./pages/ReconstruccionesPage.jsx"));
+const NovedadesPage = lazy(() => import("./pages/NovedadesPage.jsx"));
 const EdiacaricoPage = lazy(() => import("./pages/EdiacaricoPage.jsx"));
 const PaleozoicoPage = lazy(() => import("./pages/PaleozoicoPage.jsx"));
 const CambricoPage = lazy(() => import("./pages/CambricoPage.jsx"));
@@ -48,6 +49,7 @@ const PleistocenoPage = lazy(() => import("./pages/PleistocenoPage.jsx"));
 const HolocenoPage = lazy(() => import("./pages/HolocenoPage.jsx"));
 
 import Header        from "./components/Header.jsx";
+import WhatsNewPopup from "./components/WhatsNew.jsx";
 import Footer        from "./components/Footer.jsx";
 import Login         from "./components/Login.jsx";
 import Register      from "./components/Register.jsx";
@@ -73,6 +75,7 @@ function App() {
       isLight ? "light-theme bg-[#f8f6f2] text-stone-900" : "bg-[#1d1914] text-white"
     }`}>
       {!hideHeader && <Header />}
+      {!hideHeader && <WhatsNewPopup />}
 
       <div style={{ position: "relative", zIndex: 99999 }}>
         <Toast
@@ -111,6 +114,7 @@ function App() {
           <Route path="/rutas/:id"     element={<RutasPage />} />
           <Route path="/glosario"      element={<GlosarioPage />} />
           <Route path="/reconstrucciones" element={<ReconstruccionesPage />} />
+          <Route path="/novedades"     element={<NovedadesPage />} />
           <Route path="/extinciones"   element={<ExtinctionPage />} />
           <Route path="/extincion/:id" element={<ExtinctionPage />} />
           

@@ -54,6 +54,7 @@ const ROUTE_SUBTITLES = {
   "/rutas": ["header", "routes"],
   "/glosario": ["header", "glossary"],
   "/reconstrucciones": ["header", "reconstructions"],
+  "/novedades": ["header", "whatsNew"],
 };
 
 const Header = () => {
@@ -404,6 +405,7 @@ const Header = () => {
 
         <div className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
           {[
+            { to: "/novedades",     emoji: "✨", label: t.whatsNew },
             { to: "/archivo",       emoji: "🗂️", label: t.fullArchive },
             { to: "/buscar",        emoji: "🔎", label: st.advanced },
             { to: "/arbol",         emoji: "🌳", label: t.treeOfLife },

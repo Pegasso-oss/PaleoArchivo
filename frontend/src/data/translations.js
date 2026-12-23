@@ -20,6 +20,7 @@ export const translations = {
       roots: "Raíces de los nombres",
       myths: "Mitos y realidades",
       routes: "Rutas guiadas",
+      glossary: "Glosario",
       compare: "Comparar",
       fullArchive: "Archivo completo",
       treeOfLife: "Árbol de la vida",
@@ -533,6 +534,12 @@ export const translations = {
       },
     },
 
+    glossary: {
+      kicker: "Divulgación",
+      title: "Glosario",
+      intro: "Los términos técnicos que aparecen en los artículos. En cada artículo, la primera vez que sale uno está subrayado con puntos: pasa el ratón por encima para ver su definición o púlsalo para venir aquí.",
+    },
+
     routes: {
       kicker: "Recorridos",
       title: "Rutas guiadas",
@@ -1041,6 +1048,7 @@ export const translations = {
       roots: "Name roots",
       myths: "Myths and facts",
       routes: "Guided routes",
+      glossary: "Glossary",
       compare: "Compare",
       fullArchive: "Full archive",
       treeOfLife: "Tree of life",
@@ -1551,6 +1559,12 @@ export const translations = {
       },
     },
 
+    glossary: {
+      kicker: "Outreach",
+      title: "Glossary",
+      intro: "The technical terms used in the articles. In each article, the first time one appears it has a dotted underline: hover over it to see its definition or click it to come here.",
+    },
+
     routes: {
       kicker: "Tours",
       title: "Guided routes",
@@ -2044,6 +2058,7 @@ export const translations = {
       roots: "Racines des noms",
       myths: "Mythes et réalités",
       routes: "Parcours guidés",
+      glossary: "Glossaire",
       compare: "Comparer",
       fullArchive: "Archive complète",
       treeOfLife: "Arbre du vivant",
@@ -2554,6 +2569,12 @@ export const translations = {
       },
     },
 
+    glossary: {
+      kicker: "Vulgarisation",
+      title: "Glossaire",
+      intro: "Les termes techniques employés dans les articles. Dans chaque article, la première occurrence est soulignée en pointillés : survolez-la pour voir la définition ou cliquez pour venir ici.",
+    },
+
     routes: {
       kicker: "Parcours",
       title: "Parcours guidés",
@@ -3048,6 +3069,7 @@ export const translations = {
       roots: "Radici dei nomi",
       myths: "Miti e realtà",
       routes: "Percorsi guidati",
+      glossary: "Glossario",
       compare: "Confronta",
       fullArchive: "Archivio completo",
       treeOfLife: "Albero della vita",
@@ -3556,6 +3578,12 @@ export const translations = {
         "griego y latín": "dal greco e dal latino",
         "latín, del griego": "dal latino, preso dal greco",
       },
+    },
+
+    glossary: {
+      kicker: "Divulgazione",
+      title: "Glossario",
+      intro: "I termini tecnici usati negli articoli. In ogni articolo, la prima volta che ne compare uno è sottolineato a puntini: passaci sopra con il mouse per vederne la definizione o cliccalo per venire qui.",
     },
 
     routes: {

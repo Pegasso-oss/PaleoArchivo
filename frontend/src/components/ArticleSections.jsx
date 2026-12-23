@@ -1,18 +1,43 @@
 // src/components/ArticleSections.jsx
 // Cuerpo del artículo de una ficha (todas las secciones salvo el resumen, que abre la ficha) y sus
-// fuentes. En el texto, [[Nombre]] enlaza a la ficha de ese animal y [[Nombre|texto]] lo hace con otro texto.
+// fuentes. En el texto, [[Nombre]] enlaza a la ficha de ese animal y [[Nombre|texto]] lo hace con otro texto,
+// y la primera aparición de cada término del glosario muestra su definición al pasar por encima.
 import React from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, ExternalLink } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
 import { ARTICLE_SECTIONS, ARTICLE_LINK } from "../data/articles";
+import { useUser } from "../context/useUser";
+import { glossaryMatches } from "../data/glossary";
 
-// Texto con enlaces [[Nombre]] o [[Nombre|texto]] a otras fichas.
+// Texto plano con la primera aparición de cada término del glosario marcada (una vez por texto).
+function withGlossary(text, language, seen, keyBase) {
+  const out = [];
+  let last = 0;
+  for (const { index, text: word, entry } of glossaryMatches(text, language)) {
+    if (seen.has(entry.id)) continue;
+    seen.add(entry.id);
+    out.push(text.slice(last, index));
+    out.push(
+      <Link key={`${keyBase}-${index}`} to={`/glosario#${entry.id}`} title={entry.def[language]}
+        className="underline decoration-dotted decoration-1 underline-offset-4 cursor-help">
+        {word}
+      </Link>,
+    );
+    last = index + word.length;
+  }
+  out.push(text.slice(last));
+  return out;
+}
+
+// Texto con enlaces [[Nombre]] o [[Nombre|texto]] a otras fichas y términos del glosario.
 export function RichText({ text, hex }) {
+  const { language } = useUser();
+  const seen = new Set();
   const parts = [];
   let last = 0;
   for (const match of text.matchAll(ARTICLE_LINK)) {
-    parts.push(text.slice(last, match.index));
+    parts.push(...withGlossary(text.slice(last, match.index), language, seen, last));
     const [name, label = name] = match[1].split("|");
     parts.push(
       <Link key={match.index} to={`/animal/${encodeURIComponent(name.toLowerCase())}`}
@@ -22,7 +47,7 @@ export function RichText({ text, hex }) {
     );
     last = match.index + match[0].length;
   }
-  parts.push(text.slice(last));
+  parts.push(...withGlossary(text.slice(last), language, seen, last));
   return parts;
 }
 

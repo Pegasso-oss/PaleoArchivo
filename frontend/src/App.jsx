@@ -21,6 +21,7 @@ const EstadisticasPage = lazy(() => import("./pages/EstadisticasPage.jsx"));
 const RaicesPage = lazy(() => import("./pages/RaicesPage.jsx"));
 const MitosPage = lazy(() => import("./pages/MitosPage.jsx"));
 const RutasPage = lazy(() => import("./pages/RutasPage.jsx"));
+const GlosarioPage = lazy(() => import("./pages/GlosarioPage.jsx"));
 const EdiacaricoPage = lazy(() => import("./pages/EdiacaricoPage.jsx"));
 const PaleozoicoPage = lazy(() => import("./pages/PaleozoicoPage.jsx"));
 const CambricoPage = lazy(() => import("./pages/CambricoPage.jsx"));
@@ -107,6 +108,7 @@ function App() {
           <Route path="/mitos"         element={<MitosPage />} />
           <Route path="/rutas"         element={<RutasPage />} />
           <Route path="/rutas/:id"     element={<RutasPage />} />
+          <Route path="/glosario"      element={<GlosarioPage />} />
           <Route path="/extinciones"   element={<ExtinctionPage />} />
           <Route path="/extincion/:id" element={<ExtinctionPage />} />
           

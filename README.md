@@ -204,7 +204,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 ### 📚 v0.14 — Aprender
 
 - [x] **Raíces de los nombres:** diccionario de raíces griegas y latinas ("saurus", "ceras", "odon"…) con su significado y todos los animales que las llevan.
-- [ ] **Glosario enlazado:** los términos técnicos de los artículos (clado, permineralización, coprolito, holotipo…) muestran su definición al pasar por encima, con una página de glosario en los 4 idiomas.
+- [x] **Glosario enlazado:** los términos técnicos de los artículos (clado, permineralización, coprolito, holotipo…) muestran su definición al pasar por encima, con una página de glosario en los 4 idiomas.
 - [x] **Rutas guiadas:** recorridos temáticos de 6 a 10 fichas con hilo narrativo ("Gigantes del mar", "Supervivientes de las extinciones", "Del pez al tetrápodo"…) y progreso.
 - [x] **Escuchar la ficha:** botón que lee el artículo en voz alta en el idioma elegido y otro que pronuncia el nombre científico, con la síntesis de voz del navegador.
 - [x] **Mitos y realidades:** unos 20 mitos populares desmontados con fuente (el Velociraptor del cine, el megalodón vivo…), enlazados a las fichas.

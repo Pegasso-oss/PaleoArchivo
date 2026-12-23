@@ -216,3 +216,19 @@ export function validateRoutes({ animals, routes }) {
   });
   return errors;
 }
+
+// Glosario: cada término con formas y definición en los 4 idiomas, sin identificadores repetidos.
+export function validateGlossary({ glossary }) {
+  const errors = [];
+  const seen = new Set();
+  glossary.forEach((e) => {
+    const label = `Término "${e.id}"`;
+    if (seen.has(e.id)) errors.push({ nombre: label, message: "Identificador repetido." });
+    seen.add(e.id);
+    ["es", "en", "fr", "it"].forEach((lang) => {
+      if (!e.forms[lang]?.length || !e.forms[lang].every(hasText)) errors.push({ nombre: label, message: `Faltan las formas en ${lang}.` });
+      if (!hasText(e.def[lang])) errors.push({ nombre: label, message: `Falta la definición en ${lang}.` });
+    });
+  });
+  return errors;
+}

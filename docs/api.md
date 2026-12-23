@@ -196,9 +196,50 @@ Añade o elimina un favorito (toggle). Ruta protegida.
   bio:       String  (default: ""),
   avatar:    String  (default: ""),  // URL o base64
   favorites: [{ id: Number, nombre: String }],
+  rol:       String  ("usuario" | "editor" | "admin", default: "usuario"),
+  isAdmin:   Boolean (heredado; cuenta como rol "admin"),
   createdAt: Date    (default: Date.now)
 }
 ```
+
+---
+
+## Panel de administración (`/api/admin`)
+
+Desde la v0.11 se entra en el panel con la cuenta normal de PaleoArchivo; ya no hay credencial compartida (`ADMIN_PASSWORD` no se usa).
+
+### Roles
+
+| Rol | Qué puede hacer |
+|---|---|
+| `usuario` | Nada en el panel (por defecto). |
+| `editor` | Entrar en el panel y, desde la fase 4, proponer cambios en las fichas. |
+| `admin` | Todo lo del panel: estadísticas, usuarios, logros, sugerencias, roles y aprobar cambios. |
+
+El rol efectivo (`backend/utils/roles.js`) es el campo `rol`, salvo dos casos que cuentan como `admin`: las cuentas antiguas con `isAdmin: true` y **la cuenta cuyo correo coincide con la variable de entorno `ADMIN_EMAIL`**. Así el dueño del proyecto entra con su cuenta en cuanto se despliega, sin tocar la base de datos.
+
+### `POST /api/admin/login`
+
+```json
+{ "email": "tu@correo.com", "password": "..." }
+```
+
+- `200` → `{ "token": "...", "rol": "admin", "username": "..." }`. El token dura 8 horas y lleva el id de la cuenta (`{ user: { id }, panel: true }`).
+- `401` → `{ "msg": "Credenciales incorrectas" }`, igual para correo desconocido que para contraseña errónea.
+- `403` → la cuenta existe pero su rol es `usuario`.
+
+Las rutas del panel leen el token del header `x-auth-token` y **consultan el rol en cada petición**: quitarle el rol a alguien le cierra el panel al momento. Los tokens de la web normal y los de la antigua credencial compartida se rechazan con `401`.
+
+### `PUT /api/admin/users/:id/rol`
+
+Solo `admin`. Cuerpo `{ "rol": "editor" }`. Mantiene `isAdmin` sincronizado. Nadie puede cambiar su propio rol (`400`), para que el último administrador no se quede fuera.
+
+### Catálogo editorial (fase 3: modelos, aún sin rutas)
+
+- `Animal` (`backend/models/Animal.js`): la ficha publicada, `{ _id, periodo, ficha, coords, articulos, version, publicadoEn }`, una entrada de `catalog.json`.
+- `Revision` (`backend/models/Revision.js`): un cambio propuesto con la ficha completa. Al pasar a `publicada` exige al menos una fuente, un resumen y un revisor; `autoaprobada` marca las que aprobó su propio autor.
+
+Las pruebas están en `backend/test` (`npm test` en `backend/`, sin base de datos).
 
 ---
 

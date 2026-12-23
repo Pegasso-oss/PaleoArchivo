@@ -4,10 +4,12 @@ on:
   push:
     paths:
       - "frontend/**"
+      - "backend/**"
       - ".github/workflows/catalog-quality.yml"
   pull_request:
     paths:
       - "frontend/**"
+      - "backend/**"
       - ".github/workflows/catalog-quality.yml"
 
 permissions:
@@ -48,3 +50,26 @@ jobs:
 
       - name: Build frontend
         run: npm run build
+
+  verify-backend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Test
+        run: npm test

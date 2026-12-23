@@ -1,4 +1,5 @@
 const mongoose = require('mongoose');
+const { ROLES } = require('../utils/roles');
 
 const userSchema = new mongoose.Schema({
   username: {
@@ -53,7 +54,8 @@ const userSchema = new mongoose.Schema({
       updatedAt: { type: Date, default: Date.now }
     }
   ],
-  isAdmin: { type: Boolean, default: false },
+  isAdmin: { type: Boolean, default: false }, // heredado: hoy manda `rol` (utils/roles.js)
+  rol: { type: String, enum: ROLES, default: 'usuario' },
   suggestions: [{
     nombre:  { type: String, required: true },
     periodo: { type: String, required: true },

@@ -731,7 +731,9 @@ export default function AdminPage() {
       const res = await axios.post(`${ADMIN_URL}/login`, { email: loginEmail, password: loginPass });
       localStorage.setItem("adminToken", res.data.token);
       setAllowed(true);
-    } catch { setLoginError("Credenciales incorrectas"); }
+    } catch (err) {
+      setLoginError(err.response?.status === 403 ? "Tu cuenta no tiene acceso al panel" : "Credenciales incorrectas");
+    }
   };
 
   const logout = () => { localStorage.removeItem("adminToken"); setAllowed(false); };
@@ -752,6 +754,7 @@ export default function AdminPage() {
             Panel <span className="text-red-500">Admin</span>
           </h1>
           <p className={`font-mono text-[10px] uppercase tracking-widest mt-1 ${muted}`}>Acceso restringido</p>
+          <p className={`text-[13px] mt-3 ${muted}`}>Entra con tu cuenta de PaleoArchivo. Hace falta el rol de editor o de administrador.</p>
         </div>
         <div className="flex flex-col gap-3">
           <input value={loginEmail} onChange={e => setLoginEmail(e.target.value)}

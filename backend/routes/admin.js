@@ -3,18 +3,31 @@ const router   = express.Router();
 const adminAuth = require('../middleware/adminAuth');
 const User     = require('../models/User');
 const jwt = require('jsonwebtoken');
+const bcrypt = require('bcryptjs');
+const { ROLES, effectiveRole, hasRole } = require('../utils/roles');
 
-// ── Login admin ───────────────────────────────────────────────────────────
+// ── Login del panel ───────────────────────────────────────────────────────
+// Se entra con la cuenta normal de PaleoArchivo; hace falta el rol editor o admin. El mismo mensaje
+// para correo desconocido y contraseña errónea, para no revelar qué correos tienen cuenta.
 router.post('/login', async (req, res) => {
-  const { email, password } = req.body;
-  if (
-    email    !== process.env.ADMIN_EMAIL    ||
-    password !== process.env.ADMIN_PASSWORD
-  ) {
-    return res.status(401).json({ msg: 'Credenciales incorrectas' });
+  try {
+    const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    if (!email || !password) return res.status(401).json({ msg: 'Credenciales incorrectas' });
+
+    const user = await User.findOne({ email });
+    if (!user || !(await bcrypt.compare(password, user.password))) {
+      return res.status(401).json({ msg: 'Credenciales incorrectas' });
+    }
+    const rol = effectiveRole(user);
+    if (!hasRole(rol, 'editor')) return res.status(403).json({ msg: 'Esta cuenta no tiene acceso al panel' });
+
+    const token = jwt.sign({ user: { id: user.id }, panel: true }, process.env.JWT_SECRET, { expiresIn: '8h' });
+    res.json({ token, rol, username: user.username });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ msg: 'Error de servidor' });
   }
-  const token = jwt.sign({ isAdmin: true }, process.env.JWT_SECRET, { expiresIn: '8h' });
-  res.json({ token });
 });
 
 
@@ -81,10 +94,15 @@ router.get('/users/:id', adminAuth, async (req, res) => {
   }
 });
 
-// ── Editar isAdmin ────────────────────────────────────────────────────────
-router.put('/users/:id/admin', adminAuth, async (req, res) => {
+// ── Cambiar el rol de una cuenta ──────────────────────────────────────────
+// Nadie cambia su propio rol, para que el último admin no pueda quedarse fuera del panel.
+router.put('/users/:id/rol', adminAuth, async (req, res) => {
   try {
-    const user = await User.findByIdAndUpdate(req.params.id, { isAdmin: req.body.isAdmin }, { new: true }).select('-password');
+    const { rol } = req.body ?? {};
+    if (!ROLES.includes(rol)) return res.status(400).json({ msg: `Rol no válido: usa ${ROLES.join(', ')}` });
+    if (req.params.id === req.user.id) return res.status(400).json({ msg: 'No puedes cambiar tu propio rol' });
+    const user = await User.findByIdAndUpdate(req.params.id, { rol, isAdmin: rol === 'admin' }, { new: true }).select('-password');
+    if (!user) return res.status(404).json({ msg: 'No encontrado' });
     res.json(user);
   } catch (err) {
     res.status(500).json({ msg: 'Error de servidor' });

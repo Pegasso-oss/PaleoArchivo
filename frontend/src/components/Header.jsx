@@ -12,6 +12,7 @@ import { useFavorites } from "../context/useFavorites";
 import { useTimeline } from "../hooks/useTimeline";
 import { useTranslation } from "../hooks/useTranslation";
 import { pickRandomAnimal, animalPath } from "../data/randomAnimal";
+import { openWhatsNew } from "./openWhatsNew";
 
 const LANGUAGES = [
   { code: "es", label: "Español",  flag: "🇪🇸" },
@@ -54,7 +55,6 @@ const ROUTE_SUBTITLES = {
   "/rutas": ["header", "routes"],
   "/glosario": ["header", "glossary"],
   "/reconstrucciones": ["header", "reconstructions"],
-  "/novedades": ["header", "whatsNew"],
 };
 
 const Header = () => {
@@ -181,7 +181,7 @@ const Header = () => {
 
             {/* Novedades */}
             <button
-              onClick={() => navigate("/novedades")}
+              onClick={openWhatsNew}
               aria-label={t.whatsNew}
               title={t.whatsNew}
               className={`flex items-center gap-2 border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
@@ -419,7 +419,6 @@ const Header = () => {
 
         <div className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
           {[
-            { to: "/novedades",     emoji: "✨", label: t.whatsNew },
             { to: "/archivo",       emoji: "🗂️", label: t.fullArchive },
             { to: "/buscar",        emoji: "🔎", label: st.advanced },
             { to: "/arbol",         emoji: "🌳", label: t.treeOfLife },
@@ -445,6 +444,12 @@ const Header = () => {
           ))}
 
           <div className={`my-2 h-px ${isLight ? "bg-stone-200" : "bg-[#2a2520]"}`} />
+
+          <button onClick={() => { openWhatsNew(); setIsDrawerOpen(false); }}
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-xl w-full text-left transition-all font-mono text-[11px] uppercase tracking-wide font-bold
+              ${isLight ? "text-stone-600 hover:bg-amber-50 hover:text-amber-700" : "text-[#c8b89a] hover:bg-amber-600/10 hover:text-amber-500"}`}>
+            <span className="text-base w-5 text-center">✨</span>{t.whatsNew}
+          </button>
 
           <button onClick={() => { goToRandomAnimal(); setIsDrawerOpen(false); }}
             className={`flex items-center gap-3 px-3 py-2.5 rounded-xl w-full text-left transition-all font-mono text-[11px] uppercase tracking-wide font-bold

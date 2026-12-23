@@ -1,13 +1,15 @@
 // src/components/WhatsNew.jsx
 // Tarjeta "Novedades" (data/whatsNew.js). WhatsNewCard es la tarjeta; WhatsNewPopup la abre sola una vez
 // por cada `id` de novedades, solo a quien ya había visitado la web antes (a quien llega por primera vez
-// no le interrumpe: se da por vista). También se puede ver siempre en /novedades.
-import React, { useState } from "react";
+// no le interrumpe: se da por vista). El botón de Novedades de la cabecera la abre encima de la página en
+// la que se esté con openWhatsNew(); /novedades se conserva solo para enlaces antiguos y hace lo mismo.
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Sparkles, X } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { WHATS_NEW } from "../data/whatsNew";
+import { OPEN_WHATS_NEW_EVENT } from "./openWhatsNew";
 
 const SEEN_KEY = "paleo-whats-new";
 
@@ -83,19 +85,41 @@ const shouldOpen = () => {
   }
 };
 
+const markSeen = () => {
+  try { localStorage.setItem(SEEN_KEY, WHATS_NEW.id); } catch { /* sin almacenamiento */ }
+};
+
 export default function WhatsNewPopup() {
   const [open, setOpen] = useState(shouldOpen);
-  if (!open) return null;
 
   const close = () => {
-    try { localStorage.setItem(SEEN_KEY, WHATS_NEW.id); } catch { /* sin almacenamiento */ }
+    markSeen();
     setOpen(false);
   };
 
+  useEffect(() => {
+    const show = () => setOpen(true);
+    window.addEventListener(OPEN_WHATS_NEW_EVENT, show);
+    return () => window.removeEventListener(OPEN_WHATS_NEW_EVENT, show);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => { if (e.key === "Escape") { markSeen(); setOpen(false); } };
+    window.addEventListener("keydown", onKey);
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = overflow;
+    };
+  }, [open]);
+
+  if (!open) return null;
+
   return (
     <div role="dialog" aria-modal="true" className="fixed inset-0 z-[9999] bg-black/60 flex items-center justify-center p-4"
-      onClick={(e) => { if (e.target === e.currentTarget) close(); }}
-      onKeyDown={(e) => { if (e.key === "Escape") close(); }}>
+      onClick={(e) => { if (e.target === e.currentTarget) close(); }}>
       <div className="w-full max-w-2xl max-h-[88vh] flex flex-col">
         <WhatsNewCard onClose={close} />
       </div>

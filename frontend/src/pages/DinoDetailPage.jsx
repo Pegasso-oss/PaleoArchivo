@@ -402,7 +402,7 @@ const DinoDetailPage = () => {
   ].filter(f => f.value);
 
   const printRecord = article && buildPrintRecord({
-    dino, article, subName, language, tSection,
+    dino, image: dino.imagen, article, subName, language, tSection,
     extinctionText: dino.extincion && formatExtinction(dino.extincion, dd, language),
   });
 

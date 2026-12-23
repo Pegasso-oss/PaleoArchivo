@@ -45,7 +45,8 @@ function buildQuestions({ dino, article, language, extinctionText, tSection }) {
   };
 }
 
-export function buildPrintRecord({ dino, article, subName, extinctionText, language, tSection }) {
+// image: la foto que la ficha está mostrando (cuando haya carrusel, la seleccionada).
+export function buildPrintRecord({ dino, image, article, subName, extinctionText, language, tSection }) {
   const dd = tSection("dinoDetail");
   const at = tSection("article");
   const regions = tSection("regions");
@@ -58,7 +59,7 @@ export function buildPrintRecord({ dino, article, subName, extinctionText, langu
     url,
     name: dino.nombre,
     subName,
-    image: dino.imagen,
+    image,
     imageCredit: dino.imagenFuente && dd.printImage.replace("{url}", dino.imagenFuente),
     rows: [
       [dd.era, tSection("periodNames")[dino.era]],

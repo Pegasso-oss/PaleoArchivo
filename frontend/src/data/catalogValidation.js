@@ -4,6 +4,7 @@
 
 import { getClade } from "./taxonomy";
 import { FOSSIL_METHODS } from "./fossilMethods";
+import { IMAGE_HOSTS } from "./imageHosts";
 
 const REQUIRED_STRING_FIELDS = [
   "nombre",
@@ -120,6 +121,9 @@ export function validateCatalog({ animals, dietConfig, eras, coords, regions }) 
 
     if (hasText(animal.imagen) && !hasHttpUrl(animal.imagen)) {
       issue(errors, animal, "La imagen debe usar una URL http(s) válida.");
+    }
+    if (hasHttpUrl(animal.imagen) && !IMAGE_HOSTS.includes(new URL(animal.imagen).hostname)) {
+      issue(errors, animal, `El servidor de la imagen (${new URL(animal.imagen).hostname}) no está en data/imageHosts.js: el proxy de imágenes del PDF no la serviría.`);
     }
 
     if (animal.fuentes !== undefined) {

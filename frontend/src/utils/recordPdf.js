@@ -4,6 +4,7 @@
 // Se carga bajo demanda desde PrintMenu, con jsPDF y una fuente propia (public/fonts) que cubre
 // los caracteres de los artículos que no están en las fuentes básicas de PDF (≈, →, ₂…).
 import { jsPDF } from "jspdf";
+import { SITE } from "../data/printRecord";
 
 const FONT = "PaleoArchivoPDF";
 const PAGE_W = 210;
@@ -25,26 +26,11 @@ async function addFont(doc, style) {
   doc.addFont(file, FONT, style === "Bold" ? "bold" : "normal");
 }
 
-// Dirección de la imagen que se puede leer desde otra web (CORS). Las de Wikimedia Commons se piden por
-// Special:FilePath, cuya redirección no lo permite: se pide la dirección directa a la API de Commons.
-// imgur.com redirige a i.imgur.com, que sí lo permite.
-async function corsImageUrl(src) {
-  const url = new URL(src);
-  if (url.hostname === "imgur.com") return `https://i.imgur.com${url.pathname}`;
-  const filePath = url.hostname === "commons.wikimedia.org" && url.pathname.match(/^\/wiki\/Special:FilePath\/(.+)$/);
-  if (!filePath) return src;
-  const api = new URL("https://commons.wikimedia.org/w/api.php");
-  Object.entries({
-    action: "query", titles: `File:${decodeURIComponent(filePath[1])}`, prop: "imageinfo", iiprop: "url",
-    iiurlwidth: url.searchParams.get("width") ?? "800", format: "json", origin: "*",
-  }).forEach(([key, value]) => api.searchParams.set(key, value));
-  const response = await fetch(api);
-  if (!response.ok) throw new Error(`La API de Wikimedia Commons respondió ${response.status}`);
-  const page = Object.values((await response.json()).query.pages)[0];
-  return page.imageinfo[0].thumburl;
-}
+// Las imágenes se piden a través de nuestro proxy (api/image.js), que las sirve con CORS abierto:
+// así el lienzo puede convertirlas a JPEG sea cual sea su servidor original.
+const proxied = (src) => `https://${SITE}/api/image?src=${encodeURIComponent(src)}`;
 
-// La imagen solo entra si su servidor permite leerla desde otra web (CORS); si no, el PDF va sin ella.
+// Si la imagen no llega (servidor caído o enlace roto), el PDF va sin ella.
 function loadImage(src) {
   return new Promise((resolve) => {
     const img = new Image();
@@ -199,7 +185,7 @@ function pageNumbers(doc, record) {
 
 export async function downloadRecordPdf(record, withQuestions) {
   const doc = new jsPDF({ unit: "mm", format: "a4" });
-  const [image] = await Promise.all([corsImageUrl(record.image).then(loadImage), addFont(doc, "Regular"), addFont(doc, "Bold")]);
+  const [image] = await Promise.all([loadImage(proxied(record.image)), addFont(doc, "Regular"), addFont(doc, "Bold")]);
   doc.setProperties({ title: record.fileName, subject: record.url, creator: "PaleoArchivo" });
 
   const writer = new Writer(doc);

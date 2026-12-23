@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate, matchPath } from "react-router-dom";
 import {
   LogIn, User, LogOut, LockOpen, AlertTriangle,
-  Sun, Moon, ChevronDown, Star, Clock, Scale, Menu, X, Languages, Dices,
+  Sun, Moon, ChevronDown, Star, Clock, Scale, Menu, X, Languages, Dices, Sparkles,
 } from "lucide-react";
 import paleoLogo from "../assets/logo.png";
 import { allAnimals } from "../data/allData";
@@ -178,6 +178,20 @@ const Header = () => {
 
           {/* Botones derecha */}
           <div className="flex items-center gap-2">
+
+            {/* Novedades */}
+            <button
+              onClick={() => navigate("/novedades")}
+              aria-label={t.whatsNew}
+              title={t.whatsNew}
+              className={`flex items-center gap-2 border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
+                ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
+            >
+              <Sparkles size={18} className={`${iconColor} md:w-6 md:h-6`} />
+              <span className={`hidden 2xl:inline font-mono text-[10px] uppercase tracking-widest font-bold ${iconColor}`}>
+                {t.whatsNew}
+              </span>
+            </button>
 
             {/* Comparador */}
             <button

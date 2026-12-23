@@ -144,7 +144,7 @@ test('cambio de rol: valor no válido y el propio rol se rechazan', async () => 
 
 test('revisión: no se publica sin fuente, resumen y revisor', async () => {
   const autor = new mongoose.Types.ObjectId();
-  const base = { animalId: 201, datos: { ficha: { nombre: 'IKARIA' } }, autor };
+  const base = { animalId: 201, datos: { periodo: 'ediacarico', ficha: { nombre: 'IKARIA' } }, autor };
   // validate() es lo que ejecuta save(); validateSync() no corre el hook pre('validate').
   await new Revision(base).validate();
   await assert.rejects(new Revision({ ...base, estado: 'publicada' }).validate(), /fuente/);

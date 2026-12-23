@@ -15,6 +15,7 @@ const revisionSchema = new mongoose.Schema({
   baseVersion: { type: Number, default: 0, min: 0 },   // versión publicada sobre la que se editó (0: ficha nueva)
   estado: { type: String, enum: ESTADOS, default: 'borrador', index: true },
   datos: {
+    periodo: { type: String, required: true },        // archivo de período: "cretacico"…
     ficha: { type: mongoose.Schema.Types.Mixed, required: true },
     coords: { type: mongoose.Schema.Types.Mixed, default: null },
     articulos: { type: mongoose.Schema.Types.Mixed, default: {} },
@@ -27,6 +28,7 @@ const revisionSchema = new mongoose.Schema({
   informe: { type: [mongoose.Schema.Types.Mixed], default: [] },  // errores del validador si se rechazó
   creadaEn: { type: Date, default: Date.now },
   publicadaEn: { type: Date, default: null },
+  commit: { type: String, default: null },          // commit de GitHub con el que se publicó
 }, { minimize: false, versionKey: false });
 
 // Decisión de la v0.11: ninguna revisión se publica sin al menos una fuente y un resumen.

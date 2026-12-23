@@ -7,6 +7,7 @@ const mongoose = require('mongoose');
 const animalSchema = new mongoose.Schema({
   _id: { type: Number, required: true },           // el id actual de la ficha
   periodo: { type: String, required: true },       // el archivo de período: "cretacico"…
+  orden: { type: Number, default: 0 },              // posición en su período, el orden de la web
   ficha: { type: mongoose.Schema.Types.Mixed, required: true },
   coords: { type: mongoose.Schema.Types.Mixed, default: null },
   articulos: { type: mongoose.Schema.Types.Mixed, default: {} },

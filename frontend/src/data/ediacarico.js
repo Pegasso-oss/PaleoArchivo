@@ -1,6 +1,6 @@
-// src/data/ediacaraData.js
-// Era Ediacárica — 635 a 538 millones de años
-// Los primeros organismos pluricelulares complejos conocidos
+// src/data/ediacarico.js
+// Formato generado desde el catálogo (scripts/catalog): si lo editas a mano, comprueba con
+// npm run catalog:roundtrip.
 
 export const dinosaurios = [
   {

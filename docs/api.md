@@ -234,10 +234,30 @@ Las rutas del panel leen el token del header `x-auth-token` y **consultan el rol
 
 Solo `admin`. Cuerpo `{ "rol": "editor" }`. Mantiene `isAdmin` sincronizado. Nadie puede cambiar su propio rol (`400`), para que el último administrador no se quede fuera.
 
-### Catálogo editorial (fase 3: modelos, aún sin rutas)
+### Catálogo editorial (`/api/admin/catalog`)
 
-- `Animal` (`backend/models/Animal.js`): la ficha publicada, `{ _id, periodo, ficha, coords, articulos, version, publicadoEn }`, una entrada de `catalog.json`.
-- `Revision` (`backend/models/Revision.js`): un cambio propuesto con la ficha completa. Al pasar a `publicada` exige al menos una fuente, un resumen y un revisor; `autoaprobada` marca las que aprobó su propio autor.
+Modelos:
+
+- `Animal` (`backend/models/Animal.js`): la ficha publicada, `{ _id, periodo, orden, ficha, coords, articulos, version, publicadoEn }`, una entrada de `catalog.json`.
+- `Revision` (`backend/models/Revision.js`): un cambio propuesto con la ficha completa (`datos: { periodo, ficha, coords, articulos }`). Al pasar a `publicada` exige al menos una fuente, un resumen y un revisor; `autoaprobada` marca las que aprobó su propio autor y `commit` guarda el commit con que se publicó.
+
+Rutas (todas con `x-auth-token` del panel; rol mínimo `editor` salvo donde se indica):
+
+| Método y ruta | Qué hace |
+|---|---|
+| `GET /status` | Si el servidor carga las herramientas del catálogo desde `frontend/`, si GitHub está configurado y cuántas fichas hay en Mongo. Es lo primero que hay que mirar tras desplegar. |
+| `GET /animals`, `GET /animals/:id` | Fichas publicadas en Mongo. |
+| `GET /revisions?estado=&animalId=` | Las revisiones propias; un admin ve todas. |
+| `GET /revisions/:id` | Una revisión. |
+| `POST /revisions` | Crea un borrador: `{ animalId, periodo, ficha, coords, articulos, resumen, fuentes }`. Su `baseVersion` es la versión publicada en ese momento (0 si la ficha es nueva). |
+| `PUT /revisions/:id` | Edita un borrador o una rechazada propia (vuelve a borrador). |
+| `DELETE /revisions/:id` | Borra un borrador o una rechazada propia. |
+| `POST /revisions/:id/validar` | Valida el catálogo entero con el cambio, sin cambiar nada. |
+| `POST /revisions/:id/enviar` | Borrador → en revisión. Exige resumen y al menos una fuente. |
+| `POST /revisions/:id/aprobar` | **admin.** Publica: valida, hace el commit en GitHub y actualiza Mongo. `422` con los errores si no valida (queda rechazada); `409` si la ficha cambió desde que se editó o si el repositorio no coincide con Mongo. |
+| `POST /revisions/:id/rechazar` | **admin.** `{ motivo }`. En revisión → rechazada. |
+
+Al publicar, el servidor regenera los archivos de `frontend/src/data` desde el catálogo de Mongo con el cambio, comprueba que los archivos que van a cambiar coinciden en GitHub con lo que genera Mongo antes del cambio (si alguien los editó a mano, se detiene) y hace un solo commit con ellos, sin forzar la rama. Las publicaciones se procesan de una en una. Variables de entorno: `GITHUB_TOKEN` (permisos finos: contenidos de lectura y escritura, solo este repositorio), `GITHUB_REPO` (`dueño/repositorio`) y `GITHUB_BRANCH` (por defecto `main`).
 
 Las pruebas están en `backend/test` (`npm test` en `backend/`, sin base de datos).
 

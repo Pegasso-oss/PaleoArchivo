@@ -1,3 +1,7 @@
+// src/data/paleoceno.js
+// Formato generado desde el catálogo (scripts/catalog): si lo editas a mano, comprueba con
+// npm run catalog:roundtrip.
+
 export const dinosaurios = [
   {
     id: 22,

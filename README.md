@@ -171,6 +171,8 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [ ] Diseñar la migración del catálogo estático a API y MongoDB: modelo, script de migración, permisos editoriales y plan de vuelta atrás.
 - [ ] Migrar, con el validador como guardián también en la API.
 - [ ] Edición persistente desde administración, con historial de cambios y revisión antes de publicar.
+- [ ] **Historial público de cada ficha:** apartado "Qué ha cambiado" con cada corrección y su fuente, empezando por las correcciones documentadas en la v0.10.
+- [ ] **Datos abiertos y fichas para insertar:** API pública de solo lectura con las fichas y sus fuentes, y un código para insertar una tarjeta de ficha en blogs o webs de colegios.
 
 **Decisión de arquitectura:** no habrá edición parcial que se aparte del catálogo público; primero la migración completa.
 
@@ -180,13 +182,72 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [ ] Rendimiento en móvil: carga diferida del catálogo y de las imágenes del árbol.
 - [ ] Preparación de la publicación en Google Play.
 
+### 🕰️ v0.13 — Contexto: tiempo y ecosistemas
+
+- [ ] **¿Quién convivió con quién?:** línea de tiempo a escala con una barra por animal, de su aparición a su extinción; se eligen varios y se ve si coincidieron. Requiere un campo de aparición en las 200 fichas, sacado de sus fuentes.
+- [ ] **Páginas de yacimientos:** Burgess, Solnhofen, Morrison, Hell Creek, Messel, La Brea y otros, con su edad, su ambiente, el mapa y los animales del archivo hallados allí, en los 4 idiomas.
+- [ ] **Red trófica interactiva:** grafo de quién se comía a quién por período o yacimiento, construido con las rivalidades y las dietas; al pulsar un animal se iluminan sus presas y depredadores. Requiere ampliar las rivalidades con pruebas publicadas.
+- [ ] **Su pariente vivo:** en cada ficha, el animal actual más cercano con su foto (Megatherium y los perezosos, el dodo y la paloma de Nicobar), o la indicación de que no dejó descendientes.
+- [ ] **Fósiles cerca de ti:** con permiso de ubicación, los yacimientos del archivo más cercanos y sus animales, con la distancia.
+- [ ] **Curva de la biodiversidad:** diversidad de la vida en los últimos 540 millones de años con las cinco grandes extinciones marcadas y las fichas como puntos sobre la curva, a partir de una serie publicada.
+- [ ] **Pangea en movimiento:** deslizador de tiempo en el mapa paleogeográfico, de hace 600 millones de años a hoy, con los continentes moviéndose y los animales apareciendo en su yacimiento.
+- [ ] **Árbol de la vida en el tiempo:** el árbol con un eje de millones de años; cada rama empieza cuando aparece el grupo y se corta cuando se extingue, mostrando qué linajes sobrevivieron a cada extinción. Requiere fechas de origen para todos los clados.
+- [ ] **Clima de cada período:** gráficas de temperatura media, CO₂ y nivel del mar a lo largo del tiempo, con cada período marcado, a partir de series publicadas.
+- [ ] **Paisajes y plantas:** la vegetación de cada período (bosques de licopodios, helechos con semilla, la llegada de las flores y la hierba), con unas 15 fichas nuevas de plantas fósiles.
+
+### 📚 v0.14 — Aprender
+
+- [ ] **Raíces de los nombres:** diccionario de raíces griegas y latinas ("saurus", "ceras", "odon"…) con su significado y todos los animales que las llevan.
+- [ ] **Glosario enlazado:** los términos técnicos de los artículos (clado, permineralización, coprolito, holotipo…) muestran su definición al pasar por encima, con una página de glosario en los 4 idiomas.
+- [ ] **Rutas guiadas:** recorridos temáticos de 6 a 10 fichas con hilo narrativo ("Gigantes del mar", "Supervivientes de las extinciones", "Del pez al tetrápodo"…) y progreso.
+- [ ] **Escuchar la ficha:** botón que lee el artículo en voz alta en el idioma elegido y otro que pronuncia el nombre científico, con la síntesis de voz del navegador.
+- [ ] **Mitos y realidades:** unos 20 mitos populares desmontados con fuente (el Velociraptor del cine, el megalodón vivo…), enlazados a las fichas.
+- [ ] **Historia de la paleontología:** línea de tiempo de los grandes hallazgos y sus protagonistas (Mary Anning, Cuvier, la guerra de los huesos de Cope y Marsh…), enlazada a las fichas que describieron.
+- [ ] **Guía de campo de fósiles:** cómo reconocer los fósiles más comunes (ammonites, trilobites, belemnites, dientes de tiburón) y qué hacer si encuentras uno, con la normativa de patrimonio paleontológico en España.
+- [ ] **Relatos en audio por período:** un episodio corto por período que cuenta cómo era el mundo y presenta a sus animales, enlazado desde la cronología.
+- [ ] **Versión para niños:** un interruptor que cambia cada artículo por una versión sencilla para 6 a 10 años, en los 4 idiomas y con la misma validación.
+- [ ] **Fichas imprimibles para clase:** hoja A4 con foto, datos, resumen y preguntas de comprensión, en el idioma elegido.
+- [ ] **Modo museo:** modo quiosco para tabletas de museos y colegios, y códigos QR por ficha para imprimir junto a una vitrina o un póster.
+
+### 🖼️ v0.15 — Imágenes, escala y museos
+
+- [ ] **Álbum de fotos en cada ficha:** la foto principal pasa a ser un carrusel con flechas a los lados del color de la dieta; la izquierda no aparece en la primera foto ni la derecha en la última. Varias imágenes por ficha, cada una con su crédito de Wikimedia Commons.
+- [ ] **Del fósil al animal:** deslizador entre la foto del fósil real y la reconstrucción en vida, indicando qué es hueso conservado y qué es interpretación.
+- [ ] **Cómo ha cambiado su imagen:** reconstrucciones históricas de un animal a lo largo del tiempo (el Iguanodon de 1850, el T. rex arrastrando la cola…), con ilustraciones de dominio público.
+- [ ] **Desfile a escala:** hasta 8 animales en fila a la misma escala, junto a referencias como una persona, un autobús o una ballena azul.
+- [ ] **Tú frente a él:** en la escala de tamaño, la silueta de persona toma la altura que escribas, guardada en el perfil.
+- [ ] **Dónde verlo:** museos que exponen cada animal (fósil original o réplica) y un mapa de museos, con especial atención a España, todo con fuente.
+- [ ] **Un día en el pasado:** escenas ilustradas de un ecosistema (Hell Creek, Burgess, Messel) con puntos que abren cada animal y planta, y un recorrido narrado del amanecer a la noche. Requiere paleoarte encargado o con licencia.
+- [ ] **Modelos 3D de fósiles:** visor 3D en la ficha para girar y ampliar cráneos y esqueletos escaneados por museos (Smithsonian 3D, MorphoSource, Sketchfab con licencia libre).
+- [ ] **El animal en tu salón:** realidad aumentada desde el móvil para ver el animal a tamaño real, con WebXR o model-viewer y modelos de cuerpo entero con licencia.
+
+### 🎮 v0.16 — Jugar
+
+- [ ] **Excavación virtual:** minijuego de retirar capas de roca, descubrir huesos, identificarlos y revelar de qué animal son, con varios yacimientos jugables.
+- [ ] **Duelo de cartas:** juego tipo Top Trumps con las fichas como cartas (longitud, antigüedad, conservación), contra la máquina o contra un amigo en tiempo real.
+
 ### 🚀 v1.0 — Presentación y comunidad
 
 - [ ] Compartir fichas con vista previa e imagen social.
 - [ ] Ranking semanal de especies más visitadas.
 - [ ] Modo trivia basado en el catálogo validado.
 - [ ] Modo presentación a pantalla completa y transiciones entre páginas.
+- [ ] **Novedades paleontológicas:** descubrimientos recientes que afectan a las fichas, enlazados a su estudio y a la ficha que cambia, revisados cada mes.
+- [ ] **Vota la próxima ficha:** los usuarios proponen animales que faltan y votan; los más votados entran en el siguiente lote, con crédito para quien los propuso.
+- [ ] **Contribuciones con revisión:** cualquier usuario propone una corrección con su fuente; un editor la revisa y, si la aprueba, se publica con crédito y queda en el historial de la ficha.
+- [ ] **Estadísticas del archivo:** página pública con cifras del catálogo (fichas por período, grupo y dieta, extremos de tamaño, fuentes citadas, palabras escritas).
+- [ ] **Boletín mensual:** correo para suscriptores con doble confirmación, enviado con Resend: fichas nuevas, novedades, efeméride del mes y un animal destacado.
 - [ ] Onboarding, política de privacidad y versión firmada en Google Play.
+
+### 🌍 v1.1 — Más idiomas
+
+- [ ] Interfaz y los 200 artículos completos en **portugués, alemán, catalán, sueco y japonés**, con la misma revisión que los cuatro idiomas actuales. El japonés necesita además una tipografía con caracteres japoneses y revisar los textos que se cortan por longitud.
+
+### 🗃️ Archivadas para más adelante
+
+Ideas buenas que hoy no son viables; se retoman cuando cambien las condiciones.
+
+- **Pregunta al archivo:** buscador conversacional que responde con fichas y citas de sus artículos, sin inventar fuera de ellos. Necesita un modelo de IA en el servidor, búsqueda sobre los artículos y control de coste y de uso.
 
 ---
 

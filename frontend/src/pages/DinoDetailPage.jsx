@@ -20,6 +20,10 @@ import AnimalNotes from "../components/AnimalNotes";
 import SizeScale from "../components/SizeScale";
 import { formatMeasure } from "../data/sizeUtils";
 import { imageFitClass } from "../data/imageFit";
+import { animalPhotos } from "../data/photos";
+import PhotoCarousel from "../components/PhotoCarousel";
+import ShareButton from "../components/ShareButton";
+import { animalMeta } from "../data/shareMeta";
 import { getExtinctionEndingPeriod } from "../data/extinctionData";
 import { getAnimalCoords } from "../data/paleomapCoords";
 import { getRelatedAnimals } from "../data/relatedAnimals";
@@ -313,6 +317,7 @@ const DinoDetailPage = () => {
   const isLight = colorTheme === "light";
   const [toast, setToast] = useState({ show: false, msg: "", type: "success" });
   const [printQuestions, setPrintQuestions] = useState(false);
+  const [photoState, setPhotoState] = useState({ id: null, index: 0 });
 
   useEffect(() => { window.scrollTo(0, 0); }, [id]);
 
@@ -388,12 +393,14 @@ const DinoDetailPage = () => {
     conservacion >= 80 ? "#22c55e" :
     conservacion >= 50 ? "#f59e0b" : "#ef4444";
 
-  const imageCredit = dino.imagenFuente && (
-    <a href={dino.imagenFuente} target="_blank" rel="noreferrer"
-      className={`inline-flex items-center gap-1 mt-1.5 font-mono text-[10px] uppercase tracking-widest hover:underline ${isLight ? "text-stone-400" : "text-stone-500"}`}>
-      {dd.imageSource} <ExternalLink size={10} />
-    </a>
+  // Carrusel: la foto elegida se recuerda solo mientras se está en esta ficha.
+  const photos = animalPhotos(dino);
+  const photoIndex = photoState.id === dino.id ? photoState.index : 0;
+  const setPhotoIndex = (index) => setPhotoState({ id: dino.id, index });
+  const carousel = (
+    <PhotoCarousel photos={photos} index={photoIndex} onIndex={setPhotoIndex} name={dino.nombre} hex={hex} isLight={isLight} />
   );
+  const share = animalMeta(dino);
 
   const extraFields = [
     { label: dd.type, value: cladeLabel(dino.clado, language) },
@@ -402,7 +409,7 @@ const DinoDetailPage = () => {
   ].filter(f => f.value);
 
   const printRecord = article && buildPrintRecord({
-    dino, image: dino.imagen, article, subName, language, tSection,
+    dino, photo: photos[photoIndex], article, subName, language, tSection,
     extinctionText: dino.extincion && formatExtinction(dino.extincion, dd, language),
   });
 
@@ -475,10 +482,7 @@ const DinoDetailPage = () => {
 
             {/* Imagen móvil */}
             <div className="lg:hidden">
-              <div className="rounded-xl overflow-hidden border aspect-[4/3]" style={{ borderColor: `${hex}30` }}>
-                <img src={dino.imagen} alt={dino.nombre} className={`w-full h-full ${imageFitClass(dino)}`} />
-              </div>
-              {imageCredit}
+              {carousel}
             </div>
 
             {/* Descripción */}
@@ -489,6 +493,8 @@ const DinoDetailPage = () => {
             <div className="flex flex-wrap gap-2">
               <ListenButtons animal={dino} article={article} language={language} hex={hex} isLight={isLight} />
               <PrintMenu record={printRecord} onPrintQuestions={setPrintQuestions} hex={hex} isLight={isLight} />
+              <ShareButton title={share.title} url={share.url} hex={hex} isLight={isLight}
+                onCopied={() => setToast({ show: true, msg: dd.linkCopied, type: "success" })} />
             </div>
             <NameRoots animal={dino} language={language} hex={hex} isLight={isLight} />
 
@@ -577,10 +583,7 @@ const DinoDetailPage = () => {
           {/* COLUMNA DERECHA */}
           <div className="flex flex-col gap-4 lg:sticky lg:top-24">
             <div className="hidden lg:block">
-              <div className="rounded-xl overflow-hidden border aspect-[4/3]" style={{ borderColor: `${hex}30` }}>
-                <img src={dino.imagen} alt={dino.nombre} className={`w-full h-full ${imageFitClass(dino)}`} />
-              </div>
-              {imageCredit}
+              {carousel}
             </div>
             {extraFields.length > 0 && (
               <div className={`rounded-xl border overflow-hidden ${isLight ? "bg-white border-stone-100" : "bg-white/[0.04] border-white/[0.06]"}`}>

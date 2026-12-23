@@ -236,3 +236,24 @@ export function validateGlossary({ glossary }) {
   });
   return errors;
 }
+
+// Álbumes de fotos: cada clave es una ficha, sin archivos repetidos ni la imagen principal otra vez.
+export function validateAlbums({ animals, albums }) {
+  const errors = [];
+  const byId = new Map(animals.map((a) => [a.id, a]));
+  Object.entries(albums).forEach(([id, files]) => {
+    const animal = byId.get(Number(id));
+    if (!animal) {
+      errors.push({ nombre: `Álbum ${id}`, message: "No hay ninguna ficha con ese id." });
+      return;
+    }
+    if (!Array.isArray(files) || !files.length || !files.every(hasText)) {
+      errors.push({ nombre: animal.nombre, message: "El álbum debe ser una lista de nombres de archivo de Commons." });
+      return;
+    }
+    if (new Set(files).size !== files.length) errors.push({ nombre: animal.nombre, message: "El álbum repite una foto." });
+    const cover = decodeURIComponent(animal.imagen.split("?")[0].split("/").pop());
+    if (files.includes(cover)) errors.push({ nombre: animal.nombre, message: "El álbum repite la imagen principal." });
+  });
+  return errors;
+}

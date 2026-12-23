@@ -7,10 +7,7 @@ import { getDietLabel } from "./dietConfig";
 import { formatMeasure } from "./sizeUtils";
 import { cladeLabel } from "./taxonomy";
 import { getAnimalCoords } from "./paleomapCoords";
-
-export const SITE = "paleoarchivo.vercel.app";
-
-export const displayName = (nombre) => nombre.charAt(0) + nombre.slice(1).toLowerCase();
+import { SITE, displayName } from "./site";
 
 // Animales enlazados en la sección "ecosistema" del artículo, con el texto con que aparecen.
 const neighbours = (article) =>
@@ -45,8 +42,8 @@ function buildQuestions({ dino, article, language, extinctionText, tSection }) {
   };
 }
 
-// image: la foto que la ficha está mostrando (cuando haya carrusel, la seleccionada).
-export function buildPrintRecord({ dino, image, article, subName, extinctionText, language, tSection }) {
+// photo: la foto que el carrusel de la ficha está mostrando ({ url, fuente }).
+export function buildPrintRecord({ dino, photo, article, subName, extinctionText, language, tSection }) {
   const dd = tSection("dinoDetail");
   const at = tSection("article");
   const regions = tSection("regions");
@@ -59,8 +56,8 @@ export function buildPrintRecord({ dino, image, article, subName, extinctionText
     url,
     name: dino.nombre,
     subName,
-    image,
-    imageCredit: dino.imagenFuente && dd.printImage.replace("{url}", dino.imagenFuente),
+    image: photo.url,
+    imageCredit: photo.fuente && dd.printImage.replace("{url}", photo.fuente),
     rows: [
       [dd.era, tSection("periodNames")[dino.era]],
       [dd.type, cladeLabel(dino.clado, language)],

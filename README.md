@@ -217,7 +217,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 ### 🖼️ v0.15 — Imágenes, escala y museos
 
-- [ ] **Álbum de fotos en cada ficha:** la foto principal pasa a ser un carrusel con flechas a los lados del color de la dieta; la izquierda no aparece en la primera foto ni la derecha en la última. Varias imágenes por ficha, cada una con su crédito de Wikimedia Commons.
+- [x] **Álbum de fotos en cada ficha:** la foto principal pasa a ser un carrusel con flechas a los lados del color de la dieta; la izquierda no aparece en la primera foto ni la derecha en la última. Varias imágenes por ficha, cada una con su crédito de Wikimedia Commons. *177 fichas con álbum (557 fotos extra de Commons: fósiles, esqueletos y reconstrucciones del artículo de la Wikipedia de cada animal), en `data/albums.js` y validado; también con puntos, teclado y deslizar en el móvil. La hoja impresa y el PDF usan la foto que se está viendo.*
 - [ ] **Del fósil al animal:** deslizador entre la foto del fósil real y la reconstrucción en vida, indicando qué es hueso conservado y qué es interpretación.
 - [ ] **Cómo ha cambiado su imagen:** reconstrucciones históricas de un animal a lo largo del tiempo (el Iguanodon de 1850, el T. rex arrastrando la cola…), con ilustraciones de dominio público.
 - [x] **Desfile a escala:** hasta 8 animales en fila a la misma escala, junto a referencias como una persona, un autobús o una ballena azul.
@@ -234,7 +234,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 ### 🚀 v1.0 — Presentación y comunidad
 
-- [ ] Compartir fichas con vista previa e imagen social.
+- [x] Compartir fichas con vista previa e imagen social. *Botón "Compartir" en la ficha (menú del sistema en el móvil, copiar enlace en el ordenador) y `middleware.js` en Vercel, que sirve /animal/<nombre> con título, descripción y foto del animal para X, WhatsApp, Telegram…*
 - [ ] Ranking semanal de especies más visitadas.
 - [ ] Modo trivia basado en el catálogo validado.
 - [ ] Modo presentación a pantalla completa y transiciones entre páginas.

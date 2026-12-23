@@ -20,7 +20,7 @@ const vite = await createServer({
 });
 
 try {
-  const [{ allAnimals }, { DIET_CONFIG }, { ERAS }, { ANIMAL_COORDS, REGIONS }, { validateCatalog, validateMyths, validateRoutes, validateGlossary }, { loadAllArticles }, { validateArticles }, { MYTHS }, { ROUTES }, { GLOSSARY }] = await Promise.all([
+  const [{ allAnimals }, { DIET_CONFIG }, { ERAS }, { ANIMAL_COORDS, REGIONS }, { validateCatalog, validateMyths, validateRoutes, validateGlossary, validateAlbums }, { loadAllArticles }, { validateArticles }, { MYTHS }, { ROUTES }, { GLOSSARY }, { ALBUMS }] = await Promise.all([
     vite.ssrLoadModule("/src/data/allData.js"),
     vite.ssrLoadModule("/src/data/dietConfig.js"),
     vite.ssrLoadModule("/src/data/timelineData.js"),
@@ -31,6 +31,7 @@ try {
     vite.ssrLoadModule("/src/data/myths.js"),
     vite.ssrLoadModule("/src/data/routes.js"),
     vite.ssrLoadModule("/src/data/glossary.js"),
+    vite.ssrLoadModule("/src/data/albums.js"),
   ]);
 
   const { errors, warnings, mappedCount } = validateCatalog({
@@ -45,18 +46,21 @@ try {
   const mythErrors = validateMyths({ animals: allAnimals, myths: MYTHS });
   const routeErrors = validateRoutes({ animals: allAnimals, routes: ROUTES });
   const glossaryErrors = validateGlossary({ glossary: GLOSSARY });
+  const albumErrors = validateAlbums({ animals: allAnimals, albums: ALBUMS });
 
   const uniqueIds = new Set(allAnimals.map((animal) => animal?.id)).size;
   console.log(`Catálogo validado: ${allAnimals.length} fichas, ${uniqueIds} IDs y ${mappedCount} puntos cartográficos.`);
   console.log(`Artículos completos en 4 idiomas: ${articles.complete}/${allAnimals.length}.`);
+  console.log(`Álbumes de fotos: ${Object.keys(ALBUMS).length} fichas, ${Object.values(ALBUMS).flat().length} fotos extra.`);
   printIssues("Advertencias", warnings);
   printIssues("Errores", errors);
   printIssues("Errores en artículos", articles.errors);
   printIssues("Errores en mitos", mythErrors);
   printIssues("Errores en rutas", routeErrors);
   printIssues("Errores en el glosario", glossaryErrors);
+  printIssues("Errores en los álbumes", albumErrors);
 
-  if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length) process.exitCode = 1;
+  if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length || albumErrors.length) process.exitCode = 1;
 } finally {
   await vite.close();
 }

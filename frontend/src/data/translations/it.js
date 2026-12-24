@@ -733,6 +733,8 @@ export default {
       NAME_REQUIRED: "Il nome è obbligatorio.",
       INVALID_PERIOD: "Questo periodo geologico non è valido.",
       SUGGESTION_FAILED: "Impossibile inviare il suggerimento. Riprova.",
+      TOO_LONG: "Un campo è troppo lungo: il nome ammette 100 caratteri e la fonte 400.",
+      INVALID_PHOTO: "La foto non è valida: carica un'immagine PNG, JPG, GIF o WebP fino a 3 MB.",
       NOTE_TEXT_REQUIRED: "La nota non può essere vuota.",
       NOTE_TOO_LONG: "La nota non può superare i 1000 caratteri.",
       NO_TOKEN: "Accedi per continuare.",

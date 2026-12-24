@@ -28,7 +28,7 @@ PaleoArchivo/
 │       ├── api/
 │       │   └── apiClient.js          # Axios centralizado con JWT automático
 │       ├── assets/
-│       │   └── logo.png
+│       │   └── logo.webp
 │       ├── components/
 │       │   ├── DinoCard.jsx          # Tarjeta de animal con rivales y favorito
 │       │   ├── EraCard.jsx           # Tarjeta de era geológica

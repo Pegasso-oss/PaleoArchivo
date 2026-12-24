@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Mail, Lock, User, CheckCircle2, Eye, EyeOff } from "lucide-react";
-import BrachioSkull from "../assets/CBrachio.png";
+import BrachioSkull from "../assets/CBrachio.webp";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";

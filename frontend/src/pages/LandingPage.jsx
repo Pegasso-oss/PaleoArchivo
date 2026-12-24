@@ -11,7 +11,7 @@ import {
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";
-import BrachioSkull from "../assets/CBrachio.png";
+import BrachioSkull from "../assets/CBrachio.webp";
 import { NAV_SECTIONS } from "../data/navSections";
 import { getSizeCategory } from "../data/sizeUtils";
 import { MAJOR_GROUPS, cladeLabel, isInClade } from "../data/taxonomy";

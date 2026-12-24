@@ -5,7 +5,7 @@ import {
   LogIn, User, LogOut, LockOpen, AlertTriangle,
   Sun, Moon, ChevronDown, Star, Clock, Scale, X, Languages, Dices, Sparkles,
 } from "lucide-react";
-import paleoLogo from "../assets/logo.png";
+import paleoLogo from "../assets/logo.webp";
 import { allAnimals } from "../data/allData";
 import { useUser } from "../context/useUser";
 import { useFavorites } from "../context/useFavorites";

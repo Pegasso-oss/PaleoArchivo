@@ -53,8 +53,9 @@ const HolocenoPage = lazy(() => import("./pages/HolocenoPage.jsx"));
 import Header        from "./components/Header.jsx";
 import WhatsNewPopup from "./components/WhatsNew.jsx";
 import Footer        from "./components/Footer.jsx";
-import Login         from "./components/Login.jsx";
-import Register      from "./components/Register.jsx";
+// Login y Register usan framer-motion: se cargan al abrir su ruta para no meterla en la primera visita.
+const Login = lazy(() => import("./components/Login.jsx"));
+const Register = lazy(() => import("./components/Register.jsx"));
 import Toast         from "./components/Toast.jsx";
 import TimelineModal from "./components/TimelineModal.jsx";
 

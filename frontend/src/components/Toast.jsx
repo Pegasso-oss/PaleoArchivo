@@ -1,7 +1,6 @@
 // src/components/Toast.jsx
 import React, { useEffect } from "react";
 import { createPortal } from "react-dom";
-import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle, XCircle } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
 
@@ -17,12 +16,10 @@ const Toast = ({ message, type, isVisible, onClose }) => {
   }, [isVisible, onClose]);
 
   return createPortal(
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          initial={{ y: -20, opacity: 0 }}
-          animate={{ y: 0, opacity: 1 }}
-          exit={{ y: -20, opacity: 0 }}
+    isVisible && (
+        <div
+          role="status"
+          className="toast-in"
           style={{ 
             position: "fixed",
             top: "90px",
@@ -56,9 +53,8 @@ const Toast = ({ message, type, isVisible, onClose }) => {
               </p>
             </div>
           </div>
-        </motion.div>
-      )}
-    </AnimatePresence>,
+        </div>
+    ),
     document.body
   );
 };

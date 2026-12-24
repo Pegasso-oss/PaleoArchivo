@@ -70,3 +70,11 @@ html, body {
   html, body { background: #fff !important; }
   header, footer { display: none !important; }
 }
+
+/* Aviso (Toast): entra deslizándose desde arriba. Sin framer-motion para no cargarla en la primera visita. */
+@keyframes toast-in {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.toast-in { animation: toast-in 0.2s ease-out; }
+@media (prefers-reduced-motion: reduce) { .toast-in { animation: none; } }

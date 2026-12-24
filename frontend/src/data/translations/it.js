@@ -655,6 +655,22 @@ export default {
       random: "Vedi una scheda a caso",
     },
 
+    // Nombres para lectores de pantalla de los botones que solo tienen un icono.
+    a11y: {
+      close: "Chiudi",
+      clearSearch: "Cancella la ricerca",
+      nextFact: "Un'altra curiosità",
+      addFavorite: "Aggiungi ai preferiti",
+      removeFavorite: "Rimuovi dai preferiti",
+      expand: "Espandi",
+      collapse: "Comprimi",
+      swap: "Scambia le due specie",
+      zoomIn: "Ingrandisci",
+      zoomOut: "Riduci",
+      showPassword: "Mostra la password",
+      hidePassword: "Nascondi la password",
+    },
+
     fossilGuide: {
       kicker: "Divulgazione",
       title: "Guida da campo ai fossili",

@@ -82,7 +82,8 @@ const TreePage = () => {
   const navigate = useNavigate();
   const { theme, language } = useUser();
   const isLight = theme === "light";
-  const tp = useTranslation().tSection("treePage");
+  const { tSection } = useTranslation();
+  const tp = tSection("treePage");
   const s = (key) => tp[key];
 
   const svgRef = useRef(null);
@@ -240,7 +241,7 @@ const TreePage = () => {
           <p className={"text-[11px] leading-relaxed mt-1 " + (isLight ? "text-stone-500" : "text-[#6b5d4b]")}>{s("hint")}</p>
           <div className={"mt-4 flex items-center gap-2 rounded-lg border px-3 py-2 " + (isLight ? "border-stone-200 bg-white/60" : "border-[#2a2520] bg-[#0c0b0a]")}>
             <Search size={14} className="text-amber-600 shrink-0" />
-            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={s("search")}
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={s("search")} aria-label={s("search")}
               className={"w-full bg-transparent outline-none text-xs " + (isLight ? "text-stone-700" : "text-[#e7dcc8]")} />
           </div>
         </div>
@@ -254,7 +255,7 @@ const TreePage = () => {
                   className={"flex items-center rounded-md text-xs transition-colors "
                     + (selected === c.id ? "bg-amber-600/15 text-amber-500" : isLight ? "text-stone-600 hover:bg-stone-200/60" : "text-[#c8b89a] hover:bg-white/5")}>
                   {!q && hasChildren(c.id) ? (
-                    <button onClick={() => toggleList(c.id)} className="p-1 shrink-0 text-amber-600">
+                    <button onClick={() => toggleList(c.id)} aria-expanded={expanded} aria-label={tSection("a11y")[expanded ? "collapse" : "expand"]} className="p-1 shrink-0 text-amber-600">
                       <ChevronRight size={12} className={"transition-transform " + (expanded ? "rotate-90" : "")} />
                     </button>
                   ) : <span className="w-5 shrink-0" />}
@@ -335,8 +336,8 @@ const TreePage = () => {
           </button>
         )}
         <div className="absolute right-4 bottom-4 flex gap-2">
-          <button onClick={() => zoomBy(1.25)} className={"w-10 h-10 flex items-center justify-center rounded-lg border-2 " + (isLight ? "bg-white border-stone-200 text-stone-600" : "bg-black/60 border-white/10 text-amber-500")}><Plus size={16} /></button>
-          <button onClick={() => zoomBy(0.8)} className={"w-10 h-10 flex items-center justify-center rounded-lg border-2 " + (isLight ? "bg-white border-stone-200 text-stone-600" : "bg-black/60 border-white/10 text-amber-500")}><Minus size={16} /></button>
+          <button onClick={() => zoomBy(1.25)} aria-label={tSection("a11y").zoomIn} title={tSection("a11y").zoomIn} className={"w-10 h-10 flex items-center justify-center rounded-lg border-2 " + (isLight ? "bg-white border-stone-200 text-stone-600" : "bg-black/60 border-white/10 text-amber-500")}><Plus size={16} /></button>
+          <button onClick={() => zoomBy(0.8)} aria-label={tSection("a11y").zoomOut} title={tSection("a11y").zoomOut} className={"w-10 h-10 flex items-center justify-center rounded-lg border-2 " + (isLight ? "bg-white border-stone-200 text-stone-600" : "bg-black/60 border-white/10 text-amber-500")}><Minus size={16} /></button>
           <button onClick={showAll}
             className={"h-10 px-4 flex items-center gap-2 rounded-lg border-2 font-mono text-[10px] uppercase tracking-widest font-bold " + (isLight ? "bg-white border-stone-200 text-stone-600" : "bg-black/60 border-white/10 text-amber-500")}>
             <Maximize2 size={14} />{s("fitAll")}

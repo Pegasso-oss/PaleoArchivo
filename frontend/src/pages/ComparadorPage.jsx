@@ -51,6 +51,7 @@ function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm 
               onFocus={() => setOpen(true)}
               onBlur={() => setTimeout(() => setOpen(false), 150)}
               placeholder={cm.searchPlh}
+              aria-label={`${label}: ${cm.searchPlh}`}
               className={`flex-1 bg-transparent font-mono text-[11px] uppercase tracking-wide outline-none ${isLight ? "text-stone-700 placeholder:text-stone-300" : "text-[#f5e6c8] placeholder:text-[#3a3028]"}`}
             />
           </div>
@@ -283,7 +284,7 @@ export default function ComparadorPage() {
           <div className="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] gap-4 items-end">
             <AnimalPicker value={animalA} onChange={setAnimalA} exclude={animalB}
               isLight={isLight} accentHex={colorA} label={cm.speciesA} cm={cm} />
-            <button onClick={swap}
+            <button onClick={swap} aria-label={tSection("a11y").swap} title={tSection("a11y").swap}
               className={`flex items-center justify-center w-9 h-9 rounded-lg border transition-all hover:scale-110 mx-auto
                 ${isLight ? "border-stone-200 text-stone-400 hover:border-amber-400 hover:text-amber-600"
                           : "border-[#2a2520] text-[#4a3f32] hover:border-amber-600/40 hover:text-amber-500"}`}>

@@ -18,6 +18,11 @@ export const UserProvider = ({ children }) => {
     localStorage.setItem('theme', theme);
   }, [theme]);
 
+  // El idioma de la página para lectores de pantalla, traductores y buscadores.
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   const toggleTheme = () => setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
 
   // Cambia de idioma cuando sus textos ya están descargados (data/i18n.js) y lo guarda en localStorage.

@@ -655,6 +655,22 @@ export default {
       random: "See a random record",
     },
 
+    // Nombres para lectores de pantalla de los botones que solo tienen un icono.
+    a11y: {
+      close: "Close",
+      clearSearch: "Clear the search",
+      nextFact: "Another fun fact",
+      addFavorite: "Add to favourites",
+      removeFavorite: "Remove from favourites",
+      expand: "Expand",
+      collapse: "Collapse",
+      swap: "Swap the two species",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      showPassword: "Show password",
+      hidePassword: "Hide password",
+    },
+
     fossilGuide: {
       kicker: "Learn",
       title: "Fossil field guide",

@@ -88,6 +88,7 @@ const FavoritesPage = () => {
   return (
     <div className={`min-h-screen font-mono transition-colors duration-500 ${isLight ? "bg-[#f7f3ee]" : "bg-[#0c0b0a]"}`}>
       <div className="max-w-7xl mx-auto px-4 py-8 pb-20">
+        <h1 className="sr-only">{tSection("header").favorites}</h1>
 
         {/* Botón volver */}
         <button

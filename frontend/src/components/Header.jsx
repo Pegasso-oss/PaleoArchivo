@@ -195,12 +195,13 @@ const Header = () => {
               onPointerDown={startLogoPress} onPointerUp={endLogoPress} onPointerLeave={endLogoPress}
               onContextMenu={(e) => { if (kiosk) e.preventDefault(); }}
               onClick={(e) => { if (logoPress.current.fired) { e.preventDefault(); logoPress.current.fired = false; } }}>
-              <img src={paleoLogo} alt="Logo"
+              <img src={paleoLogo} alt="PaleoArchivo"
                 className="h-10 md:h-20 w-auto transition-transform group-hover:scale-110" />
               <div className="hidden xl:flex flex-col">
-                <h1 className={`text-3xl font-black tracking-tighter uppercase italic ${isLight ? "text-stone-900" : "text-white"}`}>
+                {/* No es h1: el título principal (h1) es el de cada página. */}
+                <p className={`text-3xl font-black tracking-tighter uppercase italic ${isLight ? "text-stone-900" : "text-white"}`}>
                   Paleo<span className="text-amber-600">Archivo</span>
-                </h1>
+                </p>
                 <div className="flex items-center gap-2 mt-2">
                   <div className="h-0.5 w-8 bg-amber-500/40" />
                   <span className={`text-sm font-light tracking-[0.2em] uppercase italic max-w-[15rem] 2xl:max-w-none truncate ${isLight ? "text-stone-600" : "text-white"}`}>
@@ -321,7 +322,7 @@ const Header = () => {
             </div>
 
             {/* Tema */}
-            <button onClick={toggleTheme}
+            <button onClick={toggleTheme} aria-label={isLight ? t.darkMode : t.lightMode} title={isLight ? t.darkMode : t.lightMode}
               className={`hidden md:flex items-center justify-center border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
                 ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}>
               {isLight

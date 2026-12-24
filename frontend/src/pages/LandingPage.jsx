@@ -143,7 +143,7 @@ const DatoCurioso = ({ isLight }) => {
           <span className="mr-1.5">{fact.emoji}</span>{fact.texto}
         </p>
       </div>
-      <button onClick={nextFact}
+      <button onClick={nextFact} aria-label={tSection("a11y").nextFact} title={tSection("a11y").nextFact}
         className={"shrink-0 p-2 rounded-xl transition-all hover:scale-110 active:scale-95 " + (isLight ? "text-stone-400 hover:text-amber-600 hover:bg-amber-50" : "text-[#4a3f32] hover:text-amber-500 hover:bg-amber-500/10")}>
         <RefreshCw size={15} className={animating ? "animate-spin" : ""} />
       </button>
@@ -394,7 +394,7 @@ const LandingPage = () => {
                 <p className={"text-[9px] uppercase tracking-widest " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{lnd.logoutSub}</p>
               </div>
             </div>
-            <button onClick={() => setShowLogoutMsg(false)} className={"transition-colors " + (isLight ? "text-stone-400 hover:text-amber-600" : "text-[#4a3f32] hover:text-amber-500")}><X size={16} /></button>
+            <button onClick={() => setShowLogoutMsg(false)} aria-label={tSection("a11y").close} className={"transition-colors " + (isLight ? "text-stone-400 hover:text-amber-600" : "text-[#4a3f32] hover:text-amber-500")}><X size={16} /></button>
           </div>
           <div className="h-[2px] w-full bg-stone-800">
             <div className={"h-full bg-amber-600 transition-all ease-linear " + (showLogoutMsg ? "w-0 duration-[5000ms]" : "w-full duration-0")} />
@@ -517,10 +517,11 @@ const LandingPage = () => {
               </div>
               <input type="text" value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); if (e.target.value) setShowDropdown(true); }}
                 placeholder={lnd.searchPlaceholder.toUpperCase()}
+                aria-label={lnd.searchPlaceholder}
                 className={"w-full border rounded-xl py-4 pl-14 pr-12 text-sm font-mono tracking-widest focus:outline-none focus:border-amber-600/50 transition-all uppercase " + (isLight ? "bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-300" : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#2a2520] focus:border-amber-600")}
               />
               {searchTerm && (
-                <button onClick={() => { setSearchTerm(""); if (!anyFilter) setShowDropdown(false); }}
+                <button onClick={() => { setSearchTerm(""); if (!anyFilter) setShowDropdown(false); }} aria-label={tSection("a11y").clearSearch}
                   className={"absolute inset-y-0 right-5 flex items-center transition-colors " + (isLight ? "text-stone-400 hover:text-amber-600" : "text-[#4a3f32] hover:text-amber-500")}>
                   <X size={18} />
                 </button>

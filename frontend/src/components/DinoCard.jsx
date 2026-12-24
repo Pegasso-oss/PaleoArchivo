@@ -28,6 +28,7 @@ const DinoCard = ({ dino }) => {
   const { tSection } = useTranslation();
   const showAchievement = useAchievementToast();
   const dc = tSection("dinoCard");
+  const a11y = tSection("a11y");
   const isLight = theme === "light";
   const [toast, setToast] = useState({ show: false, msg: "", type: "success" });
 
@@ -96,7 +97,8 @@ const DinoCard = ({ dino }) => {
       )}
 
       {/* Botón favorito */}
-      <button onClick={handleFavoriteClick}
+      <button onClick={handleFavoriteClick} aria-pressed={isFav}
+        aria-label={`${isFav ? a11y.removeFavorite : a11y.addFavorite}: ${dino.nombre}`}
         className={`absolute top-3 right-3 z-20 p-2 rounded-full backdrop-blur-md shadow-lg
           transition-all active:scale-90 border
           ${isLight ? "bg-white/70 border-stone-200 text-stone-400 hover:bg-white" : "bg-black/40 border-white/10 text-stone-500 hover:bg-black/60"}`}>

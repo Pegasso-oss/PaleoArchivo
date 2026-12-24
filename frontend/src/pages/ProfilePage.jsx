@@ -613,6 +613,7 @@ const ProfilePage = () => {
       className={`min-h-screen font-mono transition-colors duration-500 ${isLight ? "bg-[#f7f3ee]" : "bg-[#0c0b0a]"}`}>
       <Toast isVisible={toast.show} message={toast.msg} type={toast.type}
         onClose={() => setToast(t => ({ ...t, show: false }))} />
+      <h1 className="sr-only">{tSection("header").profile}</h1>
 
       <div className="max-w-5xl mx-auto px-4 py-8 pb-20">
 

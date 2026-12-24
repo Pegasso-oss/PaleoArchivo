@@ -659,6 +659,22 @@ export default {
       random: "Ver una ficha al azar",
     },
 
+    // Nombres para lectores de pantalla de los botones que solo tienen un icono.
+    a11y: {
+      close: "Cerrar",
+      clearSearch: "Borrar la búsqueda",
+      nextFact: "Otro dato curioso",
+      addFavorite: "Añadir a favoritos",
+      removeFavorite: "Quitar de favoritos",
+      expand: "Desplegar",
+      collapse: "Plegar",
+      swap: "Intercambiar las dos especies",
+      zoomIn: "Acercar",
+      zoomOut: "Alejar",
+      showPassword: "Mostrar la contraseña",
+      hidePassword: "Ocultar la contraseña",
+    },
+
     fossilGuide: {
       kicker: "Divulgación",
       title: "Guía de campo de fósiles",

@@ -655,6 +655,22 @@ export default {
       random: "Voir une fiche au hasard",
     },
 
+    // Nombres para lectores de pantalla de los botones que solo tienen un icono.
+    a11y: {
+      close: "Fermer",
+      clearSearch: "Effacer la recherche",
+      nextFact: "Une autre anecdote",
+      addFavorite: "Ajouter aux favoris",
+      removeFavorite: "Retirer des favoris",
+      expand: "Déplier",
+      collapse: "Replier",
+      swap: "Échanger les deux espèces",
+      zoomIn: "Zoomer",
+      zoomOut: "Dézoomer",
+      showPassword: "Afficher le mot de passe",
+      hidePassword: "Masquer le mot de passe",
+    },
+
     fossilGuide: {
       kicker: "Vulgarisation",
       title: "Guide de terrain des fossiles",

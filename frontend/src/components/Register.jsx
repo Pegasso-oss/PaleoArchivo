@@ -128,11 +128,11 @@ const Register = () => {
           <form onSubmit={handleRegister} className="space-y-5">
             {/* Username */}
             <div>
-              <label className={labelStyles}>{rg.username}</label>
+              <label htmlFor="register-username" className={labelStyles}>{rg.username}</label>
               <div className="relative">
                 <User className={iconStyles} size={18} />
                 <input
-                  type="text" required
+                  id="register-username" type="text" required autoComplete="username"
                   placeholder={rg.username}
                   onChange={(e) => setFormData({ ...formData, username: e.target.value })}
                   className={`w-full border rounded-xl py-4 pl-12 pr-5 text-lg focus:outline-none font-mono transition-all ${
@@ -146,11 +146,11 @@ const Register = () => {
 
             {/* Email */}
             <div>
-              <label className={labelStyles}>{rg.email}</label>
+              <label htmlFor="register-email" className={labelStyles}>{rg.email}</label>
               <div className="relative">
                 <Mail className={iconStyles} size={18} />
                 <input
-                  type="email" required
+                  id="register-email" type="email" required autoComplete="email"
                   placeholder={rg.emailPlaceholder}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   className={`w-full border rounded-xl py-4 pl-12 pr-5 text-lg focus:outline-none font-mono transition-all ${
@@ -164,16 +164,16 @@ const Register = () => {
 
             {/* Password */}
             <div>
-              <label className={labelStyles}>{rg.password}</label>
+              <label htmlFor="register-password" className={labelStyles}>{rg.password}</label>
               <div className="relative">
                 <Lock className={iconStyles} size={18} />
                 <input
-                  type={showPassword ? "text" : "password"} required
+                  id="register-password" type={showPassword ? "text" : "password"} required autoComplete="new-password"
                   placeholder="••••••••"
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
                   className={inputStyles}
                 />
-                <button type="button" onClick={() => setShowPassword(!showPassword)} className={eyeStyles}>
+                <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={tSection("a11y")[showPassword ? "hidePassword" : "showPassword"]} aria-pressed={showPassword} className={eyeStyles}>
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
@@ -181,16 +181,16 @@ const Register = () => {
 
             {/* Confirm Password */}
             <div>
-              <label className={labelStyles}>{rg.confirmPassword}</label>
+              <label htmlFor="register-confirm" className={labelStyles}>{rg.confirmPassword}</label>
               <div className="relative">
                 <Lock className={iconStyles} size={18} />
                 <input
-                  type={showConfirmPassword ? "text" : "password"} required
+                  id="register-confirm" type={showConfirmPassword ? "text" : "password"} required autoComplete="new-password"
                   placeholder={rg.confirmPlaceholder}
                   onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
                   className={inputStyles}
                 />
-                <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} className={eyeStyles}>
+                <button type="button" onClick={() => setShowConfirmPassword(!showConfirmPassword)} aria-label={tSection("a11y")[showConfirmPassword ? "hidePassword" : "showPassword"]} aria-pressed={showConfirmPassword} className={eyeStyles}>
                   {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>

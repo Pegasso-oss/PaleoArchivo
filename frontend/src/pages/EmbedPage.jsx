@@ -6,7 +6,7 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { allAnimals } from "../data/allData";
-import { translations } from "../data/translations";
+import { loadLanguage, loadedLanguage } from "../data/i18n";
 import { loadArticle, plainText, ARTICLE_LANGUAGES } from "../data/articles";
 import { animalColor } from "../data/taxonomy";
 import { animalPath } from "../data/randomAnimal";
@@ -29,7 +29,7 @@ export default function EmbedPage() {
   const { language: siteLanguage } = useUser();
   const language = ARTICLE_LANGUAGES.includes(params.get("lang")) ? params.get("lang") : siteLanguage;
   const isLight = params.get("tema") === "claro";
-  const t = translations[language] ?? translations.es;
+  const [t, setT] = useState(() => loadedLanguage(language));
   const animal = allAnimals.find((a) => a.nombre.toLowerCase() === decodeURIComponent(id ?? "").toLowerCase());
   const [text, setText] = useState({ summary: "", apodo: "" });
 
@@ -42,11 +42,19 @@ export default function EmbedPage() {
     return () => { cancelled = true; };
   }, [animal, language]);
 
+  // El idioma de la tarjeta puede no ser el de la web: se carga si hace falta.
+  useEffect(() => {
+    let cancelled = false;
+    loadLanguage(language).then((texts) => { if (!cancelled) setT(texts); });
+    return () => { cancelled = true; };
+  }, [language]);
+
   useEffect(() => {
     document.documentElement.lang = language;
     if (animal) document.title = `${animal.nombre} · PaleoArchivo`;
   }, [animal, language]);
 
+  if (!t) return null;
   const shell = `min-h-screen w-full p-3 font-mono ${isLight ? "bg-[#f8f6f2] text-stone-900" : "bg-[#141210] text-white"}`;
   if (!animal) return <div className={shell}><p className="text-sm">{t.openData.notFound}</p></div>;
 

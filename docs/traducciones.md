@@ -10,11 +10,13 @@ El sistema se compone de tres piezas:
 
 | Archivo | Rol |
 |---|---|
-| `src/data/translations.js` | Fuente de verdad de todas las cadenas de texto |
+| `src/data/translations/<idioma>.js` | Fuente de verdad de las cadenas de texto, un archivo por idioma (`es.js`, `en.js`, `fr.js`, `it.js`) |
+| `src/data/translations.js` | Reúne los cuatro para los scripts que los comparan (`validate:i18n`); la web no lo carga |
+| `src/data/i18n.js` | Descarga solo el idioma activo: `main.jsx` carga el inicial antes de pintar la web y `UserContext` carga el nuevo antes de cambiar |
 | `src/context/UserContext.jsx` | Almacena el idioma activo (`language`) |
 | `src/hooks/useTranslation.js` | Expone las funciones de traducción a los componentes |
 
-El idioma activo se persiste en `localStorage` bajo la key `language` y se puede cambiar desde la página de perfil.
+El idioma activo se persiste en `localStorage` bajo la key `lang` y se cambia desde el selector de idioma de la cabecera. Cada idioma es un archivo aparte que se descarga cuando hace falta, en lugar de los cuatro en la primera visita.
 
 ---
 
@@ -44,11 +46,13 @@ t("header.login") // → "Iniciar Sesión"
 
 ---
 
-## Estructura de `translations.js`
+## Estructura de cada idioma
+
+Cada archivo de `src/data/translations/` exporta por defecto el objeto de su idioma, con las mismas secciones y claves en los cuatro:
 
 ```js
-export const translations = {
-  es: {
+// src/data/translations/es.js
+export default {
     header:    { ... },
     landing:   { eras: { paleozoico: { desc: "..." }, ... }, ... },
     eraPage:   { mesozoico: { triasico: { desc: "..." }, ... }, ... },
@@ -111,19 +115,16 @@ El texto largo de los dossiers de extinción no está en `translations.js`: vive
 **Ejemplo:**
 
 ```js
-// translations.js
-es: {
-  dinoDetail: {
-    // ... existentes
-    rivalrySection: "Rivalidad Biológica",
-  },
-  // ...
-}
-en: {
-  dinoDetail: {
-    rivalrySection: "Biological Rivalry",
-  },
-}
+// translations/es.js
+dinoDetail: {
+  // ... existentes
+  rivalrySection: "Rivalidad Biológica",
+},
+
+// translations/en.js
+dinoDetail: {
+  rivalrySection: "Biological Rivalry",
+},
 // etc.
 
 // En el componente:
@@ -135,8 +136,8 @@ const dd = tSection("dinoDetail");
 
 ## Añadir un idioma nuevo
 
-1. Copia el bloque completo de `es` en `translations.js`.
-2. Renómbralo con el código ISO del nuevo idioma (p.ej. `"de"` para alemán).
+1. Copia `src/data/translations/es.js` como `de.js` (con el código ISO del nuevo idioma).
+2. Añádelo a `src/data/translations.js` y a `LOADERS` en `src/data/i18n.js`, y su código a `SUPPORTED_LANGUAGES` en `src/context/initialLanguage.js`.
 3. Traduce todas las cadenas.
 4. Añade el nuevo idioma al selector en `ProfilePage.jsx`:
 

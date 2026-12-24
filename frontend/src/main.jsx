@@ -10,8 +10,11 @@ import { TimelineProvider } from './context/TimelineContext'
 import ScrollToTop from './components/ScrollToTop'
 import './app.css'
 import './index.css'
+import { getInitialLanguage } from './context/initialLanguage'
+import { loadLanguage } from './data/i18n'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+// Solo se descargan los textos del idioma con el que arranca la web; se pinta cuando están.
+loadLanguage(getInitialLanguage()).then(() => ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
     <UserProvider>
       <FavoritesProvider>
@@ -24,4 +27,4 @@ ReactDOM.createRoot(document.getElementById('root')).render(
       </FavoritesProvider>
     </UserProvider>
   </React.StrictMode>,
-)
+));

@@ -8,7 +8,7 @@
 // NO está en translations.js para evitar duplicación.
 
 import { useUser } from '../context/useUser';
-import { translations } from '../data/translations';
+import { loadedLanguage } from '../data/i18n';
 import { DIET_CONFIG } from '../data/dietConfig';
 
 /**
@@ -26,7 +26,8 @@ const interpolate = (str, vars = {}) => {
 
 export const useTranslation = () => {
   const { language } = useUser();
-  const lang = translations[language];
+  // Siempre está cargado: main.jsx carga el inicial y UserContext el nuevo antes de cambiar.
+  const lang = loadedLanguage(language);
 
   /**
    * t('header.login') → "Iniciar Sesión"

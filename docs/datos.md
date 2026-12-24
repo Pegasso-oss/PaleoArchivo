@@ -177,7 +177,7 @@ Las dietas viven exclusivamente en `src/data/dietConfig.js`. El formato es:
 }
 ```
 
-Después añade la descripción en `translations.js` → sección `archivo.diets` en los 4 idiomas.
+Después añade la descripción en `translations/<idioma>.js` → sección `archivo.diets` en los 4 idiomas.
 
 > ⚠️ La key de la dieta debe coincidir **exactamente** con el valor del campo `dieta` en los objetos de animal, incluyendo tildes (`"Carnívoro"`, no `"Carnivoro"`).
 
@@ -239,4 +239,4 @@ Cuando el usuario activa un filtro en la LandingPage, aparece un shortcut que ll
 | Grupo | `/archivo?grupo=Theropoda` |
 | Tamaño | `/archivo?size=gigante` |
 
-La página `ArchivoPage.jsx` lee el parámetro y filtra `allAnimals` en consecuencia. Las descripciones de cada categoría se leen de `translations.js` → `archivo.diets`, `archivo.types` o `archivo.sizes`.
+La página `ArchivoPage.jsx` lee el parámetro y filtra `allAnimals` en consecuencia. Las descripciones de cada categoría se leen de `translations/<idioma>.js` → `archivo.diets`, `archivo.types` o `archivo.sizes`.

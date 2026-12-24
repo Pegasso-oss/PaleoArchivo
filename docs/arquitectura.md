@@ -53,7 +53,8 @@ PaleoArchivo/
 │       │   ├── extinctionData.js     # Dossiers de extinciones masivas (4 idiomas)
 │       │   ├── relatedAnimals.js     # Puntuación de especies relacionadas
 │       │   ├── randomAnimal.js       # Ficha al azar (modo aleatorio)
-│       │   ├── translations.js       # Todas las cadenas de texto en 4 idiomas
+│       │   ├── translations/         # Cadenas de texto, un archivo por idioma (es, en, fr, it)
+│       │   ├── i18n.js               # Carga solo el idioma activo
 │       │   ├── ediacarico.js
 │       │   ├── cambrico.js
 │       │   ├── ordovicico.js
@@ -179,7 +180,7 @@ DinoDetailPage:
 
 ## Internacionalización
 
-Todas las cadenas de texto viven en `src/data/translations.js`, organizadas por idioma (`es`, `en`, `fr`, `it`) y sección. El hook `useTranslation` expone:
+Las cadenas de texto viven en `src/data/translations/<idioma>.js` (`es`, `en`, `fr`, `it`), organizadas por sección. La web solo descarga el idioma activo (`src/data/i18n.js`); `src/data/translations.js` los reúne para el validador. El hook `useTranslation` expone:
 
 - `t(key)` — para claves simples
 - `tSection(section)` — para obtener un objeto de sección completo

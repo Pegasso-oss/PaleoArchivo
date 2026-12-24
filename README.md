@@ -187,7 +187,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 - [x] Catálogo completo disponible sin conexión: tras la primera visita, un service worker guarda la web entera (las 208 fichas y sus artículos en los 4 idiomas, unos 1,4 MB comprimidos) y las fotos a medida que se ven. *Pendiente: guardar por adelantado las fotos esenciales; en la app de Android no hace falta, porque ya lleva la web dentro.*
 - [x] Rendimiento en móvil: primera carga de 305 a unos 213 KB comprimidos (animaciones fuera de la portada, textos solo del idioma activo, logo en WebP) y fotos a su tamaño y con carga diferida en listas, tarjetas y árbol.
-- [ ] Preparación de la publicación en Google Play.
+- [ ] Preparación de la publicación en Google Play. *Hecho: [política de privacidad](https://paleoarchivo.vercel.app/privacidad) en 4 idiomas (borrador para revisar, enlazada en el pie), manifiesto con el nombre de la app. Falta: firma, ficha de la tienda, versión de la app (`versionName` sigue en "0.4").*
 - [ ] **Renovar el panel de la cronología geológica:** el panel lateral que abre el botón de cronología, con su diseño revisado.
 
 ### 🕰️ v0.13 — Contexto: tiempo y ecosistemas

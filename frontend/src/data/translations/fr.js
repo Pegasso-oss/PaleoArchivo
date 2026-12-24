@@ -617,6 +617,12 @@ export default {
       notFound: "Cette fiche n'existe pas.",
     },
 
+    privacy: {
+      kicker: "Mentions légales",
+      title: "Politique de confidentialité",
+      updated: "Dernière mise à jour : {date}. Quelles données PaleoArchivo conserve, où, et comment les effacer.",
+    },
+
     myths: {
       kicker: "Vulgarisation",
       title: "Mythes et réalités",
@@ -714,6 +720,7 @@ export default {
     },
 
     footer: {
+      privacy: "Confidentialité",
       copyright: "Registres numériques de la biosphère",
     },
 

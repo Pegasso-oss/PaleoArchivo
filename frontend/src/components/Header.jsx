@@ -57,6 +57,7 @@ const ROUTE_SUBTITLES = {
   "/glosario": ["header", "glossary"],
   "/reconstrucciones": ["header", "reconstructions"],
   "/datos-abiertos": ["header", "openData"],
+  "/privacidad": ["privacy", "title"],
 };
 
 // Ancho del menú lateral (w-72), para el arrastre de la pestaña.

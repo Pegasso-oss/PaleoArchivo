@@ -617,6 +617,12 @@ export default {
       notFound: "Questa scheda non esiste.",
     },
 
+    privacy: {
+      kicker: "Note legali",
+      title: "Informativa sulla privacy",
+      updated: "Ultimo aggiornamento: {date}. Quali dati conserva PaleoArchivo, dove e come cancellarli.",
+    },
+
     myths: {
       kicker: "Divulgazione",
       title: "Miti e realtà",
@@ -714,6 +720,7 @@ export default {
     },
 
     footer: {
+      privacy: "Privacy",
       copyright: "Registri digitali della biosfera",
     },
 

@@ -1,5 +1,7 @@
 // src/components/Footer.jsx
 import React from "react";
+import { Link } from "react-router-dom";
+import { ShieldCheck } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 
@@ -22,7 +24,8 @@ const Footer = () => {
   const linkClass = `flex items-center gap-3 font-mono font-black uppercase tracking-[0.2em] text-sm transition-colors
     ${isLight ? "text-stone-500 hover:text-amber-600" : "text-stone-500 hover:text-amber-500"}`;
 
-  const copyright = useTranslation().tSection("footer").copyright;
+  const footer = useTranslation().tSection("footer");
+  const copyright = footer.copyright;
 
   return (
     <footer className={`py-10 font-mono transition-colors duration-500
@@ -51,6 +54,10 @@ const Footer = () => {
             <GitHubIcon size={16} />
             GitHub — Pegasso-oss/PaleoArchivo
           </a>
+          <Link to="/privacidad" className={linkClass}>
+            <ShieldCheck size={16} />
+            {footer.privacy}
+          </Link>
         </div>
 
       </div>

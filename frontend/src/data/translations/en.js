@@ -617,6 +617,12 @@ export default {
       notFound: "That record doesn't exist.",
     },
 
+    privacy: {
+      kicker: "Legal",
+      title: "Privacy policy",
+      updated: "Last updated: {date}. What data PaleoArchivo stores, where, and how to delete it.",
+    },
+
     myths: {
       kicker: "Popular science",
       title: "Myths and facts",
@@ -714,6 +720,7 @@ export default {
     },
 
     footer: {
+      privacy: "Privacy",
       copyright: "Digital records of the biosphere",
     },
 

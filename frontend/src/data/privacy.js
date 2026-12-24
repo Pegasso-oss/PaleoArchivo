@@ -1,0 +1,69 @@
+// src/data/privacy.js
+// Política de privacidad (/privacidad), por apartados y en los cuatro idiomas. Describe lo que hace el
+// código: si cambia qué datos se guardan o a qué servicios se envían, hay que actualizarla (y `updated`).
+// Borrador escrito a partir del código; conviene que lo revise quien publica la app.
+export const PRIVACY = {
+  updated: "2026-12-24",
+  sections: [
+    {
+      title: { es: "Quién está detrás", en: "Who runs it", fr: "Qui est derrière", it: "Chi c'è dietro" },
+      paragraphs: [{
+        es: "PaleoArchivo es un proyecto personal de divulgación sobre paleontología, sin publicidad ni fines comerciales. Para cualquier pregunta sobre tus datos, escribe a través de [GitHub](https://github.com/Pegasso-oss/PaleoArchivo/issues) o de [@PaleoArchivo](https://twitter.com/PaleoArchivo).",
+        en: "PaleoArchivo is a personal palaeontology outreach project, with no advertising and no commercial purpose. For any question about your data, get in touch through [GitHub](https://github.com/Pegasso-oss/PaleoArchivo/issues) or [@PaleoArchivo](https://twitter.com/PaleoArchivo).",
+        fr: "PaleoArchivo est un projet personnel de vulgarisation en paléontologie, sans publicité ni but commercial. Pour toute question sur vos données, écrivez via [GitHub](https://github.com/Pegasso-oss/PaleoArchivo/issues) ou [@PaleoArchivo](https://twitter.com/PaleoArchivo).",
+        it: "PaleoArchivo è un progetto personale di divulgazione paleontologica, senza pubblicità né scopi commerciali. Per qualsiasi domanda sui tuoi dati, scrivi tramite [GitHub](https://github.com/Pegasso-oss/PaleoArchivo/issues) o [@PaleoArchivo](https://twitter.com/PaleoArchivo).",
+      }],
+    },
+    {
+      title: { es: "Sin cuenta", en: "Without an account", fr: "Sans compte", it: "Senza account" },
+      paragraphs: [{
+        es: "Puedes usar casi toda la web sin registrarte. Algunas preferencias se guardan solo en tu navegador y nunca salen de él: el idioma, el tema claro u oscuro, tu altura en la escala de tamaño, el progreso de las rutas guiadas, tu mejor marca en la trivia, si ya viste las novedades y la posición de la pestaña del menú. Tras la primera visita, el navegador guarda además una copia de la web para que funcione sin conexión.",
+        en: "You can use almost all of the site without signing up. A few preferences are stored only in your browser and never leave it: the language, the light or dark theme, your height in the size scale, your progress on the guided routes, your best trivia score, whether you have seen the news and the position of the menu tab. After your first visit, the browser also keeps a copy of the site so it works offline.",
+        fr: "Vous pouvez utiliser presque tout le site sans vous inscrire. Quelques préférences sont enregistrées uniquement dans votre navigateur et n'en sortent jamais : la langue, le thème clair ou sombre, votre taille dans l'échelle de taille, votre progression dans les parcours guidés, votre meilleur score au quiz, si vous avez vu les nouveautés et la position de l'onglet du menu. Après la première visite, le navigateur garde aussi une copie du site pour qu'il fonctionne hors connexion.",
+        it: "Puoi usare quasi tutto il sito senza registrarti. Alcune preferenze sono salvate solo nel tuo browser e non ne escono mai: la lingua, il tema chiaro o scuro, la tua altezza nella scala delle dimensioni, i progressi nei percorsi guidati, il tuo record nel quiz, se hai già visto le novità e la posizione della linguetta del menu. Dopo la prima visita, il browser conserva anche una copia del sito perché funzioni offline.",
+      }, {
+        es: "Para saber qué páginas se visitan usamos Vercel Web Analytics, que cuenta visitas de forma anónima, sin cookies y sin identificarte. En «Fósiles cerca de ti», tu ubicación solo se usa en tu navegador para calcular distancias: no se envía a ningún sitio.",
+        en: "To know which pages are visited we use Vercel Web Analytics, which counts visits anonymously, without cookies and without identifying you. In \"Fossils near you\", your location is only used in your browser to work out distances: it is not sent anywhere.",
+        fr: "Pour savoir quelles pages sont visitées, nous utilisons Vercel Web Analytics, qui compte les visites de façon anonyme, sans cookies et sans vous identifier. Dans « Fossiles près de chez toi », votre position sert uniquement dans votre navigateur à calculer les distances : elle n'est envoyée nulle part.",
+        it: "Per sapere quali pagine vengono visitate usiamo Vercel Web Analytics, che conta le visite in modo anonimo, senza cookie e senza identificarti. In «Fossili vicino a te», la tua posizione si usa solo nel browser per calcolare le distanze: non viene inviata da nessuna parte.",
+      }],
+    },
+    {
+      title: { es: "Con cuenta", en: "With an account", fr: "Avec un compte", it: "Con un account" },
+      paragraphs: [{
+        es: "Si te registras, guardamos tu nombre de usuario, tu correo y tu contraseña cifrada (con bcrypt: nadie, tampoco nosotros, puede leerla), y lo que añadas tú: biografía y avatar, favoritos, el historial de fichas que visitas, tus notas privadas, tus logros y las especies que sugieras, con su foto si la adjuntas. En tu navegador se guarda un identificador de sesión que caduca a los 7 días.",
+        en: "If you sign up, we store your username, your email and your encrypted password (with bcrypt: nobody, us included, can read it), plus what you add yourself: bio and avatar, favourites, the history of records you visit, your private notes, your achievements and the species you suggest, with their photo if you attach one. Your browser keeps a session identifier that expires after 7 days.",
+        fr: "Si vous vous inscrivez, nous enregistrons votre nom d'utilisateur, votre e-mail et votre mot de passe chiffré (avec bcrypt : personne, nous compris, ne peut le lire), ainsi que ce que vous ajoutez : biographie et avatar, favoris, l'historique des fiches consultées, vos notes privées, vos succès et les espèces que vous suggérez, avec leur photo si vous en joignez une. Votre navigateur garde un identifiant de session qui expire au bout de 7 jours.",
+        it: "Se ti registri, salviamo il tuo nome utente, la tua email e la password cifrata (con bcrypt: nessuno, noi compresi, può leggerla), oltre a ciò che aggiungi tu: biografia e avatar, preferiti, la cronologia delle schede visitate, le note private, i traguardi e le specie che suggerisci, con la foto se la alleghi. Il browser conserva un identificativo di sessione che scade dopo 7 giorni.",
+      }, {
+        es: "Usamos estos datos solo para que tu cuenta funcione. No los vendemos, no los cedemos y no mostramos publicidad. El «Top favoritos» cuenta los favoritos de todos los usuarios de forma agregada, sin nombres. Cuando sugieres una especie, se envía un correo al responsable del proyecto con tu sugerencia y tu nombre de usuario.",
+        en: "We use this data only to make your account work. We do not sell it, we do not share it and we show no advertising. \"Top favourites\" counts everyone's favourites in aggregate, without names. When you suggest a species, an email with your suggestion and your username is sent to the person who runs the project.",
+        fr: "Nous utilisons ces données uniquement pour faire fonctionner votre compte. Nous ne les vendons pas, nous ne les cédons pas et nous n'affichons pas de publicité. Le « Top favoris » compte les favoris de tous les utilisateurs de façon agrégée, sans noms. Quand vous suggérez une espèce, un e-mail avec votre suggestion et votre nom d'utilisateur est envoyé au responsable du projet.",
+        it: "Usiamo questi dati solo per far funzionare il tuo account. Non li vendiamo, non li cediamo e non mostriamo pubblicità. La «Top preferiti» conta i preferiti di tutti gli utenti in forma aggregata, senza nomi. Quando suggerisci una specie, viene inviata un'email con il suggerimento e il tuo nome utente a chi gestisce il progetto.",
+      }],
+    },
+    {
+      title: { es: "Dónde se guardan y quién interviene", en: "Where it is stored and who is involved", fr: "Où sont-elles stockées et qui intervient", it: "Dove sono salvati e chi interviene" },
+      paragraphs: [{
+        es: "La web se sirve desde Vercel, el servidor funciona en Render, las cuentas se guardan en MongoDB Atlas y los correos de sugerencias se envían con Resend. Estos servicios procesan los datos solo para prestar ese servicio.",
+        en: "The site is served from Vercel, the server runs on Render, accounts are stored in MongoDB Atlas and suggestion emails are sent with Resend. These services process the data only to provide that service.",
+        fr: "Le site est servi par Vercel, le serveur fonctionne sur Render, les comptes sont stockés dans MongoDB Atlas et les e-mails de suggestions sont envoyés avec Resend. Ces services traitent les données uniquement pour fournir ce service.",
+        it: "Il sito è servito da Vercel, il server funziona su Render, gli account sono salvati in MongoDB Atlas e le email dei suggerimenti sono inviate con Resend. Questi servizi trattano i dati solo per fornire quel servizio.",
+      }, {
+        es: "Al ver las fichas, tu navegador descarga fotos directamente de Wikimedia Commons, Imgur y otras webs, que reciben tu dirección IP como en cualquier visita. La sección de literatura científica busca artículos en OpenAlex enviando solo el nombre del animal, y la lectura en voz alta usa las voces de tu propio dispositivo.",
+        en: "When you view records, your browser downloads photos directly from Wikimedia Commons, Imgur and other websites, which receive your IP address as with any visit. The scientific literature section searches OpenAlex sending only the animal's name, and the read-aloud feature uses your own device's voices.",
+        fr: "En consultant les fiches, votre navigateur télécharge des photos directement depuis Wikimedia Commons, Imgur et d'autres sites, qui reçoivent votre adresse IP comme lors de toute visite. La section de littérature scientifique cherche des articles dans OpenAlex en n'envoyant que le nom de l'animal, et la lecture à voix haute utilise les voix de votre propre appareil.",
+        it: "Quando guardi le schede, il browser scarica le foto direttamente da Wikimedia Commons, Imgur e altri siti, che ricevono il tuo indirizzo IP come in qualsiasi visita. La sezione di letteratura scientifica cerca articoli su OpenAlex inviando solo il nome dell'animale, e la lettura ad alta voce usa le voci del tuo dispositivo.",
+      }],
+    },
+    {
+      title: { es: "Tus datos, tus decisiones", en: "Your data, your choice", fr: "Vos données, vos choix", it: "I tuoi dati, le tue scelte" },
+      paragraphs: [{
+        es: "Desde tu [perfil](/perfil) puedes cambiar tu nombre, correo, biografía, avatar y contraseña, y borrar tu cuenta: al hacerlo se eliminan de inmediato todos sus datos (favoritos, historial, notas, logros y sugerencias). Para cualquier otra petición, como recibir una copia de tus datos, escríbenos por los medios de arriba. Si eres menor de edad, crea la cuenta con permiso de tu familia o de tu centro.",
+        en: "From your [profile](/perfil) you can change your name, email, bio, avatar and password, and delete your account: doing so immediately removes all its data (favourites, history, notes, achievements and suggestions). For any other request, such as getting a copy of your data, contact us through the channels above. If you are under age, create the account with permission from your family or school.",
+        fr: "Depuis votre [profil](/perfil), vous pouvez modifier votre nom, votre e-mail, votre biographie, votre avatar et votre mot de passe, et supprimer votre compte : toutes ses données (favoris, historique, notes, succès et suggestions) sont alors effacées immédiatement. Pour toute autre demande, comme recevoir une copie de vos données, écrivez-nous par les moyens ci-dessus. Si vous êtes mineur, créez le compte avec l'accord de votre famille ou de votre établissement.",
+        it: "Dal tuo [profilo](/perfil) puoi cambiare nome, email, biografia, avatar e password, ed eliminare l'account: così si cancellano subito tutti i suoi dati (preferiti, cronologia, note, traguardi e suggerimenti). Per qualsiasi altra richiesta, come ricevere una copia dei tuoi dati, scrivici tramite i canali sopra. Se sei minorenne, crea l'account con il permesso della tua famiglia o della tua scuola.",
+      }],
+    },
+  ],
+};

@@ -3,9 +3,39 @@
 // En los párrafos, [texto](/ruta) es un enlace dentro de la web. Al publicar novedades nuevas, cambia
 // `id`: quien ya visitó la web verá la tarjeta una vez más al entrar.
 export const WHATS_NEW = {
-  id: "2026-12-24",
+  id: "2026-12-24b",
   date: "2026-12-24",
   sections: [
+    {
+      emoji: "⚡",
+      title: { es: "Más rápida, también sin conexión", en: "Faster, and offline too", fr: "Plus rapide, même hors connexion", it: "Più veloce, anche offline" },
+      paragraphs: [
+        {
+          es: "La web pesa un tercio menos al abrirla: solo descarga los textos de tu idioma y las fotos de las listas llegan a su tamaño y cuando aparecen en pantalla. Y después de tu primera visita funciona sin conexión, con las 208 fichas y sus artículos.",
+          en: "The site is a third lighter when it opens: it only downloads the texts in your language, and photos in lists arrive at their size and only when they appear on screen. And after your first visit it works offline, with all 208 records and their articles.",
+          fr: "Le site pèse un tiers de moins à l'ouverture : il ne télécharge que les textes de votre langue, et les photos des listes arrivent à leur taille et seulement quand elles apparaissent à l'écran. Et après votre première visite, il fonctionne hors connexion, avec les 208 fiches et leurs articles.",
+          it: "Il sito pesa un terzo in meno all'apertura: scarica solo i testi nella tua lingua, e le foto degli elenchi arrivano alla loro misura e solo quando compaiono sullo schermo. E dopo la prima visita funziona offline, con le 208 schede e i loro articoli.",
+        },
+      ],
+    },
+    {
+      emoji: "🧠",
+      title: { es: "Para jugar, compartir y reutilizar", en: "To play, share and reuse", fr: "Pour jouer, partager et réutiliser", it: "Per giocare, condividere e riutilizzare" },
+      paragraphs: [
+        {
+          es: "La [trivia](/trivia) propone rondas de diez preguntas sacadas de las fichas, con tu mejor marca guardada. Cada ficha tiene un botón «Insertar» para poner su tarjeta en un blog o en la web de tu colegio, y en [Datos abiertos](/datos-abiertos) están todas las fichas en archivos para otros programas.",
+          en: "The [trivia](/trivia) offers rounds of ten questions taken from the records, with your best score saved. Every record has an \"Embed\" button to put its card on a blog or your school's website, and [Open data](/datos-abiertos) has all the records in files for other programs.",
+          fr: "Le [quiz](/trivia) propose des manches de dix questions tirées des fiches, avec votre meilleur score enregistré. Chaque fiche a un bouton « Intégrer » pour mettre sa carte sur un blog ou le site de votre école, et les [Données ouvertes](/datos-abiertos) réunissent toutes les fiches dans des fichiers pour d'autres programmes.",
+          it: "Il [quiz](/trivia) propone round di dieci domande tratte dalle schede, con il tuo record salvato. Ogni scheda ha un pulsante «Inserisci» per mettere la sua scheda in un blog o nel sito della tua scuola, e nei [Dati aperti](/datos-abiertos) ci sono tutte le schede in file per altri programmi.",
+        },
+        {
+          es: "Las fichas estrenan un «Historial de cambios» que mostrará cada corrección publicada con su fuente, y la nueva página de [Privacidad](/privacidad) explica qué datos guarda PaleoArchivo y cómo borrarlos.",
+          en: "Records gain a \"Change history\" that will show every published correction with its source, and the new [Privacy](/privacidad) page explains what data PaleoArchivo keeps and how to delete it.",
+          fr: "Les fiches inaugurent un « Historique des modifications » qui montrera chaque correction publiée avec sa source, et la nouvelle page [Confidentialité](/privacidad) explique quelles données PaleoArchivo conserve et comment les effacer.",
+          it: "Le schede hanno ora una «Cronologia delle modifiche» che mostrerà ogni correzione pubblicata con la sua fonte, e la nuova pagina [Privacy](/privacidad) spiega quali dati conserva PaleoArchivo e come cancellarli.",
+        },
+      ],
+    },
     {
       emoji: "📄",
       title: { es: "En cada ficha", en: "On every record", fr: "Dans chaque fiche", it: "In ogni scheda" },

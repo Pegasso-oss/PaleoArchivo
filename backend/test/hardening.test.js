@@ -1,0 +1,105 @@
+// test/hardening.test.js — npm test (en backend/)
+// Registro e inicio de sesión con datos que no son texto, búsqueda de usuarios del panel con texto
+// literal y rol de admin guardado en la cuenta al entrar por ADMIN_EMAIL. Sin base de datos.
+const { test, before, after, beforeEach } = require('node:test');
+const assert = require('node:assert/strict');
+const express = require('express');
+const bcrypt = require('bcryptjs');
+
+process.env.JWT_SECRET = 'secreto-de-prueba';
+const User = require('../models/User');
+const authRoutes = require('../routes/auth');
+const adminRoutes = require('../routes/admin');
+
+let server;
+let base;
+let lookups;
+let accounts;
+
+before(() => {
+  const app = express();
+  app.use(express.json());
+  app.use('/api/auth', authRoutes);
+  app.use('/api/admin', adminRoutes);
+  server = app.listen(0);
+  base = `http://127.0.0.1:${server.address().port}/api`;
+});
+after(() => server.close());
+
+beforeEach(() => {
+  lookups = [];
+  accounts = [{
+    _id: 'a1', id: 'a1', email: 'duena@example.com', username: 'duena', rol: 'usuario', isAdmin: false,
+    password: bcrypt.hashSync('clave-larga', 4),
+    save: async function save() { this.saved = true; },
+  }];
+  User.findOne = async (filter) => {
+    lookups.push(filter);
+    const email = filter.email ?? filter.$or?.[0]?.email;
+    return accounts.find((a) => a.email === email) ?? null;
+  };
+  User.findById = async (id) => accounts.find((a) => a.id === id) ?? null;
+  delete process.env.ADMIN_EMAIL;
+});
+
+const post = (path, body) => fetch(`${base}${path}`, {
+  method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+});
+
+test('registro: objetos en vez de texto, campos vacíos o contraseña corta dan 400 sin tocar la base', async () => {
+  const cases = [
+    [{ username: 'x', email: { $ne: null }, password: 'clave-larga' }, 'MISSING_FIELDS'],
+    [{ username: { $gt: '' }, email: 'a@b.com', password: 'clave-larga' }, 'MISSING_FIELDS'],
+    [{ username: 'x', email: 'a@b.com' }, 'MISSING_FIELDS'],
+    [{ username: 'x', email: 'a@b.com', password: '123' }, 'PASSWORD_TOO_SHORT'],
+  ];
+  for (const [body, code] of cases) {
+    const res = await post('/auth/register', body);
+    assert.equal(res.status, 400, JSON.stringify(body));
+    assert.equal((await res.json()).code, code);
+  }
+  assert.equal(lookups.length, 0);
+});
+
+test('registro: el correo se compara en minúsculas', async () => {
+  const res = await post('/auth/register', { username: 'otra', email: 'DUENA@example.com', password: 'clave-larga' });
+  assert.equal(res.status, 400);
+  assert.equal((await res.json()).code, 'EMAIL_TAKEN');
+  assert.equal(lookups[0].email, 'duena@example.com');
+});
+
+test('inicio de sesión: un objeto como identificador da 400, no un error del servidor', async () => {
+  const res = await post('/auth/login', { identifier: { $ne: null }, password: 'x' });
+  assert.equal(res.status, 400);
+  assert.equal(lookups.length, 0);
+});
+
+test('panel: la cuenta de ADMIN_EMAIL guarda el rol de admin al entrar', async () => {
+  process.env.ADMIN_EMAIL = 'duena@example.com';
+  const res = await post('/admin/login', { email: 'duena@example.com', password: 'clave-larga' });
+  assert.equal(res.status, 200);
+  assert.equal(accounts[0].rol, 'admin');
+  assert.equal(accounts[0].isAdmin, true);
+  assert.equal(accounts[0].saved, true);
+  // Sin ADMIN_EMAIL, la cuenta sigue siendo admin por su rol guardado.
+  delete process.env.ADMIN_EMAIL;
+  const again = await post('/admin/login', { email: 'duena@example.com', password: 'clave-larga' });
+  assert.equal((await again.json()).rol, 'admin');
+});
+
+test('panel: la búsqueda de usuarios trata el texto como literal', async () => {
+  process.env.ADMIN_EMAIL = 'duena@example.com';
+  const { token } = await (await post('/admin/login', { email: 'duena@example.com', password: 'clave-larga' })).json();
+  let filter;
+  User.find = (f) => {
+    filter = f;
+    const q = { select: () => q, sort: () => q, skip: () => q, limit: async () => [] };
+    return q;
+  };
+  User.countDocuments = async () => 0;
+  const res = await fetch(`${base}/admin/users?q=${encodeURIComponent('(a+)+$.*')}`, { headers: { 'x-auth-token': token } });
+  assert.equal(res.status, 200);
+  const re = filter.$or[0].username;
+  assert.equal(re.test('(a+)+$.*'), true);
+  assert.equal(re.test('aaaa'), false);
+});

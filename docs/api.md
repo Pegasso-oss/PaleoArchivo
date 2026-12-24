@@ -216,7 +216,7 @@ Desde la v0.11 se entra en el panel con la cuenta normal de PaleoArchivo; ya no 
 | `editor` | Entrar en el panel y, desde la fase 4, proponer cambios en las fichas. |
 | `admin` | Todo lo del panel: estadísticas, usuarios, logros, sugerencias, roles y aprobar cambios. |
 
-El rol efectivo (`backend/utils/roles.js`) es el campo `rol`, salvo dos casos que cuentan como `admin`: las cuentas antiguas con `isAdmin: true` y **la cuenta cuyo correo coincide con la variable de entorno `ADMIN_EMAIL`**. Así el dueño del proyecto entra con su cuenta en cuanto se despliega, sin tocar la base de datos.
+El rol efectivo (`backend/utils/roles.js`) es el campo `rol`, salvo dos casos que cuentan como `admin`: las cuentas antiguas con `isAdmin: true` y **la cuenta cuyo correo coincide con la variable de entorno `ADMIN_EMAIL`**. Así el dueño del proyecto entra con su cuenta en cuanto se despliega, sin tocar la base de datos. La primera vez que esa cuenta entra en el panel, el rol `admin` se guarda en ella; a partir de entonces conviene quitar `ADMIN_EMAIL` de Render, porque la web no verifica correos y cualquiera que se registrara con esa dirección (si la cuenta la cambiara o se borrara) heredaría el panel.
 
 ### `POST /api/admin/login`
 

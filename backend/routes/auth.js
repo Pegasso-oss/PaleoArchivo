@@ -7,9 +7,16 @@ const authMiddleware = require('../middleware/auth');
 const { checkAchievements } = require('./achievements');
 
 // --- REGISTRO ---
+// Texto de un campo del cuerpo, o '' si falta o no es texto (un objeto como { $ne: null } no pasa).
+const text = (value) => (typeof value === 'string' ? value.trim() : '');
+
 router.post('/register', async (req, res) => {
   try {
-    const { username, email, password } = req.body;
+    const username = text(req.body?.username);
+    const email = text(req.body?.email).toLowerCase();
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    if (!username || !email || !password) return res.status(400).json({ code: 'MISSING_FIELDS' });
+    if (password.length < 6) return res.status(400).json({ code: 'PASSWORD_TOO_SHORT' });
 
     let user = await User.findOne({ email });
     if (user) return res.status(400).json({ code: 'EMAIL_TAKEN' });
@@ -36,7 +43,9 @@ router.post('/register', async (req, res) => {
 // --- LOGIN ---
 router.post('/login', async (req, res) => {
   try {
-    const { identifier, password } = req.body;
+    const identifier = text(req.body?.identifier);
+    const password = typeof req.body?.password === 'string' ? req.body.password : '';
+    if (!identifier || !password) return res.status(400).json({ code: 'LOGIN_NOT_FOUND' });
     let user = await User.findOne({
       $or: [{ email: identifier.toLowerCase() }, { username: identifier }]
     });

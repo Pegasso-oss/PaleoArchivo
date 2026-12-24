@@ -21,6 +21,13 @@ router.post('/login', async (req, res) => {
     }
     const rol = effectiveRole(user);
     if (!hasRole(rol, 'editor')) return res.status(403).json({ msg: 'Esta cuenta no tiene acceso al panel' });
+    // Si es admin solo por ADMIN_EMAIL, el rol se guarda en la cuenta: así ADMIN_EMAIL se puede quitar
+    // de Render y nadie que se registre después con ese correo hereda el panel.
+    if (rol === 'admin' && user.rol !== 'admin') {
+      user.rol = 'admin';
+      user.isAdmin = true;
+      await user.save();
+    }
 
     const token = jwt.sign({ user: { id: user.id }, panel: true }, process.env.JWT_SECRET, { expiresIn: '8h' });
     res.json({ token, rol, username: user.username });
@@ -70,7 +77,9 @@ router.get('/stats', adminAuth, async (req, res) => {
 router.get('/users', adminAuth, async (req, res) => {
   try {
     const { q = '', page = 1, limit = 20 } = req.query;
-    const filter = q ? { $or: [{ username: new RegExp(q, 'i') }, { email: new RegExp(q, 'i') }] } : {};
+    // El texto buscado se escapa: es una búsqueda literal, no una expresión regular.
+    const term = typeof q === 'string' ? q.slice(0, 100).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+    const filter = term ? { $or: [{ username: new RegExp(term, 'i') }, { email: new RegExp(term, 'i') }] } : {};
     const users = await User.find(filter)
       .select('-password')
       .sort({ createdAt: -1 })

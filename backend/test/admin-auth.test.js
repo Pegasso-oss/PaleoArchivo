@@ -20,7 +20,9 @@ let server;
 let base;
 
 const account = (id, email, extra = {}) => ({
-  _id: id, id, email, username: email.split('@')[0], password: bcrypt.hashSync(PASSWORD, 4), ...extra,
+  _id: id, id, email, username: email.split('@')[0], password: bcrypt.hashSync(PASSWORD, 4),
+  save: async () => {}, // el login guarda el rol de admin en la cuenta
+  ...extra,
 });
 
 before(async () => {

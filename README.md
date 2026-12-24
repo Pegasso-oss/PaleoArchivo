@@ -185,8 +185,8 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 ### 📱 v0.12 — Offline y móvil
 
-- [ ] Catálogo completo disponible sin conexión (PWA y Capacitor), incluidas las imágenes esenciales.
-- [ ] Rendimiento en móvil: carga diferida del catálogo y de las imágenes del árbol.
+- [x] Catálogo completo disponible sin conexión: tras la primera visita, un service worker guarda la web entera (las 208 fichas y sus artículos en los 4 idiomas, unos 1,4 MB comprimidos) y las fotos a medida que se ven. *Pendiente: guardar por adelantado las fotos esenciales; en la app de Android no hace falta, porque ya lleva la web dentro.*
+- [x] Rendimiento en móvil: primera carga de 305 a unos 213 KB comprimidos (animaciones fuera de la portada, textos solo del idioma activo, logo en WebP) y fotos a su tamaño y con carga diferida en listas, tarjetas y árbol.
 - [ ] Preparación de la publicación en Google Play.
 - [ ] **Renovar el panel de la cronología geológica:** el panel lateral que abre el botón de cronología, con su diseño revisado.
 

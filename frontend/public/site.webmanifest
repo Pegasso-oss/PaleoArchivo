@@ -1,6 +1,14 @@
 {
-  "name": "MyWebSite",
-  "short_name": "MySite",
+  "id": "/",
+  "name": "PaleoArchivo",
+  "short_name": "PaleoArchivo",
+  "description": "Enciclopedia paleontológica: fichas de animales extintos con artículos y fuentes en cuatro idiomas.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#1d1914",
+  "background_color": "#1d1914",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",
@@ -14,8 +22,5 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ],
-  "theme_color": "#3f3f3b",
-  "background_color": "#3f3f3b",
-  "display": "standalone"
+  ]
 }

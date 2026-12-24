@@ -188,3 +188,10 @@ Las cadenas de texto viven en `src/data/translations/<idioma>.js` (`es`, `en`, `
 El idioma activo se guarda en `UserContext` y persiste en `localStorage`.
 
 Ver [`traducciones.md`](./traducciones.md) para más detalle.
+
+## Sin conexión y rendimiento
+
+- **Service worker** (`vite-plugin-pwa`, configurado en `frontend/vite.config.js`): tras la primera visita guarda toda la web compilada, que incluye las fichas y los artículos en los cuatro idiomas (unos 1,4 MB comprimidos), y sirve `index.html` a cualquier ruta sin conexión. Las fotos externas se guardan al verlas (caché `fotos`, 400 como máximo, 60 días). Quedan fuera de la copia los datos abiertos (`/datos/`), las medallas de logros y lo necesario para el PDF; se descargan al usarse. Se registra desde `main.jsx` solo en producción y nunca dentro de la app de Android. Con `autoUpdate`, cada despliegue nuevo sustituye la copia al volver a abrir la web.
+- **Trozos de código** (`codeSplitting` en `vite.config.js`): React, iconos, d3 y framer-motion van en trozos aparte; framer-motion solo lo cargan las páginas que lo usan.
+- **Textos por idioma** (`src/data/i18n.js`): se descarga solo el idioma activo.
+- **Fotos a medida** (`sizedImage` en `src/data/imageFit.js`): las listas y tarjetas piden a Wikimedia Commons y a Imgur la foto al tamaño en que se muestra, con `loading="lazy"`.

@@ -13,6 +13,12 @@ import './index.css'
 import { getInitialLanguage } from './context/initialLanguage'
 import { loadLanguage } from './data/i18n'
 
+// Sin conexión: el service worker (vite.config.js) se registra en producción y en el navegador; no
+// dentro de la app de Android, que ya lleva la web dentro. Se carga aparte para no retrasar la web.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && !window.Capacitor?.isNativePlatform?.()) {
+  import('virtual:pwa-register').then(({ registerSW }) => registerSW({ immediate: true }))
+}
+
 // Solo se descargan los textos del idioma con el que arranca la web; se pinta cuando están.
 loadLanguage(getInitialLanguage()).then(() => ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

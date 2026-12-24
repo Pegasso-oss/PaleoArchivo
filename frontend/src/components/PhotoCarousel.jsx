@@ -18,7 +18,9 @@ export default function PhotoCarousel({ photos, index, onIndex, name, hex, isLig
   const last = photos.length - 1;
   const go = (next) => onIndex(Math.min(Math.max(next, 0), last));
 
-  const arrow = "absolute top-1/2 -translate-y-1/2 w-9 h-9 rounded-full flex items-center justify-center text-white shadow-lg transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white";
+  // Flechas altas y estrechas, de cristal: relleno oscuro translúcido que difumina la foto y borde del
+  // color del animal.
+  const arrow = "absolute top-1/2 -translate-y-1/2 w-7 h-14 rounded-lg flex items-center justify-center text-white border-2 bg-black/35 backdrop-blur-md shadow-lg transition-all hover:bg-black/50 hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-white";
 
   return (
     <div>
@@ -43,13 +45,13 @@ export default function PhotoCarousel({ photos, index, onIndex, name, hex, isLig
           className={`w-full h-full ${photoFitClass(photo)}`} />
 
         {index > 0 && (
-          <button onClick={() => go(index - 1)} aria-label={dd.photoPrev} className={`${arrow} left-2`} style={{ backgroundColor: hex }}>
-            <ChevronLeft size={20} />
+          <button onClick={() => go(index - 1)} aria-label={dd.photoPrev} className={`${arrow} left-2`} style={{ borderColor: hex }}>
+            <ChevronLeft size={18} />
           </button>
         )}
         {index < last && (
-          <button onClick={() => go(index + 1)} aria-label={dd.photoNext} className={`${arrow} right-2`} style={{ backgroundColor: hex }}>
-            <ChevronRight size={20} />
+          <button onClick={() => go(index + 1)} aria-label={dd.photoNext} className={`${arrow} right-2`} style={{ borderColor: hex }}>
+            <ChevronRight size={18} />
           </button>
         )}
         {photos.length > 1 && (

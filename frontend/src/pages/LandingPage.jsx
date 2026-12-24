@@ -1,6 +1,6 @@
 // src/pages/LandingPage.jsx
 import React, { useState, useEffect, useRef } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import EraCard from "../components/EraCard";
 import { ERAS } from "../data/timelineData";
 import { allAnimals } from "../data/allData";
@@ -12,8 +12,8 @@ import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";
 import BrachioSkull from "../assets/CBrachio.png";
+import { NAV_SECTIONS } from "../data/navSections";
 import { getSizeCategory } from "../data/sizeUtils";
-import { pickRandomAnimal } from "../data/randomAnimal";
 import { MAJOR_GROUPS, cladeLabel, isInClade } from "../data/taxonomy";
 import { groupTheme } from "../data/groupThemes";
 import AnimalNickname from "../components/AnimalNickname";
@@ -228,47 +228,6 @@ const FilterDropdown = ({ label, emoji, active, activeLabel, onClear, isOpen, on
   );
 };
 
-// SidebarAnimalSorpresa
-const SidebarAnimalSorpresa = ({ isLight }) => {
-  const navigate = useNavigate();
-  const [animal, setAnimal] = useState(() => pickRandomAnimal(null));
-  const [flipping, setFlipping] = useState(false);
-  const handleSurprise = () => {
-    setFlipping(true);
-    setTimeout(() => { setAnimal(pickRandomAnimal(animal)); setFlipping(false); }, 300);
-  };
-  const { tSection } = useTranslation();
-  const lnd = tSection("landing");
-  const l = [lnd.random, lnd.discover, lnd.again];
-  if (!animal) return null;
-  return (
-    <div className={"rounded-xl border " + (isLight ? "border-stone-200 bg-white/50" : "border-[#2a2520] bg-[#0c0b0a]/50")}>
-      <p className={"text-[9px] uppercase tracking-[0.2em] px-3 pt-3 pb-2 " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{l[0]}</p>
-      <div className="relative h-24 overflow-hidden mx-3 rounded-lg mb-2">
-        <img src={animal.imagen} alt={animal.nombre}
-          className={"w-full h-full object-cover transition-all duration-300 " + (flipping ? "opacity-0 scale-95" : "opacity-100 scale-100")} />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        <p className={"absolute bottom-2 left-3 text-[10px] font-black uppercase italic tracking-wide text-white leading-none " + (flipping ? "opacity-0" : "opacity-100 transition-opacity duration-300")}>
-          {animal.nombre}
-        </p>
-      </div>
-      <div className={"px-3 pb-1 " + (flipping ? "opacity-0" : "opacity-100 transition-opacity duration-200")}>
-        <p className={"text-[9px] uppercase tracking-widest mb-1 " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{tSection("periodNames")[animal.era]} · {tSection("dietLabels")[animal.dieta]}</p>
-      </div>
-      <div className="px-3 pb-3 flex gap-2 mt-1">
-        <button onClick={() => navigate("/animal/" + encodeURIComponent(animal.nombre.toLowerCase()))}
-          className="flex-1 py-2 text-[10px] font-black uppercase tracking-widest rounded-lg bg-amber-600 hover:bg-amber-700 text-white transition-colors">
-          {l[1]}
-        </button>
-        <button onClick={handleSurprise}
-          className={"py-2 px-3 text-[10px] rounded-lg border transition-all hover:scale-105 active:scale-95 " + (isLight ? "border-stone-200 text-stone-500 hover:border-amber-400 hover:text-amber-600" : "border-[#2a2520] text-[#6b5e4e] hover:border-amber-600/40 hover:text-amber-500")}>
-          <RefreshCw size={13} className={flipping ? "animate-spin" : ""} />
-        </button>
-      </div>
-    </div>
-  );
-};
-
 // SidebarTopFavoritos
 const SidebarTopFavoritos = ({ isLight }) => {
   const [topList, setTopList] = useState([]);
@@ -343,7 +302,6 @@ const LandingPage = () => {
   const { tSection } = useTranslation();
   const lnd = tSection("landing");
   const srch = tSection("search");
-  const extn = tSection("extinction");
   const periodNames = tSection("periodNames");
   const eraNames = tSection("eraNames");
   const sizeNames = tSection("sizeNames");
@@ -478,75 +436,20 @@ const LandingPage = () => {
               </div>
             </div>
 
-            <SidebarAnimalSorpresa isLight={isLight} />
             <SidebarTopFavoritos isLight={isLight} />
 
             {/* ── Cronología rediseñada ── */}
             <SidebarCronologia isLight={isLight} />
 
-            {/* ── Enlace al mapa ── */}
-            <Link to="/mapa"
-              className={"rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all hover:scale-[1.01] group " + (isLight ? "border-stone-200 bg-white/50 hover:border-amber-400/40" : "border-[#2a2520] bg-[#0c0b0a]/50 hover:border-amber-600/30")}>
-              <div className="flex items-center gap-2.5">
-                <span className="text-lg">🌍</span>
-                <div>
-                  <p className={"text-[10px] font-black uppercase tracking-wider " + (isLight ? "text-stone-600" : "text-[#c8b89a]")}>
-                    {tSection("header").paleogeography}
-                  </p>
-                  <p className={"text-[9px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>
-                    {lnd.mapSubtitle}
-                  </p>
-                </div>
-              </div>
-              <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-0.5 text-amber-600" />
-            </Link>
-
-            {/* ── Enlace al árbol de la vida ── */}
-            <Link to="/arbol"
-              className={"rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all hover:scale-[1.01] group " + (isLight ? "border-stone-200 bg-white/50 hover:border-amber-400/40" : "border-[#2a2520] bg-[#0c0b0a]/50 hover:border-amber-600/30")}>
-              <div className="flex items-center gap-2.5">
-                <span className="text-lg">🌳</span>
-                <div>
-                  <p className={"text-[10px] font-black uppercase tracking-wider " + (isLight ? "text-stone-600" : "text-[#c8b89a]")}>
-                    {tSection("header").treeOfLife}
-                  </p>
-                  <p className={"text-[9px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>
-                    {lnd.treeSubtitle}
-                  </p>
-                </div>
-              </div>
-              <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-0.5 text-amber-600" />
-            </Link>
-
-            {/* ── Enlace a los dossiers de extinciones ── */}
-            <Link to="/extinciones"
-              className={"rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all hover:scale-[1.01] group " + (isLight ? "border-stone-200 bg-white/50 hover:border-amber-400/40" : "border-[#2a2520] bg-[#0c0b0a]/50 hover:border-amber-600/30")}>
-              <div className="flex items-center gap-2.5">
-                <span className="text-lg">☄️</span>
-                <div>
-                  <p className={"text-[10px] font-black uppercase tracking-wider " + (isLight ? "text-stone-600" : "text-[#c8b89a]")}>{extn.indexTitle}</p>
-                  <p className={"text-[9px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{extn.dossier}</p>
-                </div>
-              </div>
-              <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-0.5 text-amber-600" />
-            </Link>
-
-            {/* ── Enlace a sugerir especie ── */}
-            <Link to="/sugerir"
-              className={"rounded-xl border px-4 py-3 flex items-center justify-between gap-3 transition-all hover:scale-[1.01] group " + (isLight ? "border-stone-200 bg-white/50 hover:border-amber-400/40" : "border-[#2a2520] bg-[#0c0b0a]/50 hover:border-amber-600/30")}>
-              <div className="flex items-center gap-2.5">
-                <span className="text-lg">💡</span>
-                <div>
-                  <p className={"text-[10px] font-black uppercase tracking-wider " + (isLight ? "text-stone-600" : "text-[#c8b89a]")}>
-                    {tSection("header").suggestSpecies}
-                  </p>
-                  <p className={"text-[9px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>
-                    {lnd.suggestSubtitle}
-                  </p>
-                </div>
-              </div>
-              <ArrowRight size={13} className="shrink-0 transition-transform group-hover:translate-x-0.5 text-amber-600" />
-            </Link>
+            {/* ── Secciones: la misma lista que el menú de tres rayas (data/navSections.js) ── */}
+            <nav aria-label={tSection("header").menu} className="flex flex-col gap-0.5 -mx-2">
+              {NAV_SECTIONS.map(({ to, emoji, label: [section, key] }) => (
+                <Link key={to} to={to}
+                  className={"flex items-center gap-3 px-3 py-2 rounded-xl transition-all font-mono text-[11px] uppercase tracking-wide font-bold " + (isLight ? "text-stone-600 hover:bg-amber-50 hover:text-amber-700" : "text-[#c8b89a] hover:bg-amber-600/10 hover:text-amber-500")}>
+                  <span className="text-base w-5 text-center">{emoji}</span>{tSection(section)[key]}
+                </Link>
+              ))}
+            </nav>
 
             {/* Dots */}
             <div className="flex gap-2 items-center">

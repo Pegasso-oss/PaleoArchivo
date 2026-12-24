@@ -188,6 +188,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [ ] Catálogo completo disponible sin conexión (PWA y Capacitor), incluidas las imágenes esenciales.
 - [ ] Rendimiento en móvil: carga diferida del catálogo y de las imágenes del árbol.
 - [ ] Preparación de la publicación en Google Play.
+- [ ] **Renovar el panel de la cronología geológica:** el panel lateral que abre el botón de cronología, con su diseño revisado.
 
 ### 🕰️ v0.13 — Contexto: tiempo y ecosistemas
 

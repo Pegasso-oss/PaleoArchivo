@@ -3,8 +3,8 @@
 // En los párrafos, [texto](/ruta) es un enlace dentro de la web. Al publicar novedades nuevas, cambia
 // `id`: quien ya visitó la web verá la tarjeta una vez más al entrar.
 export const WHATS_NEW = {
-  id: "2026-12-23",
-  date: "2026-12-23",
+  id: "2026-12-24",
+  date: "2026-12-24",
   sections: [
     {
       emoji: "📄",
@@ -57,6 +57,36 @@ export const WHATS_NEW = {
           en: "In the articles, technical terms have a dotted underline and lead to the [glossary](/glosario). And [Name roots](/raices) explains the Greek and Latin pieces that scientific names are built from: Tyrannosaurus is the tyrant lizard.",
           fr: "Dans les articles, les termes techniques sont soulignés en pointillés et mènent au [glossaire](/glosario). Et [Racines des noms](/raices) explique les éléments grecs et latins qui forment les noms scientifiques : Tyrannosaurus est le lézard tyran.",
           it: "Negli articoli i termini tecnici sono sottolineati a puntini e portano al [glossario](/glosario). E [Radici dei nomi](/raices) spiega i pezzi greci e latini con cui si formano i nomi scientifici: Tyrannosaurus è la lucertola tiranna.",
+        },
+      ],
+    },
+    {
+      emoji: "🧭",
+      title: { es: "Moverse por la web", en: "Getting around", fr: "Se déplacer sur le site", it: "Muoversi nel sito" },
+      paragraphs: [
+        {
+          es: "Todas las secciones están ahora a mano desde cualquier página. En la portada, el panel de la izquierda las reúne todas; en el resto de páginas y en el móvil, la pestaña del borde izquierdo abre ese mismo menú encima de lo que estés viendo: púlsala o arrástrala hacia la derecha. Si te estorba, arrástrala arriba o abajo y se quedará a la altura que elijas.",
+          en: "Every section is now within reach from any page. On the home page, the left panel lists them all; on other pages and on mobile, the tab on the left edge opens that same menu over whatever you are viewing: tap it or drag it to the right. If it is in the way, drag it up or down and it will stay at the height you choose.",
+          fr: "Toutes les sections sont désormais accessibles depuis n'importe quelle page. Sur l'accueil, le panneau de gauche les réunit toutes ; sur les autres pages et sur mobile, l'onglet du bord gauche ouvre ce même menu par-dessus ce que vous regardez : touchez-le ou faites-le glisser vers la droite. S'il vous gêne, faites-le glisser vers le haut ou vers le bas : il restera à la hauteur choisie.",
+          it: "Tutte le sezioni sono ora a portata di mano da qualsiasi pagina. Nella home il pannello di sinistra le raccoglie tutte; nelle altre pagine e sul telefono, la linguetta sul bordo sinistro apre lo stesso menu sopra ciò che stai guardando: toccala o trascinala verso destra. Se ti dà fastidio, trascinala in alto o in basso e resterà all'altezza che scegli.",
+        },
+        {
+          es: "[Mitos y realidades](/mitos) muestra junto a cada mito el álbum de fotos del animal en cuestión, y los álbumes de toda la web estrenan flechas de cristal con el borde del color del animal.",
+          en: "[Myths and facts](/mitos) now shows the photo album of the animal in question beside each myth, and albums across the site get new glass arrows edged in the animal's colour.",
+          fr: "[Mythes et réalités](/mitos) affiche à côté de chaque mythe l'album photo de l'animal concerné, et les albums de tout le site reçoivent de nouvelles flèches en verre bordées de la couleur de l'animal.",
+          it: "[Miti e realtà](/mitos) mostra accanto a ogni mito l'album fotografico dell'animale in questione, e gli album di tutto il sito hanno nuove frecce di vetro con il bordo del colore dell'animale.",
+        },
+      ],
+    },
+    {
+      emoji: "🪸",
+      title: { es: "Más Ediacárico", en: "More Ediacaran", fr: "Plus d'Édiacarien", it: "Più Ediacarano" },
+      paragraphs: [
+        {
+          es: "El [Ediacárico](/era/ediacarico) pasa de 8 a 16 fichas, y el archivo, a 208: Ikaria, Yorgia, Fractofusus, Funisia, Parvancorina, Arkarua, Haootia y Namacalathus, cada una con su artículo en los cuatro idiomas, sus fuentes, su yacimiento en el mapa y su álbum de fotos.",
+          en: "The [Ediacaran](/era/ediacarico) grows from 8 to 16 records, and the archive to 208: Ikaria, Yorgia, Fractofusus, Funisia, Parvancorina, Arkarua, Haootia and Namacalathus, each with its article in four languages, its sources, its site on the map and its photo album.",
+          fr: "L'[Édiacarien](/era/ediacarico) passe de 8 à 16 fiches, et l'archive à 208 : Ikaria, Yorgia, Fractofusus, Funisia, Parvancorina, Arkarua, Haootia et Namacalathus, chacune avec son article en quatre langues, ses sources, son gisement sur la carte et son album photo.",
+          it: "L'[Ediacarano](/era/ediacarico) passa da 8 a 16 schede, e l'archivio a 208: Ikaria, Yorgia, Fractofusus, Funisia, Parvancorina, Arkarua, Haootia e Namacalathus, ognuna con il suo articolo in quattro lingue, le sue fonti, il suo giacimento sulla mappa e il suo album fotografico.",
         },
       ],
     },

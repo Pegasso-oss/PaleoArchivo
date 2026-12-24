@@ -3,7 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useLocation, useNavigate, matchPath } from "react-router-dom";
 import {
   LogIn, User, LogOut, LockOpen, AlertTriangle,
-  Sun, Moon, ChevronDown, Star, Clock, Scale, Menu, X, Languages, Dices, Sparkles,
+  Sun, Moon, ChevronDown, Star, Clock, Scale, X, Languages, Dices, Sparkles,
 } from "lucide-react";
 import paleoLogo from "../assets/logo.png";
 import { allAnimals } from "../data/allData";
@@ -13,6 +13,7 @@ import { useTimeline } from "../hooks/useTimeline";
 import { useTranslation } from "../hooks/useTranslation";
 import { pickRandomAnimal, animalPath } from "../data/randomAnimal";
 import { openWhatsNew } from "./openWhatsNew";
+import { NAV_SECTIONS } from "../data/navSections";
 
 const LANGUAGES = [
   { code: "es", label: "Español",  flag: "🇪🇸" },
@@ -57,6 +58,15 @@ const ROUTE_SUBTITLES = {
   "/reconstrucciones": ["header", "reconstructions"],
 };
 
+// Ancho del menú lateral (w-72), para el arrastre de la pestaña.
+const DRAWER_WIDTH = 288;
+const HANDLE_KEY = "paleo-menu-handle";
+// La pestaña no se acerca más de 90 px a los bordes de arriba y abajo de la pantalla.
+const clampHandleTop = (px) => {
+  const h = window.innerHeight;
+  return Math.min(h - 90, Math.max(90, px)) / h;
+};
+
 const Header = () => {
   const location = useLocation();
   const navigate = useNavigate();
@@ -68,6 +78,15 @@ const Header = () => {
   const [showConfirm, setShowConfirm] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  // Arrastre de la pestaña del borde izquierdo: cuántos píxeles ha salido el menú (null si no se arrastra).
+  const [dragX, setDragX] = useState(null);
+  const dragStart = useRef(null);
+  // Altura de la pestaña, como fracción de la pantalla (0,5 = centrada). Se arrastra arriba y abajo y
+  // se recuerda en este navegador.
+  const [handleTop, setHandleTop] = useState(() => {
+    const saved = Number(localStorage.getItem(HANDLE_KEY));
+    return saved > 0 && saved < 1 ? saved : 0.5;
+  });
   const [isLangOpen, setIsLangOpen] = useState(false);
 
   const menuRef = useRef(null);
@@ -75,7 +94,6 @@ const Header = () => {
 
   const t = tSection("header");
   const st = tSection("search");
-  const ex = tSection("extinction");
   const eraNames = tSection("eraNames");
   const isLight = theme === "light";
   const iconColor = isLight ? "text-blue-500" : "text-amber-500";
@@ -98,6 +116,14 @@ const Header = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
+
+  // El menú lateral se cierra con Escape (en el ordenador se abre igual que en el móvil).
+  useEffect(() => {
+    if (!isDrawerOpen) return undefined;
+    const onKey = (e) => { if (e.key === "Escape") setIsDrawerOpen(false); };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [isDrawerOpen]);
 
   // Cambia idioma — usa setLanguage del UserContext (que ya persiste en localStorage con clave 'lang')
   const handleSelectLanguage = (code) => {
@@ -166,14 +192,6 @@ const Header = () => {
               </div>
             </Link>
 
-            {/* Botón hamburguesa */}
-            <button
-              onClick={() => setIsDrawerOpen(v => !v)}
-              className={`lg:hidden flex items-center justify-center w-9 h-9 rounded-xl border-2 transition-all shrink-0 ml-1
-                ${isLight ? "bg-white border-stone-200 text-stone-500" : "bg-black/40 border-white/10 text-stone-400"}`}
-            >
-              <Menu size={18} />
-            </button>
           </div>
 
           {/* Botones derecha */}
@@ -393,14 +411,75 @@ const Header = () => {
         </div>
       )}
 
+      {/* Pestaña del borde izquierdo: abre el menú lateral con un clic o arrastrándola hacia la derecha;
+          arrastrada arriba o abajo (o con las flechas), cambia de altura.
+          No sale en la página de inicio en pantallas grandes, donde ya se ve su panel lateral. */}
+      {!isDrawerOpen && (
+        <button
+          type="button"
+          aria-label={t.menu}
+          title={t.menu}
+          aria-expanded={false}
+          onClick={(e) => { if (e.detail === 0) setIsDrawerOpen(true); }}
+          onKeyDown={(e) => {
+            if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+            e.preventDefault();
+            const next = clampHandleTop(handleTop * window.innerHeight + (e.key === "ArrowUp" ? -40 : 40));
+            setHandleTop(next);
+            localStorage.setItem(HANDLE_KEY, String(next));
+          }}
+          onPointerDown={(e) => {
+            // El eje se decide al moverse: en horizontal abre el menú; en vertical cambia la pestaña de altura.
+            dragStart.current = { x: e.clientX, y: e.clientY, top: handleTop * window.innerHeight, axis: null };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            const start = dragStart.current;
+            if (!start) return;
+            const dx = e.clientX - start.x;
+            const dy = e.clientY - start.y;
+            if (!start.axis && Math.hypot(dx, dy) > 6) start.axis = Math.abs(dy) > Math.abs(dx) ? "y" : "x";
+            if (start.axis === "x") setDragX(Math.max(0, Math.min(DRAWER_WIDTH, dx)));
+            if (start.axis === "y") setHandleTop(clampHandleTop(start.top + dy));
+          }}
+          onPointerUp={(e) => {
+            const start = dragStart.current;
+            if (!start) return;
+            dragStart.current = null;
+            setDragX(null);
+            if (start.axis === "y") {
+              localStorage.setItem(HANDLE_KEY, String(clampHandleTop(start.top + e.clientY - start.y)));
+              return;
+            }
+            // Un clic (sin apenas moverse) o un arrastre de más de un tercio hacia la derecha abren el menú.
+            if (!start.axis || e.clientX - start.x > DRAWER_WIDTH / 3) setIsDrawerOpen(true);
+          }}
+          onPointerCancel={() => { dragStart.current = null; setDragX(null); }}
+          style={{ top: `${handleTop * 100}%` }}
+          className={`${location.pathname === "/" ? "lg:hidden" : ""} print:hidden fixed left-0 -translate-y-1/2 z-[55] h-36 pl-[15px] pr-2 flex items-center touch-none cursor-grab active:cursor-grabbing group focus-visible:outline-none`}
+        >
+          {/* Cápsula con el motivo de la web: la barra ámbar larga y los cuatro trazos cortos (como en el panel de inicio). */}
+          <span className={`flex flex-col items-center gap-1.5 py-3 w-4 rounded-full border-2 shadow-lg transition-all group-hover:scale-110 group-hover:border-amber-600 group-focus-visible:border-amber-500
+            ${isLight ? "bg-[#f0ebe3] border-stone-300" : "bg-[#0f0e0c] border-[#2a2520]"}`}>
+            <span className="block w-[3px] h-6 rounded-full bg-amber-600" />
+            {[0, 1, 2, 3].map((i) => (
+              <span key={i} className={`block w-[3px] h-2 rounded-full transition-colors group-hover:bg-amber-600/50 ${isLight ? "bg-stone-300" : "bg-[#2a2520]"}`} />
+            ))}
+          </span>
+        </button>
+      )}
+
       {/* Overlay drawer */}
-      {isDrawerOpen && (
-        <div className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[60]"
+      {(isDrawerOpen || dragX > 0) && (
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60]"
+          style={dragX !== null ? { opacity: dragX / DRAWER_WIDTH } : undefined}
           onClick={() => setIsDrawerOpen(false)} />
       )}
 
-      {/* Drawer móvil */}
-      <div className={`lg:hidden print:hidden fixed top-0 left-0 h-full w-72 z-[70] flex flex-col transition-transform duration-300 ease-in-out
+      {/* Menú lateral con todas las secciones (móvil y ordenador) */}
+      <div inert={!isDrawerOpen}
+        style={dragX !== null ? { transform: `translateX(${dragX - DRAWER_WIDTH}px)`, transition: "none" } : undefined}
+        className={`print:hidden fixed top-0 left-0 h-full w-72 z-[70] flex flex-col transition-transform duration-300 ease-in-out
         ${isDrawerOpen ? "translate-x-0" : "-translate-x-full"}
         ${isLight ? "bg-[#f0ebe3] border-r border-stone-200" : "bg-[#0f0e0c] border-r border-[#2a2520]"}`}>
 
@@ -418,28 +497,11 @@ const Header = () => {
         </div>
 
         <div className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
-          {[
-            { to: "/archivo",       emoji: "🗂️", label: t.fullArchive },
-            { to: "/buscar",        emoji: "🔎", label: st.advanced },
-            { to: "/arbol",         emoji: "🌳", label: t.treeOfLife },
-            { to: "/extinciones",   emoji: "☄️", label: ex.indexTitle },
-            { to: "/mapa",          emoji: "🌍", label: t.paleogeography   },
-            { to: "/top-favoritos", emoji: "🏆", label: t.topFavorites    },
-            { to: "/comparador",    emoji: "⚖️",  label: t.comparator       },
-            { to: "/desfile",       emoji: "📏", label: t.parade          },
-            { to: "/cerca",         emoji: "📍", label: t.nearby          },
-            { to: "/estadisticas",  emoji: "📊", label: t.stats           },
-            { to: "/raices",        emoji: "🔤", label: t.roots           },
-            { to: "/mitos",         emoji: "❓", label: t.myths           },
-            { to: "/rutas",         emoji: "🧭", label: t.routes          },
-            { to: "/glosario",      emoji: "📖", label: t.glossary        },
-            { to: "/reconstrucciones", emoji: "🖼️", label: t.reconstructions },
-            { to: "/sugerir",       emoji: "💡", label: t.suggestSpecies  },
-          ].map(({ to, emoji, label }) => (
+          {NAV_SECTIONS.map(({ to, emoji, label: [section, key] }) => (
             <Link key={to} to={to} onClick={() => setIsDrawerOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all font-mono text-[11px] uppercase tracking-wide font-bold
                 ${isLight ? "text-stone-600 hover:bg-amber-50 hover:text-amber-700" : "text-[#c8b89a] hover:bg-amber-600/10 hover:text-amber-500"}`}>
-              <span className="text-base w-5 text-center">{emoji}</span>{label}
+              <span className="text-base w-5 text-center">{emoji}</span>{tSection(section)[key]}
             </Link>
           ))}
 

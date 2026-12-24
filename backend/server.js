@@ -11,6 +11,9 @@ const catalogRoutes = require('./routes/catalog');
 const publicCatalogRoutes = require('./routes/publicCatalog');
 
 const app = express();
+// Render pone un proxy delante: con esto req.ip es la IP real del visitante (la usan los límites de
+// middleware/rateLimit.js). Solo se confía en ese primer salto.
+app.set('trust proxy', 1);
 
 const allowedOrigins = process.env.ALLOWED_ORIGINS
   ? process.env.ALLOWED_ORIGINS.split(',')

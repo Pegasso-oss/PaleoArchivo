@@ -3,6 +3,9 @@
 // del modelo User se sustituyen por cuentas de prueba en memoria.
 const { test, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');
+const limits = require('../middleware/rateLimit');
+// Cada prueba empieza con los contadores de intentos a cero.
+const resetLimits = () => Object.values(limits).forEach((l) => l.reset?.());
 const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
@@ -45,6 +48,7 @@ before(async () => {
 after(() => server.close());
 
 beforeEach(() => {
+  resetLimits();
   delete process.env.ADMIN_EMAIL;
   accounts = [
     account('u1', 'normal@example.com'),

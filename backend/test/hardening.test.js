@@ -3,6 +3,9 @@
 // literal y rol de admin guardado en la cuenta al entrar por ADMIN_EMAIL. Sin base de datos.
 const { test, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');
+const limits = require('../middleware/rateLimit');
+// Cada prueba empieza con los contadores de intentos a cero.
+const resetLimits = () => Object.values(limits).forEach((l) => l.reset?.());
 const express = require('express');
 const bcrypt = require('bcryptjs');
 
@@ -27,6 +30,7 @@ before(() => {
 after(() => server.close());
 
 beforeEach(() => {
+  resetLimits();
   lookups = [];
   accounts = [{
     _id: 'a1', id: 'a1', email: 'duena@example.com', username: 'duena', rol: 'usuario', isAdmin: false,
@@ -120,4 +124,17 @@ test('ranking semanal: personas distintas por ficha en los últimos días, con l
   await fetch(`${base}/auth/top-visited`);
   const defaultDays = (Date.now() - pipeline.find((stage) => stage.$match).$match['history.visitedAt'].$gte.getTime()) / 86400000;
   assert.ok(defaultDays > 6.9 && defaultDays < 7.1);
+});
+
+test('límite de intentos: el 11.º inicio de sesión en 15 minutos desde la misma IP recibe 429', async () => {
+  for (let i = 0; i < 10; i++) {
+    const res = await post('/auth/login', { identifier: 'duena@example.com', password: 'otra-clave' });
+    assert.notEqual(res.status, 429, `intento ${i + 1}`);
+  }
+  const blocked = await post('/auth/login', { identifier: 'duena@example.com', password: 'clave-larga' });
+  assert.equal(blocked.status, 429);
+  assert.equal((await blocked.json()).code, 'TOO_MANY_REQUESTS');
+  assert.ok(Number(blocked.headers.get('retry-after')) > 0);
+  // El límite del panel es aparte.
+  assert.notEqual((await post('/admin/login', { email: 'duena@example.com', password: 'clave-larga' })).status, 429);
 });

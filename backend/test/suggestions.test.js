@@ -3,6 +3,9 @@
 // imagen en base64 y el Ediacárico es un período válido. Resend y Mongo se sustituyen en memoria.
 const { test, before, after, beforeEach } = require('node:test');
 const assert = require('node:assert/strict');
+const limits = require('../middleware/rateLimit');
+// Cada prueba empieza con los contadores de intentos a cero.
+const resetLimits = () => Object.values(limits).forEach((l) => l.reset?.());
 const path = require('path');
 const express = require('express');
 const jwt = require('jsonwebtoken');
@@ -47,7 +50,11 @@ before(() => {
   base = `http://127.0.0.1:${server.address().port}/api/auth/suggestions`;
 });
 after(() => server.close());
-beforeEach(() => { sent.length = 0; saved = null; });
+beforeEach(() => {
+  resetLimits();
+  sent.length = 0;
+  saved = null;
+});
 
 test('el texto del usuario va escapado en el correo, también el asunto sin saltos de línea', async () => {
   const res = await post({ nombre: 'Rex <img src=x onerror=alert(1)>\nBcc: otro', periodo: 'Cretácico', fuente: '<a href="javascript:x">fuente</a>' });

@@ -745,7 +745,9 @@ export default function AdminPage() {
       setTab(res.data.rol === "editor" ? "animals" : "stats");
       setAllowed(true);
     } catch (err) {
-      setLoginError(err.response?.status === 403 ? "Tu cuenta no tiene acceso al panel" : "Credenciales incorrectas");
+      setLoginError(err.response?.status === 403 ? "Tu cuenta no tiene acceso al panel"
+        : err.response?.status === 429 ? "Demasiados intentos. Espera unos minutos y vuelve a probar."
+        : "Credenciales incorrectas");
     }
   };
 

@@ -5,6 +5,7 @@ const { Resend } = require('resend');
 const authMiddleware = require('../middleware/auth');
 const User = require('../models/User');
 const { checkAchievements } = require('./achievements');
+const { suggestionLimit } = require('../middleware/rateLimit');
 
 const TO_EMAIL = process.env.SUGGESTION_EMAIL || 'paleoarchivo@gmail.com';
 
@@ -26,7 +27,7 @@ const escapeHtml = (text) => String(text)
   .replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
   .replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 
-router.post('/', authMiddleware, async (req, res) => {
+router.post('/', authMiddleware, suggestionLimit, async (req, res) => {
   const { periodo } = req.body ?? {};
   const nombre = typeof req.body?.nombre === 'string' ? req.body.nombre.trim() : '';
   const fuente = typeof req.body?.fuente === 'string' ? req.body.fuente.trim() : '';

@@ -277,6 +277,19 @@ Las pruebas están en `backend/test` (`npm test` en `backend/`, sin base de dato
 
 ---
 
+## Límite de intentos
+
+Para frenar a quien prueba contraseñas o crea cuentas en masa, algunas rutas limitan las peticiones por dirección IP (`backend/middleware/rateLimit.js`, en memoria; la IP real llega del proxy de Render gracias a `trust proxy`):
+
+| Ruta | Límite |
+|---|---|
+| `POST /api/auth/login` | 10 cada 15 minutos |
+| `POST /api/auth/register` | 5 cada hora |
+| `POST /api/admin/login` | 10 cada 15 minutos |
+| `POST /api/auth/suggestions` | 10 cada hora |
+
+Al pasarlo, la respuesta es `429` con `{ code: "TOO_MANY_REQUESTS" }` y la cabecera `Retry-After` en segundos.
+
 ## CORS
 
 Los orígenes permitidos en producción son:

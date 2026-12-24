@@ -5,12 +5,13 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const authMiddleware = require('../middleware/auth');
 const { checkAchievements } = require('./achievements');
+const { loginLimit, registerLimit } = require('../middleware/rateLimit');
 
 // --- REGISTRO ---
 // Texto de un campo del cuerpo, o '' si falta o no es texto (un objeto como { $ne: null } no pasa).
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 
-router.post('/register', async (req, res) => {
+router.post('/register', registerLimit, async (req, res) => {
   try {
     const username = text(req.body?.username);
     const email = text(req.body?.email).toLowerCase();
@@ -41,7 +42,7 @@ router.post('/register', async (req, res) => {
 });
 
 // --- LOGIN ---
-router.post('/login', async (req, res) => {
+router.post('/login', loginLimit, async (req, res) => {
   try {
     const identifier = text(req.body?.identifier);
     const password = typeof req.body?.password === 'string' ? req.body.password : '';

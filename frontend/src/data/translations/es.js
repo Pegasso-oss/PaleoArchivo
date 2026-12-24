@@ -790,6 +790,7 @@ export default {
       NAME_REQUIRED: "El nombre es obligatorio.",
       INVALID_PERIOD: "El período geológico no es válido.",
       SUGGESTION_FAILED: "No se pudo enviar la sugerencia. Inténtalo de nuevo.",
+      TOO_MANY_REQUESTS: "Demasiados intentos seguidos. Espera unos minutos y vuelve a probar.",
       TOO_LONG: "Algún campo es demasiado largo: el nombre admite 100 caracteres y la fuente, 400.",
       INVALID_PHOTO: "La foto no es válida: sube una imagen PNG, JPG, GIF o WebP de hasta 3 MB.",
       NOTE_TEXT_REQUIRED: "La nota no puede estar vacía.",

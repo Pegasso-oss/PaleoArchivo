@@ -5,11 +5,12 @@ const User     = require('../models/User');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcryptjs');
 const { ROLES, effectiveRole, hasRole } = require('../utils/roles');
+const { adminLoginLimit } = require('../middleware/rateLimit');
 
 // ── Login del panel ───────────────────────────────────────────────────────
 // Se entra con la cuenta normal de PaleoArchivo; hace falta el rol editor o admin. El mismo mensaje
 // para correo desconocido y contraseña errónea, para no revelar qué correos tienen cuenta.
-router.post('/login', async (req, res) => {
+router.post('/login', adminLoginLimit, async (req, res) => {
   try {
     const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
     const password = typeof req.body?.password === 'string' ? req.body.password : '';

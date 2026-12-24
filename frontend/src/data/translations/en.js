@@ -670,6 +670,12 @@ export default {
       headingTop: "Top",
       headingAccent: "favourites",
       refresh: "Refresh",
+      modeFavorites: "Favourites",
+      modeWeekly: "Most visited this week",
+      weeklyAccent: "of the week",
+      weeklySubtitle: "The records opened by the most signed-in people over the last 7 days",
+      visitors: "visitors",
+      emptyWeekly: "No visits yet this week",
     },
 
     treePage: {

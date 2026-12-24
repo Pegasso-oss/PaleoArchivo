@@ -231,6 +231,31 @@ router.get('/top-favorites', async (req, res) => {
 });
 
 
+// --- RANKING SEMANAL: FICHAS MÁS VISITADAS ---
+// Cuenta, para cada ficha, cuántas personas distintas con cuenta la abrieron en los últimos días (7 por
+// defecto, como mucho 31), a partir de su historial. Agregado y sin nombres, como el top de favoritos.
+router.get('/top-visited', async (req, res) => {
+  try {
+    const days = Math.min(Math.max(parseInt(req.query.days, 10) || 7, 1), 31);
+    const limit = Math.min(Math.max(parseInt(req.query.limit, 10) || 10, 1), 100);
+    const since = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+    const result = await User.aggregate([
+      { $project: { history: 1 } },
+      { $unwind: '$history' },
+      { $match: { 'history.visitedAt': { $gte: since } } },
+      { $group: { _id: { user: '$_id', animal: '$history.animalId' } } },
+      { $group: { _id: '$_id.animal', count: { $sum: 1 } } },
+      { $sort: { count: -1, _id: 1 } },
+      { $limit: limit },
+      { $project: { _id: 0, id: '$_id', count: 1 } },
+    ]);
+    res.json(result);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ code: 'SERVER_ERROR' });
+  }
+});
+
 // --- HISTORIAL ---
 router.post('/history/add', authMiddleware, async (req, res) => {
   const { userId, animalId, animalNombre, animalEra } = req.body;

@@ -230,6 +230,10 @@ El rol efectivo (`backend/utils/roles.js`) es el campo `rol`, salvo dos casos qu
 
 Las rutas del panel leen el token del header `x-auth-token` y **consultan el rol en cada petición**: quitarle el rol a alguien le cierra el panel al momento. Los tokens de la web normal y los de la antigua credencial compartida se rechazan con `401`.
 
+### `GET /api/auth/top-visited?days=7&limit=10` (público, sin sesión)
+
+Ranking de fichas más visitadas: para cada ficha, cuántas personas distintas con cuenta la abrieron en los últimos `days` días (1 a 31, 7 por defecto), según su historial. Devuelve `[{ id, count }]`, como mucho `limit` (1 a 100). Lo muestra Top favoritos con `?modo=semana`.
+
 ### `GET /api/catalog/history/:animalId` (público, sin sesión)
 
 Historial público de una ficha: las revisiones publicadas, de la más reciente a la más antigua, como `[{ version, resumen, fuentes: [{ titulo, url }], fecha, commit }]`. No incluye quién hizo o aprobó el cambio, ni borradores ni rechazadas. Lo muestra la ficha en la sección "Historial de cambios" (`frontend/src/components/ChangeHistory.jsx`), que no aparece si la lista está vacía o el servidor no responde.

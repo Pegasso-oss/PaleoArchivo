@@ -103,3 +103,21 @@ test('panel: la búsqueda de usuarios trata el texto como literal', async () => 
   assert.equal(re.test('(a+)+$.*'), true);
   assert.equal(re.test('aaaa'), false);
 });
+
+test('ranking semanal: personas distintas por ficha en los últimos días, con límites a los parámetros', async () => {
+  let pipeline;
+  User.aggregate = async (p) => { pipeline = p; return [{ id: '201', count: 3 }]; };
+  const res = await fetch(`${base}/auth/top-visited?days=999&limit=5000`);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), [{ id: '201', count: 3 }]);
+  const since = pipeline.find((stage) => stage.$match)?.$match['history.visitedAt'].$gte;
+  const days = (Date.now() - since.getTime()) / 86400000;
+  assert.ok(days > 30.9 && days < 31.1, `días: ${days}`);
+  assert.equal(pipeline.find((stage) => stage.$limit).$limit, 100);
+  // Primero agrupa por persona y ficha: quien abre la misma ficha varias veces cuenta una.
+  const groups = pipeline.filter((stage) => stage.$group);
+  assert.deepEqual(groups[0].$group._id, { user: '$_id', animal: '$history.animalId' });
+  await fetch(`${base}/auth/top-visited`);
+  const defaultDays = (Date.now() - pipeline.find((stage) => stage.$match).$match['history.visitedAt'].$gte.getTime()) / 86400000;
+  assert.ok(defaultDays > 6.9 && defaultDays < 7.1);
+});

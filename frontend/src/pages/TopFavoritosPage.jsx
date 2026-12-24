@@ -1,6 +1,6 @@
 // src/pages/TopFavoritosPage.jsx
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, Trophy, Users, RefreshCw } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { allAnimals } from "../data/allData";
@@ -27,6 +27,12 @@ export default function TopFavoritosPage() {
   const tf = tSection("topFavorites");
   const periodNames = tSection("periodNames");
 
+  // Dos rankings con la misma tabla: favoritos de siempre o fichas más visitadas en la última semana
+  // (?modo=semana, para poder enlazarlo).
+  const [params, setParams] = useSearchParams();
+  const weekly = params.get("modo") === "semana";
+  const setWeekly = (value) => setParams(value ? { modo: "semana" } : {}, { replace: true });
+
   const [ranking, setRanking] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -35,7 +41,7 @@ export default function TopFavoritosPage() {
     if (showRefresh) setRefreshing(true);
     else setLoading(true);
     try {
-      const res = await apiClient.get("/top-favorites?limit=100");
+      const res = await apiClient.get(weekly ? "/top-visited?days=7&limit=100" : "/top-favorites?limit=100");
       const enriched = res.data
         .map(({ id, count }) => {
           const animal = allAnimals.find(a => String(a.id) === String(id));
@@ -52,7 +58,9 @@ export default function TopFavoritosPage() {
     }
   };
 
-  useEffect(() => { fetchRanking(); }, []);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- se recarga solo al cambiar de ranking
+  useEffect(() => { fetchRanking(!loading); }, [weekly]);
+  const countLabel = weekly ? tf.visitors : tf.users;
 
   const bg      = isLight ? "bg-[#f5f2ed]"   : "bg-[#0c0b0a]";
   const bgCard  = isLight ? "bg-white"        : "bg-[#131211]";
@@ -92,10 +100,10 @@ export default function TopFavoritosPage() {
                 </span>
               </div>
               <h1 className={`text-4xl sm:text-5xl font-black tracking-tighter uppercase italic leading-none mb-2 ${textPrimary}`}>
-                {tf.headingTop} <span className="text-amber-600">{tf.headingAccent}</span>
+                {tf.headingTop} <span className="text-amber-600">{weekly ? tf.weeklyAccent : tf.headingAccent}</span>
               </h1>
               <p className={`text-[11px] leading-relaxed max-w-lg ${textSecondary}`}>
-                {tf.subtitle}
+                {weekly ? tf.weeklySubtitle : tf.subtitle}
               </p>
             </div>
             <button
@@ -107,6 +115,19 @@ export default function TopFavoritosPage() {
               <RefreshCw size={12} className={refreshing ? "animate-spin" : ""} />
               {!refreshing && <span className="hidden sm:inline">{tf.refresh}</span>}
             </button>
+          </div>
+
+          {/* Qué ranking se ve */}
+          <div className="flex flex-wrap gap-2 mt-5">
+            {[[false, tf.modeFavorites], [true, tf.modeWeekly]].map(([value, label]) => (
+              <button key={label} onClick={() => setWeekly(value)} aria-pressed={weekly === value}
+                className={`px-3 py-1.5 rounded-lg border text-[10px] uppercase tracking-widest font-bold transition-all
+                  ${weekly === value
+                    ? "bg-amber-600 border-amber-600 text-white"
+                    : isLight ? "border-stone-200 text-stone-500 hover:border-amber-400" : "border-[#2a2520] text-[#6b5e4e] hover:border-amber-600/40"}`}>
+                {label}
+              </button>
+            ))}
           </div>
 
           {/* Stats rápidas */}
@@ -121,7 +142,7 @@ export default function TopFavoritosPage() {
               <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border ${isLight ? "border-amber-200 bg-amber-50" : "border-amber-600/20 bg-amber-600/5"}`}>
                 <span className="text-[11px]">🥇</span>
                 <span className="text-[10px] uppercase tracking-widest font-bold text-amber-600">
-                  {ranking[0].nombre} · {ranking[0].count} {tf.users}
+                  {ranking[0].nombre} · {ranking[0].count} {countLabel}
                 </span>
               </div>
             )}
@@ -131,7 +152,7 @@ export default function TopFavoritosPage() {
         {/* Tabla */}
         {ranking.length === 0 ? (
           <div className={`text-center py-24 text-sm uppercase tracking-widest ${textSecondary}`}>
-            {tf.empty}
+            {weekly ? tf.emptyWeekly : tf.empty}
           </div>
         ) : (
           <div className={`rounded-2xl border overflow-hidden ${border}`}>
@@ -143,7 +164,7 @@ export default function TopFavoritosPage() {
               <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText} hidden sm:block`}>{tf.diet}</span>
               <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText} hidden sm:block`}>{tf.era}</span>
               <span className={`text-[9px] uppercase tracking-[0.2em] font-bold ${thText} text-right`}>
-                <Users size={10} className="inline mr-1" />{tf.users}
+                <Users size={10} className="inline mr-1" />{countLabel}
               </span>
             </div>
 

@@ -51,7 +51,7 @@ export default function AnimalNotes({ animalId, animalNombre, hex }) {
     } finally {
       setSaving(false);
     }
-  }, [text, animalId, hasChanges]);
+  }, [text, animalId, animalNombre, hasChanges]);
 
   // Borrar
   const remove = async () => {
@@ -75,7 +75,7 @@ export default function AnimalNotes({ animalId, animalNombre, hex }) {
     if (!hasChanges || !token) return;
     const timer = setTimeout(() => { save(); }, 2000);
     return () => clearTimeout(timer);
-  }, [text]);
+  }, [text, hasChanges, save, token]);
 
   const bg     = isLight ? "bg-stone-50"      : "bg-[#0c0b0a]";
   const border = isLight ? "border-stone-200"  : "border-white/[0.07]";

@@ -220,6 +220,8 @@ export default function ComparadorPage() {
   const { theme, language } = useUser();
   const { tSection } = useTranslation();
   const cm = tSection("comparador");
+  // Con la coma o el punto decimal del idioma, como el resto de medidas (formatMeasure).
+  const oneDecimal = (value) => Number(value).toLocaleString(language, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const dd = tSection("dinoDetail");
   const isLight = theme === "light";
 
@@ -245,7 +247,7 @@ export default function ComparadorPage() {
     const bigColor   = metrosA > metrosB ? colorA : colorB;
     const smallColor = metrosA > metrosB ? colorB : colorA;
     return { bigger, smaller, veces, diff, bigColor, smallColor };
-  }, [metrosA, metrosB]);
+  }, [metrosA, metrosB, animalA, animalB, colorA, colorB]);
 
   const periodNames = tSection("periodNames");
   const eraA = animalA && periodNames[animalA.era];
@@ -311,11 +313,11 @@ export default function ComparadorPage() {
                 <p className={`font-mono text-[12px] leading-relaxed ${isLight ? "text-stone-600" : "text-[#a09080]"}`}>
                   <span className="font-bold" style={{ color: comparMsg.bigColor }}>{comparMsg.bigger.nombre}</span>
                   {" "}{cm.was}{" "}
-                  <span className="font-black text-amber-600">{comparMsg.veces}×</span>
+                  <span className="font-black text-amber-600">{oneDecimal(comparMsg.veces)}×</span>
                   {" "}{cm.biggerThan}{" "}
                   <span className="font-bold" style={{ color: comparMsg.smallColor }}>{comparMsg.smaller.nombre}</span>
                   {" "}{cm.diffOf}{" "}
-                  <span className="font-black text-amber-600">{comparMsg.diff} m</span>
+                  <span className="font-black text-amber-600">{oneDecimal(comparMsg.diff)} m</span>
                 </p>
               </div>
             )}

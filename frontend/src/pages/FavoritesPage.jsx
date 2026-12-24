@@ -47,7 +47,7 @@ const FavoritesPage = () => {
       }
     };
     fetchFreshFavorites();
-  }, []);
+  }, [navigate, setFavorites]);
 
   // ── Datos derivados ───────────────────────────────────────────────────────
   const myFavs = allAnimals.filter((a) => favorites.includes(String(a.id)));

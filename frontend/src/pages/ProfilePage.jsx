@@ -132,7 +132,7 @@ function EraBar({ label, counts, total, isLight }) {
 
 function StatsSection({ user, favAnimals, isLight, pr }) {
   const eraNames = useTranslation().tSection("eraNames");
-  const history = user?.history || [];
+  const history = useMemo(() => user?.history || [], [user]);
   const notes   = user?.notes   || [];
 
   const favByEra = useMemo(() => {
@@ -526,7 +526,7 @@ const ProfilePage = () => {
       finally { setLoading(false); }
     };
     fetchUser();
-  }, []);
+  }, [navigate, userId]);
 
   const showToast = (msg, type = "success") => setToast({ show: true, msg, type });
 

@@ -230,6 +230,10 @@ El rol efectivo (`backend/utils/roles.js`) es el campo `rol`, salvo dos casos qu
 
 Las rutas del panel leen el token del header `x-auth-token` y **consultan el rol en cada petición**: quitarle el rol a alguien le cierra el panel al momento. Los tokens de la web normal y los de la antigua credencial compartida se rechazan con `401`.
 
+### Si no recuerdas la contraseña
+
+La web aún no tiene "he olvidado mi contraseña". Desde tu ordenador, con `backend/.env` apuntando a la base de datos, ejecuta `npm run set-password --prefix backend`: pide el correo y la contraseña nueva dos veces, sin mostrarla, y la guarda cifrada con bcrypt.
+
 ### `PUT /api/admin/users/:id/rol`
 
 Solo `admin`. Cuerpo `{ "rol": "editor" }`. Mantiene `isAdmin` sincronizado. Nadie puede cambiar su propio rol (`400`), para que el último administrador no se quede fuera.

@@ -18,6 +18,7 @@ export default {
       menu: "Menu: tutte le sezioni",
       reconstructions: "Ricostruzioni",
       openData: "Dati aperti",
+      selectLanguage: "Scegli la lingua: {lang}",
       compare: "Confronta",
       fullArchive: "Archivio completo",
       treeOfLife: "Albero della vita",

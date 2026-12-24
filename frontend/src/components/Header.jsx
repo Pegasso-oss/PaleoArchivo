@@ -255,7 +255,7 @@ const Header = () => {
             <div className="hidden md:block relative" ref={langRef}>
               <button
                 onClick={() => setIsLangOpen((v) => !v)}
-                aria-label={`Seleccionar idioma: ${currentLang.label}`} // Describe para lectores de pantalla el idioma activo y que este botón lo cambia.
+                aria-label={t.selectLanguage.replace("{lang}", currentLang.label)} // Describe para lectores de pantalla el idioma activo y que este botón lo cambia.
                 aria-expanded={isLangOpen}
                 className={`flex items-center gap-2 border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
                   ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}

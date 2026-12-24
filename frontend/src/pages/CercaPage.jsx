@@ -10,6 +10,7 @@ import { allAnimals } from "../data/allData";
 import { getAnimalCoords } from "../data/paleomapCoords";
 import { distanceKm } from "../data/relatedAnimals";
 import { getDietConfig } from "../data/dietConfig";
+import { sizedImage } from "../data/imageFit";
 
 const SHOWN_SITES = 12;
 
@@ -80,7 +81,7 @@ export default function CercaPage() {
                     <Link key={a.id} to={`/animal/${encodeURIComponent(a.nombre.toLowerCase())}`}
                       className={`flex items-center gap-2 pr-3 rounded-lg border overflow-hidden text-[12px] uppercase hover:opacity-80
                         ${isLight ? "border-stone-200" : "border-white/10"}`}>
-                      <img src={a.imagen} alt="" className="w-9 h-9 object-cover" />
+                      <img src={sizedImage(a.imagen, "thumb")} alt="" loading="lazy" decoding="async" className="w-9 h-9 object-cover" />
                       <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: getDietConfig(a.dieta).fill }} />
                       {a.nombre}
                       <span className={`normal-case ${muted}`}>· {periodNames[a.era]}</span>

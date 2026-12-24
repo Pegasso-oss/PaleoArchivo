@@ -17,6 +17,7 @@ import { getSizeCategory } from "../data/sizeUtils";
 import { MAJOR_GROUPS, cladeLabel, isInClade } from "../data/taxonomy";
 import { groupTheme } from "../data/groupThemes";
 import AnimalNickname from "../components/AnimalNickname";
+import { sizedImage } from "../data/imageFit";
 
 const SIZE_CATEGORIES = [
   { id: "pequeño", emoji: "🔬", theme: { text: "text-green-400",  bg: "bg-green-400/10",  border: "border-green-400/40",  hoverBg: "hover:bg-green-400/10",  hoverText: "hover:text-green-300",  hoverBorder: "hover:border-green-400/40"  } },
@@ -270,7 +271,7 @@ const SidebarTopFavoritos = ({ isLight }) => {
             <Link key={a.id} to={"/animal/" + encodeURIComponent(a.nombre.toLowerCase())}
               className={"flex items-center gap-2.5 px-2 py-1.5 rounded-lg transition-all group/fav " + (isLight ? "hover:bg-amber-50" : "hover:bg-amber-600/5")}>
               <span className={"text-[12px] font-black font-mono w-4 shrink-0 " + (i === 0 ? "text-amber-500" : isLight ? "text-stone-300" : "text-[#3a3028]")}>{i + 1}</span>
-              <img src={a.imagen} alt={a.nombre} className={"w-8 h-8 rounded-lg object-cover border shrink-0 " + (isLight ? "border-stone-200" : "border-[#2a2520]")} />
+              <img src={sizedImage(a.imagen, "thumb")} alt={a.nombre} loading="lazy" decoding="async" className={"w-8 h-8 rounded-lg object-cover border shrink-0 " + (isLight ? "border-stone-200" : "border-[#2a2520]")} />
               <div className="min-w-0 flex-1">
                 <p className={"text-[12px] font-black uppercase italic truncate group-hover/fav:text-amber-500 transition-colors " + (isLight ? "text-stone-800" : "text-[#f5e6c8]")}>{a.nombre}</p>
                 <p className={"text-[11px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{a.count} {lnd.topUsers}</p>
@@ -531,7 +532,7 @@ const LandingPage = () => {
                       <Link key={dino.id} to={"/animal/" + encodeURIComponent(dino.nombre.toLowerCase())}
                         className={"flex items-center justify-between p-4 transition-colors border-b last:border-none group/item " + (isLight ? "hover:bg-amber-50 border-stone-100" : "hover:bg-amber-600/5 border-[#1a1614]")}>
                         <div className="flex items-center gap-4">
-                          <img src={dino.imagen} alt={dino.nombre} className={"w-11 h-11 object-cover rounded-xl border " + (isLight ? "border-stone-200" : "border-[#2a2520]")} />
+                          <img src={sizedImage(dino.imagen, "thumb")} alt={dino.nombre} loading="lazy" decoding="async" className={"w-11 h-11 object-cover rounded-xl border " + (isLight ? "border-stone-200" : "border-[#2a2520]")} />
                           <div className="text-left">
                             <p className={"font-black uppercase italic group-hover/item:text-amber-500 transition-colors text-sm " + (isLight ? "text-stone-900" : "text-[#f5e6c8]")}>{dino.nombre}</p>
                             <p className={"text-[10px] uppercase tracking-widest mt-0.5 " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}><AnimalNickname animal={dino} /></p>

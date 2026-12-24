@@ -13,7 +13,7 @@ import { useAchievementToast } from "../hooks/useAchievementToast";
 import { useArticle } from "../hooks/useArticle";
 import { plainText } from "../data/articles";
 import { formatMeasure } from "../data/sizeUtils";
-import { imageFitClass } from "../data/imageFit";
+import { imageFitClass, sizedImage } from "../data/imageFit";
 
 const RIVAL_BORDER = {
   depredador: { border: "border-red-500/80",   hover: "group-hover/rival:border-red-400",   bg: "bg-red-500/10"   },
@@ -77,7 +77,7 @@ const DinoCard = ({ dino }) => {
                 <div className={`w-9 h-9 rounded-full overflow-hidden border-2 shadow-lg
                   backdrop-blur-md transition-all duration-200 group-hover/rival:scale-110
                   ${colors.border} ${colors.hover} ${colors.bg}`}>
-                  <img src={rival.imagen} alt={rival.nombre}
+                  <img src={sizedImage(rival.imagen, "thumb")} alt={rival.nombre} loading="lazy" decoding="async"
                     className="w-full h-full object-cover grayscale group-hover/rival:grayscale-0 transition-all duration-300" />
                 </div>
                 <div className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 px-2.5 py-1
@@ -112,7 +112,7 @@ const DinoCard = ({ dino }) => {
           <div className={`aspect-[4/3] w-full border-b overflow-hidden relative shrink-0
             ${isLight ? "border-stone-200" : "border-[#3f3833]"}`}>
             <img className={`w-full h-full ${imageFitClass(dino)} transition-transform duration-700 group-hover:scale-110`}
-              src={dino.imagen} alt={dino.nombre} />
+              src={sizedImage(dino.imagen, "card")} alt={dino.nombre} loading="lazy" decoding="async" />
             <div className={`absolute inset-0 bg-gradient-to-t to-transparent opacity-50
               ${isLight ? "from-white/50" : "from-[#1a1816]"}`} />
           </div>

@@ -10,6 +10,7 @@ import apiClient from "../api/apiClient";
 import { useTranslation } from "../hooks/useTranslation";
 import { cladeLabel } from "../data/taxonomy";
 import { useUser } from "../context/useUser";
+import { sizedImage } from "../data/imageFit";
 
 const FavoritesPage = () => {
   const { favorites, setFavorites } = useFavorites();
@@ -213,7 +214,7 @@ const FavoritesPage = () => {
                               ${isLight ? "border-stone-50 hover:bg-amber-500/5" : "border-[#1a1816] hover:bg-white/[0.02]"}`}
                           >
                             <div className={`w-14 h-12 shrink-0 overflow-hidden rounded-lg border ${isLight ? "border-stone-100" : "border-[#2a2520]"}`}>
-                              <img src={animal.imagen} alt={animal.nombre} className="w-full h-full object-cover" />
+                              <img src={sizedImage(animal.imagen, "thumb")} alt={animal.nombre} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                             </div>
                             <div className="flex-1 min-w-0">
                               <p className={`text-xl font-black italic uppercase tracking-tight leading-tight group-hover:text-amber-500 transition-colors truncate ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>

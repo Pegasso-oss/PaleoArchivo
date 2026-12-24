@@ -13,6 +13,7 @@ import {
   Trash2, Eye, EyeOff, AlertTriangle, Pencil, Check, X, ImagePlus,
   Clock, BarChart2, Star, BookOpen,
 } from "lucide-react";
+import { sizedImage } from "../data/imageFit";
 
 const AVATARS = [
   { id: "av1", url: "https://i.ytimg.com/vi/7j8krOd0-KA/maxresdefault.jpg", label: "Eoraptor" },
@@ -254,7 +255,7 @@ function HistorySection({ history, isLight, pr }) {
                 ${isLight ? "hover:bg-amber-50" : "hover:bg-amber-600/5"}`}>
               {animal.imagen && (
                 <div className={`w-14 h-14 shrink-0 rounded-xl overflow-hidden border ${isLight ? "border-stone-200" : "border-[#2a2520]"}`}>
-                  <img src={animal.imagen} alt={animal.nombre} className="w-full h-full object-cover" />
+                  <img src={sizedImage(animal.imagen, "thumb")} alt={animal.nombre} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
               )}
               <div className="flex-1 min-w-0">

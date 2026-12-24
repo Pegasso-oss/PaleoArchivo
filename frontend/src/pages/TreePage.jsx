@@ -7,6 +7,7 @@ import { Search, Maximize2, Plus, Minus, ChevronRight, PanelLeftClose, PanelLeft
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { allAnimals } from "../data/allData";
+import { sizedImage } from "../data/imageFit";
 import { CLADES, animalPath, cladeLabel, cladePath, getClade, usedClades } from "../data/taxonomy";
 
 const ROW_H = 34;    // alto de una hoja de clado
@@ -302,7 +303,7 @@ const TreePage = () => {
                 <text x={n.x - 8 + CARD_W / 2} y={n.y - CARD_H / 2 + 20} textAnchor="middle" fontSize={11} fontWeight={700} fill={n.color}>{n.animal.nombre}</text>
                 <svg x={n.x - 2} y={n.y - CARD_H / 2 + 27} width={CARD_W - 12} height={CARD_H - 37}>
                   <rect width="100%" height="100%" rx={5} fill={n.animal.imagenFuente ? "#f3efe8" : isLight ? "#e7e5e4" : "#0c0b0a"} />
-                  <image href={n.animal.imagen} width="100%" height="100%"
+                  <image href={sizedImage(n.animal.imagen, "card")} width="100%" height="100%"
                     preserveAspectRatio={n.animal.imagenFuente ? "xMidYMid meet" : "xMidYMid slice"} />
                 </svg>
               </g>

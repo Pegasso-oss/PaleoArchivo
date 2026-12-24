@@ -6,6 +6,7 @@ import { X, Loader } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { allAnimals } from "../data/allData";
+import { sizedImage } from "../data/imageFit";
 import { getHallazgosForAnimals } from "../data/paleomapCoords";
 
 const ERA_CONFIG = {
@@ -50,7 +51,7 @@ function Tooltip({ animal, eraColor, isLight, onClose, am }) {
     >
       {animal?.imagen && (
         <div className="relative h-20">
-          <img src={animal.imagen} alt={animal.nombre} className="w-full h-full object-cover" />
+          <img src={sizedImage(animal.imagen, "card")} alt={animal.nombre} className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
           <button onClick={onClose} className="absolute top-1.5 right-1.5 w-5 h-5 rounded-full bg-black/50 flex items-center justify-center text-white hover:bg-black/70 transition-all">
             <X size={9} />
@@ -105,7 +106,7 @@ function ClusterTooltip({ puntos, isLight, onClose, am }) {
             >
               {animal?.imagen && (
                 <div className="w-8 h-8 shrink-0 rounded-lg overflow-hidden">
-                  <img src={animal.imagen} alt={animal.nombre} className="w-full h-full object-cover" />
+                  <img src={sizedImage(animal.imagen, "thumb")} alt={animal.nombre} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                 </div>
               )}
               <div className="flex-1 min-w-0">
@@ -386,7 +387,7 @@ export default function PaleoMap() {
               <div key={p.id} className={`flex items-center gap-3 px-4 py-2.5 border-b last:border-none ${isLight ? "border-stone-100" : "border-[#1a1816]"}`}>
                 {animal?.imagen && (
                   <div className="w-10 h-10 shrink-0 rounded-lg overflow-hidden border" style={{ borderColor: `${color}40` }}>
-                    <img src={animal.imagen} alt={animal.nombre} className="w-full h-full object-cover" />
+                    <img src={sizedImage(animal.imagen, "thumb")} alt={animal.nombre} loading="lazy" decoding="async" className="w-full h-full object-cover" />
                   </div>
                 )}
                 <div className="flex-1 min-w-0">

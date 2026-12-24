@@ -8,6 +8,7 @@ import { getDietConfig, getDietLabel } from "../data/dietConfig";
 import apiClient from "../api/apiClient";
 import { useTranslation } from "../hooks/useTranslation";
 import AnimalNickname from "../components/AnimalNickname";
+import { sizedImage } from "../data/imageFit";
 
 const MEDAL = { 1: "🥇", 2: "🥈", 3: "🥉" };
 
@@ -174,7 +175,7 @@ export default function TopFavoritosPage() {
                     {/* Especie */}
                     <div className="flex items-center gap-3 min-w-0">
                       <div className={`w-10 h-10 shrink-0 rounded-xl overflow-hidden border ${isLight ? "border-stone-100" : "border-[#2a2520]"}`}>
-                        <img src={animal.imagen} alt={animal.nombre} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <img src={sizedImage(animal.imagen, "thumb")} alt={animal.nombre} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
                       </div>
                       <div className="min-w-0">
                         <p className={`text-[13px] font-black uppercase italic truncate transition-colors group-hover:text-amber-500 ${textPrimary}`}>

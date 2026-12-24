@@ -18,6 +18,7 @@ export default {
       menu: "Menu: tutte le sezioni",
       reconstructions: "Ricostruzioni",
       openData: "Dati aperti",
+      museum: "Modalità museo",
       selectLanguage: "Scegli la lingua: {lang}",
       compare: "Confronta",
       fullArchive: "Archivio completo",
@@ -622,6 +623,25 @@ export default {
       kicker: "Note legali",
       title: "Informativa sulla privacy",
       updated: "Ultimo aggiornamento: {date}. Quali dati conserva PaleoArchivo, dove e come cancellarli.",
+    },
+
+    museum: {
+      kicker: "Musei e scuole",
+      title: "Modalità museo",
+      intro: "Strumenti per portare PaleoArchivo in una vetrina, su un poster o un tablet: codici QR che aprono ogni scheda e una modalità chiosco per lasciare il sito a disposizione del pubblico.",
+      qrTitle: "Codici QR da stampare",
+      qrDesc: "Scegli le schede che vuoi e premi «Stampa»: esce un foglio di etichette con il nome, il soprannome e un codice QR che apre la scheda sul telefono di chi lo inquadra, nella sua lingua.",
+      scope: "Schede",
+      all: "Tutte le schede ({n})",
+      print: "Stampa etichette",
+      count: "{n} etichette",
+      scan: "Inquadra per vedere la scheda",
+      kioskTitle: "Modalità chiosco",
+      kioskDesc: "Per un tablet in un museo o in un'aula: nasconde l'accesso e gli account, passa a schermo intero e, se nessuno lo tocca per {min} minuti, torna alla home. Resta attiva su questo dispositivo finché non la togli.",
+      kioskOn: "Attiva su questo dispositivo",
+      kioskOff: "Esci dalla modalità chiosco",
+      kioskActive: "La modalità chiosco è attiva su questo dispositivo.",
+      kioskExitHint: "Per uscire dalla modalità chiosco, tieni premuto il logo di PaleoArchivo per due secondi: ti porta a questa pagina.",
     },
 
     myths: {

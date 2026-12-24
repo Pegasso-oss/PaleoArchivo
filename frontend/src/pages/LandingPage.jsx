@@ -12,7 +12,8 @@ import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import apiClient from "../api/apiClient";
 import BrachioSkull from "../assets/CBrachio.webp";
-import { NAV_SECTIONS } from "../data/navSections";
+import { navSectionsFor } from "../data/navSections";
+import { useKiosk } from "../hooks/useKiosk";
 import { getSizeCategory } from "../data/sizeUtils";
 import { MAJOR_GROUPS, cladeLabel, isInClade } from "../data/taxonomy";
 import { groupTheme } from "../data/groupThemes";
@@ -286,6 +287,7 @@ const SidebarTopFavoritos = ({ isLight }) => {
 
 // LandingPage
 const LandingPage = () => {
+  const kiosk = useKiosk();
   const [activeDiet, setActiveDiet] = useState("");
   const [activeType, setActiveType] = useState("");
   const [activeSize, setActiveSize] = useState("");
@@ -444,7 +446,7 @@ const LandingPage = () => {
 
             {/* ── Secciones: la misma lista que el menú de tres rayas (data/navSections.js) ── */}
             <nav aria-label={tSection("header").menu} className="flex flex-col gap-0.5 -mx-2">
-              {NAV_SECTIONS.map(({ to, emoji, label: [section, key] }) => (
+              {navSectionsFor(kiosk).map(({ to, emoji, label: [section, key] }) => (
                 <Link key={to} to={to}
                   className={"flex items-center gap-3 px-3 py-2 rounded-xl transition-all font-mono text-[11px] uppercase tracking-wide font-bold " + (isLight ? "text-stone-600 hover:bg-amber-50 hover:text-amber-700" : "text-[#c8b89a] hover:bg-amber-600/10 hover:text-amber-500")}>
                   <span className="text-base w-5 text-center">{emoji}</span>{tSection(section)[key]}

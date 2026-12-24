@@ -215,7 +215,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [ ] **Relatos en audio por período:** un episodio corto por período que cuenta cómo era el mundo y presenta a sus animales, enlazado desde la cronología.
 - [ ] **Versión para niños:** un interruptor que cambia cada artículo por una versión sencilla para 6 a 10 años, en los 4 idiomas y con la misma validación.
 - [x] **Fichas imprimibles para clase:** hoja A4 con foto, datos, resumen y preguntas de comprensión, en el idioma elegido. *Menú "Imprimir / PDF" con cuatro opciones: imprimir solo la ficha o con la trivia (preguntas de comprensión en página aparte, con soluciones), y descargar un PDF de cualquiera de las dos. La hoja impresa y el PDF salen del mismo contenido (`data/printRecord.js`) y llevan siempre las fuentes con su URL; el PDF es de texto real, con la imagen cuando su servidor lo permite.*
-- [ ] **Modo museo:** modo quiosco para tabletas de museos y colegios, y códigos QR por ficha para imprimir junto a una vitrina o un póster.
+- [x] **Modo museo:** [/museo](https://paleoarchivo.vercel.app/museo) con hojas de etiquetas por período (código QR que abre la ficha, nombre y apodo) para imprimir junto a una vitrina o un póster, y un modo quiosco para tabletas: sin cuentas, a pantalla completa y de vuelta a la portada tras 3 minutos sin uso; se sale manteniendo pulsado el logo.
 
 ### 🖼️ v0.15 — Imágenes, escala y museos
 

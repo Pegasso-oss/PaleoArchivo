@@ -18,6 +18,7 @@ export default {
       menu: "Menu: all sections",
       reconstructions: "Reconstructions",
       openData: "Open data",
+      museum: "Museum mode",
       selectLanguage: "Choose language: {lang}",
       compare: "Compare",
       fullArchive: "Full archive",
@@ -622,6 +623,25 @@ export default {
       kicker: "Legal",
       title: "Privacy policy",
       updated: "Last updated: {date}. What data PaleoArchivo stores, where, and how to delete it.",
+    },
+
+    museum: {
+      kicker: "Museums and schools",
+      title: "Museum mode",
+      intro: "Tools to bring PaleoArchivo to a display case, a poster or a tablet: QR codes that open each record and a kiosk mode to leave the site available to the public.",
+      qrTitle: "QR codes to print",
+      qrDesc: "Choose the records you want and press \"Print\": you get a sheet of labels with the name, the nickname and a QR code that opens the record on the phone of whoever scans it, in their language.",
+      scope: "Records",
+      all: "All records ({n})",
+      print: "Print labels",
+      count: "{n} labels",
+      scan: "Scan to see the record",
+      kioskTitle: "Kiosk mode",
+      kioskDesc: "For a tablet in a museum or a classroom: it hides sign-in and accounts, goes full screen and, if nobody touches it for {min} minutes, returns to the home page. It stays on in this device until you turn it off.",
+      kioskOn: "Turn on in this device",
+      kioskOff: "Leave kiosk mode",
+      kioskActive: "Kiosk mode is on in this device.",
+      kioskExitHint: "To leave kiosk mode, press and hold the PaleoArchivo logo for two seconds: it brings you to this page.",
     },
 
     myths: {

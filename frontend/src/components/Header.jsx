@@ -13,7 +13,8 @@ import { useTimeline } from "../hooks/useTimeline";
 import { useTranslation } from "../hooks/useTranslation";
 import { pickRandomAnimal, animalPath } from "../data/randomAnimal";
 import { openWhatsNew } from "./openWhatsNew";
-import { NAV_SECTIONS } from "../data/navSections";
+import { navSectionsFor } from "../data/navSections";
+import { useKiosk } from "../hooks/useKiosk";
 
 const LANGUAGES = [
   { code: "es", label: "Español",  flag: "🇪🇸" },
@@ -59,6 +60,7 @@ const ROUTE_SUBTITLES = {
   "/datos-abiertos": ["header", "openData"],
   "/privacidad": ["privacy", "title"],
   "/trivia": ["trivia", "title"],
+  "/museo": ["museum", "title"],
 };
 
 // Ancho del menú lateral (w-72), para el arrastre de la pestaña.
@@ -81,6 +83,15 @@ const Header = () => {
   const [showConfirm, setShowConfirm] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  // Modo quiosco: sin cuentas; mantener pulsado el logo 2 s lleva a /museo, donde se desactiva.
+  const kiosk = useKiosk();
+  const logoPress = useRef({ timer: null, fired: false });
+  const startLogoPress = () => {
+    if (!kiosk) return;
+    logoPress.current.fired = false;
+    logoPress.current.timer = setTimeout(() => { logoPress.current.fired = true; navigate("/museo"); }, 2000);
+  };
+  const endLogoPress = () => clearTimeout(logoPress.current.timer);
   // Arrastre de la pestaña del borde izquierdo: cuántos píxeles ha salido el menú (null si no se arrastra).
   const [dragX, setDragX] = useState(null);
   const dragStart = useRef(null);
@@ -178,7 +189,10 @@ const Header = () => {
 
           {/* Logo */}
           <div className="flex items-center gap-2 shrink-0">
-            <Link to="/" className="group flex items-center gap-3 shrink-0">
+            <Link to="/" className="group flex items-center gap-3 shrink-0"
+              onPointerDown={startLogoPress} onPointerUp={endLogoPress} onPointerLeave={endLogoPress}
+              onContextMenu={(e) => { if (kiosk) e.preventDefault(); }}
+              onClick={(e) => { if (logoPress.current.fired) { e.preventDefault(); logoPress.current.fired = false; } }}>
               <img src={paleoLogo} alt="Logo"
                 className="h-10 md:h-20 w-auto transition-transform group-hover:scale-110" />
               <div className="hidden xl:flex flex-col">
@@ -314,7 +328,7 @@ const Header = () => {
             </button>
 
             {/* Usuario */}
-            {isLoggedIn ? (
+            {kiosk ? null : isLoggedIn ? (
               <div className="relative" ref={menuRef}>
                 <button
                   onClick={() => setIsMenuOpen(!isMenuOpen)}
@@ -500,7 +514,7 @@ const Header = () => {
         </div>
 
         <div className="flex-1 overflow-y-auto px-3 py-4 flex flex-col gap-1">
-          {NAV_SECTIONS.map(({ to, emoji, label: [section, key] }) => (
+          {navSectionsFor(kiosk).map(({ to, emoji, label: [section, key] }) => (
             <Link key={to} to={to} onClick={() => setIsDrawerOpen(false)}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all font-mono text-[11px] uppercase tracking-wide font-bold
                 ${isLight ? "text-stone-600 hover:bg-amber-50 hover:text-amber-700" : "text-[#c8b89a] hover:bg-amber-600/10 hover:text-amber-500"}`}>

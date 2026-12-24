@@ -28,6 +28,7 @@ const EmbedPage = lazy(() => import("./pages/EmbedPage.jsx"));
 const DatosAbiertosPage = lazy(() => import("./pages/DatosAbiertosPage.jsx"));
 const PrivacidadPage = lazy(() => import("./pages/PrivacidadPage.jsx"));
 const TriviaPage = lazy(() => import("./pages/TriviaPage.jsx"));
+const MuseoPage = lazy(() => import("./pages/MuseoPage.jsx"));
 const EdiacaricoPage = lazy(() => import("./pages/EdiacaricoPage.jsx"));
 const PaleozoicoPage = lazy(() => import("./pages/PaleozoicoPage.jsx"));
 const CambricoPage = lazy(() => import("./pages/CambricoPage.jsx"));
@@ -60,6 +61,7 @@ const Login = lazy(() => import("./components/Login.jsx"));
 const Register = lazy(() => import("./components/Register.jsx"));
 import Toast         from "./components/Toast.jsx";
 import TimelineModal from "./components/TimelineModal.jsx";
+import KioskGuard    from "./components/KioskGuard.jsx";
 
 function App() {
   const location = useLocation();
@@ -126,6 +128,7 @@ function App() {
           <Route path="/datos-abiertos" element={<DatosAbiertosPage />} />
           <Route path="/privacidad"    element={<PrivacidadPage />} />
           <Route path="/trivia"        element={<TriviaPage />} />
+          <Route path="/museo"         element={<MuseoPage />} />
           <Route path="/extinciones"   element={<ExtinctionPage />} />
           <Route path="/extincion/:id" element={<ExtinctionPage />} />
           
@@ -171,6 +174,7 @@ function App() {
 
       {/* Modal cronología — fuera del layout, se gestiona solo */}
       {!isEmbed && <TimelineModal />}
+      <KioskGuard />
     </div>
   );
 }

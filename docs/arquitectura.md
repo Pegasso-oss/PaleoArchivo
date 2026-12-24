@@ -196,3 +196,8 @@ Ver [`traducciones.md`](./traducciones.md) para más detalle.
 - **Textos por idioma** (`src/data/i18n.js`): se descarga solo el idioma activo.
 - **Fotos a medida** (`sizedImage` en `src/data/imageFit.js`): las listas y tarjetas piden a Wikimedia Commons y a Imgur la foto al tamaño en que se muestra, con `loading="lazy"`.
 - **Medallas de logros**: la web usa `public/achievements/<id>.webp` (168 px de alto, unos 7 KB cada una); los `.png` de al lado son los originales a tamaño completo, para regenerarlas si cambian.
+
+## Modo museo
+
+- **Etiquetas con QR** (`src/pages/MuseoPage.jsx`, `src/components/QrCode.jsx` con `qrcode-generator`): el QR se dibuja en SVG a partir de la matriz del código, con nivel de corrección M y el margen de 4 módulos del estándar; apunta a `/animal/<nombre>` en `paleoarchivo.vercel.app`. Al imprimir solo salen las etiquetas.
+- **Modo quiosco** (`src/data/kiosk.js`, `src/hooks/useKiosk.js`, `src/components/KioskGuard.jsx`): se guarda en `localStorage` (`paleo-kiosk`). Con él activo, la cabecera oculta las cuentas, los menús ocultan las secciones marcadas `hideInKiosk` en `navSections.js` (Modo museo y Sugerir especie), la web vuelve a la portada tras `KIOSK_IDLE_MINUTES` sin actividad y mantener pulsado el logo 2 s lleva a `/museo` para desactivarlo.

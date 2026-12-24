@@ -1,7 +1,8 @@
 // src/data/navSections.js
 // Secciones de la web, en el orden en que se muestran. Es la única lista: la usan el panel lateral de
 // la página de inicio (LandingPage) y el menú lateral del botón de tres rayas (Header), para que los
-// dos enseñen siempre lo mismo. `label` es [sección, clave] de translations.js.
+// dos enseñen siempre lo mismo. `label` es [sección, clave] de translations.js. `hideInKiosk`: no sale
+// en el modo quiosco (data/kiosk.js), porque necesita cuenta o es para quien lo administra.
 export const NAV_SECTIONS = [
   { to: "/archivo",          emoji: "🗂️", label: ["header", "fullArchive"] },
   { to: "/buscar",           emoji: "🔎", label: ["search", "advanced"] },
@@ -20,5 +21,8 @@ export const NAV_SECTIONS = [
   { to: "/glosario",         emoji: "📖", label: ["header", "glossary"] },
   { to: "/reconstrucciones", emoji: "🖼️", label: ["header", "reconstructions"] },
   { to: "/datos-abiertos",   emoji: "🗄️", label: ["header", "openData"] },
-  { to: "/sugerir",          emoji: "💡", label: ["header", "suggestSpecies"] },
+  { to: "/museo",            emoji: "🏛️", label: ["header", "museum"], hideInKiosk: true },
+  { to: "/sugerir",          emoji: "💡", label: ["header", "suggestSpecies"], hideInKiosk: true },
 ];
+
+export const navSectionsFor = (kiosk) => NAV_SECTIONS.filter((section) => !(kiosk && section.hideInKiosk));

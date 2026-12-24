@@ -7,8 +7,10 @@ import { DIET_CONFIG } from "../../src/data/dietConfig.js";
 import { ERAS } from "../../src/data/timelineData.js";
 import { REGIONS } from "../../src/data/paleomapCoords.js";
 import {
-  validateCatalog, validateMyths, validateRoutes, validateAlbums, validateReconstructions,
+  validateCatalog, validateMyths, validateRoutes, validateAlbums, validateReconstructions, validateHistory,
 } from "../../src/data/catalogValidation.js";
+import { HISTORY } from "../../src/data/history.js";
+import { EXTINCTIONS } from "../../src/data/extinctionData.js";
 import { validateArticles } from "../../src/data/articleValidation.js";
 import { MYTHS } from "../../src/data/myths.js";
 import { ROUTES } from "../../src/data/routes.js";
@@ -32,6 +34,7 @@ export function validateCatalogObject(catalog) {
     ...validateRoutes({ animals: allAnimals, routes: ROUTES }).map(tag("rutas")),
     ...validateAlbums({ animals: allAnimals, albums: ALBUMS }).map(tag("álbumes")),
     ...validateReconstructions({ animals: allAnimals, reconstructions: RECONSTRUCTIONS }).map(tag("reconstrucciones")),
+    ...validateHistory({ animals: allAnimals, history: HISTORY, extinctionIds: EXTINCTIONS.map((e) => e.id) }).map(tag("historia")),
   ];
   return { errors, warnings: catalogResult.warnings.map(tag("fichas")), complete: articleResult.complete };
 }

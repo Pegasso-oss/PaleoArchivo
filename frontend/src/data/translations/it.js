@@ -655,6 +655,14 @@ export default {
       random: "Vedi una scheda a caso",
     },
 
+    history: {
+      kicker: "Divulgazione",
+      title: "Storia della paleontologia",
+      intro: "Le grandi scoperte che hanno cambiato ciò che sappiamo della vita del passato, dai primi rettili marini ai dinosauri piumati, con i loro protagonisti e le schede dell'archivio che descrissero.",
+      records: "Nell'archivio",
+      source: "Fonte",
+    },
+
     myths: {
       kicker: "Divulgazione",
       title: "Miti e realtà",

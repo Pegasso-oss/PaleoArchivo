@@ -659,6 +659,14 @@ export default {
       random: "Ver una ficha al azar",
     },
 
+    history: {
+      kicker: "Divulgación",
+      title: "Historia de la paleontología",
+      intro: "Los grandes hallazgos que cambiaron lo que sabemos de la vida del pasado, de los primeros reptiles marinos a los dinosaurios con plumas, con sus protagonistas y las fichas del archivo que describieron.",
+      records: "En el archivo",
+      source: "Fuente",
+    },
+
     myths: {
       kicker: "Divulgación",
       title: "Mitos y realidades",

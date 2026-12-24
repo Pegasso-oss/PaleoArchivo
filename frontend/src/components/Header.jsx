@@ -61,6 +61,7 @@ const ROUTE_SUBTITLES = {
   "/privacidad": ["privacy", "title"],
   "/trivia": ["trivia", "title"],
   "/museo": ["museum", "title"],
+  "/historia": ["history", "title"],
 };
 
 // Ancho del menú lateral (w-72), para el arrastre de la pestaña.

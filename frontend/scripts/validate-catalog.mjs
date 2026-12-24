@@ -7,7 +7,9 @@ import { allAnimals } from "../src/data/allData.js";
 import { DIET_CONFIG } from "../src/data/dietConfig.js";
 import { ERAS } from "../src/data/timelineData.js";
 import { ANIMAL_COORDS, REGIONS } from "../src/data/paleomapCoords.js";
-import { validateCatalog, validateMyths, validateRoutes, validateGlossary, validateAlbums, validateReconstructions } from "../src/data/catalogValidation.js";
+import { validateCatalog, validateMyths, validateRoutes, validateGlossary, validateAlbums, validateReconstructions, validateHistory } from "../src/data/catalogValidation.js";
+import { HISTORY } from "../src/data/history.js";
+import { EXTINCTIONS } from "../src/data/extinctionData.js";
 import { ARTICLE_LANGUAGES } from "../src/data/articles/format.js";
 import { validateArticles } from "../src/data/articleValidation.js";
 import { MYTHS } from "../src/data/myths.js";
@@ -53,6 +55,7 @@ const routeErrors = validateRoutes({ animals: allAnimals, routes: ROUTES });
 const glossaryErrors = validateGlossary({ glossary: GLOSSARY });
 const albumErrors = validateAlbums({ animals: allAnimals, albums: ALBUMS });
 const reconstructionErrors = validateReconstructions({ animals: allAnimals, reconstructions: RECONSTRUCTIONS });
+const historyErrors = validateHistory({ animals: allAnimals, history: HISTORY, extinctionIds: EXTINCTIONS.map((e) => e.id) });
 
 const uniqueIds = new Set(allAnimals.map((animal) => animal?.id)).size;
 console.log(`Catálogo validado: ${allAnimals.length} fichas, ${uniqueIds} IDs y ${mappedCount} puntos cartográficos.`);
@@ -66,5 +69,6 @@ printIssues("Errores en rutas", routeErrors);
 printIssues("Errores en el glosario", glossaryErrors);
 printIssues("Errores en los álbumes", albumErrors);
 printIssues("Errores en las reconstrucciones", reconstructionErrors);
+printIssues("Errores en la historia de la paleontología", historyErrors);
 
-if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length || albumErrors.length || reconstructionErrors.length) process.exitCode = 1;
+if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length || albumErrors.length || reconstructionErrors.length || historyErrors.length) process.exitCode = 1;

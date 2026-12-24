@@ -210,7 +210,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [x] **Rutas guiadas:** recorridos temáticos de 6 a 10 fichas con hilo narrativo ("Gigantes del mar", "Supervivientes de las extinciones", "Del pez al tetrápodo"…) y progreso.
 - [x] **Escuchar la ficha:** botón que lee el artículo en voz alta en el idioma elegido y otro que pronuncia el nombre científico, con la síntesis de voz del navegador.
 - [x] **Mitos y realidades:** unos 20 mitos populares desmontados con fuente (el Velociraptor del cine, el megalodón vivo…), enlazados a las fichas.
-- [ ] **Historia de la paleontología:** línea de tiempo de los grandes hallazgos y sus protagonistas (Mary Anning, Cuvier, la guerra de los huesos de Cope y Marsh…), enlazada a las fichas que describieron.
+- [x] **Historia de la paleontología:** [/historia](https://paleoarchivo.vercel.app/historia), 16 hitos de 1764 a 2004 (Mary Anning, Cuvier, Owen, la guerra de los huesos de Cope y Marsh, Burgess, Ediacara, el renacimiento de los dinosaurios, la hipótesis de los Álvarez…), cada uno con su fuente y enlazado a las fichas que describieron; el validador comprueba los enlaces.
 - [ ] **Guía de campo de fósiles:** cómo reconocer los fósiles más comunes (ammonites, trilobites, belemnites, dientes de tiburón) y qué hacer si encuentras uno, con la normativa de patrimonio paleontológico en España.
 - [ ] **Relatos en audio por período:** un episodio corto por período que cuenta cómo era el mundo y presenta a sus animales, enlazado desde la cronología.
 - [ ] **Versión para niños:** un interruptor que cambia cada artículo por una versión sencilla para 6 a 10 años, en los 4 idiomas y con la misma validación.

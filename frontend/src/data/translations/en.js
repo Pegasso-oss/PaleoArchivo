@@ -655,6 +655,14 @@ export default {
       random: "See a random record",
     },
 
+    history: {
+      kicker: "Popular science",
+      title: "History of palaeontology",
+      intro: "The great discoveries that changed what we know about past life, from the first sea reptiles to feathered dinosaurs, with the people behind them and the archive records they described.",
+      records: "In the archive",
+      source: "Source",
+    },
+
     myths: {
       kicker: "Popular science",
       title: "Myths and facts",

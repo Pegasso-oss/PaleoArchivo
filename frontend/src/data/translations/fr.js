@@ -655,6 +655,14 @@ export default {
       random: "Voir une fiche au hasard",
     },
 
+    history: {
+      kicker: "Vulgarisation",
+      title: "Histoire de la paléontologie",
+      intro: "Les grandes découvertes qui ont changé ce que nous savons de la vie passée, des premiers reptiles marins aux dinosaures à plumes, avec leurs protagonistes et les fiches de l'archive qu'ils ont décrites.",
+      records: "Dans l'archive",
+      source: "Source",
+    },
+
     myths: {
       kicker: "Vulgarisation",
       title: "Mythes et réalités",

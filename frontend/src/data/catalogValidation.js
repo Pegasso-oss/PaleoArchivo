@@ -204,6 +204,26 @@ export function validateMyths({ animals, myths }) {
   return errors;
 }
 
+// Historia de la paleontología: cada hito con año, título y texto en los 4 idiomas, fuente, y fichas y
+// dossier de extinción que existan. `extinctionIds` es la lista de ids de los dossiers.
+export function validateHistory({ animals, history, extinctionIds = [] }) {
+  const errors = [];
+  const names = new Set(animals.map((a) => a.nombre));
+  history.forEach((h, i) => {
+    const label = `Hito ${h.year ?? i + 1}`;
+    if (!/^\d{3,4}$/.test(h.year ?? "")) errors.push({ nombre: label, message: "El año debe tener 3 o 4 cifras." });
+    ["es", "en", "fr", "it"].forEach((lang) => {
+      if (!hasText(h.title?.[lang]) || !hasText(h.text?.[lang])) errors.push({ nombre: label, message: `Falta el título o el texto en ${lang}.` });
+    });
+    (h.fichas ?? []).forEach((name) => {
+      if (!names.has(name)) errors.push({ nombre: label, message: `No existe la ficha ${name}.` });
+    });
+    if (h.extincion && !extinctionIds.includes(h.extincion)) errors.push({ nombre: label, message: `No existe el dossier de extinción ${h.extincion}.` });
+    if (!hasHttpUrl(h.source?.url)) errors.push({ nombre: label, message: "Falta la fuente." });
+  });
+  return errors;
+}
+
 // Rutas guiadas: cada parada es una ficha existente, sin repetir, y todos los textos en los 4 idiomas.
 export function validateRoutes({ animals, routes }) {
   const errors = [];

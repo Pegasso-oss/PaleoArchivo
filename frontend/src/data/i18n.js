@@ -10,7 +10,9 @@ const LOADERS = {
   it: () => import("./translations/it.js"),
 };
 
-const loaded = {};
+// Se conserva entre recargas en caliente del servidor de desarrollo; en producción es un objeto normal.
+const loaded = import.meta.hot?.data.loaded ?? {};
+if (import.meta.hot) import.meta.hot.data.loaded = loaded;
 
 export async function loadLanguage(lang) {
   const key = LOADERS[lang] ? lang : "es";

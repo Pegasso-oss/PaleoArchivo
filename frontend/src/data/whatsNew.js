@@ -61,7 +61,7 @@ export const WHATS_NEW = {
       ],
     },
     {
-      emoji: "🧭",
+      emoji: "🗺️",
       title: { es: "Moverse por la web", en: "Getting around", fr: "Se déplacer sur le site", it: "Muoversi nel sito" },
       paragraphs: [
         {

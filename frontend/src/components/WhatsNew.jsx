@@ -49,7 +49,7 @@ export function WhatsNewCard({ onClose }) {
       </header>
       <div className={`overflow-y-auto min-h-0 px-6 md:px-8 pb-2 flex flex-col gap-7 text-[15px] leading-relaxed ${isLight ? "text-stone-700" : "text-stone-300"}`}>
         {WHATS_NEW.sections.map((section) => (
-          <section key={section.emoji}>
+          <section key={section.title.es}>
             <h3 className={`font-mono text-[12px] font-black uppercase tracking-[0.2em] mb-2 flex items-center gap-2 pb-1.5 border-b ${isLight ? "text-stone-900 border-stone-200" : "text-[#fef3c7] border-white/10"}`}>
               <span className="text-base">{section.emoji}</span> {section.title[language]}
             </h3>

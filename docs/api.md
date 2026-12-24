@@ -294,6 +294,10 @@ Al pasarlo, la respuesta es `429` con `{ code: "TOO_MANY_REQUESTS" }` y la cabec
 
 `PUT /api/auth/user/:id` admite como avatar `""` (el predeterminado), una URL `https` de hasta 2048 caracteres o una imagen PNG, JPG, GIF o WebP en base64 de hasta 500 KB; si no cambia respecto al guardado, se acepta tal cual. La web reduce las fotos subidas a 256 px en WebP antes de enviarlas. La biografía, hasta 300 caracteres. Si no se cumple: `400` con `INVALID_AVATAR` o `BIO_TOO_LONG`.
 
+## Notas, favoritos e historial
+
+El identificador de ficha (`animalId`, `dinoId` o el `:animalId` de la ruta) debe ser un número o un texto de hasta 40 letras, cifras, guiones o guiones bajos; si no, `400 INVALID_ID`. Los textos de apoyo se recortan (nombre a 100 caracteres, dieta y era a 40) y la nota debe ser texto (`400 NOTE_TEXT_REQUIRED`). Cada cuenta guarda como mucho 1000 notas y 1000 favoritos (`400 LIMIT_REACHED`); el historial ya se limita a las 50 últimas visitas.
+
 ## CORS
 
 Los orígenes permitidos en producción son:

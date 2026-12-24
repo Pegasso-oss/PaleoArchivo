@@ -789,6 +789,8 @@ export default {
       TOO_MANY_REQUESTS: "Trop de tentatives d'affilée. Attendez quelques minutes et réessayez.",
       BIO_TOO_LONG: "La biographie accepte 300 caractères au maximum.",
       INVALID_AVATAR: "L'avatar n'est pas valide : choisissez-en un dans la liste ou envoyez une image.",
+      INVALID_ID: "La fiche indiquée n'est pas valide.",
+      LIMIT_REACHED: "Vous avez atteint le nombre maximal d'éléments enregistrés.",
       TOO_LONG: "Un champ est trop long : le nom accepte 100 caractères et la source, 400.",
       INVALID_PHOTO: "La photo n'est pas valide : envoyez une image PNG, JPG, GIF ou WebP de 3 Mo maximum.",
       NOTE_TEXT_REQUIRED: "La note ne peut pas être vide.",

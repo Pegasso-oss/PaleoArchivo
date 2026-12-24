@@ -3,6 +3,7 @@ const express = require('express');
 const router  = express.Router();
 const authMiddleware = require('../middleware/auth');
 const User = require('../models/User');
+const { validId, shortText, MAX_ITEMS } = require('../utils/input');
 
 // GET /api/auth/notes/:animalId — obtener nota de un animal
 router.get('/:animalId', authMiddleware, async (req, res) => {
@@ -20,8 +21,10 @@ router.get('/:animalId', authMiddleware, async (req, res) => {
 
 // PUT /api/auth/notes/:animalId — guardar o actualizar nota
 router.put('/:animalId', authMiddleware, async (req, res) => {
-  const { text, animalNombre } = req.body;
-  if (text === undefined) return res.status(400).json({ code: 'NOTE_TEXT_REQUIRED' });
+  const { text } = req.body;
+  const animalNombre = shortText(req.body.animalNombre, 100);
+  if (!validId(req.params.animalId)) return res.status(400).json({ code: 'INVALID_ID' });
+  if (typeof text !== 'string') return res.status(400).json({ code: 'NOTE_TEXT_REQUIRED' });
   if (text.length > 1000) return res.status(400).json({ code: 'NOTE_TOO_LONG' });
 
   try {
@@ -40,6 +43,7 @@ router.put('/:animalId', authMiddleware, async (req, res) => {
       user.notes[idx].animalNombre = animalNombre || user.notes[idx].animalNombre || "";
       user.notes[idx].updatedAt = now;
     } else {
+      if (user.notes.length >= MAX_ITEMS) return res.status(400).json({ code: 'LIMIT_REACHED' });
       user.notes.push({ animalId: req.params.animalId, animalNombre: animalNombre || "", text, updatedAt: now });
     }
 

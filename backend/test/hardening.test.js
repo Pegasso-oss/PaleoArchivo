@@ -13,6 +13,7 @@ process.env.JWT_SECRET = 'secreto-de-prueba';
 const User = require('../models/User');
 const authRoutes = require('../routes/auth');
 const adminRoutes = require('../routes/admin');
+const notesRoutes = require('../routes/notes');
 
 let server;
 let base;
@@ -22,6 +23,7 @@ let accounts;
 before(() => {
   const app = express();
   app.use(express.json({ limit: '10mb' })); // como server.js
+  app.use('/api/auth/notes', notesRoutes);
   app.use('/api/auth', authRoutes);
   app.use('/api/admin', adminRoutes);
   server = app.listen(0);
@@ -161,4 +163,31 @@ test('perfil: avatar solo imagen o https, el que no cambia se acepta, y biograf�
   const long = await put({ bio: 'x'.repeat(301) });
   assert.equal(long.status, 400);
   assert.equal((await long.json()).code, 'BIO_TOO_LONG');
+});
+
+test('notas, favoritos e historial: identificador de ficha válido, textos recortados y tope por cuenta', async () => {
+  const jwt = require('jsonwebtoken');
+  const token = jwt.sign({ user: { id: 'a1' } }, process.env.JWT_SECRET);
+  const send = (method, path, body) => fetch(`${base}${path}`, {
+    method, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(body),
+  });
+  const code = async (res) => [res.status, (await res.json()).code];
+
+  // Identificadores inventados o que no son texto
+  assert.deepEqual(await code(await send('POST', '/auth/favorites/add', { userId: 'a1', dinoId: { $gt: '' }, nombre: 'x' })), [400, 'INVALID_ID']);
+  assert.deepEqual(await code(await send('POST', '/auth/history/add', { userId: 'a1', animalId: 'a'.repeat(41) })), [400, 'INVALID_ID']);
+  assert.deepEqual(await code(await send('PUT', `/auth/notes/${'x%20y'}`, { text: 'hola' })), [400, 'INVALID_ID']);
+  // Nota que no es texto: antes daba 500
+  assert.deepEqual(await code(await send('PUT', '/auth/notes/114', { text: 42 })), [400, 'NOTE_TEXT_REQUIRED']);
+
+  // Nota válida con un nombre larguísimo: se guarda recortado
+  accounts[0].notes = [];
+  assert.equal((await send('PUT', '/auth/notes/114', { text: 'hola', animalNombre: 'n'.repeat(5000) })).status, 200);
+  assert.equal(accounts[0].notes[0].animalNombre.length, 100);
+
+  // Tope de notas por cuenta
+  accounts[0].notes = Array.from({ length: 1000 }, (_, i) => ({ animalId: `f${i}`, text: 't' }));
+  assert.deepEqual(await code(await send('PUT', '/auth/notes/nueva', { text: 'hola' })), [400, 'LIMIT_REACHED']);
+  // Editar una que ya existe sigue funcionando
+  assert.equal((await send('PUT', '/auth/notes/f3', { text: 'otra' })).status, 200);
 });

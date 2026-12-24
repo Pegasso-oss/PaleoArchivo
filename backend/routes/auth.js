@@ -6,6 +6,7 @@ const User = require('../models/User');
 const authMiddleware = require('../middleware/auth');
 const { checkAchievements } = require('./achievements');
 const { loginLimit, registerLimit } = require('../middleware/rateLimit');
+const { validId, shortText, MAX_ITEMS } = require('../utils/input');
 
 // --- REGISTRO ---
 // Avatar admitido: '' (el predeterminado), una URL https o una imagen PNG, JPG, GIF o WebP en base64
@@ -194,11 +195,14 @@ router.delete('/user/:id', authMiddleware, async (req, res) => {
 
 // --- TOGGLE FAVORITOS ---
 router.post('/favorites/add', authMiddleware, async (req, res) => {
-  const { userId, dinoId, nombre, dieta } = req.body;
+  const { userId, dinoId } = req.body;
 
   if (req.user.id !== userId) {
     return res.status(403).json({ code: 'FORBIDDEN' });
   }
+  if (!validId(dinoId)) return res.status(400).json({ code: 'INVALID_ID' });
+  const nombre = shortText(req.body.nombre, 100) || String(dinoId);
+  const dieta = shortText(req.body.dieta, 40);
 
   try {
     const user = await User.findById(userId);
@@ -215,7 +219,8 @@ router.post('/favorites/add', authMiddleware, async (req, res) => {
     if (existe) {
       user.favorites = user.favorites.filter(fav => fav.id !== dinoIdStr);
     } else {
-      user.favorites.push({ id: dinoIdStr, nombre, dieta: dieta || '' });
+      if (user.favorites.length >= MAX_ITEMS) return res.status(400).json({ code: 'LIMIT_REACHED' });
+      user.favorites.push({ id: dinoIdStr, nombre, dieta });
     }
 
     await user.save();
@@ -276,8 +281,11 @@ router.get('/top-visited', async (req, res) => {
 
 // --- HISTORIAL ---
 router.post('/history/add', authMiddleware, async (req, res) => {
-  const { userId, animalId, animalNombre, animalEra } = req.body;
+  const { userId, animalId } = req.body;
   if (req.user.id !== userId) return res.status(403).json({ code: 'FORBIDDEN' });
+  if (!validId(animalId)) return res.status(400).json({ code: 'INVALID_ID' });
+  const animalNombre = shortText(req.body.animalNombre, 100);
+  const animalEra = shortText(req.body.animalEra, 40);
   try {
     const user = await User.findById(userId);
     if (!user) return res.status(404).json({ code: 'USER_NOT_FOUND' });
@@ -288,7 +296,7 @@ router.post('/history/add', authMiddleware, async (req, res) => {
     if (!user.achievements) user.achievements = [];
     const last = user.history[user.history.length - 1];
     if (!last || last.animalId !== String(animalId)) {
-      user.history.push({ animalId: String(animalId), animalNombre: animalNombre || "", animalEra: animalEra || "", visitedAt: new Date() });
+      user.history.push({ animalId: String(animalId), animalNombre, animalEra, visitedAt: new Date() });
       // Mantener máximo 50
       if (user.history.length > 50) user.history = user.history.slice(-50);
       await user.save();

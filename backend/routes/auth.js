@@ -8,6 +8,15 @@ const { checkAchievements } = require('./achievements');
 const { loginLimit, registerLimit } = require('../middleware/rateLimit');
 
 // --- REGISTRO ---
+// Avatar admitido: '' (el predeterminado), una URL https o una imagen PNG, JPG, GIF o WebP en base64
+// de hasta ~500 KB (la web la reduce a 256 px antes de enviarla).
+const AVATAR_DATA_URL = /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/;
+const validAvatar = (value) => typeof value === 'string' && (
+  value === ''
+  || (/^https:\/\/[^\s"'<>]+$/.test(value) && value.length <= 2048)
+  || (AVATAR_DATA_URL.test(value) && value.length <= 500 * 1024)
+);
+
 // Texto de un campo del cuerpo, o '' si falta o no es texto (un objeto como { $ne: null } no pasa).
 const text = (value) => (typeof value === 'string' ? value.trim() : '');
 
@@ -106,8 +115,16 @@ router.put('/user/:id', authMiddleware, async (req, res) => {
       user.email = email.toLowerCase();
     }
 
-    if (bio !== undefined) user.bio = bio;
-    if (avatar !== undefined) user.avatar = avatar;
+    if (bio !== undefined) {
+      if (typeof bio !== 'string' || bio.length > 300) return res.status(400).json({ code: 'BIO_TOO_LONG' });
+      user.bio = bio;
+    }
+    // Avatar: vacío, una dirección https o una imagen en base64 de tamaño razonable. Si no cambia, se
+    // acepta tal cual (hay cuentas con avatares grandes de antes de este límite).
+    if (avatar !== undefined && avatar !== user.avatar) {
+      if (!validAvatar(avatar)) return res.status(400).json({ code: 'INVALID_AVATAR' });
+      user.avatar = avatar;
+    }
 
     await user.save();
     const updated = user.toObject();

@@ -27,6 +27,7 @@ const AVATARS = [
 ];
 
 const MAX_FILE_SIZE = 3 * 1024 * 1024;
+const AVATAR_SIZE = 256; // lado mayor del avatar subido, en px
 
 const ERA_MAP = {
   "Cámbrico": "Paleozoico", "Ordovícico": "Paleozoico", "Silúrico": "Paleozoico",
@@ -536,9 +537,21 @@ const ProfilePage = () => {
     if (!file) return;
     if (!file.type.startsWith("image/")) { setUploadError(pr.toast.notImage); return; }
     if (file.size > MAX_FILE_SIZE) { setUploadError(pr.toast.imageTooBig); return; }
-    const reader = new FileReader();
-    reader.onload = (ev) => setUploadPreview(ev.target.result);
-    reader.readAsDataURL(file);
+    // Se reduce a 256 px (WebP) antes de guardarla: el avatar viaja con el perfil y se guarda en el
+    // navegador, así que una foto de varios MB lo haría lento y podría llenar el almacenamiento.
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, AVATAR_SIZE / Math.max(img.naturalWidth, img.naturalHeight));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.naturalWidth * scale);
+      canvas.height = Math.round(img.naturalHeight * scale);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      setUploadPreview(canvas.toDataURL("image/webp", 0.85));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); setUploadError(pr.toast.notImage); };
+    img.src = url;
   };
 
   const handleConfirmUpload = () => {

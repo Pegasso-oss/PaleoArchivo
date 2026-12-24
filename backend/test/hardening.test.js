@@ -21,7 +21,7 @@ let accounts;
 
 before(() => {
   const app = express();
-  app.use(express.json());
+  app.use(express.json({ limit: '10mb' })); // como server.js
   app.use('/api/auth', authRoutes);
   app.use('/api/admin', adminRoutes);
   server = app.listen(0);
@@ -137,4 +137,28 @@ test('límite de intentos: el 11.º inicio de sesión en 15 minutos desde la mis
   assert.ok(Number(blocked.headers.get('retry-after')) > 0);
   // El límite del panel es aparte.
   assert.notEqual((await post('/admin/login', { email: 'duena@example.com', password: 'clave-larga' })).status, 429);
+});
+
+test('perfil: avatar solo imagen o https, el que no cambia se acepta, y biografía de hasta 300', async () => {
+  const jwt = require('jsonwebtoken');
+  const token = jwt.sign({ user: { id: 'a1' } }, process.env.JWT_SECRET);
+  const big = `data:image/png;base64,${'A'.repeat(600 * 1024)}`;
+  accounts[0].avatar = big; // avatar grande de antes del límite
+  accounts[0].bio = '';
+  accounts[0].toObject = function toObject() { return { ...this }; };
+  const put = (body) => fetch(`${base}/auth/user/a1`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(body),
+  });
+  assert.equal((await put({ bio: 'Hola', avatar: big })).status, 200, 'avatar sin cambios');
+  for (const avatar of ['javascript:alert(1)', 'http://x.org/a.png', 'data:image/svg+xml;base64,PHN2Zz4=', big.replace('AAAA', 'AA"A')]) {
+    const res = await put({ avatar });
+    assert.equal(res.status, 400, avatar.slice(0, 40));
+    assert.equal((await res.json()).code, 'INVALID_AVATAR');
+  }
+  assert.equal((await put({ avatar: 'data:image/webp;base64,UklGRg==' })).status, 200);
+  assert.equal((await put({ avatar: 'https://i.ytimg.com/vi/x/maxresdefault.jpg' })).status, 200);
+  assert.equal((await put({ avatar: '' })).status, 200);
+  const long = await put({ bio: 'x'.repeat(301) });
+  assert.equal(long.status, 400);
+  assert.equal((await long.json()).code, 'BIO_TOO_LONG');
 });

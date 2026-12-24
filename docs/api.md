@@ -290,6 +290,10 @@ Para frenar a quien prueba contraseñas o crea cuentas en masa, algunas rutas li
 
 Al pasarlo, la respuesta es `429` con `{ code: "TOO_MANY_REQUESTS" }` y la cabecera `Retry-After` en segundos.
 
+## Perfil: avatar y biografía
+
+`PUT /api/auth/user/:id` admite como avatar `""` (el predeterminado), una URL `https` de hasta 2048 caracteres o una imagen PNG, JPG, GIF o WebP en base64 de hasta 500 KB; si no cambia respecto al guardado, se acepta tal cual. La web reduce las fotos subidas a 256 px en WebP antes de enviarlas. La biografía, hasta 300 caracteres. Si no se cumple: `400` con `INVALID_AVATAR` o `BIO_TOO_LONG`.
+
 ## CORS
 
 Los orígenes permitidos en producción son:

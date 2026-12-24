@@ -787,6 +787,8 @@ export default {
       INVALID_PERIOD: "Questo periodo geologico non è valido.",
       SUGGESTION_FAILED: "Impossibile inviare il suggerimento. Riprova.",
       TOO_MANY_REQUESTS: "Troppi tentativi di fila. Aspetta qualche minuto e riprova.",
+      BIO_TOO_LONG: "La biografia ammette al massimo 300 caratteri.",
+      INVALID_AVATAR: "L'avatar non è valido: scegline uno dall'elenco o carica un'immagine.",
       TOO_LONG: "Un campo è troppo lungo: il nome ammette 100 caratteri e la fonte 400.",
       INVALID_PHOTO: "La foto non è valida: carica un'immagine PNG, JPG, GIF o WebP fino a 3 MB.",
       NOTE_TEXT_REQUIRED: "La nota non può essere vuota.",

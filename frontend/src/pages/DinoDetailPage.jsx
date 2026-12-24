@@ -37,6 +37,7 @@ import ListenButtons from "../components/ListenButtons";
 import NameRoots from "../components/NameRoots";
 import ArticleSections, { RichText } from "../components/ArticleSections";
 import ChangeHistory from "../components/ChangeHistory";
+import EmbedButton from "../components/EmbedButton";
 import { useArticle } from "../hooks/useArticle";
 import AnimalNickname from "../components/AnimalNickname";
 import PrintMenu from "../components/PrintMenu";
@@ -498,6 +499,7 @@ const DinoDetailPage = () => {
               <ListenButtons animal={dino} article={article} language={language} hex={hex} isLight={isLight} />
               <PrintMenu record={printRecord} onPrintQuestions={setPrintQuestions} hex={hex} isLight={isLight} />
               <ShareButton url={share.url} hex={hex} isLight={isLight} />
+              <EmbedButton animal={dino} language={language} hex={hex} isLight={isLight} />
             </div>
             <NameRoots animal={dino} language={language} hex={hex} isLight={isLight} />
 

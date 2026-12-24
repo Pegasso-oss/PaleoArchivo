@@ -18,5 +18,6 @@ export const NAV_SECTIONS = [
   { to: "/rutas",            emoji: "🧭", label: ["header", "routes"] },
   { to: "/glosario",         emoji: "📖", label: ["header", "glossary"] },
   { to: "/reconstrucciones", emoji: "🖼️", label: ["header", "reconstructions"] },
+  { to: "/datos-abiertos",   emoji: "🗄️", label: ["header", "openData"] },
   { to: "/sugerir",          emoji: "💡", label: ["header", "suggestSpecies"] },
 ];

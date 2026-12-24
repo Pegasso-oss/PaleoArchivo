@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "postbuild": "node scripts/build-open-data.mjs",
     "lint": "eslint .",
     "validate:catalog": "node scripts/validate-catalog.mjs",
     "preview": "vite preview",

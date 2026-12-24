@@ -24,6 +24,8 @@ const RutasPage = lazy(() => import("./pages/RutasPage.jsx"));
 const GlosarioPage = lazy(() => import("./pages/GlosarioPage.jsx"));
 const ReconstruccionesPage = lazy(() => import("./pages/ReconstruccionesPage.jsx"));
 const NovedadesPage = lazy(() => import("./pages/NovedadesPage.jsx"));
+const EmbedPage = lazy(() => import("./pages/EmbedPage.jsx"));
+const DatosAbiertosPage = lazy(() => import("./pages/DatosAbiertosPage.jsx"));
 const EdiacaricoPage = lazy(() => import("./pages/EdiacaricoPage.jsx"));
 const PaleozoicoPage = lazy(() => import("./pages/PaleozoicoPage.jsx"));
 const CambricoPage = lazy(() => import("./pages/CambricoPage.jsx"));
@@ -63,7 +65,9 @@ function App() {
 
   const [toast, setToast] = useState({ isVisible: false, message: "", type: "success" });
 
-  const hideHeader = location.pathname === "/login" || location.pathname === "/register" || location.pathname === "/admin";
+  // La tarjeta para insertar en otras webs (/insertar/...) va sola, sin cabecera, pie ni novedades.
+  const isEmbed = location.pathname.startsWith("/insertar/");
+  const hideHeader = isEmbed || location.pathname === "/login" || location.pathname === "/register" || location.pathname === "/admin";
 
   useEffect(() => {
     document.body.style.backgroundColor = isLight ? "#f8f6f2" : "#1d1914";
@@ -115,6 +119,8 @@ function App() {
           <Route path="/glosario"      element={<GlosarioPage />} />
           <Route path="/reconstrucciones" element={<ReconstruccionesPage />} />
           <Route path="/novedades"     element={<NovedadesPage />} />
+          <Route path="/insertar/:id"  element={<EmbedPage />} />
+          <Route path="/datos-abiertos" element={<DatosAbiertosPage />} />
           <Route path="/extinciones"   element={<ExtinctionPage />} />
           <Route path="/extincion/:id" element={<ExtinctionPage />} />
           
@@ -159,7 +165,7 @@ function App() {
       {!hideHeader && location.pathname !== "/arbol" && <Footer />}
 
       {/* Modal cronología — fuera del layout, se gestiona solo */}
-      <TimelineModal />
+      {!isEmbed && <TimelineModal />}
     </div>
   );
 }

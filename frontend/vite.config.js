@@ -11,10 +11,10 @@ export default defineConfig({
         // de él, y las animaciones (framer-motion) solo las cargan las páginas que las usan.
         codeSplitting: {
           groups: [
-            { name: "vendor-react", test: /node_modules[\/](react|react-dom|scheduler|react-router|react-router-dom)[\/]/, priority: 40 },
-            { name: "vendor-icons", test: /node_modules[\/]lucide-react[\/]/, priority: 30 },
-            { name: "vendor-visualization", test: /node_modules[\/]d3[^\/]*[\/]/, priority: 20 },
-            { name: "vendor-animation", test: /node_modules[\/](framer-motion|motion-dom|motion-utils)[\/]/, priority: 10 },
+            { name: "vendor-react", test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/, priority: 40 },
+            { name: "vendor-icons", test: /node_modules[\\/]lucide-react[\\/]/, priority: 30 },
+            { name: "vendor-visualization", test: /node_modules[\\/]d3[^\\/]*[\\/]/, priority: 20 },
+            { name: "vendor-animation", test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/, priority: 10 },
           ],
         },
       },

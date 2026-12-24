@@ -62,6 +62,7 @@ const ROUTE_SUBTITLES = {
   "/trivia": ["trivia", "title"],
   "/museo": ["museum", "title"],
   "/historia": ["history", "title"],
+  "/guia-fosiles": ["fossilGuide", "title"],
 };
 
 // Ancho del menú lateral (w-72), para el arrastre de la pestaña.

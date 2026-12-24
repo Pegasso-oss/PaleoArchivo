@@ -224,6 +224,43 @@ export function validateHistory({ animals, history, extinctionIds = [] }) {
   return errors;
 }
 
+// Guía de fósiles: cada fósil con nombre, edad, rasgos y confusión en los 4 idiomas, fichas existentes y
+// fuente; los pasos, los falsos fósiles y los artículos de ley, también en los 4 idiomas.
+export function validateFossilGuide({ animals, fossils, steps, pseudofossils, law }) {
+  const errors = [];
+  const langs = ["es", "en", "fr", "it"];
+  const names = new Set(animals.map((a) => a.nombre));
+  const ids = new Set();
+  fossils.forEach((f, i) => {
+    const label = `Fósil "${f.id ?? i + 1}"`;
+    if (ids.has(f.id)) errors.push({ nombre: label, message: "Id repetido." });
+    ids.add(f.id);
+    langs.forEach((lang) => {
+      ["name", "age", "look", "confuse"].forEach((field) => {
+        if (!hasText(f[field]?.[lang])) errors.push({ nombre: label, message: `Falta ${field} en ${lang}.` });
+      });
+    });
+    (f.fichas ?? []).forEach((name) => {
+      if (!names.has(name)) errors.push({ nombre: label, message: `No existe la ficha ${name}.` });
+    });
+    if (!hasHttpUrl(f.source?.url)) errors.push({ nombre: label, message: "Falta la fuente." });
+  });
+  const texts = [
+    ...steps.map((s, i) => [`Paso ${i + 1}`, s]),
+    ["Falsos fósiles", pseudofossils.text],
+    ...law.articles.map((a) => [`Ley ${a.ref}`, a]),
+    ["Ley: comunidades", law.regions],
+  ];
+  texts.forEach(([label, t]) => langs.forEach((lang) => {
+    if (!hasText(t?.[lang])) errors.push({ nombre: label, message: `Falta el texto en ${lang}.` });
+  }));
+  if (!hasHttpUrl(pseudofossils.source?.url)) errors.push({ nombre: "Falsos fósiles", message: "Falta la fuente." });
+  law.articles.forEach((a) => {
+    if (!hasHttpUrl(a.url)) errors.push({ nombre: `Ley ${a.ref}`, message: "Falta el enlace al BOE." });
+  });
+  return errors;
+}
+
 // Rutas guiadas: cada parada es una ficha existente, sin repetir, y todos los textos en los 4 idiomas.
 export function validateRoutes({ animals, routes }) {
   const errors = [];

@@ -659,6 +659,22 @@ export default {
       random: "Ver una ficha al azar",
     },
 
+    fossilGuide: {
+      kicker: "Divulgación",
+      title: "Guía de campo de fósiles",
+      intro: "Cómo reconocer los fósiles más comunes en el campo, qué hacer si encuentras uno y qué dice la ley en España.",
+      recognize: "Cómo reconocerlos",
+      look: "Fíjate en",
+      confuse: "No lo confundas con",
+      records: "En el archivo",
+      pseudo: "Falsos fósiles",
+      steps: "Si encuentras uno",
+      law: "Qué dice la ley en España",
+      lawIntro: "La Ley 16/1985, del Patrimonio Histórico Español, regula los hallazgos. Estos son los artículos que afectan a quien encuentra un fósil, resumidos:",
+      disclaimer: "Es un resumen divulgativo, no asesoramiento jurídico. Ante la duda, consulta a la administración de tu comunidad autónoma.",
+      source: "Fuente",
+    },
+
     history: {
       kicker: "Divulgación",
       title: "Historia de la paleontología",

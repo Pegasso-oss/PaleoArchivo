@@ -655,6 +655,22 @@ export default {
       random: "Vedi una scheda a caso",
     },
 
+    fossilGuide: {
+      kicker: "Divulgazione",
+      title: "Guida da campo ai fossili",
+      intro: "Come riconoscere i fossili più comuni sul campo, cosa fare se ne trovi uno e cosa dice la legge in Spagna.",
+      recognize: "Come riconoscerli",
+      look: "Osserva",
+      confuse: "Non confonderlo con",
+      records: "Nell'archivio",
+      pseudo: "Falsi fossili",
+      steps: "Se ne trovi uno",
+      law: "Cosa dice la legge in Spagna",
+      lawIntro: "La legge spagnola 16/1985 sul patrimonio storico regola i ritrovamenti. Ecco, riassunti, gli articoli che riguardano chi trova un fossile:",
+      disclaimer: "È un riassunto divulgativo, non una consulenza legale. Nel dubbio, rivolgiti all'amministrazione della tua comunità autonoma.",
+      source: "Fonte",
+    },
+
     history: {
       kicker: "Divulgazione",
       title: "Storia della paleontologia",

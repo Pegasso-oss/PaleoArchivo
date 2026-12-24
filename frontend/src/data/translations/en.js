@@ -655,6 +655,22 @@ export default {
       random: "See a random record",
     },
 
+    fossilGuide: {
+      kicker: "Learn",
+      title: "Fossil field guide",
+      intro: "How to recognise the most common fossils in the field, what to do if you find one and what the law says in Spain.",
+      recognize: "How to recognise them",
+      look: "Look for",
+      confuse: "Don't confuse it with",
+      records: "In the archive",
+      pseudo: "Fake fossils",
+      steps: "If you find one",
+      law: "What the law says in Spain",
+      lawIntro: "Spain's Historical Heritage Act (Law 16/1985) governs finds. These are the articles that affect whoever finds a fossil, summarised:",
+      disclaimer: "This is a plain-language summary, not legal advice. If in doubt, ask your autonomous community's authorities.",
+      source: "Source",
+    },
+
     history: {
       kicker: "Popular science",
       title: "History of palaeontology",

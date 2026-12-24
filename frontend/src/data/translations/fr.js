@@ -655,6 +655,22 @@ export default {
       random: "Voir une fiche au hasard",
     },
 
+    fossilGuide: {
+      kicker: "Vulgarisation",
+      title: "Guide de terrain des fossiles",
+      intro: "Comment reconnaître les fossiles les plus courants sur le terrain, que faire si vous en trouvez un et ce que dit la loi en Espagne.",
+      recognize: "Comment les reconnaître",
+      look: "À observer",
+      confuse: "À ne pas confondre avec",
+      records: "Dans l'archive",
+      pseudo: "Faux fossiles",
+      steps: "Si vous en trouvez un",
+      law: "Ce que dit la loi en Espagne",
+      lawIntro: "La loi espagnole 16/1985 sur le patrimoine historique encadre les découvertes. Voici, résumés, les articles qui concernent celui qui trouve un fossile :",
+      disclaimer: "Il s'agit d'un résumé de vulgarisation, pas d'un conseil juridique. En cas de doute, consultez l'administration de votre communauté autonome.",
+      source: "Source",
+    },
+
     history: {
       kicker: "Vulgarisation",
       title: "Histoire de la paléontologie",

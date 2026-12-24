@@ -7,9 +7,10 @@ import { DIET_CONFIG } from "../../src/data/dietConfig.js";
 import { ERAS } from "../../src/data/timelineData.js";
 import { REGIONS } from "../../src/data/paleomapCoords.js";
 import {
-  validateCatalog, validateMyths, validateRoutes, validateAlbums, validateReconstructions, validateHistory,
+  validateCatalog, validateMyths, validateRoutes, validateAlbums, validateReconstructions, validateHistory, validateFossilGuide,
 } from "../../src/data/catalogValidation.js";
 import { HISTORY } from "../../src/data/history.js";
+import { FOSSILS, STEPS, PSEUDOFOSSILS, LAW } from "../../src/data/fossilGuide.js";
 import { EXTINCTIONS } from "../../src/data/extinctionData.js";
 import { validateArticles } from "../../src/data/articleValidation.js";
 import { MYTHS } from "../../src/data/myths.js";
@@ -35,6 +36,7 @@ export function validateCatalogObject(catalog) {
     ...validateAlbums({ animals: allAnimals, albums: ALBUMS }).map(tag("álbumes")),
     ...validateReconstructions({ animals: allAnimals, reconstructions: RECONSTRUCTIONS }).map(tag("reconstrucciones")),
     ...validateHistory({ animals: allAnimals, history: HISTORY, extinctionIds: EXTINCTIONS.map((e) => e.id) }).map(tag("historia")),
+    ...validateFossilGuide({ animals: allAnimals, fossils: FOSSILS, steps: STEPS, pseudofossils: PSEUDOFOSSILS, law: LAW }).map(tag("guía de fósiles")),
   ];
   return { errors, warnings: catalogResult.warnings.map(tag("fichas")), complete: articleResult.complete };
 }

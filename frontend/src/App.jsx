@@ -30,6 +30,7 @@ const PrivacidadPage = lazy(() => import("./pages/PrivacidadPage.jsx"));
 const TriviaPage = lazy(() => import("./pages/TriviaPage.jsx"));
 const MuseoPage = lazy(() => import("./pages/MuseoPage.jsx"));
 const HistoriaPage = lazy(() => import("./pages/HistoriaPage.jsx"));
+const GuiaFosilesPage = lazy(() => import("./pages/GuiaFosilesPage.jsx"));
 const EdiacaricoPage = lazy(() => import("./pages/EdiacaricoPage.jsx"));
 const PaleozoicoPage = lazy(() => import("./pages/PaleozoicoPage.jsx"));
 const CambricoPage = lazy(() => import("./pages/CambricoPage.jsx"));
@@ -133,6 +134,7 @@ function App() {
           <Route path="/trivia"        element={<TriviaPage />} />
           <Route path="/museo"         element={<MuseoPage />} />
           <Route path="/historia"      element={<HistoriaPage />} />
+          <Route path="/guia-fosiles"  element={<GuiaFosilesPage />} />
           <Route path="/extinciones"   element={<ExtinctionPage />} />
           <Route path="/extincion/:id" element={<ExtinctionPage />} />
           

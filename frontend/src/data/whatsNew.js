@@ -46,6 +46,12 @@ export const WHATS_NEW = {
           fr: "Et l'[histoire de la paléontologie](/historia) parcourt en 16 étapes, de 1764 à nos jours, qui a trouvé quoi, de Mary Anning et la guerre des os aux dinosaures à plumes, avec des liens vers les fiches.",
           it: "E la [storia della paleontologia](/historia) ripercorre in 16 tappe, dal 1764 a oggi, chi trovò cosa, da Mary Anning e la guerra delle ossa ai dinosauri piumati, con i link alle schede.",
         },
+        {
+          es: "¿Has encontrado algo en el campo? La [guía de fósiles](/guia-fosiles) enseña a reconocer ammonites, trilobites, belemnites, dientes de tiburón, braquiópodos y erizos, a no dejarse engañar por los falsos fósiles, y qué hacer y qué dice la ley en España.",
+          en: "Found something outdoors? The [fossil guide](/guia-fosiles) shows how to recognise ammonites, trilobites, belemnites, shark teeth, brachiopods and sea urchins, how not to be fooled by fake fossils, and what to do and what the law says in Spain.",
+          fr: "Vous avez trouvé quelque chose sur le terrain ? Le [guide des fossiles](/guia-fosiles) apprend à reconnaître ammonites, trilobites, bélemnites, dents de requin, brachiopodes et oursins, à ne pas se laisser tromper par les faux fossiles, et explique quoi faire et ce que dit la loi en Espagne.",
+          it: "Hai trovato qualcosa all'aperto? La [guida ai fossili](/guia-fosiles) insegna a riconoscere ammoniti, trilobiti, belemniti, denti di squalo, brachiopodi e ricci di mare, a non farsi ingannare dai falsi fossili, e cosa fare e cosa dice la legge in Spagna.",
+        },
       ],
     },
     {

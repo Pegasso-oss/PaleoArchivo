@@ -17,6 +17,7 @@ export const NAV_SECTIONS = [
   { to: "/raices",           emoji: "🔤", label: ["header", "roots"] },
   { to: "/mitos",            emoji: "❓", label: ["header", "myths"] },
   { to: "/historia",         emoji: "📜", label: ["history", "title"] },
+  { to: "/guia-fosiles",     emoji: "🔍", label: ["fossilGuide", "title"] },
   { to: "/rutas",            emoji: "🧭", label: ["header", "routes"] },
   { to: "/trivia",           emoji: "🧠", label: ["trivia", "title"] },
   { to: "/glosario",         emoji: "📖", label: ["header", "glossary"] },

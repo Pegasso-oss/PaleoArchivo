@@ -4,6 +4,7 @@
 // entero en el servidor, la envía a revisión y, si quien edita es admin, la publica. Nada cambia en la
 // web hasta que una revisión se publica.
 import React, { useEffect, useMemo, useState } from "react";
+import axios from "axios";
 import { ArrowLeft, Check, Plus, RefreshCw, Save, Send, ShieldCheck, Trash2, X } from "lucide-react";
 import { ARTICLE_LANGUAGES, ARTICLE_SECTIONS } from "../../data/articles";
 import { REGIONS } from "../../data/paleomapCoords";
@@ -122,7 +123,8 @@ export default function RecordEditor({ animalId, revisionId, isLight, onClose })
     } catch (err) {
       const data = err?.response?.data;
       if (data?.errors) setErrors(data.errors);
-      setMessage({ tipo: "error", texto: err instanceof Error && !err.response ? err.message : apiMessage(err) });
+      setMessage({ tipo: "error", texto: axios.isAxiosError(err) ? apiMessage(err) : err.message });
+      // Los errores de la API (o de conexión) se explican con apiMessage; los propios, como un JSON no válido, con su texto.
     } finally {
       setBusy("");
     }

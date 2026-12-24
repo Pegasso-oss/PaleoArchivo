@@ -324,7 +324,7 @@ function AchievementsTab({ isLight }) {
                     ? isLight ? "border-amber-200 bg-amber-50" : "border-amber-600/30 bg-amber-600/10"
                     : isLight ? "border-stone-100 opacity-60" : "border-[#2a2520] opacity-50"}`}>
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <img src={`/achievements/${id}.png`} alt="" className="w-8 h-8 object-contain shrink-0"
+                    <img src={`/achievements/${id}.webp`} alt="" className="w-8 h-8 object-contain shrink-0"
                       onError={e => e.currentTarget.style.display = "none"} />
                     <span className={`font-mono text-[13px] uppercase tracking-wide truncate font-bold
                       ${has ? "text-amber-500" : muted}`}>{id}</span>

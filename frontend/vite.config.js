@@ -11,10 +11,10 @@ const pwa = VitePWA({
   manifest: false, // se usa public/site.webmanifest
   workbox: {
     globPatterns: ['**/*.{js,css,html,svg,webp,png,ico,woff,woff2}'],
-    // Fuera de la copia sin conexión: los datos abiertos (son para otras webs), las medallas de logros
-    // y lo que solo sirve para imprimir en PDF (fuentes y librerías). Se descargan al usarse.
+    // Fuera de la copia sin conexión: los datos abiertos (son para otras webs), los PNG originales de las
+    // medallas (la web usa sus WebP) y lo que solo sirve para imprimir en PDF. Se descargan al usarse.
     globIgnores: [
-      'datos/**', 'achievements/**', 'fonts/**',
+      'datos/**', 'achievements/*.png', 'fonts/**',
       'assets/recordPdf-*.js', 'assets/html2canvas-*.js', 'assets/index.es-*.js', 'assets/purify.es-*.js',
     ],
     maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,

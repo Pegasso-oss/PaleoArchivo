@@ -35,7 +35,7 @@ export function useAchievementToast() {
         `;
 
         const img = document.createElement("img");
-        img.src = `/achievements/${id}.png`;
+        img.src = `/achievements/${id}.webp`;
         img.style.cssText = "width:40px;height:40px;object-fit:contain;flex-shrink:0;";
         img.onerror = () => { img.style.display = "none"; };
 

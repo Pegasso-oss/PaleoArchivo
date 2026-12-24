@@ -366,7 +366,7 @@ function MedallasGrid({ user, favAnimals, isLight }) {
         <div className={`w-14 h-14 rounded-full flex items-center justify-center transition-all
           ${unlocked ? "opacity-100" : "opacity-30 grayscale"}`}>
           {unlocked ? (
-            <img src={`/achievements/${ach.id}.png`} alt={achT[ach.id].name}
+            <img src={`/achievements/${ach.id}.webp`} alt={achT[ach.id].name}
               className="w-14 h-14 object-contain " />
           ) : (
             <div className={`w-14 h-14 rounded-full flex items-center justify-center text-2xl
@@ -434,7 +434,7 @@ function MedallasGrid({ user, favAnimals, isLight }) {
                 <div className={`w-10 h-10 shrink-0 flex items-center justify-center transition-all
                   ${unlocked ? "opacity-100" : "opacity-40 grayscale"}`}>
                   {unlocked ? (
-                    <img src={`/achievements/${ach.id}.png`} alt={achT[ach.id].name}
+                    <img src={`/achievements/${ach.id}.webp`} alt={achT[ach.id].name}
                       className="w-10 h-10 object-contain drop-shadow-lg" />
                   ) : (
                     <span className="text-xl">{ach.emoji}</span>

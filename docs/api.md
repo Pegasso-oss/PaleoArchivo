@@ -259,6 +259,8 @@ Rutas (todas con `x-auth-token` del panel; rol mínimo `editor` salvo donde se i
 
 Al publicar, el servidor regenera los archivos de `frontend/src/data` desde el catálogo de Mongo con el cambio, comprueba que los archivos que van a cambiar coinciden en GitHub con lo que genera Mongo antes del cambio (si alguien los editó a mano, se detiene) y hace un solo commit con ellos, sin forzar la rama. Las publicaciones se procesan de una en una. Variables de entorno: `GITHUB_TOKEN` (permisos finos: contenidos de lectura y escritura, solo este repositorio), `GITHUB_REPO` (`dueño/repositorio`) y `GITHUB_BRANCH` (por defecto `main`).
 
+El panel usa estas rutas desde la pestaña Animales (lápiz de cada ficha: editor) y la pestaña Revisiones (estado, cola e historial); el cliente está en `frontend/src/api/adminApi.js`.
+
 Las pruebas están en `backend/test` (`npm test` en `backend/`, sin base de datos).
 
 ---

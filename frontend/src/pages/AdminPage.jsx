@@ -7,7 +7,7 @@ import {
   BarChart2, Users, Trophy, Lightbulb,
   Search, Trash2, Plus, X, RefreshCw, LogOut,
   ChevronRight, ChevronDown, Award, LibraryBig, ExternalLink, ImageOff,
-  ShieldCheck, ShieldAlert
+  ShieldCheck, ShieldAlert, GitPullRequest, Pencil
 } from "lucide-react";
 import { allAnimals } from "../data/allData";
 import { DIET_CONFIG } from "../data/dietConfig";
@@ -15,8 +15,9 @@ import { ERAS } from "../data/timelineData";
 import { ANIMAL_COORDS, REGIONS } from "../data/paleomapCoords";
 import { validateCatalog } from "../data/catalogValidation";
 import { animalPath, cladeLabel } from "../data/taxonomy";
-
-const ADMIN_URL = import.meta.env.DEV ? "http://localhost:5000/api/admin" : "https://paleoarchivo.onrender.com/api/admin";
+import { ADMIN_URL, adminHeaders, adminToken, adminRole, saveAdminSession, clearAdminSession } from "../api/adminApi";
+import RecordEditor from "../components/admin/RecordEditor";
+import RevisionsTab from "../components/admin/RevisionsTab";
 
 const ACHIEVEMENT_IDS = [
   "first_visit","first_fav","first_note","time_traveler","carnivore_fan",
@@ -31,9 +32,12 @@ const TABS = [
   { id: "achievements", label: "Logros",       icon: Trophy     },
   { id: "suggestions",  label: "Sugerencias",  icon: Lightbulb  },
   { id: "animals",      label: "Animales",     icon: LibraryBig },
+  { id: "revisions",    label: "Revisiones",   icon: GitPullRequest },
 ];
+// Un editor solo ve el catálogo y las revisiones; el resto de pestañas es de administración.
+const EDITOR_TABS = new Set(["animals", "revisions"]);
 
-const adminHeaders = () => ({ "x-auth-token": localStorage.getItem("adminToken") });
+
 
 // ── Stats ──────────────────────────────────────────────────────────────────
 function StatsTab({ isLight }) {
@@ -559,7 +563,7 @@ function ValidatorPanel({ isLight, panel, muted }) {
   );
 }
 
-function AnimalsTab({ isLight }) {
+function AnimalsTab({ isLight, onEdit }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
   const [era, setEra] = useState("");
@@ -607,7 +611,7 @@ function AnimalsTab({ isLight }) {
             </div>
             <h2 className={`font-mono text-2xl font-black uppercase italic ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>Catálogo de animales</h2>
             <p className={`font-mono text-[12px] leading-relaxed max-w-2xl mt-2 ${muted}`}>
-              Revisa la cobertura del archivo, localiza fichas y ábrelas en su vista pública. El catálogo actual se publica desde los archivos de datos del frontend.
+              Revisa la cobertura del archivo y localiza fichas. Con el lápiz editas una ficha: el cambio se guarda como revisión y la web no cambia hasta que se publica.
             </p>
           </div>
           <button onClick={() => navigate("/archivo")}
@@ -679,6 +683,11 @@ function AnimalsTab({ isLight }) {
                     ))}
                   </div>
                   {animalIssues.length > 0 && <span className="hidden sm:inline-flex rounded-md bg-red-500/10 px-2 py-1 font-mono text-[9px] uppercase tracking-widest font-black text-red-400">Revisar</span>}
+                  <button onClick={() => onEdit(animal.id)}
+                    aria-label={`Editar la ficha de ${animal.nombre}`}
+                    className={`p-2 rounded-lg transition-colors ${isLight ? "text-stone-400 hover:bg-amber-100 hover:text-amber-700" : "text-[#6b5e4e] hover:bg-amber-500/10 hover:text-amber-400"}`}>
+                    <Pencil size={15} />
+                  </button>
                   <button onClick={() => navigate(`/animal/${encodeURIComponent(animal.nombre)}`)}
                     aria-label={`Abrir ficha de ${animal.nombre}`}
                     className={`p-2 rounded-lg transition-colors ${isLight ? "text-stone-400 hover:bg-amber-100 hover:text-amber-700" : "text-[#6b5e4e] hover:bg-amber-500/10 hover:text-amber-400"}`}>
@@ -703,9 +712,11 @@ export default function AdminPage() {
   const { theme } = useUser();
   const isLight = theme === "light";
 
-  const [tab, setTab]           = useState("stats");
+  const [tab, setTab]           = useState(() => (adminRole() === "admin" ? "stats" : "animals"));
+  const [editing, setEditing]   = useState(null);   // { animalId, revisionId } en el editor de fichas
+  const [role, setRole]         = useState(adminRole);
   const [selectedUser, setSelectedUser] = useState(null);
-  const [checking, setChecking] = useState(() => Boolean(localStorage.getItem("adminToken")));
+  const [checking, setChecking] = useState(() => Boolean(adminToken()));
   const [allowed, setAllowed]   = useState(false);
   const [loginEmail, setLoginEmail] = useState("");
   const [loginPass,  setLoginPass]  = useState("");
@@ -717,11 +728,11 @@ export default function AdminPage() {
   const muted  = isLight ? "text-stone-400"   : "text-[#6b5e4e]";
 
   useEffect(() => {
-    const t = localStorage.getItem("adminToken");
-    if (!t) return;
-    axios.get(`${ADMIN_URL}/stats`, { headers: { "x-auth-token": t } })
+    if (!adminToken()) return;
+    // /catalog/status admite editores y admins: sirve para comprobar que la sesión sigue valiendo.
+    axios.get(`${ADMIN_URL}/catalog/status`, { headers: adminHeaders() })
       .then(() => setAllowed(true))
-      .catch(() => { localStorage.removeItem("adminToken"); setAllowed(false); })
+      .catch(() => { clearAdminSession(); setAllowed(false); })
       .finally(() => setChecking(false));
   }, []);
 
@@ -729,14 +740,18 @@ export default function AdminPage() {
     setLoginError("");
     try {
       const res = await axios.post(`${ADMIN_URL}/login`, { email: loginEmail, password: loginPass });
-      localStorage.setItem("adminToken", res.data.token);
+      saveAdminSession(res.data);
+      setRole(res.data.rol || "admin");
+      setTab(res.data.rol === "editor" ? "animals" : "stats");
       setAllowed(true);
     } catch (err) {
       setLoginError(err.response?.status === 403 ? "Tu cuenta no tiene acceso al panel" : "Credenciales incorrectas");
     }
   };
 
-  const logout = () => { localStorage.removeItem("adminToken"); setAllowed(false); };
+  const logout = () => { clearAdminSession(); setAllowed(false); setEditing(null); };
+  const tabs = role === "admin" ? TABS : TABS.filter(({ id }) => EDITOR_TABS.has(id));
+  const openEditor = (animalId, revisionId = null) => { setEditing({ animalId, revisionId }); window.scrollTo(0, 0); };
 
   if (checking) return (
     <div className={`min-h-screen flex items-center justify-center ${bg}`}>
@@ -794,8 +809,8 @@ export default function AdminPage() {
         </div>
 
         <nav className="flex-1 px-3 flex flex-col gap-1">
-          {TABS.map(({ id, label, icon: Icon }) => (
-            <button key={id} onClick={() => { setTab(id); setSelectedUser(null); }}
+          {tabs.map(({ id, label, icon: Icon }) => (
+            <button key={id} onClick={() => { setTab(id); setSelectedUser(null); setEditing(null); }}
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-mono text-[13px] uppercase tracking-widest transition-all text-left
                 ${tab === id
                   ? "bg-red-500 text-white"
@@ -826,8 +841,8 @@ export default function AdminPage() {
 
         {/* Tabs móvil */}
         <div className={`md:hidden flex gap-1 p-2 border-b overflow-x-auto ${isLight ? "border-stone-200" : "border-[#2a2520]"}`}>
-          {TABS.map(({ id, label, icon: Icon }) => (
-            <button key={id} onClick={() => { setTab(id); setSelectedUser(null); }}
+          {tabs.map(({ id, label, icon: Icon }) => (
+            <button key={id} onClick={() => { setTab(id); setSelectedUser(null); setEditing(null); }}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-mono text-[10px] uppercase tracking-widest whitespace-nowrap transition-all
                 ${tab === id ? "bg-red-500 text-white" : isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>
               <Icon size={12} /> {label}
@@ -836,11 +851,19 @@ export default function AdminPage() {
         </div>
 
         <div className="p-6 md:p-8">
+          {editing ? (
+            <RecordEditor key={`${editing.animalId}:${editing.revisionId}`} animalId={editing.animalId} revisionId={editing.revisionId}
+              isLight={isLight} onClose={() => setEditing(null)} />
+          ) : (
+          <>
           {tab === "stats"        && <StatsTab isLight={isLight} />}
           {tab === "users"        && <UsersTab isLight={isLight} onSelectUser={setSelectedUser} />}
           {tab === "achievements" && <AchievementsTab isLight={isLight} />}
           {tab === "suggestions"  && <SuggestionsTab isLight={isLight} />}
-          {tab === "animals"      && <AnimalsTab isLight={isLight} />}
+          {tab === "animals"      && <AnimalsTab isLight={isLight} onEdit={openEditor} />}
+          {tab === "revisions"    && <RevisionsTab isLight={isLight} onOpen={openEditor} />}
+          </>
+          )}
         </div>
       </main>
 

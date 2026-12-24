@@ -5,7 +5,7 @@ const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 const authMiddleware = require('../middleware/auth');
 const { checkAchievements } = require('./achievements');
-const { loginLimit, registerLimit } = require('../middleware/rateLimit');
+const { loginLimit, registerLimit, passwordCheckLimit } = require('../middleware/rateLimit');
 const { validId, shortText, MAX_ITEMS } = require('../utils/input');
 
 // --- REGISTRO ---
@@ -99,7 +99,10 @@ router.put('/user/:id', authMiddleware, async (req, res) => {
       return res.status(403).json({ code: 'FORBIDDEN' });
     }
 
-    const { username, email, bio, avatar } = req.body;
+    const { bio, avatar } = req.body;
+    // Solo texto: un objeto como { $ne: null } no llega a la búsqueda.
+    const username = text(req.body?.username);
+    const email = text(req.body?.email).toLowerCase();
     const user = await User.findById(req.params.id);
     if (!user) return res.status(404).json({ code: 'USER_NOT_FOUND' });
 
@@ -111,9 +114,9 @@ router.put('/user/:id', authMiddleware, async (req, res) => {
     }
 
     if (email && email !== user.email) {
-      const exists = await User.findOne({ email: email.toLowerCase() });
+      const exists = await User.findOne({ email });
       if (exists) return res.status(400).json({ code: 'EMAIL_TAKEN' });
-      user.email = email.toLowerCase();
+      user.email = email;
     }
 
     if (bio !== undefined) {
@@ -138,14 +141,14 @@ router.put('/user/:id', authMiddleware, async (req, res) => {
 });
 
 // --- CAMBIAR CONTRASEÑA ---
-router.put('/user/:id/password', authMiddleware, async (req, res) => {
+router.put('/user/:id/password', authMiddleware, passwordCheckLimit, async (req, res) => {
   try {
     if (req.user.id !== req.params.id) {
       return res.status(403).json({ code: 'FORBIDDEN' });
     }
 
     const { currentPassword, newPassword } = req.body;
-    if (!currentPassword || !newPassword) {
+    if (typeof currentPassword !== 'string' || typeof newPassword !== 'string' || !currentPassword || !newPassword) {
       return res.status(400).json({ code: 'MISSING_FIELDS' });
     }
     if (newPassword.length < 6) {
@@ -170,14 +173,14 @@ router.put('/user/:id/password', authMiddleware, async (req, res) => {
 });
 
 // --- BORRAR CUENTA ---
-router.delete('/user/:id', authMiddleware, async (req, res) => {
+router.delete('/user/:id', authMiddleware, passwordCheckLimit, async (req, res) => {
   try {
     if (req.user.id !== req.params.id) {
       return res.status(403).json({ code: 'FORBIDDEN' });
     }
 
     const { password } = req.body;
-    if (!password) return res.status(400).json({ code: 'PASSWORD_REQUIRED' });
+    if (typeof password !== 'string' || !password) return res.status(400).json({ code: 'PASSWORD_REQUIRED' });
 
     const user = await User.findById(req.params.id);
     if (!user) return res.status(404).json({ code: 'USER_NOT_FOUND' });

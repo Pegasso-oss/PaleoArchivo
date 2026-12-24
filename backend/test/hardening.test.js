@@ -191,3 +191,23 @@ test('notas, favoritos e historial: identificador de ficha válido, textos recor
   // Editar una que ya existe sigue funcionando
   assert.equal((await send('PUT', '/auth/notes/f3', { text: 'otra' })).status, 200);
 });
+
+test('perfil y contraseña: datos que no son texto dan 400, y la contraseña actual tiene límite de intentos', async () => {
+  const jwt = require('jsonwebtoken');
+  const token = jwt.sign({ user: { id: 'a1' } }, process.env.JWT_SECRET);
+  accounts[0].toObject = function toObject() { return { ...this }; };
+  const send = (method, path, body) => fetch(`${base}${path}`, {
+    method, headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify(body),
+  });
+  lookups = [];
+  assert.equal((await send('PUT', '/auth/user/a1', { username: { $ne: null }, email: { $gt: '' } })).status, 200);
+  assert.equal(lookups.length, 0, 'un objeto no llega a la búsqueda');
+  assert.equal(accounts[0].username, 'duena');
+
+  assert.equal((await send('PUT', '/auth/user/a1/password', { currentPassword: { $ne: 1 }, newPassword: 'nueva-clave' })).status, 400);
+  assert.equal((await send('DELETE', '/auth/user/a1', { password: ['x'] })).status, 400);
+  for (let i = 0; i < 8; i++) {
+    assert.notEqual((await send('PUT', '/auth/user/a1/password', { currentPassword: 'mala', newPassword: 'nueva-clave' })).status, 429);
+  }
+  assert.equal((await send('PUT', '/auth/user/a1/password', { currentPassword: 'mala', newPassword: 'nueva-clave' })).status, 429);
+});

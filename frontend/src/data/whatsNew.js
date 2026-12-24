@@ -34,6 +34,12 @@ export const WHATS_NEW = {
           fr: "Les fiches inaugurent un « Historique des modifications » qui montrera chaque correction publiée avec sa source, et la nouvelle page [Confidentialité](/privacidad) explique quelles données PaleoArchivo conserve et comment les effacer.",
           it: "Le schede hanno ora una «Cronologia delle modifiche» che mostrerà ogni correzione pubblicata con la sua fonte, e la nuova pagina [Privacy](/privacidad) spiega quali dati conserva PaleoArchivo e come cancellarli.",
         },
+        {
+          es: "[Top favoritos](/top-favoritos?modo=semana) suma un ranking de las fichas más visitadas cada semana, y el [modo museo](/museo) imprime etiquetas con un código QR por ficha para vitrinas y pósteres, y convierte una tableta en un quiosco para el público.",
+          en: "[Top favourites](/top-favoritos?modo=semana) adds a ranking of the most visited records each week, and [museum mode](/museo) prints labels with a QR code per record for display cases and posters, and turns a tablet into a public kiosk.",
+          fr: "Le [Top favoris](/top-favoritos?modo=semana) ajoute un classement des fiches les plus visitées chaque semaine, et le [mode musée](/museo) imprime des étiquettes avec un code QR par fiche pour vitrines et affiches, et transforme une tablette en borne pour le public.",
+          it: "La [Top preferiti](/top-favoritos?modo=semana) aggiunge una classifica delle schede più visitate ogni settimana, e la [modalità museo](/museo) stampa etichette con un codice QR per scheda per vetrine e poster, e trasforma un tablet in un chiosco per il pubblico.",
+        },
       ],
     },
     {

@@ -40,6 +40,12 @@ export const WHATS_NEW = {
           fr: "Le [Top favoris](/top-favoritos?modo=semana) ajoute un classement des fiches les plus visitées chaque semaine, et le [mode musée](/museo) imprime des étiquettes avec un code QR par fiche pour vitrines et affiches, et transforme une tablette en borne pour le public.",
           it: "La [Top preferiti](/top-favoritos?modo=semana) aggiunge una classifica delle schede più visitate ogni settimana, e la [modalità museo](/museo) stampa etichette con un codice QR per scheda per vetrine e poster, e trasforma un tablet in un chiosco per il pubblico.",
         },
+        {
+          es: "Y la [historia de la paleontología](/historia) recorre en 16 hitos de 1764 a hoy quién encontró qué, de Mary Anning y la guerra de los huesos a los dinosaurios con plumas, enlazada a las fichas.",
+          en: "And the [history of palaeontology](/historia) walks through 16 milestones from 1764 to today on who found what, from Mary Anning and the Bone Wars to feathered dinosaurs, linked to the records.",
+          fr: "Et l'[histoire de la paléontologie](/historia) parcourt en 16 étapes, de 1764 à nos jours, qui a trouvé quoi, de Mary Anning et la guerre des os aux dinosaures à plumes, avec des liens vers les fiches.",
+          it: "E la [storia della paleontologia](/historia) ripercorre in 16 tappe, dal 1764 a oggi, chi trovò cosa, da Mary Anning e la guerra delle ossa ai dinosauri piumati, con i link alle schede.",
+        },
       ],
     },
     {

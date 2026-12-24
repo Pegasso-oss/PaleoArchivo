@@ -237,7 +237,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 - [x] Compartir fichas con vista previa e imagen social. *Botón "Compartir" en la ficha (menú del sistema en el móvil, copiar enlace en el ordenador) y `middleware.js` en Vercel, que sirve /animal/<nombre> con título, descripción y foto del animal para X, WhatsApp, Telegram… La vista previa completa funciona en Discord; en X sale la tarjeta sin la foto, y la causa sigue sin aclarar.*
 - [ ] Ranking semanal de especies más visitadas.
-- [ ] Modo trivia basado en el catálogo validado.
+- [x] Modo trivia basado en el catálogo validado: [/trivia](https://paleoarchivo.vercel.app/trivia), rondas de 10 preguntas generadas de las fichas (período, dieta, tamaño y extinción), con enlace a cada ficha y la mejor marca guardada en el navegador.
 - [ ] Modo presentación a pantalla completa y transiciones entre páginas.
 - [ ] **Novedades paleontológicas:** descubrimientos recientes que afectan a las fichas, enlazados a su estudio y a la ficha que cambia, revisados cada mes.
 - [ ] **Vota la próxima ficha:** los usuarios proponen animales que faltan y votan; los más votados entran en el siguiente lote, con crédito para quien los propuso.

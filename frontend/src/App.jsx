@@ -27,6 +27,7 @@ const NovedadesPage = lazy(() => import("./pages/NovedadesPage.jsx"));
 const EmbedPage = lazy(() => import("./pages/EmbedPage.jsx"));
 const DatosAbiertosPage = lazy(() => import("./pages/DatosAbiertosPage.jsx"));
 const PrivacidadPage = lazy(() => import("./pages/PrivacidadPage.jsx"));
+const TriviaPage = lazy(() => import("./pages/TriviaPage.jsx"));
 const EdiacaricoPage = lazy(() => import("./pages/EdiacaricoPage.jsx"));
 const PaleozoicoPage = lazy(() => import("./pages/PaleozoicoPage.jsx"));
 const CambricoPage = lazy(() => import("./pages/CambricoPage.jsx"));
@@ -124,6 +125,7 @@ function App() {
           <Route path="/insertar/:id"  element={<EmbedPage />} />
           <Route path="/datos-abiertos" element={<DatosAbiertosPage />} />
           <Route path="/privacidad"    element={<PrivacidadPage />} />
+          <Route path="/trivia"        element={<TriviaPage />} />
           <Route path="/extinciones"   element={<ExtinctionPage />} />
           <Route path="/extincion/:id" element={<ExtinctionPage />} />
           

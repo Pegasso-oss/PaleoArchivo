@@ -244,7 +244,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [ ] **Contribuciones con revisión:** cualquier usuario propone una corrección con su fuente; un editor la revisa y, si la aprueba, se publica con crédito y queda en el historial de la ficha.
 - [x] **Estadísticas del archivo:** página pública con cifras del catálogo (fichas por período, grupo y dieta, extremos de tamaño, fuentes citadas, palabras escritas).
 - [ ] **Boletín mensual:** correo para suscriptores con doble confirmación, enviado con Resend: fichas nuevas, novedades, efeméride del mes y un animal destacado.
-- [ ] Onboarding, política de privacidad y versión firmada en Google Play.
+- [ ] Onboarding, política de privacidad y versión firmada en Google Play. *Hecho: bienvenida en la primera visita (qué es PaleoArchivo y cuatro pistas, en 4 idiomas) y [política de privacidad](https://paleoarchivo.vercel.app/privacidad). Falta la versión firmada.*
 
 ### 🌍 v1.1 — Más idiomas
 

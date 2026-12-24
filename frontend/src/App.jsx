@@ -55,6 +55,7 @@ const HolocenoPage = lazy(() => import("./pages/HolocenoPage.jsx"));
 
 import Header        from "./components/Header.jsx";
 import WhatsNewPopup from "./components/WhatsNew.jsx";
+import Welcome       from "./components/Welcome.jsx";
 import Footer        from "./components/Footer.jsx";
 // Login y Register usan framer-motion: se cargan al abrir su ruta para no meterla en la primera visita.
 const Login = lazy(() => import("./components/Login.jsx"));
@@ -85,6 +86,7 @@ function App() {
     }`}>
       {!hideHeader && <Header />}
       {!hideHeader && <WhatsNewPopup />}
+      {!hideHeader && <Welcome />}
 
       <div style={{ position: "relative", zIndex: 99999 }}>
         <Toast

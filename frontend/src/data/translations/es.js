@@ -648,6 +648,17 @@ export default {
       kioskExitHint: "Para salir del modo quiosco, mantén pulsado el logo de PaleoArchivo dos segundos: te trae a esta página.",
     },
 
+    welcome: {
+      title: "Te damos la bienvenida a PaleoArchivo",
+      intro: "Una enciclopedia de la vida prehistórica: {n} fichas con artículo, fuentes y fotos, desde los primeros animales del Ediacárico hasta los que se extinguieron hace poco.",
+      tipMenu: "Todas las secciones están en el menú: en la portada, en el panel de la izquierda; en las demás páginas, en la pestaña del borde izquierdo, que puedes pulsar o arrastrar.",
+      tipRecord: "Cada ficha tiene un artículo con sus fuentes, un álbum de fotos y el mapa de su yacimiento, y se puede escuchar o imprimir.",
+      tipSearch: "Busca por nombre, dieta, tamaño o grupo en la [búsqueda avanzada](/buscar), o ponte a prueba con la [trivia](/trivia).",
+      tipOffline: "Después de esta visita la web funciona sin conexión. Con una cuenta guardas favoritos, notas y logros.",
+      start: "Empezar a explorar",
+      random: "Ver una ficha al azar",
+    },
+
     myths: {
       kicker: "Divulgación",
       title: "Mitos y realidades",

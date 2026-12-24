@@ -644,6 +644,17 @@ export default {
       kioskExitHint: "To leave kiosk mode, press and hold the PaleoArchivo logo for two seconds: it brings you to this page.",
     },
 
+    welcome: {
+      title: "Welcome to PaleoArchivo",
+      intro: "An encyclopedia of prehistoric life: {n} records with articles, sources and photos, from the first animals of the Ediacaran to those that died out recently.",
+      tipMenu: "Every section is in the menu: on the home page, in the left panel; on other pages, in the tab on the left edge, which you can tap or drag.",
+      tipRecord: "Each record has an article with its sources, a photo album and a map of its site, and you can listen to it or print it.",
+      tipSearch: "Search by name, diet, size or group in the [advanced search](/buscar), or test yourself with the [trivia](/trivia).",
+      tipOffline: "After this visit the site works offline. With an account you can keep favourites, notes and achievements.",
+      start: "Start exploring",
+      random: "See a random record",
+    },
+
     myths: {
       kicker: "Popular science",
       title: "Myths and facts",

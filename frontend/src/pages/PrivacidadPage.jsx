@@ -2,28 +2,11 @@
 // Política de privacidad (/privacidad): el texto está en data/privacy.js. En los párrafos,
 // [texto](/ruta) enlaza dentro de la web y [texto](https://…) fuera.
 import React from "react";
-import { Link } from "react-router-dom";
 import { ShieldCheck } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { PRIVACY } from "../data/privacy";
-
-const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
-
-function Paragraph({ text }) {
-  const parts = [];
-  let last = 0;
-  for (const match of text.matchAll(LINK)) {
-    parts.push(text.slice(last, match.index));
-    const [, label, href] = match;
-    parts.push(href.startsWith("/")
-      ? <Link key={match.index} to={href} className="text-amber-500 font-semibold hover:underline">{label}</Link>
-      : <a key={match.index} href={href} target="_blank" rel="noreferrer" className="text-amber-500 font-semibold hover:underline">{label}</a>);
-    last = match.index + match[0].length;
-  }
-  parts.push(text.slice(last));
-  return <p>{parts}</p>;
-}
+import LinkedText from "../components/LinkedText";
 
 export default function PrivacidadPage() {
   const { theme, language } = useUser();
@@ -46,7 +29,7 @@ export default function PrivacidadPage() {
               {section.title[language]}
             </h2>
             <div className={`flex flex-col gap-3 text-[14px] leading-relaxed ${isLight ? "text-stone-700" : "text-stone-300"}`}>
-              {section.paragraphs.map((paragraph) => <Paragraph key={paragraph.es} text={paragraph[language]} />)}
+              {section.paragraphs.map((paragraph) => <LinkedText key={paragraph.es} text={paragraph[language]} />)}
             </div>
           </section>
         ))}

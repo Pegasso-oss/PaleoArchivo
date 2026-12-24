@@ -4,29 +4,14 @@
 // no le interrumpe: se da por vista). El botón de Novedades de la cabecera la abre encima de la página en
 // la que se esté con openWhatsNew(); /novedades se conserva solo para enlaces antiguos y hace lo mismo.
 import React, { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import { Sparkles, X } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { WHATS_NEW } from "../data/whatsNew";
 import { OPEN_WHATS_NEW_EVENT } from "./openWhatsNew";
+import LinkedText from "./LinkedText";
 
 const SEEN_KEY = "paleo-whats-new";
-
-const LINK = /\[([^\]]+)\]\(([^)]+)\)/g;
-
-// Párrafo con enlaces [texto](/ruta) a páginas de la web.
-function Paragraph({ text, onNavigate }) {
-  const parts = [];
-  let last = 0;
-  for (const match of text.matchAll(LINK)) {
-    parts.push(text.slice(last, match.index));
-    parts.push(<Link key={match.index} to={match[2]} onClick={onNavigate} className="text-amber-500 font-semibold hover:underline">{match[1]}</Link>);
-    last = match.index + match[0].length;
-  }
-  parts.push(text.slice(last));
-  return <p>{parts}</p>;
-}
 
 export function WhatsNewCard({ onClose }) {
   const { theme, language } = useUser();
@@ -55,7 +40,7 @@ export function WhatsNewCard({ onClose }) {
             </h3>
             <div className="flex flex-col gap-3">
               {section.paragraphs.map((paragraph) => (
-                <Paragraph key={paragraph.es} text={paragraph[language]} onNavigate={onClose} />
+                <LinkedText key={paragraph.es} text={paragraph[language]} onNavigate={onClose} />
               ))}
             </div>
           </section>

@@ -36,6 +36,7 @@ import ClassificationPath from "../components/ClassificationPath";
 import ListenButtons from "../components/ListenButtons";
 import NameRoots from "../components/NameRoots";
 import ArticleSections, { RichText } from "../components/ArticleSections";
+import ChangeHistory from "../components/ChangeHistory";
 import { useArticle } from "../hooks/useArticle";
 import AnimalNickname from "../components/AnimalNickname";
 import PrintMenu from "../components/PrintMenu";
@@ -669,6 +670,9 @@ const DinoDetailPage = () => {
             <ReconstructionTimeline entry={getReconstruction(dino.id)} language={language} hex={hex} isLight={isLight} />
           </section>
         )}
+
+        {/* HISTORIAL DE CAMBIOS (solo si hay correcciones publicadas) */}
+        <ChangeHistory animalId={dino.id} hex={hex} isLight={isLight} />
 
         {/* LITERATURA CIENTÍFICA */}
         <PapersSection key={dino.nombre} nombreAnimal={dino.nombre} hex={hex} isLight={isLight} dd={dd} />

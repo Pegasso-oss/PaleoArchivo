@@ -176,3 +176,29 @@ test('rutas: cuerpo mal formado da 400 y un editor no puede aprobar', async () =
   assert.deepEqual(created[0].fuentes, [{ titulo: 't', url: 'https://x.org' }]);
   assert.equal((await call('POST', '/revisions/000000000000000000000000/aprobar', tokenFor('e1'))).status, 403);
 });
+
+// ── Historial público ───────────────────────────────────────────────────────
+test('historial público: solo publicadas, sin autor ni revisor, con la versión que se publicó', async () => {
+  const publicRoutes = require('../routes/publicCatalog');
+  let query;
+  Revision.find = (filter, projection) => {
+    query = { filter, projection };
+    const rows = [{ baseVersion: 1, resumen: 'Longitud corregida', fuentes: [{ titulo: 'T', url: 'https://x.org', _id: 'interno' }], publicadaEn: '2026-12-24T10:00:00Z', commit: 'abc' }];
+    const q = { sort: () => q, limit: () => q, lean: async () => rows };
+    return q;
+  };
+  const app = express();
+  app.use('/api/catalog', publicRoutes);
+  const srv = app.listen(0);
+  const url = `http://127.0.0.1:${srv.address().port}/api/catalog/history`;
+  try {
+    assert.equal((await fetch(`${url}/abc`)).status, 400);
+    const res = await fetch(`${url}/201`);
+    assert.equal(res.status, 200);
+    assert.deepEqual(query.filter, { animalId: 201, estado: 'publicada' });
+    assert.equal('autor' in query.projection || 'revisor' in query.projection, false);
+    assert.deepEqual(await res.json(), [{ version: 2, resumen: 'Longitud corregida', fuentes: [{ titulo: 'T', url: 'https://x.org' }], fecha: '2026-12-24T10:00:00Z', commit: 'abc' }]);
+  } finally {
+    srv.close();
+  }
+});

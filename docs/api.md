@@ -230,6 +230,10 @@ El rol efectivo (`backend/utils/roles.js`) es el campo `rol`, salvo dos casos qu
 
 Las rutas del panel leen el token del header `x-auth-token` y **consultan el rol en cada petición**: quitarle el rol a alguien le cierra el panel al momento. Los tokens de la web normal y los de la antigua credencial compartida se rechazan con `401`.
 
+### `GET /api/catalog/history/:animalId` (público, sin sesión)
+
+Historial público de una ficha: las revisiones publicadas, de la más reciente a la más antigua, como `[{ version, resumen, fuentes: [{ titulo, url }], fecha, commit }]`. No incluye quién hizo o aprobó el cambio, ni borradores ni rechazadas. Lo muestra la ficha en la sección "Historial de cambios" (`frontend/src/components/ChangeHistory.jsx`), que no aparece si la lista está vacía o el servidor no responde.
+
 ### Si no recuerdas la contraseña
 
 La web aún no tiene "he olvidado mi contraseña". Desde tu ordenador, con `backend/.env` apuntando a la base de datos, ejecuta `npm run set-password --prefix backend`: pide el correo y la contraseña nueva dos veces, sin mostrarla, y la guarda cifrada con bcrypt.

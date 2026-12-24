@@ -8,6 +8,7 @@ const suggestionsRoutes = require('./routes/suggestions');
 const { router: achievementRoutes } = require('./routes/achievements');
 const adminRoutes = require('./routes/admin');
 const catalogRoutes = require('./routes/catalog');
+const publicCatalogRoutes = require('./routes/publicCatalog');
 
 const app = express();
 
@@ -34,6 +35,7 @@ app.use('/api/auth/notes', notesRoutes);
 app.use('/api/auth/suggestions', suggestionsRoutes);
 app.use('/api/achievements', achievementRoutes);
 app.use('/api/admin/catalog', catalogRoutes);
+app.use('/api/catalog', publicCatalogRoutes);
 app.use('/api/admin', adminRoutes);
 
 app.get('/', (req, res) => {

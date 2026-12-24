@@ -850,6 +850,9 @@ export const translations = {
 
     // ── DINO DETAIL ───────────────────────────────────────────────────────
     dinoDetail: {
+      historyTitle: "Historial de cambios",
+      historyIntro: "Correcciones publicadas en esta ficha desde el panel editorial, con sus fuentes.",
+      historyVersion: "Versión {n}",
       extinctionMa: "hace {ma} Ma",
       extinctionYearAD: "{year}",
       extinctionYearBC: "{year} a. C.",
@@ -1928,6 +1931,9 @@ export const translations = {
     },
 
     dinoDetail: {
+      historyTitle: "Change history",
+      historyIntro: "Corrections published to this record from the editorial panel, with their sources.",
+      historyVersion: "Version {n}",
       extinctionMa: "{ma} Ma ago",
       extinctionYearAD: "{year}",
       extinctionYearBC: "{year} BC",
@@ -2998,6 +3004,9 @@ export const translations = {
     },
 
     dinoDetail: {
+      historyTitle: "Historique des modifications",
+      historyIntro: "Corrections publiées sur cette fiche depuis le panneau éditorial, avec leurs sources.",
+      historyVersion: "Version {n}",
       extinctionMa: "il y a {ma} Ma",
       extinctionYearAD: "{year}",
       extinctionYearBC: "{year} av. J.-C.",
@@ -4069,6 +4078,9 @@ export const translations = {
     },
 
     dinoDetail: {
+      historyTitle: "Cronologia delle modifiche",
+      historyIntro: "Correzioni pubblicate su questa scheda dal pannello editoriale, con le relative fonti.",
+      historyVersion: "Versione {n}",
       extinctionMa: "{ma} Ma fa",
       extinctionYearAD: "{year}",
       extinctionYearBC: "{year} a.C.",

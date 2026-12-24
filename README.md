@@ -178,7 +178,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 - [ ] Diseñar la migración del catálogo estático a API y MongoDB: modelo, script de migración, permisos editoriales y plan de vuelta atrás. Propuesta, pendiente de revisión: [`docs/v0.11-plataforma-editorial.md`](docs/v0.11-plataforma-editorial.md).
 - [ ] Migrar, con el validador como guardián también en la API.
 - [ ] Edición persistente desde administración, con historial de cambios y revisión antes de publicar.
-- [ ] **Historial público de cada ficha:** apartado "Qué ha cambiado" con cada corrección y su fuente, empezando por las correcciones documentadas en la v0.10.
+- [x] **Historial público de cada ficha:** apartado "Historial de cambios" en la ficha con cada corrección publicada desde el panel, su resumen, sus fuentes y la fecha; solo aparece si la ficha tiene alguna. *Pendiente: cargar como historial las correcciones documentadas en la v0.10, tras importar el catálogo (fase 6).*
 - [ ] **Datos abiertos y fichas para insertar:** API pública de solo lectura con las fichas y sus fuentes, y un código para insertar una tarjeta de ficha en blogs o webs de colegios.
 
 **Decisión de arquitectura:** no habrá edición parcial que se aparte del catálogo público; primero la migración completa.

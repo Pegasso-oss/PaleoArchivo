@@ -29,6 +29,7 @@ export const ALBUMS = {
   219: ["Odobenocetops_peruvianus_female.JPG", "Odobenocetops_range_of_motion.png", "Odobenocetops_peruvianus_holotype_skull.png"], // ODOBENOCETOPS
   222: ["Caribbean_monk_seals_New_York.jpg", "Monachus_tropicalis.gif"], // FOCA MONJE DEL CARIBE
   221: ["Sidneyia_minor.png", "Sidneyia_size_comparison.svg", "Bicknell_et_al._2018_Sidneyia_inexpectans.png"], // SIDNEYIA
+  223: ["Iziko_South_African_Museum_in_July,_2018_–_53_retouched.jpg", "Anteosaurus_magnificus_holotype.jpg", "Anteosaurus_size.png", "Anteosaurus_&_Moschognathus.png"], // ANTEOSAURUS
   1: ["Trilobite_Walliserops_trifurcatus.jpg", "Worlds_largest_trilobite.jpg"], // TRILOBITE
   2: ["Anomalocaris_ecological.png"], // ANOMALOCARIS
   4: ["USNM_PAL_57628_Pikaia_gracilens.jpg", "Pikaia.png"], // PIKAIA

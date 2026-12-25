@@ -56,6 +56,7 @@ export const MATERIALS = {
   "Estratos blancanos del Llano Estacado": { en: "Blancan beds of the Llano Estacado", fr: "Couches blancanes du Llano Estacado", it: "Strati blancani del Llano Estacado" },
   "Exoesqueleto de calcita": { en: "Calcite exoskeleton", fr: "Exosquelette en calcite", it: "Esoscheletro di calcite" },
   "Ezhovo": { en: "Ezhovo", fr: "Ezhovo", it: "Ezhovo" },
+  "Formación Abrahamskraal, Karoo": { en: "Abrahamskraal Formation, Karoo", fr: "Formation d'Abrahamskraal, Karoo", it: "Formazione Abrahamskraal, Karoo" },
   "Formación Aguja": { en: "Aguja Formation", fr: "Formation d'Aguja", it: "Formazione di Aguja" },
   "Formación Brandon Bridge": { en: "Brandon Bridge Formation", fr: "Formation de Brandon Bridge", it: "Formazione Brandon Bridge" },
   "Formación Burgersdorp": { en: "Burgersdorp Formation", fr: "Formation de Burgersdorp", it: "Formazione di Burgersdorp" },

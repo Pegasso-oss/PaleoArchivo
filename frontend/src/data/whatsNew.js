@@ -128,13 +128,19 @@ export const WHATS_NEW = {
     },
     {
       emoji: "🌊",
-      title: { es: "Más Holoceno", en: "More Holocene", fr: "Plus d'Holocène", it: "Più Olocene" },
+      title: { es: "Más Holoceno y Pérmico", en: "More Holocene and Permian", fr: "Plus d'Holocène et de Permien", it: "Più Olocene e Permiano" },
       paragraphs: [
         {
-          es: "La [foca monje del Caribe](/animal/foca%20monje%20del%20caribe) lleva el [Holoceno](/era/cenozoico/cuaternario/holoceno) a 12 fichas y el archivo a 222: la única foca del Caribe, cazada durante siglos por su aceite desde los viajes de Colón; la última se vio en 1952.",
-          en: "The [Caribbean monk seal](/animal/foca%20monje%20del%20caribe) brings the [Holocene](/era/cenozoico/cuaternario/holoceno) to 12 records and the archive to 222: the Caribbean's only seal, hunted for its oil for centuries from Columbus's voyages onwards; the last one was seen in 1952.",
-          fr: "Le [phoque moine des Caraïbes](/animal/foca%20monje%20del%20caribe) porte l'[Holocène](/era/cenozoico/cuaternario/holoceno) à 12 fiches et l'archive à 222 : le seul phoque des Caraïbes, chassé pour son huile pendant des siècles depuis les voyages de Colomb ; le dernier fut vu en 1952.",
-          it: "La [foca monaca dei Caraibi](/animal/foca%20monje%20del%20caribe) porta l'[Olocene](/era/cenozoico/cuaternario/holoceno) a 12 schede e l'archivio a 222: l'unica foca dei Caraibi, cacciata per secoli per il suo olio fin dai viaggi di Colombo; l'ultima fu vista nel 1952.",
+          es: "La [foca monje del Caribe](/animal/foca%20monje%20del%20caribe) lleva el [Holoceno](/era/cenozoico/cuaternario/holoceno) a 12 fichas: la única foca del Caribe, cazada durante siglos por su aceite desde los viajes de Colón; la última se vio en 1952.",
+          en: "The [Caribbean monk seal](/animal/foca%20monje%20del%20caribe) brings the [Holocene](/era/cenozoico/cuaternario/holoceno) to 12 records: the Caribbean's only seal, hunted for its oil for centuries from Columbus's voyages onwards; the last one was seen in 1952.",
+          fr: "Le [phoque moine des Caraïbes](/animal/foca%20monje%20del%20caribe) porte l'[Holocène](/era/cenozoico/cuaternario/holoceno) à 12 fiches : le seul phoque des Caraïbes, chassé pour son huile pendant des siècles depuis les voyages de Colomb ; le dernier fut vu en 1952.",
+          it: "La [foca monaca dei Caraibi](/animal/foca%20monje%20del%20caribe) porta l'[Olocene](/era/cenozoico/cuaternario/holoceno) a 12 schede: l'unica foca dei Caraibi, cacciata per secoli per il suo olio fin dai viaggi di Colombo; l'ultima fu vista nel 1952.",
+        },
+        {
+          es: "Y [Anteosaurus](/animal/anteosaurus) lleva el [Pérmico](/era/paleozoico/permico) a 12 y el archivo a 223: el mayor depredador terrestre del Pérmico, de 5 a 6 metros, que cazaba a los enormes herbívoros del sur de África.",
+          en: "And [Anteosaurus](/animal/anteosaurus) brings the [Permian](/era/paleozoico/permico) to 12 and the archive to 223: the largest land predator of the Permian, 5 to 6 metres long, which hunted the huge herbivores of southern Africa.",
+          fr: "Et [Anteosaurus](/animal/anteosaurus) porte le [Permien](/era/paleozoico/permico) à 12 et l'archive à 223 : le plus grand prédateur terrestre du Permien, long de 5 à 6 mètres, qui chassait les énormes herbivores du sud de l'Afrique.",
+          it: "E [Anteosaurus](/animal/anteosaurus) porta il [Permiano](/era/paleozoico/permico) a 12 e l'archivio a 223: il più grande predatore terrestre del Permiano, lungo da 5 a 6 metri, che cacciava gli enormi erbivori dell'Africa meridionale.",
         },
       ],
     },

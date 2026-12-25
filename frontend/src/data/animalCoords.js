@@ -96,6 +96,7 @@ export const ANIMAL_COORDS = {
   "DIPLOCAULUS": { lon: -99, lat: 33.6, region: "north-america", site: "Lechos rojos, Texas, EE. UU." },
   "INOSTRANCEVIA": { lon: 44, lat: 63.4, region: "europe", site: "Sokolki, Dvina Septentrional, Rusia" },
   "ESTEMMENOSUCHUS": { lon: 56, lat: 58, region: "europe", site: "Óblast de Perm, Rusia" },
+  "ANTEOSAURUS": { lon: 22.583333, lat: -32.35, region: "africa", site: "Beaufort West, cuenca del Karoo, Sudáfrica" },
   // Triásico
   "EORAPTOR": { lon: -68, lat: -30, region: "south-america", site: "San Juan, Argentina" },
   "COELOPHYSIS": { lon: -108, lat: 36, region: "north-america", site: "Nuevo México, USA" },

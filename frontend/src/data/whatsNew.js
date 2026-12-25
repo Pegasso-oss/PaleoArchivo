@@ -11,10 +11,10 @@ export const WHATS_NEW = {
       title: { es: "Más rápida, también sin conexión", en: "Faster, and offline too", fr: "Plus rapide, même hors connexion", it: "Più veloce, anche offline" },
       paragraphs: [
         {
-          es: "La web pesa un tercio menos al abrirla: solo descarga los textos de tu idioma y las fotos de las listas llegan a su tamaño y cuando aparecen en pantalla. Y después de tu primera visita funciona sin conexión, con las 208 fichas y sus artículos.",
-          en: "The site is a third lighter when it opens: it only downloads the texts in your language, and photos in lists arrive at their size and only when they appear on screen. And after your first visit it works offline, with all 208 records and their articles.",
-          fr: "Le site pèse un tiers de moins à l'ouverture : il ne télécharge que les textes de votre langue, et les photos des listes arrivent à leur taille et seulement quand elles apparaissent à l'écran. Et après votre première visite, il fonctionne hors connexion, avec les 208 fiches et leurs articles.",
-          it: "Il sito pesa un terzo in meno all'apertura: scarica solo i testi nella tua lingua, e le foto degli elenchi arrivano alla loro misura e solo quando compaiono sullo schermo. E dopo la prima visita funziona offline, con le 208 schede e i loro articoli.",
+          es: "La web pesa un tercio menos al abrirla: solo descarga los textos de tu idioma y las fotos de las listas llegan a su tamaño y cuando aparecen en pantalla. Y después de tu primera visita funciona sin conexión, con todas las fichas y sus artículos.",
+          en: "The site is a third lighter when it opens: it only downloads the texts in your language, and photos in lists arrive at their size and only when they appear on screen. And after your first visit it works offline, with all the records and their articles.",
+          fr: "Le site pèse un tiers de moins à l'ouverture : il ne télécharge que les textes de votre langue, et les photos des listes arrivent à leur taille et seulement quand elles apparaissent à l'écran. Et après votre première visite, il fonctionne hors connexion, avec toutes les fiches et leurs articles.",
+          it: "Il sito pesa un terzo in meno all'apertura: scarica solo i testi nella tua lingua, e le foto degli elenchi arrivano alla loro misura e solo quando compaiono sullo schermo. E dopo la prima visita funziona offline, con tutte le schede e i loro articoli.",
         },
       ],
     },
@@ -123,6 +123,18 @@ export const WHATS_NEW = {
           en: "[Myths and facts](/mitos) now shows the photo album of the animal in question beside each myth, and albums across the site get new glass arrows edged in the animal's colour.",
           fr: "[Mythes et réalités](/mitos) affiche à côté de chaque mythe l'album photo de l'animal concerné, et les albums de tout le site reçoivent de nouvelles flèches en verre bordées de la couleur de l'animal.",
           it: "[Miti e realtà](/mitos) mostra accanto a ogni mito l'album fotografico dell'animale in questione, e gli album di tutto il sito hanno nuove frecce di vetro con il bordo del colore dell'animale.",
+        },
+      ],
+    },
+    {
+      emoji: "🦂",
+      title: { es: "Más Ordovícico", en: "More Ordovician", fr: "Plus d'Ordovicien", it: "Più Ordoviciano" },
+      paragraphs: [
+        {
+          es: "Dos escorpiones marinos llevan el [Ordovícico](/era/paleozoico/ordovicico) a 10 fichas y el archivo a 214: [Megalograptus](/animal/megalograptus), con sus apéndices erizados de espinas y una cola que agarraba, y [Pentecopterus](/animal/pentecopterus), un gigante de 1,7 metros que cazaba en un cráter de impacto inundado.",
+          en: "Two sea scorpions bring the [Ordovician](/era/paleozoico/ordovicico) to 10 records and the archive to 214: [Megalograptus](/animal/megalograptus), with spiny appendages and a grasping tail, and [Pentecopterus](/animal/pentecopterus), a 1.7-metre giant that hunted in a flooded impact crater.",
+          fr: "Deux scorpions de mer portent l'[Ordovicien](/era/paleozoico/ordovicico) à 10 fiches et l'archive à 214 : [Megalograptus](/animal/megalograptus), aux appendices hérissés d'épines et à la queue préhensile, et [Pentecopterus](/animal/pentecopterus), un géant de 1,7 mètre qui chassait dans un cratère d'impact envahi par la mer.",
+          it: "Due scorpioni di mare portano l'[Ordoviciano](/era/paleozoico/ordovicico) a 10 schede e l'archivio a 214: [Megalograptus](/animal/megalograptus), con appendici irte di spine e una coda prensile, e [Pentecopterus](/animal/pentecopterus), un gigante di 1,7 metri che cacciava in un cratere da impatto invaso dal mare.",
         },
       ],
     },

@@ -20,6 +20,8 @@ export const ALBUMS = {
   210: ["Ardi.jpg", "Ardi_and_Lucy_Reconstruction_Comparison.png", "Ardipithecus_skull.png", "Ardipithecus_(finger_bones).jpg"], // ARDIPITHECUS
   211: ["Thalassocnus_carolomartini_Restoration.png", "Thalassocnus_natans.jpg"], // THALASSOCNUS
   212: ["Glyptotherium.jpg"], // GLYPTOTHERIUM
+  213: ["Megalograptus_ohioensis,_Elkhorn_Formation.jpg", "Megalograptus_anatomical_diagram.png", "Megalograptus_ohioensis_telson.png"], // MEGALOGRAPTUS
+  214: ["Pentecopterus_decorahensis_1.jpg", "Pentecopterus_decorahensis.JPG"], // PENTECOPTERUS
   1: ["Trilobite_Walliserops_trifurcatus.jpg", "Worlds_largest_trilobite.jpg"], // TRILOBITE
   2: ["Anomalocaris_ecological.png"], // ANOMALOCARIS
   4: ["USNM_PAL_57628_Pikaia_gracilens.jpg", "Pikaia.png"], // PIKAIA

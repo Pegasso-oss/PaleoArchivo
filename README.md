@@ -40,7 +40,7 @@
 
 ## 📍 Estado del proyecto
 
-**Versión actual: v0.10 — Fichas completas.** El archivo reúne 212 fichas de 17 períodos geológicos, organizadas en un árbol de 132 clados que va de la Vida a cada especie. Cada ficha es un artículo de seis secciones con fuentes, escrito en español, inglés, francés e italiano, y la interfaz está traducida a los cuatro idiomas, comprobado en cada cambio.
+**Versión actual: v0.10 — Fichas completas.** El archivo reúne 214 fichas de 17 períodos geológicos, organizadas en un árbol de 132 clados que va de la Vida a cada especie. Cada ficha es un artículo de seis secciones con fuentes, escrito en español, inglés, francés e italiano, y la interfaz está traducida a los cuatro idiomas, comprobado en cada cambio.
 
 La ambición del proyecto es convertirse en una referencia de divulgación paleontológica en cuatro idiomas: fichas tan completas como un artículo de enciclopedia, interfaz traducida de verdad y un catálogo editable con garantías. El [roadmap](#️-roadmap) recoge el camino.
 
@@ -99,7 +99,7 @@ La ambición del proyecto es convertirse en una referencia de divulgación paleo
 
 ## 🗂️ Catálogo
 
-**212 fichas** en **17 períodos geológicos**:
+**214 fichas** en **17 períodos geológicos**:
 
 | Era | Periodos |
 |---|---|
@@ -173,6 +173,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 | v0.10 | Artículo de seis secciones con fuentes en las 200 fichas y en 4 idiomas, datos de las fichas corregidos con las fuentes, método y material completos, fin de la traducción automática, cronología enlazada al catálogo |
 | Contenido | Ediacárico de 8 a 16 fichas (Ikaria, Yorgia, Fractofusus, Funisia, Parvancorina, Arkarua, Haootia y Namacalathus): catálogo a 208 fichas |
 | Contenido | Plioceno de 6 a 10 fichas (Titanis, Ardipithecus, Thalassocnus y Glyptotherium): catálogo a 212 fichas |
+| Contenido | Ordovícico de 8 a 10 fichas (Megalograptus y Pentecopterus): catálogo a 214 fichas |
 
 ### 🗄️ v0.11 — Plataforma editorial
 

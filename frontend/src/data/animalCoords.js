@@ -43,6 +43,8 @@ export const ANIMAL_COORDS = {
   "ISOTELUS": { lon: -84.5, lat: 39.1, region: "north-america", site: "Cincinnati, Ohio, EE. UU." },
   "AEGIROCASSIS": { lon: -5.9, lat: 30.7, region: "africa", site: "Fezouata, Zagora, Marruecos" },
   "PROMISSUM": { lon: 19, lat: -32.3, region: "africa", site: "Lutita Soom, Cederberg, Sudáfrica" },
+  "MEGALOGRAPTUS": { lon: -84.325, lat: 39.72, region: "north-america", site: "Formación Elkhorn, cerca de Liberty, Ohio, EE. UU." },
+  "PENTECOPTERUS": { lon: -91.772222, lat: 43.313889, region: "north-america", site: "Cráter de Decorah, Lutita de Winneshiek, Iowa, EE. UU." },
   // Silúrico
   "COOKSONIA": { lon: -4, lat: 52, region: "europe", site: "Gales, Reino Unido" },
   "PNEUMODESMUS": { lon: -3, lat: 56, region: "europe", site: "Escocia" },

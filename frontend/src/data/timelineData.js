@@ -1,6 +1,7 @@
 /**
  * timelineData.js
  * Datos de los 17 periodos geológicos para el modal de cronología.
+ * `path` es la página del período en la web.
  * `animales` son los IDs de las fichas representativas del periodo; su nombre, dieta y tamaño se leen
  * de la ficha (allData.js).
  * `color` es una clase CSS definida en TimelineModal.css (o inline) que respeta el design token de PaleoArchivo.
@@ -14,6 +15,7 @@ export const ERAS = [
   periodos: [
     {
       id: "ediacarico",
+      path: "/era/ediacarico",
       nombre: "Ediacárico",
       ma: "635 – 538 Ma",
       inicio: 635,
@@ -31,6 +33,7 @@ export const ERAS = [
     periodos: [
       {
         id: "cambrico",
+        path: "/era/paleozoico/cambrico",
         nombre: "Cámbrico",
         ma: "538 – 485 Ma",
         inicio: 538,
@@ -41,6 +44,7 @@ export const ERAS = [
       },
       {
         id: "ordovicico",
+        path: "/era/paleozoico/ordovicico",
         nombre: "Ordovícico",
         ma: "485 – 444 Ma",
         inicio: 485,
@@ -51,6 +55,7 @@ export const ERAS = [
       },
       {
         id: "silurico",
+        path: "/era/paleozoico/silurico",
         nombre: "Silúrico",
         ma: "444 – 419 Ma",
         inicio: 444,
@@ -61,6 +66,7 @@ export const ERAS = [
       },
       {
         id: "devonico",
+        path: "/era/paleozoico/devonico",
         nombre: "Devónico",
         ma: "419 – 359 Ma",
         inicio: 419,
@@ -71,6 +77,7 @@ export const ERAS = [
       },
       {
         id: "carbonifero",
+        path: "/era/paleozoico/carbonifero",
         nombre: "Carbonífero",
         ma: "359 – 299 Ma",
         inicio: 359,
@@ -81,6 +88,7 @@ export const ERAS = [
       },
       {
         id: "permico",
+        path: "/era/paleozoico/permico",
         nombre: "Pérmico",
         ma: "299 – 252 Ma",
         inicio: 299,
@@ -98,6 +106,7 @@ export const ERAS = [
     periodos: [
       {
         id: "triasico",
+        path: "/era/mesozoico/triasico",
         nombre: "Triásico",
         ma: "252 – 201 Ma",
         inicio: 252,
@@ -108,6 +117,7 @@ export const ERAS = [
       },
       {
         id: "jurasico",
+        path: "/era/mesozoico/jurasico",
         nombre: "Jurásico",
         ma: "201 – 145 Ma",
         inicio: 201,
@@ -118,6 +128,7 @@ export const ERAS = [
       },
       {
         id: "cretacico",
+        path: "/era/mesozoico/cretacico",
         nombre: "Cretácico",
         ma: "145 – 66 Ma",
         inicio: 145,
@@ -135,6 +146,7 @@ export const ERAS = [
     periodos: [
       {
         id: "paleoceno",
+        path: "/era/cenozoico/paleogeno/paleoceno",
         nombre: "Paleoceno",
         ma: "66 – 56 Ma",
         inicio: 66,
@@ -145,6 +157,7 @@ export const ERAS = [
       },
       {
         id: "eoceno",
+        path: "/era/cenozoico/paleogeno/eoceno",
         nombre: "Eoceno",
         ma: "56 – 34 Ma",
         inicio: 56,
@@ -155,6 +168,7 @@ export const ERAS = [
       },
       {
         id: "oligoceno",
+        path: "/era/cenozoico/paleogeno/oligoceno",
         nombre: "Oligoceno",
         ma: "34 – 23 Ma",
         inicio: 34,
@@ -165,6 +179,7 @@ export const ERAS = [
       },
       {
         id: "mioceno",
+        path: "/era/cenozoico/neogeno/mioceno",
         nombre: "Mioceno",
         ma: "23 – 5.3 Ma",
         inicio: 23,
@@ -175,6 +190,7 @@ export const ERAS = [
       },
       {
         id: "plioceno",
+        path: "/era/cenozoico/neogeno/plioceno",
         nombre: "Plioceno",
         ma: "5.3 – 2.6 Ma",
         inicio: 5.3,
@@ -185,19 +201,21 @@ export const ERAS = [
       },
       {
         id: "pleistoceno",
+        path: "/era/cenozoico/cuaternario/pleistoceno",
         nombre: "Pleistoceno",
         ma: "2.6 Ma – 11.700 a",
         inicio: 2.6,
-        fin: 0.012,
+        fin: 0.0117,
         color: "#0a1a1a",
         acento: "#5abfbf",
         animales: [58, 55, 54, 109, 193],
       },
       {
         id: "holoceno",
+        path: "/era/cenozoico/cuaternario/holoceno",
         nombre: "Holoceno",
         ma: "11.700 a – presente",
-        inicio: 0.012,
+        inicio: 0.0117,
         fin: 0,
         color: "#1a1a0a",
         acento: "#bfbf5a",

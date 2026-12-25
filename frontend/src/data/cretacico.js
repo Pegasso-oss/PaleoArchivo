@@ -32,7 +32,7 @@ export const dinosaurios = [
     clado: "Abelisauridae",
     dieta: "Carnívoro",
     longitud: "7.4 - 10 metros",
-    altura: "3 metros",
+    altura: "3.1 metros",
     estado: "EXTINTO",
     era: "Cretácico",
     conservacion: "45",

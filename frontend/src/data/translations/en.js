@@ -527,7 +527,7 @@ export default {
     trivia: {
       kicker: "Test what you know",
       title: "Trivia",
-      intro: "Ten questions drawn from the archive's 214 records: periods, diets, sizes and extinctions. Each answer links to its record.",
+      intro: "Ten questions drawn from the archive's 215 records: periods, diets, sizes and extinctions. Each answer links to its record.",
       start: "Start",
       progress: "Question {n} of {total}",
       score: "Score: {n}",

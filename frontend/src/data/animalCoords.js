@@ -159,6 +159,7 @@ export const ANIMAL_COORDS = {
   "PURGATORIUS": { lon: -106.9, lat: 47.6, region: "north-america", site: "Garbani, Montana, EE. UU." },
   "PANTOLAMBDA": { lon: -107.5, lat: 36.3, region: "north-america", site: "Cuenca de San Juan, Nuevo México, EE. UU." },
   "ECTOCONUS": { lon: -107.6, lat: 36.4, region: "north-america", site: "Cuenca de San Juan, Nuevo México, EE. UU." },
+  "CHRIACUS": { lon: -107.9, lat: 36.27, region: "north-america", site: "Cuenca de San Juan, Nuevo México, EE. UU." },
   // Eoceno
   "PAKICETUS": { lon: 70, lat: 30, region: "asia", site: "Pakistán / India" },
   "UINTATHERIUM": { lon: -109, lat: 41, region: "north-america", site: "Utah / Wyoming, USA" },

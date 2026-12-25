@@ -142,6 +142,7 @@ export const MATERIALS = {
   "Sedimento fluvial": { en: "River sediment", fr: "Sédiment fluviatile", it: "Sedimento fluviale" },
   "Sedimento fluvioterrestre": { en: "River and land sediment", fr: "Sédiment fluvio-terrestre", it: "Sedimento fluvio-terrestre" },
   "Sedimento pampeano": { en: "Pampean sediment", fr: "Sédiment pampéen", it: "Sedimento pampeano" },
+  "Sedimentos de la cuenca de San Juan": { en: "San Juan Basin sediments", fr: "Sédiments du bassin de San Juan", it: "Sedimenti del bacino di San Juan" },
   "Sedimentos del Awash Medio": { en: "Middle Awash sediments", fr: "Sédiments du Moyen Awash", it: "Sedimenti del Medio Awash" },
   "Sedimentos fluviales de Florida": { en: "Florida river sediments", fr: "Sédiments fluviaux de Floride", it: "Sedimenti fluviali della Florida" },
   "Sokolki": { en: "Sokolki", fr: "Sokolki", it: "Sokolki" },

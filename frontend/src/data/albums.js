@@ -22,6 +22,7 @@ export const ALBUMS = {
   212: ["Glyptotherium.jpg"], // GLYPTOTHERIUM
   213: ["Megalograptus_ohioensis,_Elkhorn_Formation.jpg", "Megalograptus_anatomical_diagram.png", "Megalograptus_ohioensis_telson.png"], // MEGALOGRAPTUS
   214: ["Pentecopterus_decorahensis_1.jpg", "Pentecopterus_decorahensis.JPG"], // PENTECOPTERUS
+  215: ["Chriacus_skeleton.jpg"], // CHRIACUS
   1: ["Trilobite_Walliserops_trifurcatus.jpg", "Worlds_largest_trilobite.jpg"], // TRILOBITE
   2: ["Anomalocaris_ecological.png"], // ANOMALOCARIS
   4: ["USNM_PAL_57628_Pikaia_gracilens.jpg", "Pikaia.png"], // PIKAIA

@@ -127,6 +127,18 @@ export const WHATS_NEW = {
       ],
     },
     {
+      emoji: "🐾",
+      title: { es: "Más Paleoceno", en: "More Paleocene", fr: "Plus de Paléocène", it: "Più Paleocene" },
+      paragraphs: [
+        {
+          es: "[Chriacus](/animal/chriacus) lleva el [Paleoceno](/era/cenozoico/paleogeno/paleoceno) a 10 fichas y el archivo a 215: un mamífero que trepaba como un coatí poco después de la extinción de los dinosaurios y que bajaba de los árboles cabeza abajo, como las ardillas.",
+          en: "[Chriacus](/animal/chriacus) brings the [Paleocene](/era/cenozoico/paleogeno/paleoceno) to 10 records and the archive to 215: a mammal that climbed like a coati shortly after the dinosaurs died out, and came down trees head first, like squirrels.",
+          fr: "[Chriacus](/animal/chriacus) porte le [Paléocène](/era/cenozoico/paleogeno/paleoceno) à 10 fiches et l'archive à 215 : un mammifère qui grimpait comme un coati peu après l'extinction des dinosaures et descendait des arbres la tête en bas, comme les écureuils.",
+          it: "[Chriacus](/animal/chriacus) porta il [Paleocene](/era/cenozoico/paleogeno/paleoceno) a 10 schede e l'archivio a 215: un mammifero che si arrampicava come un coati poco dopo l'estinzione dei dinosauri e scendeva dagli alberi a testa in giù, come gli scoiattoli.",
+        },
+      ],
+    },
+    {
       emoji: "🦂",
       title: { es: "Más Ordovícico", en: "More Ordovician", fr: "Plus d'Ordovicien", it: "Più Ordoviciano" },
       paragraphs: [

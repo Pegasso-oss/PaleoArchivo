@@ -82,6 +82,10 @@ Para las fichas del Ediacárico se han usado localidades documentadas por fuente
 - **Arkarua:** Flinders Ranges, Australia Meridional, el mismo punto que *Dickinsonia*; Gehling (1987) lo describe en el Subgrupo Pound sin publicar una localidad más precisa.
 - **Haootia:** Back Cove, a 1,8 km de Melrose, península de Bonavista, Terranova; Liu *et al.* (2014), *Proceedings of the Royal Society B*. Se usan las coordenadas del municipio de Trinity Bay North, que incluye Melrose ([Wikipedia](https://en.wikipedia.org/wiki/Trinity_Bay_North)).
 - **Namacalathus:** Grupo Nama, Namibia; Grotzinger *et al.* (2000) lo describen en los arrecifes del centro y el sur del país. Se usa el punto de *Cloudina*, con la que aparece siempre, a falta de coordenadas publicadas de su localidad tipo.
+- **Titanis:** río Santa Fe, entre los condados de Gilchrist y Columbia, Florida, donde Waller y Allen encontraron el holotipo (Brodkorb, 1963). Se usan las coordenadas del río en [Wikipedia](https://en.wikipedia.org/wiki/Santa_Fe_River_(Florida)), a falta de las del punto exacto.
+- **Ardipithecus:** Aramis, Awash Medio, Afar, Etiopía (White, Suwa y Asfaw, 1994; White *et al.*, 2009). Se usan las coordenadas del [Awash Medio](https://en.wikipedia.org/wiki/Middle_Awash).
+- **Thalassocnus:** Formación Pisco, Perú, donde aparecen sus cinco especies (de Muizon y McDonald, 1995). Se usan las coordenadas de la formación en [Wikipedia](https://en.wikipedia.org/wiki/Pisco_Formation).
+- **Glyptotherium:** estratos blancanos del Llano Estacado, Texas, de donde procede el holotipo de *G. texanum* (Osborn, 1903). Se usan las coordenadas de [Mount Blanco](https://en.wikipedia.org/wiki/Mount_Blanco), localidad tipo de la Formación Blanco.
 - **Cloudina:** Driedoornvlakte, Nama Group, Namibia; Elliott *et al.* (2024), *Journal of Paleontology*, con coordenadas de la localidad publicadas.
 
 Al añadir coordenadas, usa un yacimiento publicado y escribe la localidad en `site` (se muestra en el mapa de la ficha y el validador la exige). Si la identificación o la localidad de referencia es incierta, no añadas el punto hasta verificarla.

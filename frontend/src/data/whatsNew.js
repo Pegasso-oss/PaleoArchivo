@@ -127,6 +127,18 @@ export const WHATS_NEW = {
       ],
     },
     {
+      emoji: "🦤",
+      title: { es: "Más Plioceno", en: "More Pliocene", fr: "Plus de Pliocène", it: "Più Pliocene" },
+      paragraphs: [
+        {
+          es: "El [Plioceno](/era/cenozoico/neogeno/plioceno) pasa de 6 a 10 fichas, y el archivo, a 212: [Titanis](/animal/titanis), la única ave del terror de Norteamérica; [Ardipithecus](/animal/ardipithecus), el homínino de «Ardi»; [Thalassocnus](/animal/thalassocnus), el perezoso que pastaba en el mar, y [Glyptotherium](/animal/glyptotherium), el gliptodonte que viajó al norte.",
+          en: "The [Pliocene](/era/cenozoico/neogeno/plioceno) grows from 6 to 10 records, and the archive to 212: [Titanis](/animal/titanis), North America's only terror bird; [Ardipithecus](/animal/ardipithecus), the hominin of 'Ardi'; [Thalassocnus](/animal/thalassocnus), the sloth that grazed the sea; and [Glyptotherium](/animal/glyptotherium), the glyptodont that travelled north.",
+          fr: "Le [Pliocène](/era/cenozoico/neogeno/plioceno) passe de 6 à 10 fiches, et l'archive à 212 : [Titanis](/animal/titanis), le seul oiseau-terreur d'Amérique du Nord ; [Ardipithecus](/animal/ardipithecus), l'homininé d'« Ardi » ; [Thalassocnus](/animal/thalassocnus), le paresseux qui broutait la mer, et [Glyptotherium](/animal/glyptotherium), le glyptodonte parti vers le nord.",
+          it: "Il [Pliocene](/era/cenozoico/neogeno/plioceno) passa da 6 a 10 schede, e l'archivio a 212: [Titanis](/animal/titanis), l'unico uccello del terrore del Nord America; [Ardipithecus](/animal/ardipithecus), l'ominino di «Ardi»; [Thalassocnus](/animal/thalassocnus), il bradipo che pascolava nel mare, e [Glyptotherium](/animal/glyptotherium), il gliptodonte partito verso nord.",
+        },
+      ],
+    },
+    {
       emoji: "🪸",
       title: { es: "Más Ediacárico", en: "More Ediacaran", fr: "Plus d'Édiacarien", it: "Più Ediacarano" },
       paragraphs: [

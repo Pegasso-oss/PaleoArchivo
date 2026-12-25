@@ -16,6 +16,10 @@ export const ALBUMS = {
   206: ["Arkarua_adami_pennetta.png"], // ARKARUA
   207: ["Haootia_reconstruction_2024.jpg"], // HAOOTIA
   208: ["Namacalathus_hermanastes.jpg"], // NAMACALATHUS
+  209: ["Life_reconstruction_of_the_terror_bird_Titanis_walleri.jpg", "Titanis_walleri_holotype_skeletal.jpg", "Reconstruction_drawing_of_Titanis_walleri.png"], // TITANIS
+  210: ["Ardi.jpg", "Ardi_and_Lucy_Reconstruction_Comparison.png", "Ardipithecus_skull.png", "Ardipithecus_(finger_bones).jpg"], // ARDIPITHECUS
+  211: ["Thalassocnus_carolomartini_Restoration.png", "Thalassocnus_natans.jpg"], // THALASSOCNUS
+  212: ["Glyptotherium.jpg"], // GLYPTOTHERIUM
   1: ["Trilobite_Walliserops_trifurcatus.jpg", "Worlds_largest_trilobite.jpg"], // TRILOBITE
   2: ["Anomalocaris_ecological.png"], // ANOMALOCARIS
   4: ["USNM_PAL_57628_Pikaia_gracilens.jpg", "Pikaia.png"], // PIKAIA

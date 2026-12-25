@@ -201,6 +201,10 @@ export const ANIMAL_COORDS = {
   "MEGANTEREON": { lon: 36, lat: 2, region: "africa", site: "África oriental / Eurasia" },
   "AUSTRALOPITHECUS": { lon: 40.5, lat: 11.1, region: "africa", site: "Hadar, Afar, Etiopía" },
   "HOMOTHERIUM": { lon: -98.4, lat: 29.6, region: "north-america", site: "Cueva Friesenhahn, Texas, EE. UU." },
+  "TITANIS": { lon: -82.193034, lat: 29.848535, region: "north-america", site: "Río Santa Fe, Florida, EE. UU." },
+  "ARDIPITHECUS": { lon: 40.5, lat: 10.283333, region: "africa", site: "Aramis, Awash Medio, Afar, Etiopía" },
+  "THALASSOCNUS": { lon: -74.5, lat: -15.7, region: "south-america", site: "Formación Pisco, Perú" },
+  "GLYPTOTHERIUM": { lon: -101.253056, lat: 33.791389, region: "north-america", site: "Mount Blanco, Llano Estacado, Texas, EE. UU." },
   // Pleistoceno
   "MAMMUTHUS": { lon: 100, lat: 65, region: "asia", site: "Siberia / Norteamérica" },
   "MEGALOCEROS": { lon: -8, lat: 53, region: "europe", site: "Irlanda / Europa" },

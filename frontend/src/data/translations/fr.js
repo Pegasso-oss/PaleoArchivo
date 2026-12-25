@@ -941,6 +941,20 @@ export default {
       },
     },
 
+    offlinePhotos: {
+      title: "Photos hors connexion",
+      intro: "Le site fonctionne déjà hors connexion, et chaque photo est enregistrée la première fois que vous la voyez. Si vous comptez l'utiliser sans réseau, enregistrez maintenant la photo principale de toutes les fiches : cela occupe environ 50 Mo, mieux vaut le wifi.",
+      save: "Enregistrer les photos",
+      again: "Vérifier à nouveau",
+      stop: "Arrêter",
+      preparing: "Préparation de la liste des photos…",
+      progress: "{done} sur {total} · {mb} Mo",
+      done: "C'est fait : {n} photos enregistrées dans ce navigateur ({mb} Mo téléchargés maintenant).",
+      failed: "{n} n'ont pas pu être téléchargées.",
+      other: "{n} d'autres sites seront enregistrées quand vous les verrez.",
+      error: "Les photos n'ont pas pu être enregistrées. Vérifiez la connexion et réessayez.",
+    },
+
     dinoCard: {
       length: "Longueur",
       height: "Hauteur",

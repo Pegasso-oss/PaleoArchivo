@@ -5,6 +5,7 @@ import { ArrowLeft, GitBranch } from "lucide-react";
 import { allAnimals } from "../data/allData";
 import { getDietConfig, getDietLabel, DIET_CONFIG } from "../data/dietConfig";
 import DinoCard from "../components/DinoCard";
+import OfflinePhotos from "../components/OfflinePhotos";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { getSizeCategory } from "../data/sizeUtils";
@@ -139,6 +140,8 @@ const ArchivoPage = () => {
             {activeEmoji && <span className="mr-4">{activeEmoji}</span>}
             {activeLabel}
           </h1>
+
+          {noFilter && <OfflinePhotos isLight={isLight} />}
 
           {!isTipo && description && (
             <div className={`max-w-5xl rounded-2xl border px-6 py-5 mb-6

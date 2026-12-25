@@ -3,7 +3,8 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
 // Sin conexión (v0.12): un service worker guarda la web entera al visitarla (todo el código, que incluye
-// las 208 fichas y sus artículos en los cuatro idiomas) y las fotos a medida que se ven. Se registra
+// todas las fichas y sus artículos en los cuatro idiomas) y las fotos a medida que se ven; «Fotos sin
+// conexión» (src/data/offlinePhotos.js) llena la misma caché "fotos" de una vez. Se registra
 // desde main.jsx, nunca dentro de la app de Android (Capacitor ya lleva la web dentro).
 const pwa = VitePWA({
   registerType: 'autoUpdate',

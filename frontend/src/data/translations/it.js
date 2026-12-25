@@ -941,6 +941,20 @@ export default {
       },
     },
 
+    offlinePhotos: {
+      title: "Foto offline",
+      intro: "Il sito funziona già offline, e ogni foto viene salvata la prima volta che la vedi. Se lo userai senza copertura, salva ora la foto principale di tutte le schede: occupa circa 50 MB, meglio con il wifi.",
+      save: "Salva le foto",
+      again: "Controlla di nuovo",
+      stop: "Ferma",
+      preparing: "Preparazione dell'elenco delle foto…",
+      progress: "{done} di {total} · {mb} MB",
+      done: "Fatto: {n} foto salvate in questo browser ({mb} MB scaricati ora).",
+      failed: "{n} non è stato possibile scaricarle.",
+      other: "{n} di altri siti verranno salvate quando le vedrai.",
+      error: "Non è stato possibile salvare le foto. Controlla la connessione e riprova.",
+    },
+
     dinoCard: {
       length: "Lunghezza",
       height: "Altezza",

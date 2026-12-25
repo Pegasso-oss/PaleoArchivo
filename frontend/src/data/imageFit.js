@@ -10,7 +10,12 @@ export const imageFitClass = (animal) => photoFitClass({ fuente: animal?.imagenF
 // (t = 160 px, l = 640 px). Con otros servidores se devuelve la dirección tal cual.
 //   "thumb": miniaturas de 30-60 px (listas, rivales, favoritos)
 //   "card": tarjetas de ficha (DinoCard)
-const SIZES = { thumb: { commons: 120, imgur: "t" }, card: { commons: 500, imgur: "l" } };
+//   "detail": foto principal de la ficha (h = 1024 px: el original de Imgur puede pesar varios MB)
+const SIZES = {
+  thumb: { commons: 120, imgur: "t" },
+  card: { commons: 500, imgur: "l" },
+  detail: { commons: 800, imgur: "h" },
+};
 const COMMONS_WIDTH = /^(https:\/\/commons\.wikimedia\.org\/wiki\/Special:FilePath\/[^?]+\?width=)\d+$/;
 const IMGUR = /^https:\/\/(?:i\.)?imgur\.com\/([A-Za-z0-9]{5,8})\.(jpe?g|png)$/i;
 

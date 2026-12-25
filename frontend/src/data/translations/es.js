@@ -950,6 +950,21 @@ export default {
       },
     },
 
+    // ── FOTOS SIN CONEXIÓN (v0.12) ──────────────────────────────────────────
+    offlinePhotos: {
+      title: "Fotos sin conexión",
+      intro: "La web ya funciona sin conexión, y cada foto se guarda la primera vez que la ves. Si vas a usarla sin cobertura, guarda ahora la foto principal de todas las fichas: ocupa unos 50 MB, así que mejor con wifi.",
+      save: "Guardar las fotos",
+      again: "Comprobar de nuevo",
+      stop: "Parar",
+      preparing: "Preparando la lista de fotos…",
+      progress: "{done} de {total} · {mb} MB",
+      done: "Listo: {n} fotos guardadas en este navegador ({mb} MB descargados ahora).",
+      failed: "{n} no se pudieron descargar.",
+      other: "{n} de otras webs se guardarán cuando las veas.",
+      error: "No se han podido guardar las fotos. Comprueba la conexión y vuelve a intentarlo.",
+    },
+
     // ── DINO CARD ─────────────────────────────────────────────────────────
     dinoCard: {
       length: "Longitud",

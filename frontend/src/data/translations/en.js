@@ -941,6 +941,20 @@ export default {
       },
     },
 
+    offlinePhotos: {
+      title: "Photos offline",
+      intro: "The site already works offline, and each photo is saved the first time you see it. If you are going to use it without signal, save the main photo of every record now: it takes about 50 MB, so Wi-Fi is best.",
+      save: "Save the photos",
+      again: "Check again",
+      stop: "Stop",
+      preparing: "Preparing the list of photos…",
+      progress: "{done} of {total} · {mb} MB",
+      done: "Done: {n} photos saved in this browser ({mb} MB downloaded now).",
+      failed: "{n} could not be downloaded.",
+      other: "{n} from other websites will be saved when you see them.",
+      error: "The photos could not be saved. Check your connection and try again.",
+    },
+
     dinoCard: {
       length: "Length",
       height: "Height",

@@ -961,7 +961,11 @@ export default {
     // ── DINO DETAIL ───────────────────────────────────────────────────────
     dinoDetail: {
       historyTitle: "Historial de cambios",
-      historyIntro: "Correcciones publicadas en esta ficha desde el panel editorial, con sus fuentes.",
+      historyIntro: "Correcciones de esta ficha con sus fuentes: la revisión de datos de la v0.10 y las publicadas después desde el panel editorial.",
+      historyOrigin: "Revisión de datos de la {origin}",
+      historyName: "Nombre",
+      historyRevised: "actualización",
+      historyField: "{field}: {value}",
       historyVersion: "Versión {n}",
       extinctionMa: "hace {ma} Ma",
       extinctionYearAD: "{year}",

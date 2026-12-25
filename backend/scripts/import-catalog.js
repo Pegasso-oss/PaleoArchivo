@@ -60,7 +60,7 @@ async function readRepoFiles(tools, catalog) {
   try {
     const db = mongoose.connection.name;
     const existing = await Animal.collection.find({}).toArray();
-    const publishedRevisions = await Revision.countDocuments({ estado: 'publicada' });
+    const publishedRevisions = await Revision.countDocuments({ estado: 'publicada', origen: null });
     const plan = planImport({ tools, catalog, repoFiles, existing, publishedRevisions, reemplazar });
 
     console.log(`Base de datos: ${db}`);

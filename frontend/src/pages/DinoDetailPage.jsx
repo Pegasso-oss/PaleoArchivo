@@ -22,6 +22,7 @@ import { formatMeasure } from "../data/sizeUtils";
 import { imageFitClass } from "../data/imageFit";
 import { animalPhotos } from "../data/photos";
 import { materialLabel } from "../data/materials";
+import { formatExtinction } from "../data/formatExtinction";
 import PhotoCarousel from "../components/PhotoCarousel";
 import ShareButton from "../components/ShareButton";
 import ReconstructionTimeline from "../components/ReconstructionTimeline";
@@ -46,14 +47,6 @@ import { buildPrintRecord } from "../data/printRecord";
 
 const MotionDiv = motion.div;
 
-
-// { ma } → "hace 66 Ma"; { year } → "1936" o "1650 a. C." (año negativo).
-const formatExtinction = ({ ma, year }, dd, language) => {
-  if (ma !== undefined) return dd.extinctionMa.replace("{ma}", ma.toLocaleString(language));
-  return year < 0
-    ? dd.extinctionYearBC.replace("{year}", (-year).toLocaleString(language))
-    : dd.extinctionYearAD.replace("{year}", String(year));
-};
 
 const RIVAL_STYLE = {
   presa:      { border: "border-blue-500/40",   bg: "bg-blue-500/5",   text: "text-blue-400" },

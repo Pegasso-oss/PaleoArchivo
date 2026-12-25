@@ -183,7 +183,8 @@ test('historial público: solo publicadas, sin autor ni revisor, con la versión
   let query;
   Revision.find = (filter, projection) => {
     query = { filter, projection };
-    const rows = [{ baseVersion: 1, resumen: 'Longitud corregida', fuentes: [{ titulo: 'T', url: 'https://x.org', _id: 'interno' }], publicadaEn: '2026-12-24T10:00:00Z', commit: 'abc' }];
+    const rows = [{ baseVersion: 1, resumen: 'Longitud corregida', fuentes: [{ titulo: 'T', url: 'https://x.org', _id: 'interno' }], publicadaEn: '2026-12-24T10:00:00Z', commit: 'abc' },
+      { baseVersion: 0, resumen: 'Revisión de la v0.10', fuentes: [], publicadaEn: '2026-12-22T10:00:00Z', commit: 'def', origen: 'v0.10', cambios: [{ campo: 'dieta', antes: 'Carnívoro', despues: 'Omnívoro' }] }];
     const q = { sort: () => q, limit: () => q, lean: async () => rows };
     return q;
   };
@@ -197,7 +198,8 @@ test('historial público: solo publicadas, sin autor ni revisor, con la versión
     assert.equal(res.status, 200);
     assert.deepEqual(query.filter, { animalId: 201, estado: 'publicada' });
     assert.equal('autor' in query.projection || 'revisor' in query.projection, false);
-    assert.deepEqual(await res.json(), [{ version: 2, resumen: 'Longitud corregida', fuentes: [{ titulo: 'T', url: 'https://x.org' }], fecha: '2026-12-24T10:00:00Z', commit: 'abc' }]);
+    assert.deepEqual(await res.json(), [{ version: 2, resumen: 'Longitud corregida', fuentes: [{ titulo: 'T', url: 'https://x.org' }], fecha: '2026-12-24T10:00:00Z', commit: 'abc' },
+      { version: 1, resumen: 'Revisión de la v0.10', fuentes: [], fecha: '2026-12-22T10:00:00Z', commit: 'def', origen: 'v0.10', cambios: [{ campo: 'dieta', antes: 'Carnívoro', despues: 'Omnívoro' }] }]);
   } finally {
     srv.close();
   }

@@ -950,7 +950,11 @@ export default {
 
     dinoDetail: {
       historyTitle: "Historique des modifications",
-      historyIntro: "Corrections publiées sur cette fiche depuis le panneau éditorial, avec leurs sources.",
+      historyIntro: "Corrections de cette fiche avec leurs sources : la révision des données de la v0.10 et celles publiées ensuite depuis le panneau éditorial.",
+      historyOrigin: "Révision des données de la {origin}",
+      historyName: "Nom",
+      historyRevised: "mise à jour",
+      historyField: "{field} : {value}",
       historyVersion: "Version {n}",
       extinctionMa: "il y a {ma} Ma",
       extinctionYearAD: "{year}",

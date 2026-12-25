@@ -1,0 +1,3750 @@
+{
+ "origen": "v0.10",
+ "desde": "fe21f80",
+ "hasta": "c6073a4",
+ "correcciones": [
+  {
+   "animalId": 1,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "5 - 10 cm",
+     "despues": "1.5 mm - 72 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "recristalizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Exoesqueleto de calcita"
+    }
+   ]
+  },
+  {
+   "animalId": 2,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "35 - 50 cm",
+     "despues": "20 - 38 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Lutita de Burgess"
+    }
+   ]
+  },
+  {
+   "animalId": 3,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Lutita de Burgess"
+    }
+   ]
+  },
+  {
+   "animalId": 4,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "5 cm",
+     "despues": "1.5 - 6 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Lutita de Burgess"
+    }
+   ]
+  },
+  {
+   "animalId": 5,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "dieta",
+     "antes": "Filtrador",
+     "despues": "Carnívoro"
+    },
+    {
+     "campo": "longitud",
+     "antes": "5 cm",
+     "despues": "8 - 10 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Formación Wheeler, Utah"
+    }
+   ]
+  },
+  {
+   "animalId": 6,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "2 metros",
+     "despues": "2 cm - 2.5 m"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Dolomía de Bertie"
+    }
+   ]
+  },
+  {
+   "animalId": 7,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "9 metros",
+     "despues": "0.7 - 2 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Conchas en caliza"
+    }
+   ]
+  },
+  {
+   "animalId": 8,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Arenisca Harding"
+    }
+   ]
+  },
+  {
+   "animalId": 9,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1 metro",
+     "despues": "1.2 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 231
+     },
+     "despues": {
+      "ma": 228
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 84,
+       "rol": "depredador"
+      }
+     ],
+     "despues": [
+      {
+       "id": 122,
+       "rol": "depredador"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "animalId": 10,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "8.5 metros",
+     "despues": "7.5 - 9 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 145
+     },
+     "despues": {
+      "ma": 143
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Formación Morrison"
+    }
+   ]
+  },
+  {
+   "animalId": 11,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "22 metros",
+     "despues": "18 - 22 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 150
+     },
+     "despues": {
+      "ma": 145
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Formación Morrison"
+    }
+   ]
+  },
+  {
+   "animalId": 12,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "dieta",
+     "antes": "Insectívoro",
+     "despues": "Carnívoro"
+    },
+    {
+     "campo": "longitud",
+     "antes": "5 cm",
+     "despues": "50 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "impresion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Caliza de Solnhofen"
+    }
+   ]
+  },
+  {
+   "animalId": 13,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "9 metros",
+     "despues": "6.5 - 9 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 150
+     },
+     "despues": {
+      "ma": 145
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Formación Morrison"
+    }
+   ]
+  },
+  {
+   "animalId": 14,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 183
+     },
+     "despues": {
+      "ma": 186
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Formación Kayenta"
+    }
+   ]
+  },
+  {
+   "animalId": 15,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "era",
+     "antes": "Jurásico",
+     "despues": "Cretácico"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "ejemplarMuseo"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Ejemplares actuales de museo"
+    }
+   ]
+  },
+  {
+   "animalId": 16,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "30 metros",
+     "despues": "24 - 33 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 152
+     },
+     "despues": {
+      "ma": 149
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Formación Morrison"
+    }
+   ]
+  },
+  {
+   "animalId": 17,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "6.5 metros",
+     "despues": "5.3 - 7 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 148
+     },
+     "despues": {
+      "ma": 147
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Formación Morrison"
+    }
+   ]
+  },
+  {
+   "animalId": 18,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "dieta",
+     "antes": "Piscívoro",
+     "despues": "Carnívoro"
+    },
+    {
+     "campo": "longitud",
+     "antes": "12 metros",
+     "despues": "10 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 87,
+       "rol": "depredador"
+      }
+     ],
+     "despues": null
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Arcilla de Kimmeridge"
+    }
+   ]
+  },
+  {
+   "animalId": 19,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    },
+    {
+     "campo": "material",
+     "antes": null,
+     "despues": "Caliza de Solnhofen"
+    }
+   ]
+  },
+  {
+   "animalId": 20,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "7 metros",
+     "despues": "5.5 - 6.2 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 70
+     },
+     "despues": {
+      "ma": 80
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 90,
+       "rol": "competidor"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 21,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "7.4 - 9 metros",
+     "despues": "7.4 - 10 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 22,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "13 metros",
+     "despues": "12.8 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 24,
+       "rol": "presa"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 23,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "1.8 metros",
+     "despues": "2 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 24,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 22,
+       "rol": "depredador"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 25,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "nombre",
+     "antes": "PRISTICHAMPSUS",
+     "despues": "BOVERISUCHUS"
+    },
+    {
+     "campo": "era",
+     "antes": "Paleoceno",
+     "despues": "Eoceno"
+    },
+    {
+     "campo": "longitud",
+     "antes": "3 metros",
+     "despues": "2.2 - 3.6 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 40
+     },
+     "despues": {
+      "ma": 41
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 26,
+   "commit": "3e9cac4d78992dc3bd7f23c3f343a31f403fbd1c",
+   "fecha": "2026-12-19T18:37:15+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "0.1 metros",
+     "despues": "5 cm"
+    }
+   ]
+  },
+  {
+   "animalId": 27,
+   "commit": "3e9cac4d78992dc3bd7f23c3f343a31f403fbd1c",
+   "fecha": "2026-12-19T18:37:15+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 410
+     },
+     "despues": {
+      "ma": 414
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 28,
+   "commit": "3e9cac4d78992dc3bd7f23c3f343a31f403fbd1c",
+   "fecha": "2026-12-19T18:37:15+01:00",
+   "cambios": [
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 73,
+       "rol": "depredador"
+      }
+     ],
+     "despues": [
+      {
+       "id": 157,
+       "rol": "depredador"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "animalId": 30,
+   "commit": "7d51d9995d66245412b2dc62fe2681445158a9fc",
+   "fecha": "2026-12-19T18:47:42+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "8.8 metros",
+     "despues": "3.4 - 4.1 metros"
+    },
+    {
+     "campo": "altura",
+     "antes": "2 metros",
+     "despues": "1 metro"
+    }
+   ]
+  },
+  {
+   "animalId": 31,
+   "commit": "7d51d9995d66245412b2dc62fe2681445158a9fc",
+   "fecha": "2026-12-19T18:47:42+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "2.7 metros",
+     "despues": "1.25 - 2.75 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 34,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "0.65 metros",
+     "despues": "0.65 - 0.75 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 35,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "dieta",
+     "antes": "Herbívoro",
+     "despues": "Detritívoro"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 290
+     },
+     "despues": {
+      "ma": 292
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 36,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 312
+     },
+     "despues": {
+      "ma": 315
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 78,
+       "rol": "depredador"
+      },
+      {
+       "id": 79,
+       "rol": "competidor"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 37,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "3.2 metros",
+     "despues": "3.5 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 280
+     },
+     "despues": {
+      "ma": 272
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 38,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "3.5 metros",
+     "despues": "1.7 - 4.6 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 272
+     },
+     "despues": {
+      "ma": 271
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 81,
+       "rol": "competidor"
+      }
+     ],
+     "despues": [
+      {
+       "id": 81,
+       "rol": "competidor"
+      },
+      {
+       "id": 168,
+       "rol": "presa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "animalId": 39,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "5 metros",
+     "despues": "2.5 - 2.7 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 40,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "3 metros",
+     "despues": "1.2 - 2 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 252
+     },
+     "despues": {
+      "ma": 254
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 82,
+       "rol": "presa"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 41,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 240
+     },
+     "despues": {
+      "ma": 248
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 42,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1.8 metros",
+     "despues": "1 - 2 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 47
+     },
+     "despues": {
+      "ma": 45
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 43,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "1.7 metros",
+     "despues": "1.5 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 44,
+       "rol": "depredador"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 44,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "dieta",
+     "antes": "Carnívoro",
+     "despues": "Omnívoro"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 36
+     },
+     "despues": {
+      "ma": 43
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 43,
+       "rol": "presa"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 45,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "20 metros",
+     "despues": "15 - 20 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 46,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "8 metros",
+     "despues": "7.4 metros"
+    },
+    {
+     "campo": "altura",
+     "antes": "5.5 metros",
+     "despues": "4.8 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 47,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "1.2 metros",
+     "despues": "1.35 - 1.7 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 19
+     },
+     "despues": {
+      "ma": 28
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 48,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 26
+     },
+     "despues": {
+      "ma": 11
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      49
+     ],
+     "despues": [
+      {
+       "id": 49,
+       "rol": "presa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "animalId": 49,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "rival",
+     "antes": [
+      48
+     ],
+     "despues": [
+      {
+       "id": 48,
+       "rol": "depredador"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "animalId": 50,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "18 metros",
+     "despues": "14 - 24 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 51,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "era",
+     "antes": "Mioceno",
+     "despues": "Pleistoceno"
+    },
+    {
+     "campo": "altura",
+     "antes": "3 metros",
+     "despues": "2 - 3 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 52,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "3 metros",
+     "despues": "2.2 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 0.01
+     },
+     "despues": {
+      "ma": 1
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 53,
+       "rol": "depredador"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 53,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "clado",
+     "antes": "Caniformia",
+     "despues": "Amphicyonidae"
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 52,
+       "rol": "presa"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 54,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 0.01
+     },
+     "despues": {
+      "ma": 0.012
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 55,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 107,
+       "rol": "competidor"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 56,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 1.5
+     },
+     "despues": {
+      "ma": 1.4
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 57,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "era",
+     "antes": "Plioceno",
+     "despues": "Mioceno"
+    },
+    {
+     "campo": "altura",
+     "antes": "2.5 metros",
+     "despues": "1.4 - 1.9 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 0.5
+     },
+     "despues": {
+      "ma": 13
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 58,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "3.5 metros",
+     "despues": "2.7 - 3.5 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "year": -4000
+     },
+     "despues": {
+      "year": -2000
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 59,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "2.1 metros",
+     "despues": "2 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "year": -7700
+     },
+     "despues": {
+      "year": -5700
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 60,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "nombre",
+     "antes": "CAVE LION",
+     "despues": "PANTHERA SPELAEA"
+    },
+    {
+     "campo": "longitud",
+     "antes": "2.5 metros",
+     "despues": "2 - 2.9 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "year": -10000
+     },
+     "despues": {
+      "year": -11000
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 61,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 2
+     },
+     "despues": {
+      "ma": 1
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 62,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "nombre",
+     "antes": "AUK GIGANTE",
+     "despues": "ALCA GIGANTE"
+    },
+    {
+     "campo": "longitud",
+     "antes": "0.85 metros",
+     "despues": "0.75 - 0.85 metros"
+    },
+    {
+     "campo": "altura",
+     "antes": "0.85 metros",
+     "despues": "0.75 - 0.85 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 63,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1 metro",
+     "despues": "0.7 metros"
+    },
+    {
+     "campo": "altura",
+     "antes": "1 metro",
+     "despues": "0.62 - 0.75 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "year": 1681
+     },
+     "despues": {
+      "year": 1693
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 65,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "nombre",
+     "antes": "MAMUT ENANO",
+     "despues": "MAMUT DE WRANGEL"
+    },
+    {
+     "campo": "longitud",
+     "antes": "2 metros",
+     "despues": "5 metros"
+    },
+    {
+     "campo": "altura",
+     "antes": "1.4 metros",
+     "despues": "2.7 - 3.4 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "year": -1650
+     },
+     "despues": {
+      "year": -2000
+     }
+    },
+    {
+     "campo": "conservacion",
+     "antes": "85",
+     "despues": "70"
+    },
+    {
+     "campo": "metodo",
+     "antes": "congelacion",
+     "despues": "ejemplarMuseo"
+    },
+    {
+     "campo": "material",
+     "antes": "Permafrost y sedimento",
+     "despues": "Huesos y colmillos de la isla de Wrangel"
+    }
+   ]
+  },
+  {
+   "animalId": 66,
+   "commit": "4faf8bfd43fec7bfad11ffdb73a1766f25fd7b66",
+   "fecha": "2026-12-19T18:02:18+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "5 cm",
+     "despues": "0.5 - 5.5 cm"
+    }
+   ]
+  },
+  {
+   "animalId": 68,
+   "commit": "4faf8bfd43fec7bfad11ffdb73a1766f25fd7b66",
+   "fecha": "2026-12-19T18:02:18+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "2 cm",
+     "despues": "2.4 - 24.5 mm"
+    }
+   ]
+  },
+  {
+   "animalId": 69,
+   "commit": "3e9cac4d78992dc3bd7f23c3f343a31f403fbd1c",
+   "fecha": "2026-12-19T18:37:15+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 200
+     },
+     "despues": {
+      "ma": 458
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 70,
+   "commit": "3e9cac4d78992dc3bd7f23c3f343a31f403fbd1c",
+   "fecha": "2026-12-19T18:37:15+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "25 cm",
+     "despues": "35 cm"
+    }
+   ]
+  },
+  {
+   "animalId": 71,
+   "commit": "3e9cac4d78992dc3bd7f23c3f343a31f403fbd1c",
+   "fecha": "2026-12-19T18:37:15+01:00",
+   "cambios": [
+    {
+     "campo": "era",
+     "antes": "Ordovícico",
+     "despues": "Silúrico"
+    },
+    {
+     "campo": "longitud",
+     "antes": "1.7 metros",
+     "despues": "1.75 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 72,
+   "commit": "7d51d9995d66245412b2dc62fe2681445158a9fc",
+   "fecha": "2026-12-19T18:47:42+01:00",
+   "cambios": [
+    {
+     "campo": "era",
+     "antes": "Silúrico",
+     "despues": "Devónico"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 390
+     },
+     "despues": {
+      "ma": 410
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 73,
+   "commit": "3e9cac4d78992dc3bd7f23c3f343a31f403fbd1c",
+   "fecha": "2026-12-19T18:37:15+01:00",
+   "cambios": [
+    {
+     "campo": "nombre",
+     "antes": "ERKENEKOVIA",
+     "despues": "EURYPTERUS"
+    },
+    {
+     "campo": "clado",
+     "antes": "Euarthropoda",
+     "despues": "Eurypterida"
+    },
+    {
+     "campo": "longitud",
+     "antes": "40 cm",
+     "despues": "13 - 60 cm"
+    },
+    {
+     "campo": "altura",
+     "antes": "8 cm",
+     "despues": "5 cm"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 419
+     },
+     "despues": {
+      "ma": 418
+     }
+    },
+    {
+     "campo": "conservacion",
+     "antes": "60",
+     "despues": "90"
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 28,
+       "rol": "presa"
+      }
+     ],
+     "despues": null
+    },
+    {
+     "campo": "material",
+     "antes": "Lutita",
+     "despues": "Dolomía"
+    }
+   ]
+  },
+  {
+   "animalId": 75,
+   "commit": "7d51d9995d66245412b2dc62fe2681445158a9fc",
+   "fecha": "2026-12-19T18:47:42+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1.8 metros",
+     "despues": "2 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 76,
+   "commit": "7d51d9995d66245412b2dc62fe2681445158a9fc",
+   "fecha": "2026-12-19T18:47:42+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1.5 metros",
+     "despues": "70 cm"
+    },
+    {
+     "campo": "altura",
+     "antes": "35 cm",
+     "despues": "15 cm"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 360
+     },
+     "despues": {
+      "ma": 361
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 77,
+   "commit": "7d51d9995d66245412b2dc62fe2681445158a9fc",
+   "fecha": "2026-12-19T18:47:42+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1.8 metros",
+     "despues": "1.5 - 2 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 78,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 295
+     },
+     "despues": {
+      "ma": 290
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 36,
+       "rol": "presa"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 79,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 302
+     },
+     "despues": {
+      "ma": 303
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 36,
+       "rol": "competidor"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 80,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 318
+     },
+     "despues": {
+      "ma": 323
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 82,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "2.5 metros",
+     "despues": "2.5 - 3 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 40,
+       "rol": "depredador"
+      }
+     ],
+     "despues": [
+      {
+       "id": 169,
+       "rol": "depredador"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "animalId": 84,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 203
+     },
+     "despues": {
+      "ma": 201
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 9,
+       "rol": "presa"
+      },
+      {
+       "id": 85,
+       "rol": "competidor"
+      }
+     ],
+     "despues": [
+      {
+       "id": 85,
+       "rol": "competidor"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "animalId": 85,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "4 metros",
+     "despues": "5 - 6 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 84,
+       "rol": "competidor"
+      }
+     ],
+     "despues": [
+      {
+       "id": 84,
+       "rol": "competidor"
+      },
+      {
+       "id": 127,
+       "rol": "presa"
+      },
+      {
+       "id": 126,
+       "rol": "presa"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "animalId": 86,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "8 metros",
+     "despues": "4.8 - 10 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 201
+     },
+     "despues": {
+      "ma": 204
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 87,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "16 metros",
+     "despues": "7 - 16.5 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 18,
+       "rol": "presa"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 88,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "5 metros",
+     "despues": "4 - 4.5 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 89,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "7 metros",
+     "despues": "6 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 90,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "8 metros",
+     "despues": "7.5 - 8 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 72
+     },
+     "despues": {
+      "ma": 66
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 20,
+       "rol": "competidor"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 91,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "35 metros",
+     "despues": "30 - 35 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 92,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "17 metros",
+     "despues": "12 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 93,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1.5 metros",
+     "despues": "1.5 - 3.5 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 95,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "30 cm",
+     "despues": "60 cm"
+    },
+    {
+     "campo": "altura",
+     "antes": "12 cm",
+     "despues": "30 cm"
+    }
+   ]
+  },
+  {
+   "animalId": 97,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "clado",
+     "antes": "Equidae",
+     "despues": "Perissodactyla"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 45
+     },
+     "despues": {
+      "ma": 50
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 98,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 47
+     },
+     "despues": {
+      "ma": 45
+     }
+    },
+    {
+     "campo": "material",
+     "antes": "Pizarra de Messel",
+     "despues": "Lignito del Geiseltal"
+    }
+   ]
+  },
+  {
+   "animalId": 99,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "era",
+     "antes": "Oligoceno",
+     "despues": "Mioceno"
+    },
+    {
+     "campo": "altura",
+     "antes": "2 metros",
+     "despues": "2.6 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 3.5
+     },
+     "despues": {
+      "ma": 5
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 100,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "clado",
+     "antes": "Caniformia",
+     "despues": "Amphicyonidae"
+    },
+    {
+     "campo": "altura",
+     "antes": "20 cm",
+     "despues": "30 cm"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 33
+     },
+     "despues": {
+      "ma": 28
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 101,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 28
+     },
+     "despues": {
+      "ma": 22
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 102,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "17 metros",
+     "despues": "13.5 - 17.5 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 103,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "1.8 metros",
+     "despues": "2.4 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 12
+     },
+     "despues": {
+      "ma": 14
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 104,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 5
+     },
+     "despues": {
+      "ma": 3
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 107,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 0.5
+     },
+     "despues": {
+      "ma": 0.4
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": [
+      {
+       "id": 55,
+       "rol": "competidor"
+      }
+     ],
+     "despues": null
+    }
+   ]
+  },
+  {
+   "animalId": 108,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "3.8 metros",
+     "despues": "3.2 - 3.6 metros"
+    },
+    {
+     "campo": "altura",
+     "antes": "2 metros",
+     "despues": "1.5 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "year": -10000
+     },
+     "despues": {
+      "year": -12000
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 109,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "3 metros",
+     "despues": "2 - 3 metros"
+    }
+   ]
+  },
+  {
+   "animalId": 110,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "1.65 metros",
+     "despues": "1.5 - 1.75 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "year": -40000
+     },
+     "despues": {
+      "year": -38000
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 111,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "3.6 metros",
+     "despues": "2 - 3.6 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "year": 1400
+     },
+     "despues": {
+      "year": 1450
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 112,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "year": 1700
+     },
+     "despues": {
+      "year": 1000
+     }
+    }
+   ]
+  },
+  {
+   "animalId": 113,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "nombre",
+     "antes": "LOBO DE FALKLAND",
+     "despues": "LOBO DE LAS MALVINAS"
+    }
+   ]
+  },
+  {
+   "animalId": 115,
+   "commit": "70e8be5ccbbf9327c8a33c0da2b374473c3efc42",
+   "fecha": "2026-12-19T17:42:10+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "5 - 50 cm",
+     "despues": "1 - 66 cm"
+    }
+   ]
+  },
+  {
+   "animalId": 117,
+   "commit": "70e8be5ccbbf9327c8a33c0da2b374473c3efc42",
+   "fecha": "2026-12-19T17:42:10+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "10 - 15 cm",
+     "despues": "2 mm - 15 cm"
+    }
+   ]
+  },
+  {
+   "animalId": 118,
+   "commit": "70e8be5ccbbf9327c8a33c0da2b374473c3efc42",
+   "fecha": "2026-12-19T17:42:10+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "2 - 5 cm",
+     "despues": "3 - 40 mm"
+    }
+   ]
+  },
+  {
+   "animalId": 119,
+   "commit": "70e8be5ccbbf9327c8a33c0da2b374473c3efc42",
+   "fecha": "2026-12-19T17:42:10+01:00",
+   "cambios": [
+    {
+     "campo": "dieta",
+     "antes": "Absortivo",
+     "despues": "Filtrador"
+    },
+    {
+     "campo": "longitud",
+     "antes": "10 - 30 cm",
+     "despues": "hasta 40 cm"
+    }
+   ]
+  },
+  {
+   "animalId": 120,
+   "commit": "70e8be5ccbbf9327c8a33c0da2b374473c3efc42",
+   "fecha": "2026-12-19T17:42:10+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1 - 15 cm",
+     "despues": "8 - 150 mm"
+    }
+   ]
+  },
+  {
+   "animalId": 122,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "4.5 metros",
+     "despues": "4.5 - 6 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 9,
+       "rol": "presa"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 123,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "4 metros",
+     "despues": "4 - 7 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 210
+     },
+     "despues": {
+      "ma": 228
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 124,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "15 metros",
+     "despues": "13.5 - 15 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 210
+     },
+     "despues": {
+      "ma": 215
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 125,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 126,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "4.5 metros",
+     "despues": "4.5 - 5 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 85,
+       "rol": "depredador"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 127,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 85,
+       "rol": "depredador"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 128,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1.2 metros",
+     "despues": "1.2 - 2 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 129,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 210
+     },
+     "despues": {
+      "ma": 215
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 130,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "22 metros",
+     "despues": "19 - 23 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 150
+     },
+     "despues": {
+      "ma": 146
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 131,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 132,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 133,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 190
+     },
+     "despues": {
+      "ma": 191
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 134,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "12.3 metros",
+     "despues": "12 - 13 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 135,
+       "rol": "presa"
+      },
+      {
+       "id": 147,
+       "rol": "presa"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 135,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "9 metros",
+     "despues": "8 - 9 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 134,
+       "rol": "depredador"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 136,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "2 metros",
+     "despues": "1.5 - 2 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 150,
+       "rol": "presa"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 137,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "15 metros",
+     "despues": "14 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 138,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "10 metros",
+     "despues": "9 - 11 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 125
+     },
+     "despues": {
+      "ma": 120
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 139,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "8 metros",
+     "despues": "6 - 8 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 140,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 141,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "9.5 metros",
+     "despues": "7.5 - 9.5 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 142,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "12.5 metros",
+     "despues": "12 - 13 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 97
+     },
+     "despues": {
+      "ma": 100
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 143,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 108
+     },
+     "despues": {
+      "ma": 100
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 144,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "5 metros",
+     "despues": "4 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 145,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "6 metros",
+     "despues": "3.8 - 7.6 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 146,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 80
+     },
+     "despues": {
+      "ma": 77
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 147,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 134,
+       "rol": "depredador"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "momificacion"
+    }
+   ]
+  },
+  {
+   "animalId": 148,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "10 metros",
+     "despues": "9 - 10 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 149,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1.6 metros",
+     "despues": "1.6 - 2 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 75
+     },
+     "despues": {
+      "ma": 71
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 150,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "1.8 metros",
+     "despues": "2 - 2.5 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 136,
+       "rol": "depredador"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 151,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "10 metros",
+     "despues": "8 - 10.6 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 152,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 153,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "carbonizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 154,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "dieta",
+     "antes": "Carroñero",
+     "despues": "Carnívoro"
+    },
+    {
+     "campo": "longitud",
+     "antes": "70 cm",
+     "despues": "72 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "recristalizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 155,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    }
+   ]
+  },
+  {
+   "animalId": 156,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "reemplazo"
+    }
+   ]
+  },
+  {
+   "animalId": 157,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 28,
+       "rol": "presa"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    }
+   ]
+  },
+  {
+   "animalId": 158,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 159,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "33 cm",
+     "despues": "30 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 160,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "3 metros",
+     "despues": "2.5 - 3 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 161,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 162,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "70 cm",
+     "despues": "1.5 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 320
+     },
+     "despues": {
+      "ma": 299
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    }
+   ]
+  },
+  {
+   "animalId": 163,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    }
+   ]
+  },
+  {
+   "animalId": 164,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    }
+   ]
+  },
+  {
+   "animalId": 165,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 166,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "12 cm",
+     "despues": "20 cm"
+    },
+    {
+     "campo": "altura",
+     "antes": "3 cm",
+     "despues": "4 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "molde"
+    }
+   ]
+  },
+  {
+   "animalId": 167,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "7 metros",
+     "despues": "5 - 12 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 168,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 270
+     },
+     "despues": {
+      "ma": 255
+     }
+    },
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 38,
+       "rol": "depredador"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 169,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 82,
+       "rol": "presa"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 170,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "dieta",
+     "antes": "Omnívoro",
+     "despues": "Herbívoro"
+    },
+    {
+     "campo": "longitud",
+     "antes": "3 metros",
+     "despues": "3 - 4.5 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 171,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    }
+   ]
+  },
+  {
+   "animalId": 172,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "8 cm",
+     "despues": "1.35 - 6.65 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    }
+   ]
+  },
+  {
+   "animalId": 173,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "7 cm",
+     "despues": "5 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    }
+   ]
+  },
+  {
+   "animalId": 174,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 175,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 176,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 64
+     },
+     "despues": {
+      "ma": 63
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 177,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 178,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "compresion"
+    }
+   ]
+  },
+  {
+   "animalId": 179,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "1.8 metros",
+     "despues": "1.75 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 30
+     },
+     "despues": {
+      "ma": 27
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 180,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 181,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "60 cm",
+     "despues": "56 - 92 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 182,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 183,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 184,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 185,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "3 metros",
+     "despues": "2.5 - 3.2 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 186,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "10 metros",
+     "despues": "8 - 11 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 187,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 2
+     },
+     "despues": {
+      "ma": 5
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 188,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "1.1 metros",
+     "despues": "1.2 - 1.4 metros"
+    },
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 2
+     },
+     "despues": {
+      "ma": 1.9
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 189,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "era",
+     "antes": "Plioceno",
+     "despues": "Mioceno"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 190,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 191,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "3.8 metros",
+     "despues": "4 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 195,
+       "rol": "depredador"
+      },
+      {
+       "id": 192,
+       "rol": "depredador"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 192,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "7 metros",
+     "despues": "3.5 - 5.5 metros"
+    },
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 191,
+       "rol": "presa"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 193,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "extincion",
+     "antes": {
+      "ma": 0.011
+     },
+     "despues": {
+      "ma": 0.013
+     }
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 194,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 195,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "rival",
+     "antes": null,
+     "despues": [
+      {
+       "id": 191,
+       "rol": "presa"
+      }
+     ]
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 196,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "2.2 metros",
+     "despues": "1.9 - 2.2 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "permineralizacion"
+    }
+   ]
+  },
+  {
+   "animalId": 197,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "2 metros",
+     "despues": "1.5 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "ejemplarMuseo"
+    },
+    {
+     "campo": "material",
+     "antes": "Isla de Bering",
+     "despues": "Huesos de la isla de Bering"
+    }
+   ]
+  },
+  {
+   "animalId": 198,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "altura",
+     "antes": "1.3 metros",
+     "despues": "1.25 - 1.35 metros"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "ejemplarMuseo"
+    },
+    {
+     "campo": "material",
+     "antes": "Karoo",
+     "despues": "Pieles y esqueletos de museo"
+    }
+   ]
+  },
+  {
+   "animalId": 199,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "longitud",
+     "antes": "40 cm",
+     "despues": "38 - 41 cm"
+    },
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "ejemplarMuseo"
+    },
+    {
+     "campo": "material",
+     "antes": "Norteamérica oriental",
+     "despues": "Pieles y ejemplares de museo"
+    }
+   ]
+  },
+  {
+   "animalId": 200,
+   "commit": "c6073a430967cc7ce3d4e075b6c16a0becba2941",
+   "fecha": "2026-12-22T22:53:45+01:00",
+   "cambios": [
+    {
+     "campo": "metodo",
+     "antes": null,
+     "despues": "ejemplarMuseo"
+    },
+    {
+     "campo": "material",
+     "antes": "Bosque de Jaktorów",
+     "despues": "Huesos y esqueletos completos"
+    }
+   ]
+  }
+ ]
+}

@@ -6,7 +6,9 @@
   "scripts": {
     "test": "node --test",
     "set-password": "node scripts/set-password.js",
-    "import-catalog": "node scripts/import-catalog.js"
+    "import-catalog": "node scripts/import-catalog.js",
+    "import-history": "node scripts/import-history.js",
+    "build-v010-history": "node scripts/build-v010-history.mjs"
   },
   "keywords": [],
   "author": "",

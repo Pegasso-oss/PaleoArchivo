@@ -950,7 +950,11 @@ export default {
 
     dinoDetail: {
       historyTitle: "Cronologia delle modifiche",
-      historyIntro: "Correzioni pubblicate su questa scheda dal pannello editoriale, con le relative fonti.",
+      historyIntro: "Correzioni di questa scheda con le relative fonti: la revisione dei dati della v0.10 e quelle pubblicate in seguito dal pannello editoriale.",
+      historyOrigin: "Revisione dei dati della {origin}",
+      historyName: "Nome",
+      historyRevised: "aggiornamento",
+      historyField: "{field}: {value}",
       historyVersion: "Versione {n}",
       extinctionMa: "{ma} Ma fa",
       extinctionYearAD: "{year}",

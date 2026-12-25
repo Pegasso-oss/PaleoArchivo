@@ -29,6 +29,10 @@ const revisionSchema = new mongoose.Schema({
   creadaEn: { type: Date, default: Date.now },
   publicadaEn: { type: Date, default: null },
   commit: { type: String, default: null },          // commit de GitHub con el que se publicó
+  // Revisiones históricas, cargadas con backend/scripts/import-history.js: de dónde vienen ("v0.10") y
+  // qué campos cambiaron, [{ campo, antes, despues }], para mostrarlos traducidos en la ficha.
+  origen: { type: String, default: null },
+  cambios: { type: [mongoose.Schema.Types.Mixed], default: [] },
 }, { minimize: false, versionKey: false });
 
 // Decisión de la v0.11: ninguna revisión se publica sin al menos una fuente y un resumen.

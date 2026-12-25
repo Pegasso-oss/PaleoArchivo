@@ -950,7 +950,11 @@ export default {
 
     dinoDetail: {
       historyTitle: "Change history",
-      historyIntro: "Corrections published to this record from the editorial panel, with their sources.",
+      historyIntro: "Corrections to this record with their sources: the data review of v0.10 and those published later from the editorial panel.",
+      historyOrigin: "Data review of {origin}",
+      historyName: "Name",
+      historyRevised: "updated",
+      historyField: "{field}: {value}",
       historyVersion: "Version {n}",
       extinctionMa: "{ma} Ma ago",
       extinctionYearAD: "{year}",

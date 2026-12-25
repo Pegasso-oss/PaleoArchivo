@@ -236,7 +236,7 @@ Ranking de fichas más visitadas: para cada ficha, cuántas personas distintas c
 
 ### `GET /api/catalog/history/:animalId` (público, sin sesión)
 
-Historial público de una ficha: las revisiones publicadas, de la más reciente a la más antigua, como `[{ version, resumen, fuentes: [{ titulo, url }], fecha, commit }]`. No incluye quién hizo o aprobó el cambio, ni borradores ni rechazadas. Lo muestra la ficha en la sección "Historial de cambios" (`frontend/src/components/ChangeHistory.jsx`), que no aparece si la lista está vacía o el servidor no responde.
+Historial público de una ficha: las revisiones publicadas, de la más reciente a la más antigua, como `[{ version, resumen, fuentes: [{ titulo, url }], fecha, commit }]`. Las correcciones de la v0.10 (cargadas con `npm run import-history --prefix backend`) traen además `origen: "v0.10"` y `cambios: [{ campo, antes, despues }]`, y la ficha muestra cada campo traducido en lugar del resumen. No incluye quién hizo o aprobó el cambio, ni borradores ni rechazadas. Lo muestra la ficha en la sección "Historial de cambios" (`frontend/src/components/ChangeHistory.jsx`), que no aparece si la lista está vacía o el servidor no responde.
 
 ### Si no recuerdas la contraseña
 

@@ -12,7 +12,7 @@ router.get('/history/:animalId', async (req, res) => {
   try {
     const docs = await Revision.find(
       { animalId, estado: 'publicada' },
-      { baseVersion: 1, resumen: 1, fuentes: 1, publicadaEn: 1, commit: 1 },
+      { baseVersion: 1, resumen: 1, fuentes: 1, publicadaEn: 1, commit: 1, origen: 1, cambios: 1 },
     ).sort({ publicadaEn: -1 }).limit(50).lean();
     res.set('Cache-Control', 'public, max-age=300');
     res.json(docs.map((d) => ({
@@ -21,6 +21,7 @@ router.get('/history/:animalId', async (req, res) => {
       fuentes: (d.fuentes ?? []).map(({ titulo, url }) => ({ titulo, url })),
       fecha: d.publicadaEn,
       commit: d.commit,
+      ...(d.origen && { origen: d.origen, cambios: d.cambios ?? [] }),
     })));
   } catch (err) {
     console.error(err);

@@ -19,10 +19,9 @@ class PublishError extends Error {
 }
 
 // Catálogo publicado en Mongo, con la forma de catalog.json, y la versión de cada ficha.
-async function loadPublishedCatalog(tools) {
-  const docs = await Animal.find({}).lean();
-  const versions = new Map(docs.map((doc) => [doc._id, doc.version ?? 1]));
-  const catalog = {
+// Los documentos de la colección animals, con la forma de catalog.json.
+function catalogFromDocs(tools, docs) {
+  return {
     formato: tools.CATALOG_FORMAT,
     periodos: tools.PERIODS.map((id) => ({ id })),
     fichas: docs.map((doc) => ({
@@ -30,7 +29,12 @@ async function loadPublishedCatalog(tools) {
       ficha: doc.ficha, coords: doc.coords ?? null, articulos: doc.articulos ?? {},
     })),
   };
-  return { catalog, versions };
+}
+
+async function loadPublishedCatalog(tools) {
+  const docs = await Animal.find({}).lean();
+  const versions = new Map(docs.map((doc) => [doc._id, doc.version ?? 1]));
+  return { catalog: catalogFromDocs(tools, docs), versions };
 }
 
 // El catálogo con la ficha de la revisión en lugar de la publicada (o añadida, si es nueva).
@@ -123,4 +127,4 @@ async function publishRevision(revision) {
   return { ok: true, commit, version, files: [...changes.keys()] };
 }
 
-module.exports = { publishRevision, checkRevision, applyRevision, loadPublishedCatalog, PublishError, DATA_PATH };
+module.exports = { publishRevision, checkRevision, applyRevision, loadPublishedCatalog, catalogFromDocs, PublishError, DATA_PATH };

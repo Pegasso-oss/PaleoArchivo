@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "node --test",
-    "set-password": "node scripts/set-password.js"
+    "set-password": "node scripts/set-password.js",
+    "import-catalog": "node scripts/import-catalog.js"
   },
   "keywords": [],
   "author": "",

@@ -183,7 +183,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 ### 🗄️ v0.11 — Plataforma editorial
 
 - [ ] Diseñar la migración del catálogo estático a API y MongoDB: modelo, script de migración, permisos editoriales y plan de vuelta atrás. Propuesta, pendiente de revisión: [`docs/v0.11-plataforma-editorial.md`](docs/v0.11-plataforma-editorial.md).
-- [ ] Migrar, con el validador como guardián también en la API.
+- [ ] Migrar, con el validador como guardián también en la API. *Preparado: `npm run import-catalog --prefix backend` importa las fichas en Mongo solo si pasan el validador y regeneran los archivos idénticos, sin escribir nada hasta `--aplicar` ([fase 6](docs/v0.11-plataforma-editorial.md#18-fase-6-preparada-pendiente-de-ejecutar)). Falta ejecutarlo en producción.*
 - [ ] Edición persistente desde administración, con historial de cambios y revisión antes de publicar.
 - [x] **Historial público de cada ficha:** apartado "Historial de cambios" en la ficha con cada corrección publicada desde el panel, su resumen, sus fuentes y la fecha; solo aparece si la ficha tiene alguna. *Pendiente: cargar como historial las correcciones documentadas en la v0.10, tras importar el catálogo (fase 6).*
 - [x] **Datos abiertos y fichas para insertar:** página [Datos abiertos](https://paleoarchivo.vercel.app/datos-abiertos) con los JSON públicos de solo lectura (`/datos/fichas.json` y `/datos/fichas/<id>.json`, con artículos y fuentes), generados en cada compilación, y botón «Insertar» en cada ficha con el código de una tarjeta (`/insertar/<nombre>`) para blogs o webs de colegios.

@@ -217,12 +217,12 @@ const Header = () => {
           {/* Botones derecha */}
           <div className="flex items-center gap-2">
 
-            {/* Novedades */}
+            {/* Novedades — en móvil está en el menú lateral, para que quepan los botones de sesión */}
             <button
               onClick={openWhatsNew}
               aria-label={t.whatsNew}
               title={t.whatsNew}
-              className={`flex items-center gap-2 border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
+              className={`hidden md:flex items-center gap-2 border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
                 ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
             >
               <Sparkles size={18} className={`${iconColor} md:w-6 md:h-6`} />
@@ -255,11 +255,11 @@ const Header = () => {
               <Dices size={18} className={`${iconColor} md:w-6 md:h-6`} />
             </button>
 
-            {/* Cronología */}
+            {/* Cronología — en móvil, también en el menú lateral */}
             <button
               onClick={openTimeline}
               aria-label={timelineLabel}
-              className={`flex items-center gap-2 border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
+              className={`hidden md:flex items-center gap-2 border-2 px-3 py-2 md:px-5 md:py-3 rounded-xl md:rounded-lg transition-all
                 ${isLight ? "bg-white border-stone-200 hover:border-stone-400" : "bg-black/40 border-white/10 hover:border-white/25"}`}
             >
               <Clock size={18} className={`${iconColor} md:w-6 md:h-6`} />

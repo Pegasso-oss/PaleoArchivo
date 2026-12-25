@@ -531,7 +531,7 @@ export default {
     trivia: {
       kicker: "Pon a prueba lo que sabes",
       title: "Trivia",
-      intro: "Diez preguntas sacadas de las 215 fichas del archivo: períodos, dietas, tamaños y extinciones. Cada respuesta enlaza a su ficha.",
+      intro: "Diez preguntas sacadas de las 216 fichas del archivo: períodos, dietas, tamaños y extinciones. Cada respuesta enlaza a su ficha.",
       start: "Empezar",
       progress: "Pregunta {n} de {total}",
       score: "Aciertos: {n}",

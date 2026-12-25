@@ -128,13 +128,19 @@ export const WHATS_NEW = {
     },
     {
       emoji: "🐾",
-      title: { es: "Más Paleoceno", en: "More Paleocene", fr: "Plus de Paléocène", it: "Più Paleocene" },
+      title: { es: "Más Paleoceno y Oligoceno", en: "More Paleocene and Oligocene", fr: "Plus de Paléocène et d'Oligocène", it: "Più Paleocene e Oligocene" },
       paragraphs: [
         {
-          es: "[Chriacus](/animal/chriacus) lleva el [Paleoceno](/era/cenozoico/paleogeno/paleoceno) a 10 fichas y el archivo a 215: un mamífero que trepaba como un coatí poco después de la extinción de los dinosaurios y que bajaba de los árboles cabeza abajo, como las ardillas.",
-          en: "[Chriacus](/animal/chriacus) brings the [Paleocene](/era/cenozoico/paleogeno/paleoceno) to 10 records and the archive to 215: a mammal that climbed like a coati shortly after the dinosaurs died out, and came down trees head first, like squirrels.",
-          fr: "[Chriacus](/animal/chriacus) porte le [Paléocène](/era/cenozoico/paleogeno/paleoceno) à 10 fiches et l'archive à 215 : un mammifère qui grimpait comme un coati peu après l'extinction des dinosaures et descendait des arbres la tête en bas, comme les écureuils.",
-          it: "[Chriacus](/animal/chriacus) porta il [Paleocene](/era/cenozoico/paleogeno/paleoceno) a 10 schede e l'archivio a 215: un mammifero che si arrampicava come un coati poco dopo l'estinzione dei dinosauri e scendeva dagli alberi a testa in giù, come gli scoiattoli.",
+          es: "[Chriacus](/animal/chriacus) lleva el [Paleoceno](/era/cenozoico/paleogeno/paleoceno) a 10 fichas: un mamífero que trepaba como un coatí poco después de la extinción de los dinosaurios y que bajaba de los árboles cabeza abajo, como las ardillas.",
+          en: "[Chriacus](/animal/chriacus) brings the [Paleocene](/era/cenozoico/paleogeno/paleoceno) to 10 records: a mammal that climbed like a coati shortly after the dinosaurs died out, and came down trees head first, like squirrels.",
+          fr: "[Chriacus](/animal/chriacus) porte le [Paléocène](/era/cenozoico/paleogeno/paleoceno) à 10 fiches : un mammifère qui grimpait comme un coati peu après l'extinction des dinosaures et descendait des arbres la tête en bas, comme les écureuils.",
+          it: "[Chriacus](/animal/chriacus) porta il [Paleocene](/era/cenozoico/paleogeno/paleoceno) a 10 schede: un mammifero che si arrampicava come un coati poco dopo l'estinzione dei dinosauri e scendeva dagli alberi a testa in giù, come gli scoiattoli.",
+        },
+        {
+          es: "Y [Janjucetus](/animal/janjucetus) lleva el [Oligoceno](/era/cenozoico/paleogeno/oligoceno) a 10 y el archivo a 216: una ballena barbada sin barbas, con dientes para desgarrar y ojos enormes, cuyo cráneo encontró un surfista adolescente en Australia.",
+          en: "And [Janjucetus](/animal/janjucetus) brings the [Oligocene](/era/cenozoico/paleogeno/oligoceno) to 10 and the archive to 216: a baleen whale without baleen, with shredding teeth and huge eyes, whose skull a teenage surfer found in Australia.",
+          fr: "Et [Janjucetus](/animal/janjucetus) porte l'[Oligocène](/era/cenozoico/paleogeno/oligoceno) à 10 et l'archive à 216 : une baleine à fanons sans fanons, aux dents tranchantes et aux yeux énormes, dont un surfeur adolescent a trouvé le crâne en Australie.",
+          it: "E [Janjucetus](/animal/janjucetus) porta l'[Oligocene](/era/cenozoico/paleogeno/oligoceno) a 10 e l'archivio a 216: una balena con i fanoni senza fanoni, con denti per sbranare e occhi enormi, il cui cranio fu trovato da un surfista adolescente in Australia.",
         },
       ],
     },

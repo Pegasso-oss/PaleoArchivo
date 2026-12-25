@@ -118,6 +118,7 @@ export const MATERIALS = {
   "Lutita negra": { en: "Black shale", fr: "Argilite noire", it: "Argillite nera" },
   "Lutita roja": { en: "Red shale", fr: "Argilite rouge", it: "Argillite rossa" },
   "Lutitas y calizas de Ohio": { en: "Ohio shales and limestones", fr: "Schistes et calcaires de l'Ohio", it: "Argilliti e calcari dell'Ohio" },
+  "Marga de Jan Juc": { en: "Jan Juc Marl", fr: "Marne de Jan Juc", it: "Marna di Jan Juc" },
   "Mazon Creek": { en: "Mazon Creek", fr: "Mazon Creek", it: "Mazon Creek" },
   "Monte San Giorgio": { en: "Monte San Giorgio", fr: "Monte San Giorgio", it: "Monte San Giorgio" },
   "Mudstone": { en: "Mudstone", fr: "Mudstone", it: "Mudstone" },

@@ -183,6 +183,7 @@ export const ANIMAL_COORDS = {
   "AEGYPTOPITHECUS": { lon: 30.6, lat: 29.6, region: "africa", site: "Fayum, Egipto" },
   "ARCHAEOTHERIUM": { lon: -102.2, lat: 43.9, region: "north-america", site: "Badlands, Dakota del Sur, EE. UU." },
   "HOPLOPHONEUS": { lon: -102.3, lat: 43.8, region: "north-america", site: "Badlands, Dakota del Sur, EE. UU." },
+  "JANJUCETUS": { lon: 144.3, lat: -38.333333, region: "oceania", site: "Jan Juc, Victoria, Australia" },
   // Mioceno
   "MEGALODON": { lon: -40, lat: 20, region: "oceans", site: "Océanos globales" },
   "SIVATHERIUM": { lon: 77, lat: 20, region: "asia", site: "India / África oriental" },

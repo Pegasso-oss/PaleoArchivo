@@ -79,7 +79,7 @@ export default function AnimalNotes({ animalId, animalNombre, hex }) {
 
   const bg     = isLight ? "bg-stone-50"      : "bg-[#0c0b0a]";
   const border = isLight ? "border-stone-200"  : "border-white/[0.07]";
-  const muted  = isLight ? "text-stone-400"    : "text-[#4a3f32]";
+  const muted  = isLight ? "text-stone-400"    : "text-[#8f7f6a]";
 
   // Sin sesión
   if (!token) {
@@ -135,7 +135,7 @@ export default function AnimalNotes({ animalId, animalNombre, hex }) {
               rows={3}
               placeholder={n.placeholder}
               className={`w-full bg-transparent font-mono text-[12px] resize-none outline-none transition-colors
-                ${isLight ? "text-stone-700 placeholder:text-stone-300" : "text-[#f5e6c8] placeholder:text-[#3a3028]"}`}
+                ${isLight ? "text-stone-700 placeholder:text-stone-300" : "text-[#f5e6c8] placeholder:text-[#8f7f6a]"}`}
             />
 
             {/* Footer */}

@@ -64,7 +64,7 @@ function Tooltip({ animal, eraColor, isLight, onClose, am }) {
       <div className="p-2.5 flex flex-col gap-1.5">
         <p style={{ color: eraColor }} className="font-mono text-[10px] font-bold uppercase tracking-wide leading-tight">{animal.nombre}</p>
         {animal?.dieta && (
-          <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>{animal.dieta}</p>
+          <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{animal.dieta}</p>
         )}
         <button
           onClick={() => navigate(`/animal/${encodeURIComponent(animal.nombre.toLowerCase())}`)}
@@ -87,10 +87,10 @@ function ClusterTooltip({ puntos, isLight, onClose, am }) {
       className="rounded-xl overflow-hidden w-52"
     >
       <div className={`flex items-center justify-between px-3 py-2 border-b ${isLight ? "border-stone-100 bg-stone-50" : "border-[#1a1816] bg-[#0c0b0a]"}`}>
-        <span className={`font-mono text-[9px] uppercase tracking-widest font-bold ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+        <span className={`font-mono text-[9px] uppercase tracking-widest font-bold ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
           {puntos.length} {puntos.length === 1 ? (am.speciesSingular) : (am.speciesPlural)}
         </span>
-        <button onClick={onClose} className={`w-4 h-4 flex items-center justify-center rounded ${isLight ? "text-stone-400 hover:text-stone-700" : "text-[#4a3f32] hover:text-[#f5e6c8]"}`}>
+        <button onClick={onClose} className={`w-4 h-4 flex items-center justify-center rounded ${isLight ? "text-stone-400 hover:text-stone-700" : "text-[#8f7f6a] hover:text-[#f5e6c8]"}`}>
           <X size={10} />
         </button>
       </div>
@@ -111,7 +111,7 @@ function ClusterTooltip({ puntos, isLight, onClose, am }) {
               )}
               <div className="flex-1 min-w-0">
                 <p style={{ color }} className="font-mono text-[10px] font-bold uppercase tracking-wide truncate leading-tight">{animal?.nombre}</p>
-                <p className={`font-mono text-[8px] truncate ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{animal?.era}</p>
+                <p className={`font-mono text-[8px] truncate ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>{animal?.era}</p>
               </div>
             </button>
           );
@@ -240,7 +240,7 @@ function EraCard({ config, count, active, onToggle, isLight, am, label }) {
       <div className="flex items-center justify-between w-full">
         <div className="flex items-center gap-2">
           <span style={{ background: config.color }} className="w-2 h-2 rounded-full shrink-0" />
-          <span style={{ color: active ? config.color : isLight ? "#78716c" : "#6b5e4e" }} className="font-mono text-[9px] sm:text-[11px] font-bold uppercase tracking-wide">
+          <span style={{ color: active ? config.color : isLight ? "#78716c" : "#9a8a74" }} className="font-mono text-[9px] sm:text-[11px] font-bold uppercase tracking-wide">
             {label}
           </span>
         </div>
@@ -248,10 +248,10 @@ function EraCard({ config, count, active, onToggle, isLight, am, label }) {
           {active && <span className="text-white font-bold" style={{ fontSize: 9, lineHeight: 1 }}>✓</span>}
         </span>
       </div>
-      <span style={{ color: isLight ? "#a09080" : "#4a3f32" }} className="hidden sm:block font-mono text-[9px] uppercase tracking-widest">
+      <span style={{ color: isLight ? "#a09080" : "#8f7f6a" }} className="hidden sm:block font-mono text-[9px] uppercase tracking-widest">
         {config.ma}{config.ma.endsWith("–") && am.today}
       </span>
-      <span style={{ color: active ? config.color : isLight ? "#a09080" : "#4a3f32" }} className="font-mono text-[10px] font-bold">
+      <span style={{ color: active ? config.color : isLight ? "#a09080" : "#8f7f6a" }} className="font-mono text-[10px] font-bold">
         {count} {count === 1 ? (am.speciesSingular) : (am.speciesPlural)}
       </span>
     </button>
@@ -336,7 +336,7 @@ export default function PaleoMap() {
 
       {/* Tarjetas de era */}
       <div className={`px-5 py-4 border-b ${isLight ? "border-stone-200" : "border-[#2a2520]"}`}>
-        <p className={`font-mono text-[9px] uppercase tracking-[0.2em] mb-3 ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+        <p className={`font-mono text-[9px] uppercase tracking-[0.2em] mb-3 ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
           <span className="hidden sm:inline">{am.filterByEra} — </span>
           {puntosFiltrados.length} {am.of} {allHallazgos.length} {am.speciesVisible}
         </p>
@@ -352,7 +352,7 @@ export default function PaleoMap() {
         {loading && (
           <div className={`absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 ${isLight ? "bg-stone-50" : "bg-[#0c0b0a]"}`} style={{ minHeight: 300 }}>
             <Loader size={20} className="animate-spin text-amber-600" />
-            <span className={`font-mono text-[10px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+            <span className={`font-mono text-[10px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
               {am.loadingMap}
             </span>
           </div>
@@ -392,7 +392,7 @@ export default function PaleoMap() {
                 )}
                 <div className="flex-1 min-w-0">
                   <p style={{ color }} className="font-mono text-[10px] font-bold uppercase tracking-wide truncate">{animal?.nombre}</p>
-                  <p className={`font-mono text-[9px] truncate ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>{animal?.era}</p>
+                  <p className={`font-mono text-[9px] truncate ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{animal?.era}</p>
                 </div>
                 <button
                   onClick={() => { window.location.href = `/animal/${encodeURIComponent(animal.nombre.toLowerCase())}`; }}
@@ -405,7 +405,7 @@ export default function PaleoMap() {
             );
           })}
           <div className="flex justify-end px-4 py-2">
-            <button onClick={() => setActiveCluster(null)} className={`w-6 h-6 flex items-center justify-center rounded-lg ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+            <button onClick={() => setActiveCluster(null)} className={`w-6 h-6 flex items-center justify-center rounded-lg ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
               <X size={13} />
             </button>
           </div>

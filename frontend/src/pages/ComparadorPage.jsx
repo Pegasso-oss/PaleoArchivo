@@ -27,7 +27,7 @@ function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm 
 
   return (
     <div className="flex flex-col gap-2">
-      <p className={`font-mono text-[9px] uppercase tracking-[0.2em] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+      <p className={`font-mono text-[9px] uppercase tracking-[0.2em] ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
         {label}
       </p>
       {value ? (
@@ -35,9 +35,9 @@ function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm 
           <img src={value.imagen} alt={value.nombre} className="w-10 h-10 rounded-lg object-cover shrink-0" />
           <div className="flex-1 min-w-0">
             <p className={`font-mono text-[11px] font-bold uppercase truncate ${isLight ? "text-stone-800" : "text-[#f5e6c8]"}`}>{value.nombre}</p>
-            <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{value.longitud ? formatMeasure(value.longitud, language) : "?"}</p>
+            <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>{value.longitud ? formatMeasure(value.longitud, language) : "?"}</p>
           </div>
-          <button onClick={() => onChange(null)} className={`shrink-0 transition-colors ${isLight ? "text-stone-400 hover:text-stone-700" : "text-[#4a3f32] hover:text-[#f5e6c8]"}`}>
+          <button onClick={() => onChange(null)} className={`shrink-0 transition-colors ${isLight ? "text-stone-400 hover:text-stone-700" : "text-[#8f7f6a] hover:text-[#f5e6c8]"}`}>
             <X size={14} />
           </button>
         </div>
@@ -52,7 +52,7 @@ function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm 
               onBlur={() => setTimeout(() => setOpen(false), 150)}
               placeholder={cm.searchPlh}
               aria-label={`${label}: ${cm.searchPlh}`}
-              className={`flex-1 bg-transparent font-mono text-[11px] uppercase tracking-wide outline-none ${isLight ? "text-stone-700 placeholder:text-stone-300" : "text-[#f5e6c8] placeholder:text-[#3a3028]"}`}
+              className={`flex-1 bg-transparent font-mono text-[11px] uppercase tracking-wide outline-none ${isLight ? "text-stone-700 placeholder:text-stone-300" : "text-[#f5e6c8] placeholder:text-[#8f7f6a]"}`}
             />
           </div>
           {open && results.length > 0 && (
@@ -66,7 +66,7 @@ function AnimalPicker({ value, onChange, exclude, isLight, accentHex, label, cm 
                     <img src={a.imagen} alt={a.nombre} className="w-9 h-9 rounded-lg object-cover shrink-0" />
                     <div className="flex-1 min-w-0">
                       <p className={`font-mono text-[11px] font-bold uppercase truncate ${isLight ? "text-stone-800" : "text-[#f5e6c8]"}`}>{a.nombre}</p>
-                      <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{periodNames[a.era]}</p>
+                      <p className={`font-mono text-[9px] ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>{periodNames[a.era]}</p>
                     </div>
                     <span className={`text-[9px] font-bold px-2 py-0.5 rounded-md border uppercase shrink-0 ${cfg.color.bg} ${cfg.color.text} ${cfg.color.border}`}>{cfg.emoji}</span>
                   </button>
@@ -109,7 +109,7 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
   const scaleW = CANVAS_W / totalLonM;
   const PX_PER_M = Math.min(scaleH, scaleW);
   const humanUrl = "https://imgur.com/gBbR4lF.png";
-  const mutedColor = isLight ? "#a09080" : "#4a3f32";
+  const mutedColor = isLight ? "#a09080" : "#8f7f6a";
 
   const humanPxH = Math.round(HUMAN_H * PX_PER_M);
   const humanPxW = Math.round(HUMAN_W * PX_PER_M);
@@ -207,7 +207,7 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
 function StatRow({ label, valA, valB, isLight }) {
   return (
     <div className={`flex items-center gap-3 py-2 border-b last:border-none ${isLight ? "border-stone-100" : "border-[#1a1816]"}`}>
-      <span className={`font-mono text-[10px] uppercase tracking-widest w-24 shrink-0 ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>{label}</span>
+      <span className={`font-mono text-[10px] uppercase tracking-widest w-24 shrink-0 ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{label}</span>
       <span className={`flex-1 font-mono text-[13px] font-bold ${isLight ? "text-stone-700" : "text-[#f5e6c8]"}`}>{valA || "—"}</span>
       <span className={`w-px h-4 ${isLight ? "bg-stone-200" : "bg-[#2a2520]"}`} />
       <span className={`flex-1 font-mono text-[13px] font-bold text-right ${isLight ? "text-stone-700" : "text-[#f5e6c8]"}`}>{valB || "—"}</span>
@@ -270,7 +270,7 @@ export default function ComparadorPage() {
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-3">
             <div className="w-6 h-[3px] bg-amber-600" />
-            <span className={`text-[10px] uppercase tracking-[0.2em] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+            <span className={`text-[10px] uppercase tracking-[0.2em] ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
               {cm.breadcrumb}
             </span>
           </div>
@@ -287,7 +287,7 @@ export default function ComparadorPage() {
             <button onClick={swap} aria-label={tSection("a11y").swap} title={tSection("a11y").swap}
               className={`flex items-center justify-center w-9 h-9 rounded-lg border transition-all hover:scale-110 mx-auto
                 ${isLight ? "border-stone-200 text-stone-400 hover:border-amber-400 hover:text-amber-600"
-                          : "border-[#2a2520] text-[#4a3f32] hover:border-amber-600/40 hover:text-amber-500"}`}>
+                          : "border-[#2a2520] text-[#8f7f6a] hover:border-amber-600/40 hover:text-amber-500"}`}>
               <RefreshCw size={14} />
             </button>
             <AnimalPicker value={animalB} onChange={setAnimalB} exclude={animalA}
@@ -300,7 +300,7 @@ export default function ComparadorPage() {
           <div className={`rounded-2xl border overflow-hidden mb-6 ${isLight ? "border-stone-200 bg-white" : "border-[#2a2520] bg-[#0f0e0c]"}`}>
             <div className={`px-5 py-3 border-b flex items-center gap-2 ${isLight ? "border-stone-100 bg-stone-50" : "border-[#1a1816] bg-[#0c0b0a]"}`}>
               <Scale size={12} className="text-amber-600" />
-              <span className={`font-mono text-[9px] uppercase tracking-[0.2em] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+              <span className={`font-mono text-[9px] uppercase tracking-[0.2em] ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
                 {cm.scaleCaption}
               </span>
             </div>

@@ -47,7 +47,7 @@ export default function SugerirPage() {
   const bgCard      = isLight ? "bg-white"         : "bg-[#0f0e0c]";
   const border      = isLight ? "border-stone-200" : "border-[#2a2520]";
   const textPrimary = isLight ? "text-stone-900"   : "text-[#f5e6c8]";
-  const textMuted   = isLight ? "text-stone-400"   : "text-[#6b5e4e]";
+  const textMuted   = isLight ? "text-stone-400"   : "text-[#9a8a74]";
   const inputBg     = isLight ? "bg-stone-50"      : "bg-[#0c0b0a]";
   const inputFocus  = "focus:border-amber-600 focus:outline-none";
 
@@ -225,7 +225,7 @@ export default function SugerirPage() {
                   ) : (
                     <label className={`flex flex-col items-center justify-center gap-2 py-7 rounded-xl border-2 border-dashed cursor-pointer transition-all
                       ${isLight ? "border-stone-200 text-stone-400 hover:border-amber-400 hover:text-amber-600 hover:bg-amber-50"
-                                : "border-[#2a2520] text-[#6b5e4e] hover:border-amber-600/50 hover:text-amber-500 hover:bg-amber-600/5"}`}>
+                                : "border-[#2a2520] text-[#9a8a74] hover:border-amber-600/50 hover:text-amber-500 hover:bg-amber-600/5"}`}>
                       <ImagePlus size={22} />
                       <span className="text-[11px] uppercase tracking-widest">{s.photoPlh}</span>
                       <input type="file" accept="image/*" className="hidden" onChange={handleFoto} />

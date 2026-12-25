@@ -511,7 +511,7 @@ const Header = () => {
             </span>
           </Link>
           <button onClick={() => setIsDrawerOpen(false)}
-            className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors ${isLight ? "text-stone-400 hover:text-stone-700" : "text-[#4a3f32] hover:text-[#f5e6c8]"}`}>
+            className={`w-8 h-8 flex items-center justify-center rounded-lg transition-colors ${isLight ? "text-stone-400 hover:text-stone-700" : "text-[#8f7f6a] hover:text-[#f5e6c8]"}`}>
             <X size={16} />
           </button>
         </div>

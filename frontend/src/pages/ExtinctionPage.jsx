@@ -28,7 +28,7 @@ function GeoTimeline({ activeId, language, isLight }) {
     <div className={`rounded-2xl border p-5 ${isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]"}`}>
       <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
         <p className={`text-[11px] font-black uppercase tracking-[0.25em] ${isLight ? "text-stone-600" : "text-[#c8b89a]"}`}>{xx.timelineTitle}</p>
-        <p className={`text-[10px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>{xx.timelineHint}</p>
+        <p className={`text-[10px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{xx.timelineHint}</p>
       </div>
       <div className="relative h-24 mx-2">
         {/* bandas de era */}
@@ -42,8 +42,8 @@ function GeoTimeline({ activeId, language, isLight }) {
             <span key={b.name} className="text-[9px] uppercase tracking-widest truncate" style={{ width: `${((b.start - b.end) / TIMELINE_START) * 100}%`, color: b.color }}>{b.name}</span>
           ))}
         </div>
-        <span className={`absolute top-[84px] left-0 text-[9px] ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>541 Ma</span>
-        <span className={`absolute top-[84px] right-0 text-[9px] ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>{xx.now}</span>
+        <span className={`absolute top-[84px] left-0 text-[9px] ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>541 Ma</span>
+        <span className={`absolute top-[84px] right-0 text-[9px] ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{xx.now}</span>
         {/* marcadores */}
         {EXTINCTIONS.map(d => {
           const active = d.id === activeId;
@@ -73,14 +73,14 @@ function DossierCard({ dossier, language, ex, isLight }) {
       <span className="absolute inset-x-0 top-0 h-[3px]" style={{ backgroundColor: dossier.accent }} />
       <div className="flex items-center justify-between text-[10px] uppercase tracking-[0.2em]">
         <span style={{ color: dossier.accent }}>{ex.ago.replace("{date}", tx.date)}</span>
-        <span className={isLight ? "text-stone-400" : "text-[#6b5e4e]"}>{recordNo(dossier)}</span>
+        <span className={isLight ? "text-stone-400" : "text-[#9a8a74]"}>{recordNo(dossier)}</span>
       </div>
       <h2 className={`text-2xl font-black italic uppercase leading-tight tracking-tight ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>{tx.name}</h2>
       <p className={`text-[13px] leading-relaxed line-clamp-4 ${isLight ? "text-stone-600" : "text-[#a89a85]"}`}>{tx.summary}</p>
       <div className={`mt-auto pt-4 border-t flex items-end justify-between gap-3 ${isLight ? "border-stone-100" : "border-[#1a1816]"}`}>
         <div>
           <p className="text-3xl font-black" style={{ color: dossier.accent }}>{tx.figures[0].value}</p>
-          <p className={`text-[10px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>{tx.figures[0].label}</p>
+          <p className={`text-[10px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{tx.figures[0].label}</p>
         </div>
         <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" style={{ color: dossier.accent }} />
       </div>
@@ -158,7 +158,7 @@ export default function ExtinctionPage() {
               {tx.figures.map(f => (
                 <div key={f.label} className={`rounded-xl border px-4 py-3 ${isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]"}`}>
                   <p className="text-2xl lg:text-3xl font-black whitespace-nowrap" style={{ color: accent }}>{f.value}</p>
-                  <p className={`text-[10px] uppercase tracking-widest mt-0.5 ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>{f.label}</p>
+                  <p className={`text-[10px] uppercase tracking-widest mt-0.5 ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{f.label}</p>
                 </div>
               ))}
             </div>

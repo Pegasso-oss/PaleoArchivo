@@ -68,10 +68,10 @@ export default function TopFavoritosPage() {
   const border  = isLight ? "border-stone-200": "border-[#2a2520]";
   const borderDiv = isLight ? "divide-stone-100" : "divide-[#1a1816]";
   const textPrimary   = isLight ? "text-stone-900"  : "text-[#f5e6c8]";
-  const textSecondary = isLight ? "text-stone-400"  : "text-[#6b5e4e]";
+  const textSecondary = isLight ? "text-stone-400"  : "text-[#9a8a74]";
   const textMuted     = isLight ? "text-stone-300"  : "text-[#3a3028]";
   const thBg    = isLight ? "bg-stone-100"    : "bg-[#0f0e0c]";
-  const thText  = isLight ? "text-stone-500"  : "text-[#4a3f32]";
+  const thText  = isLight ? "text-stone-500"  : "text-[#8f7f6a]";
 
   if (loading) return (
     <div className={`min-h-screen flex items-center justify-center font-mono text-sm italic tracking-[0.4em] ${isLight ? "bg-[#f5f2ed] text-stone-400" : "bg-[#0c0b0a] text-amber-600"}`}>
@@ -110,7 +110,7 @@ export default function TopFavoritosPage() {
               onClick={() => fetchRanking(true)}
               disabled={refreshing}
               className={`shrink-0 flex items-center gap-2 px-3 py-2 rounded-lg border text-[10px] uppercase tracking-widest font-bold transition-all mt-1
-                ${isLight ? "border-stone-200 text-stone-400 hover:border-amber-400 hover:text-amber-600" : "border-[#2a2520] text-[#6b5e4e] hover:border-amber-600/40 hover:text-amber-500"}`}
+                ${isLight ? "border-stone-200 text-stone-400 hover:border-amber-400 hover:text-amber-600" : "border-[#2a2520] text-[#9a8a74] hover:border-amber-600/40 hover:text-amber-500"}`}
             >
               <RefreshCw size={12} className={refreshing ? "animate-spin" : ""} />
               {!refreshing && <span className="hidden sm:inline">{tf.refresh}</span>}
@@ -124,7 +124,7 @@ export default function TopFavoritosPage() {
                 className={`px-3 py-1.5 rounded-lg border text-[10px] uppercase tracking-widest font-bold transition-all
                   ${weekly === value
                     ? "bg-amber-600 border-amber-600 text-white"
-                    : isLight ? "border-stone-200 text-stone-500 hover:border-amber-400" : "border-[#2a2520] text-[#6b5e4e] hover:border-amber-600/40"}`}>
+                    : isLight ? "border-stone-200 text-stone-500 hover:border-amber-400" : "border-[#2a2520] text-[#9a8a74] hover:border-amber-600/40"}`}>
                 {label}
               </button>
             ))}

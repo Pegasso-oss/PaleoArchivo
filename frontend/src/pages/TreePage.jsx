@@ -262,7 +262,7 @@ const TreePage = () => {
                   <button onClick={() => goTo(c.id)} className="flex-1 min-w-0 flex items-center gap-2 pr-3 py-1.5 text-left">
                     <span className="w-2 h-2 rounded-full shrink-0" style={{ background: cladeColor(c.id) }} />
                     <span className={"truncate " + (c.group ? "font-black uppercase tracking-wide text-[11px]" : "")}>{cladeLabel(c.id, language)}</span>
-                    <span className={"ml-auto text-[10px] " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{counts.get(c.id)}</span>
+                    <span className={"ml-auto text-[10px] " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{counts.get(c.id)}</span>
                   </button>
                 </div>
                 {expanded && directAnimals(c.id).map((a) => (

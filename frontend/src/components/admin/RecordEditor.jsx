@@ -46,7 +46,7 @@ export default function RecordEditor({ animalId, revisionId, isLight, onClose })
 
   const input = `w-full rounded-lg border px-3 py-2 font-mono text-[12px] outline-none focus:border-amber-500/60 ${isLight ? "bg-stone-50 border-stone-200 text-stone-900" : "bg-[#0c0b0a] border-[#2a2520] text-[#f5e6c8]"}`;
   const panel = `rounded-2xl border p-5 md:p-6 ${isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]"}`;
-  const muted = isLight ? "text-stone-400" : "text-[#6b5e4e]";
+  const muted = isLight ? "text-stone-400" : "text-[#9a8a74]";
   const heading = `font-mono text-[11px] uppercase tracking-widest font-black text-amber-500 mb-3`;
 
   // Carga la versión publicada y, si se abre una revisión existente, sus datos.
@@ -289,7 +289,7 @@ export default function RecordEditor({ animalId, revisionId, isLight, onClose })
                   <input aria-label="Título de la fuente" value={f.titulo} placeholder="Título" onChange={(e) => setFuentes((list) => list.map((x, j) => (j === i ? { ...x, titulo: e.target.value } : x)))} className={input} />
                   <input aria-label="URL de la fuente" value={f.url} placeholder="https://doi.org/…" onChange={(e) => setFuentes((list) => list.map((x, j) => (j === i ? { ...x, url: e.target.value } : x)))} className={input} />
                   <button type="button" aria-label="Quitar fuente" onClick={() => setFuentes((list) => (list.length > 1 ? list.filter((_, j) => j !== i) : [{ titulo: "", url: "" }]))}
-                    className={`p-2 rounded-lg shrink-0 ${isLight ? "text-stone-400 hover:bg-red-50 hover:text-red-500" : "text-[#6b5e4e] hover:bg-red-500/10 hover:text-red-400"}`}>
+                    className={`p-2 rounded-lg shrink-0 ${isLight ? "text-stone-400 hover:bg-red-50 hover:text-red-500" : "text-[#9a8a74] hover:bg-red-500/10 hover:text-red-400"}`}>
                     <X size={15} />
                   </button>
                 </div>

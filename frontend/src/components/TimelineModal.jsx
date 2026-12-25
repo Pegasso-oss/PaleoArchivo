@@ -50,8 +50,8 @@ function AnimalChip({ animal, acento, tl, onNavigate }) {
         <div style={{ borderColor: `${acento}50`, zIndex: 10 }} className="absolute top-[calc(100%+4px)] left-0 min-w-[160px] bg-[#0f0e0c] border rounded-lg px-3 py-2">
           <Link to={`/animal/${encodeURIComponent(animal.nombre.toLowerCase())}`} onClick={onNavigate} style={{ color: acento }}
             className="block text-[10px] font-mono font-bold uppercase mb-1.5 hover:underline">{animal.nombre}</Link>
-          <p className="text-[10px] font-mono text-[#6b5e4e]">{tl.diet}: <span className="text-[#c8b89a]">{dietLabels[animal.dieta]}</span></p>
-          <p className="text-[10px] font-mono text-[#6b5e4e]">{tl.size}: <span className="text-[#c8b89a]">{formatMeasure(animal.longitud, language)}</span></p>
+          <p className="text-[10px] font-mono text-[#9a8a74]">{tl.diet}: <span className="text-[#c8b89a]">{dietLabels[animal.dieta]}</span></p>
+          <p className="text-[10px] font-mono text-[#9a8a74]">{tl.size}: <span className="text-[#c8b89a]">{formatMeasure(animal.longitud, language)}</span></p>
         </div>
       )}
     </div>
@@ -63,7 +63,7 @@ function PeriodDetail({ periodo, tl, ex, onNavigate }) {
   const dossier = periodo && getExtinctionForTimelinePeriod(periodo.id);
   if (!periodo) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center gap-3 text-[#4a3f32] font-mono text-[11px] uppercase tracking-widest text-center p-8">
+      <div className="flex-1 flex flex-col items-center justify-center gap-3 text-[#8f7f6a] font-mono text-[11px] uppercase tracking-widest text-center p-8">
         <Clock size={24} strokeWidth={1} />
         <span>{tl.selectPeriod}</span>
       </div>
@@ -77,7 +77,7 @@ function PeriodDetail({ periodo, tl, ex, onNavigate }) {
           <h3 style={{ color: periodo.acento }} className="font-mono text-base font-bold uppercase tracking-widest m-0">
             {periodo.nombre}
           </h3>
-          <span className="font-mono text-[10px] text-[#6b5e4e] tracking-wide">{periodo.ma}</span>
+          <span className="font-mono text-[10px] text-[#9a8a74] tracking-wide">{periodo.ma}</span>
         </div>
         <div className="h-px w-full bg-[#2a2520] mb-3">
           <div
@@ -90,7 +90,7 @@ function PeriodDetail({ periodo, tl, ex, onNavigate }) {
 
       <div className="grid grid-cols-2 gap-2">
         <div className="bg-[#0f0e0c] border border-[#2a2520] rounded-lg p-3">
-          <div className="flex items-center gap-1.5 text-[#6b5e4e] text-[9px] uppercase tracking-widest font-mono mb-1.5">
+          <div className="flex items-center gap-1.5 text-[#9a8a74] text-[9px] uppercase tracking-widest font-mono mb-1.5">
             <Thermometer size={10} strokeWidth={1.5} />
             {tl.climate}
           </div>
@@ -112,7 +112,7 @@ function PeriodDetail({ periodo, tl, ex, onNavigate }) {
       </div>
 
       <div>
-        <p className="font-mono text-[9px] uppercase tracking-widest text-[#4a3f32] mb-2.5">
+        <p className="font-mono text-[9px] uppercase tracking-widest text-[#8f7f6a] mb-2.5">
           {tl.repSpecies} — {periodo.animales.length} {tl.records}
         </p>
         <div className="flex flex-wrap gap-1.5">
@@ -152,7 +152,7 @@ function TimelineList({ erasTranslated, selectedId, onSelect }) {
                   <div className="flex items-baseline justify-between flex-1 gap-1 min-w-0">
                     <span
                       style={isSelected ? { color: p.acento } : {}}
-                      className={`font-mono text-[12px] font-bold uppercase tracking-wide truncate transition-colors group-hover/tl:text-amber-500 ${isSelected ? "" : "text-[#6b5e4e]"}`}
+                      className={`font-mono text-[12px] font-bold uppercase tracking-wide truncate transition-colors group-hover/tl:text-amber-500 ${isSelected ? "" : "text-[#9a8a74]"}`}
                     >
                       {p.nombre}
                     </span>
@@ -235,14 +235,14 @@ export default function TimelineModal() {
             <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#f5e6c8] font-bold">
               {tl.title}
             </p>
-            <p className="font-mono text-[9px] uppercase tracking-widest text-[#4a3f32] mt-0.5">
+            <p className="font-mono text-[9px] uppercase tracking-widest text-[#8f7f6a] mt-0.5">
               {timelineSubtitle}
             </p>
           </div>
           <button
             onClick={handleClose}
             aria-label={tl.close}
-            className="w-7 h-7 flex items-center justify-center border border-[#2a2520] rounded text-[#6b5e4e] hover:text-[#f5e6c8] hover:border-[#4a3f32] transition-all"
+            className="w-7 h-7 flex items-center justify-center border border-[#2a2520] rounded text-[#9a8a74] hover:text-[#f5e6c8] hover:border-[#4a3f32] transition-all"
           >
             <X size={13} strokeWidth={1.5} />
           </button>

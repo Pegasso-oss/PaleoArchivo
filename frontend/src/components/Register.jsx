@@ -50,16 +50,16 @@ const Register = () => {
   const inputStyles = `w-full border rounded-xl py-4 pl-12 pr-12 text-lg focus:outline-none font-mono transition-all ${
     isLight
       ? "bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-500"
-      : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#2a2520] focus:border-amber-600"
+      : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#8f7f6a] focus:border-amber-600"
   }`;
 
-  const labelStyles = "block text-[11px] tracking-[0.12em] font-bold uppercase mb-2 " + (isLight ? "text-stone-400" : "text-[#4a3f32]");
+  const labelStyles = "block text-[11px] tracking-[0.12em] font-bold uppercase mb-2 " + (isLight ? "text-stone-400" : "text-[#8f7f6a]");
 
   const eyeStyles = `absolute right-4 top-1/2 -translate-y-1/2 transition-colors hover:scale-110 active:scale-95 ${
-    isLight ? "text-stone-300 hover:text-amber-600" : "text-[#4a3f32] hover:text-amber-500"
+    isLight ? "text-stone-300 hover:text-amber-600" : "text-[#8f7f6a] hover:text-amber-500"
   }`;
 
-  const iconStyles = `absolute left-4 top-1/2 -translate-y-1/2 ${isLight ? "text-stone-300" : "text-[#4a3f32]"}`;
+  const iconStyles = `absolute left-4 top-1/2 -translate-y-1/2 ${isLight ? "text-stone-300" : "text-[#8f7f6a]"}`;
 
   return (
     <div className={`min-h-screen flex font-mono transition-colors duration-500 ${isLight ? "bg-[#f7f3ee]" : "bg-[#0c0b0a]"}`}>
@@ -76,7 +76,7 @@ const Register = () => {
         {/* Top */}
         <div>
           <div className="w-9 h-[3px] bg-amber-600 mb-8" />
-          <p className={`text-[11px] tracking-[0.15em] uppercase ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+          <p className={`text-[11px] tracking-[0.15em] uppercase ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
             PaleoArchivo
           </p>
         </div>
@@ -86,7 +86,7 @@ const Register = () => {
           <p className={`text-5xl font-black leading-[1.1] tracking-tight mb-4 ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>
             {rg.heroTitle.split("\n").map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)}
           </p>
-          <p className={`text-sm leading-relaxed ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
+          <p className={`text-sm leading-relaxed ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>
             {rg.heroText.split("\n").map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)}
           </p>
         </div>
@@ -111,7 +111,7 @@ const Register = () => {
           {/* Logo pequeño */}
           <div className="flex items-center gap-3 mb-12">
             <img src={BrachioSkull} alt="Logo" className="w-10 h-10 object-contain opacity-80" />
-            <span className={`text-[18px] tracking-[0.12em] uppercase ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+            <span className={`text-[18px] tracking-[0.12em] uppercase ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
               PaleoArchivo
             </span>
           </div>
@@ -121,7 +121,7 @@ const Register = () => {
             {rg.title}{" "}
             <span className="text-amber-600">{rg.titleAccent}</span>
           </h1>
-          <p className={`text-sm mb-10 ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
+          <p className={`text-sm mb-10 ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>
             {rg.intro}
           </p>
 
@@ -138,7 +138,7 @@ const Register = () => {
                   className={`w-full border rounded-xl py-4 pl-12 pr-5 text-lg focus:outline-none font-mono transition-all ${
                     isLight
                       ? "bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-500"
-                      : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#2a2520] focus:border-amber-600"
+                      : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#8f7f6a] focus:border-amber-600"
                   }`}
                 />
               </div>
@@ -156,7 +156,7 @@ const Register = () => {
                   className={`w-full border rounded-xl py-4 pl-12 pr-5 text-lg focus:outline-none font-mono transition-all ${
                     isLight
                       ? "bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-500"
-                      : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#2a2520] focus:border-amber-600"
+                      : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#8f7f6a] focus:border-amber-600"
                   }`}
                 />
               </div>
@@ -207,7 +207,7 @@ const Register = () => {
           </form>
 
           {/* Footer */}
-          <p className={`mt-8 text-xs text-center uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+          <p className={`mt-8 text-xs text-center uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
             {rg.hasAccount}{" "}
             <Link to="/login" className="text-amber-600 font-bold hover:underline">
               {rg.signIn}
@@ -217,7 +217,7 @@ const Register = () => {
           <p className="mt-3 text-center">
             <button
               onClick={() => navigate("/")}
-              className={`text-[11px] uppercase tracking-widest transition-colors ${isLight ? "text-stone-300 hover:text-stone-500" : "text-[#2a2520] hover:text-[#4a3f32]"}`}
+              className={`text-[11px] uppercase tracking-widest transition-colors ${isLight ? "text-stone-300 hover:text-stone-500" : "text-[#2a2520] hover:text-[#8f7f6a]"}`}
             >
               ← {tSection("login").backHome}
             </button>

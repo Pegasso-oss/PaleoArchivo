@@ -51,7 +51,7 @@ export default function RevisionsTab({ isLight, onOpen }) {
   const [rejecting, setRejecting] = useState(null);   // { id, motivo }
   const [notice, setNotice] = useState(null);         // { id, tipo, texto }
 
-  const muted = isLight ? "text-stone-400" : "text-[#6b5e4e]";
+  const muted = isLight ? "text-stone-400" : "text-[#9a8a74]";
   const panel = `rounded-2xl border p-5 md:p-6 ${isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]"}`;
   const input = `w-full rounded-lg border px-3 py-2 font-mono text-[12px] outline-none ${isLight ? "bg-stone-50 border-stone-200 text-stone-900" : "bg-[#0c0b0a] border-[#2a2520] text-[#f5e6c8]"}`;
 

@@ -67,7 +67,7 @@ const SidebarCronologia = ({ isLight }) => {
     <div className={"rounded-xl border overflow-hidden " + (isLight ? "border-stone-200 bg-white/50" : "border-[#2a2520] bg-[#0c0b0a]/50")}>
       {/* cabecera */}
       <div className={"px-4 py-3 border-b " + (isLight ? "border-stone-200" : "border-[#2a2520]")}>
-        <p className={"text-[10px] uppercase tracking-[0.2em] " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{label}</p>
+        <p className={"text-[10px] uppercase tracking-[0.2em] " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{label}</p>
       </div>
 
       {/* eras */}
@@ -89,11 +89,11 @@ const SidebarCronologia = ({ isLight }) => {
                   className={"flex items-center justify-between gap-3 px-2 py-2 rounded-lg transition-all group/tl cursor-default " + (isLight ? "hover:bg-stone-50" : "hover:bg-white/[0.03]")}>
                   <div className="flex items-center gap-2.5 min-w-0">
                     <div className={"w-2 h-2 rounded-full shrink-0 transition-transform group-hover/tl:scale-125 " + color} />
-                    <span className={"text-[11px] font-bold uppercase tracking-wide truncate transition-colors group-hover/tl:text-amber-500 " + (isLight ? "text-stone-600" : "text-[#6b5e4e]")}>
+                    <span className={"text-[11px] font-bold uppercase tracking-wide truncate transition-colors group-hover/tl:text-amber-500 " + (isLight ? "text-stone-600" : "text-[#9a8a74]")}>
                       {names[ns][name]}
                     </span>
                   </div>
-                  <span className={"text-[11px] font-mono font-bold shrink-0 tabular-nums " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>
+                  <span className={"text-[11px] font-mono font-bold shrink-0 tabular-nums " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>
                     {ma}<span className={"text-[9px] font-normal " + (isLight ? "text-stone-300" : "text-[#3a3028]")}>Ma</span>
                   </span>
                 </div>
@@ -144,7 +144,7 @@ const DatoCurioso = ({ isLight }) => {
         </p>
       </div>
       <button onClick={nextFact} aria-label={tSection("a11y").nextFact} title={tSection("a11y").nextFact}
-        className={"shrink-0 p-2 rounded-xl transition-all hover:scale-110 active:scale-95 " + (isLight ? "text-stone-400 hover:text-amber-600 hover:bg-amber-50" : "text-[#4a3f32] hover:text-amber-500 hover:bg-amber-500/10")}>
+        className={"shrink-0 p-2 rounded-xl transition-all hover:scale-110 active:scale-95 " + (isLight ? "text-stone-400 hover:text-amber-600 hover:bg-amber-50" : "text-[#8f7f6a] hover:text-amber-500 hover:bg-amber-500/10")}>
         <RefreshCw size={15} className={animating ? "animate-spin" : ""} />
       </button>
     </div>
@@ -176,7 +176,7 @@ const ArchivoShortcut = ({ activeDiet, activeType, activeSize, isLight, lang }) 
     <Link to={href} className={"w-full rounded-xl border px-4 py-3 flex flex-col gap-1.5 transition-all hover:scale-[1.01] group justify-center " + (isLight ? "bg-stone-50 border-stone-200 hover:border-amber-400/40" : "bg-[#0f0e0d] border-[#2a2520] hover:border-amber-600/30")}>
       <div className="flex items-center gap-2">
         <span className={"w-6 h-6 rounded-md flex items-center justify-center text-sm border " + (color?.bg || "") + " " + (color?.border || "")}>{emoji}</span>
-        <p className={"text-[10px] uppercase tracking-[0.1em] font-bold " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{filterType} · {count} registros</p>
+        <p className={"text-[10px] uppercase tracking-[0.1em] font-bold " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{filterType} · {count} registros</p>
       </div>
       <div className="flex items-center justify-between gap-1">
         <p className={"text-xs font-black uppercase tracking-wide leading-tight " + (color?.text || "")}>{lnd.browseArchive} {label}</p>
@@ -202,7 +202,7 @@ const FilterDropdown = ({ label, emoji, active, activeLabel, onClear, isOpen, on
   return (
     <div className="relative">
       <button onClick={onToggle}
-        className={"flex items-center gap-2 px-4 py-2.5 rounded-xl border font-black text-xs uppercase tracking-widest transition-all " + (th ? (th.bg + " " + th.border + " " + th.text + " border") : isLight ? "bg-stone-50 border-stone-200 text-stone-600 hover:border-stone-300 border" : "bg-[#0f0e0d] border-[#2a2520] text-[#6b5e4e] hover:border-[#3a3028] border")}>
+        className={"flex items-center gap-2 px-4 py-2.5 rounded-xl border font-black text-xs uppercase tracking-widest transition-all " + (th ? (th.bg + " " + th.border + " " + th.text + " border") : isLight ? "bg-stone-50 border-stone-200 text-stone-600 hover:border-stone-300 border" : "bg-[#0f0e0d] border-[#2a2520] text-[#9a8a74] hover:border-[#3a3028] border")}>
         <span className="text-sm">{emoji}</span>
         <span>{th ? activeLabel : label}</span>
         {th && (
@@ -219,7 +219,7 @@ const FilterDropdown = ({ label, emoji, active, activeLabel, onClear, isOpen, on
           </div>
           {hasMore && (
             <div className={"absolute bottom-0 left-0 right-0 flex justify-center pb-1.5 pt-4 pointer-events-none " + (isLight ? "bg-gradient-to-t from-white to-transparent" : "bg-gradient-to-t from-[#0f0e0d] to-transparent")}>
-              <div className={"flex items-center justify-center w-6 h-6 rounded-full shadow-lg border " + (isLight ? "bg-white border-stone-200 text-stone-400" : "bg-[#1a1614] border-[#2a2520] text-[#4a3f32]")}>
+              <div className={"flex items-center justify-center w-6 h-6 rounded-full shadow-lg border " + (isLight ? "bg-white border-stone-200 text-stone-400" : "bg-[#1a1614] border-[#2a2520] text-[#8f7f6a]")}>
                 <ChevronDown size={12} />
               </div>
             </div>
@@ -253,7 +253,7 @@ const SidebarTopFavoritos = ({ isLight }) => {
   return (
     <div className={"rounded-xl border " + (isLight ? "border-stone-200 bg-white/50" : "border-[#2a2520] bg-[#0c0b0a]/50")}>
       <div className="flex items-center justify-between px-4 pt-4 pb-3">
-        <p className={"text-[12px] uppercase tracking-[0.2em] " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{lnd.topTitle}</p>
+        <p className={"text-[12px] uppercase tracking-[0.2em] " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{lnd.topTitle}</p>
         {topList.length > 0 && (
           <Link to="/top-favoritos" className="text-[9px] uppercase tracking-widest font-bold text-amber-600 hover:text-amber-500 transition-colors">
             {lnd.topViewAll} →
@@ -265,7 +265,7 @@ const SidebarTopFavoritos = ({ isLight }) => {
           {[1,2,3,4].map(i => <div key={i} className={"h-10 flex-1 rounded-lg animate-pulse " + (isLight ? "bg-stone-100" : "bg-white/5")} />)}
         </div>
       ) : topList.length === 0 ? (
-        <p className={"px-4 pb-4 text-[10px] " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{lnd.topEmpty}</p>
+        <p className={"px-4 pb-4 text-[10px] " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{lnd.topEmpty}</p>
       ) : (
         <div className="px-3 pb-3 flex flex-col gap-1.5">
           {topList.map((a, i) => (
@@ -275,7 +275,7 @@ const SidebarTopFavoritos = ({ isLight }) => {
               <img src={sizedImage(a.imagen, "thumb")} alt={a.nombre} loading="lazy" decoding="async" className={"w-8 h-8 rounded-lg object-cover border shrink-0 " + (isLight ? "border-stone-200" : "border-[#2a2520]")} />
               <div className="min-w-0 flex-1">
                 <p className={"text-[12px] font-black uppercase italic truncate group-hover/fav:text-amber-500 transition-colors " + (isLight ? "text-stone-800" : "text-[#f5e6c8]")}>{a.nombre}</p>
-                <p className={"text-[11px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{a.count} {lnd.topUsers}</p>
+                <p className={"text-[11px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{a.count} {lnd.topUsers}</p>
               </div>
             </Link>
           ))}
@@ -391,10 +391,10 @@ const LandingPage = () => {
               <ShieldCheck className="text-amber-500" size={18} />
               <div>
                 <p className={"font-bold text-[11px] uppercase tracking-wider " + (isLight ? "text-stone-900" : "text-[#f5e6c8]")}>{lnd.logoutTitle}</p>
-                <p className={"text-[9px] uppercase tracking-widest " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{lnd.logoutSub}</p>
+                <p className={"text-[9px] uppercase tracking-widest " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{lnd.logoutSub}</p>
               </div>
             </div>
-            <button onClick={() => setShowLogoutMsg(false)} aria-label={tSection("a11y").close} className={"transition-colors " + (isLight ? "text-stone-400 hover:text-amber-600" : "text-[#4a3f32] hover:text-amber-500")}><X size={16} /></button>
+            <button onClick={() => setShowLogoutMsg(false)} aria-label={tSection("a11y").close} className={"transition-colors " + (isLight ? "text-stone-400 hover:text-amber-600" : "text-[#8f7f6a] hover:text-amber-500")}><X size={16} /></button>
           </div>
           <div className="h-[2px] w-full bg-stone-800">
             <div className={"h-full bg-amber-600 transition-all ease-linear " + (showLogoutMsg ? "w-0 duration-[5000ms]" : "w-full duration-0")} />
@@ -413,15 +413,15 @@ const LandingPage = () => {
             {/* Logo */}
             <div>
               <div className="w-9 h-[3px] bg-amber-600 mb-4" />
-              <p className={"text-[10px] tracking-[0.2em] uppercase mb-1 " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>PaleoArchivo</p>
-              <p className={"text-[11px] leading-relaxed " + (isLight ? "text-stone-500" : "text-[#4a3f32]")}>
+              <p className={"text-[10px] tracking-[0.2em] uppercase mb-1 " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>PaleoArchivo</p>
+              <p className={"text-[11px] leading-relaxed " + (isLight ? "text-stone-500" : "text-[#8f7f6a]")}>
                 {lnd.tagline}
               </p>
             </div>
 
             {/* Stats */}
             <div className={"rounded-xl border p-3.5 " + (isLight ? "border-stone-200 bg-white/50" : "border-[#2a2520] bg-[#0c0b0a]/50")}>
-              <p className={"text-[9px] uppercase tracking-[0.2em] mb-2.5 " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>
+              <p className={"text-[9px] uppercase tracking-[0.2em] mb-2.5 " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>
                 {lnd.theArchive}
               </p>
               <div className="flex flex-col gap-1.5">
@@ -432,7 +432,7 @@ const LandingPage = () => {
                   { v: "4Ga", l: lnd.statYears },
                 ].map(({ v, l }) => (
                   <div key={String(v)} className="flex items-baseline justify-between gap-2">
-                    <span className={"text-[10px] leading-snug " + (isLight ? "text-stone-500" : "text-[#6b5e4e]")}>{l}</span>
+                    <span className={"text-[10px] leading-snug " + (isLight ? "text-stone-500" : "text-[#9a8a74]")}>{l}</span>
                     <span className="text-amber-600 font-black text-sm font-mono shrink-0">{v}</span>
                   </div>
                 ))}
@@ -477,12 +477,12 @@ const LandingPage = () => {
             ].map(({ v, l }) => (
               <div key={String(v)} className="flex items-baseline gap-1">
                 <span className="text-amber-600 font-black text-sm font-mono">{v}</span>
-                <span className={"text-[9px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{l}</span>
+                <span className={"text-[9px] uppercase tracking-wide " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{l}</span>
               </div>
             ))}
           </div>
           <div className={"w-px h-5 " + (isLight ? "bg-stone-200" : "bg-[#2a2520]")} />
-          <Link to="/archivo" className={"flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest transition-colors group " + (isLight ? "text-stone-500 hover:text-amber-600" : "text-[#6b5e4e] hover:text-amber-500")}>
+          <Link to="/archivo" className={"flex items-center gap-1.5 text-[10px] font-black uppercase tracking-widest transition-colors group " + (isLight ? "text-stone-500 hover:text-amber-600" : "text-[#9a8a74] hover:text-amber-500")}>
             {lnd.archive}
             <ArrowRight size={11} className="group-hover:translate-x-0.5 transition-transform" />
           </Link>
@@ -495,14 +495,14 @@ const LandingPage = () => {
           <div className="mb-8">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-6 h-[3px] bg-amber-600" />
-              <p className={"text-[10px] tracking-[0.2em] uppercase " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>
+              <p className={"text-[10px] tracking-[0.2em] uppercase " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>
                 {lnd.eyebrow}
               </p>
             </div>
             <h1 className={"text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.05] mb-3 uppercase " + (isLight ? "text-stone-900" : "text-[#f5e6c8]")}>
               {lnd.heroTitle}{" "}<span className="text-amber-600">{lnd.heroTitleAccent}</span>
             </h1>
-            <p className={"text-sm leading-relaxed max-w-xl " + (isLight ? "text-stone-500" : "text-[#6b5e4e]")}>
+            <p className={"text-sm leading-relaxed max-w-xl " + (isLight ? "text-stone-500" : "text-[#9a8a74]")}>
               {lnd.heroSubtitle}
             </p>
           </div>
@@ -513,16 +513,16 @@ const LandingPage = () => {
           <div className="flex gap-3 items-stretch mb-3" ref={searchRef}>
             <div className="relative flex-1 min-w-0">
               <div className="absolute inset-y-0 left-5 flex items-center pointer-events-none">
-                <Search className={"transition-colors " + (searchTerm ? "text-amber-500" : isLight ? "text-stone-400" : "text-[#4a3f32]")} size={20} />
+                <Search className={"transition-colors " + (searchTerm ? "text-amber-500" : isLight ? "text-stone-400" : "text-[#8f7f6a]")} size={20} />
               </div>
               <input type="text" value={searchTerm} onChange={(e) => { setSearchTerm(e.target.value); if (e.target.value) setShowDropdown(true); }}
                 placeholder={lnd.searchPlaceholder.toUpperCase()}
                 aria-label={lnd.searchPlaceholder}
-                className={"w-full border rounded-xl py-4 pl-14 pr-12 text-sm font-mono tracking-widest focus:outline-none focus:border-amber-600/50 transition-all uppercase " + (isLight ? "bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-300" : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#2a2520] focus:border-amber-600")}
+                className={"w-full border rounded-xl py-4 pl-14 pr-12 text-sm font-mono tracking-widest focus:outline-none focus:border-amber-600/50 transition-all uppercase " + (isLight ? "bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-300" : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#8f7f6a] focus:border-amber-600")}
               />
               {searchTerm && (
                 <button onClick={() => { setSearchTerm(""); if (!anyFilter) setShowDropdown(false); }} aria-label={tSection("a11y").clearSearch}
-                  className={"absolute inset-y-0 right-5 flex items-center transition-colors " + (isLight ? "text-stone-400 hover:text-amber-600" : "text-[#4a3f32] hover:text-amber-500")}>
+                  className={"absolute inset-y-0 right-5 flex items-center transition-colors " + (isLight ? "text-stone-400 hover:text-amber-600" : "text-[#8f7f6a] hover:text-amber-500")}>
                   <X size={18} />
                 </button>
               )}
@@ -538,13 +538,13 @@ const LandingPage = () => {
                           <img src={sizedImage(dino.imagen, "thumb")} alt={dino.nombre} loading="lazy" decoding="async" className={"w-11 h-11 object-cover rounded-xl border " + (isLight ? "border-stone-200" : "border-[#2a2520]")} />
                           <div className="text-left">
                             <p className={"font-black uppercase italic group-hover/item:text-amber-500 transition-colors text-sm " + (isLight ? "text-stone-900" : "text-[#f5e6c8]")}>{dino.nombre}</p>
-                            <p className={"text-[10px] uppercase tracking-widest mt-0.5 " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}><AnimalNickname animal={dino} /></p>
+                            <p className={"text-[10px] uppercase tracking-widest mt-0.5 " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}><AnimalNickname animal={dino} /></p>
                           </div>
                         </div>
                         <span className={"text-[10px] font-bold px-2.5 py-1 rounded-lg border uppercase tracking-tighter shrink-0 " + th.bg + " " + th.text + " " + th.border}>{getDietLabel(dino.dieta, lang)}</span>
                       </Link>
                     );
-                  }) : <div className={"p-5 text-sm uppercase tracking-[0.2em] " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>{lnd.noResults}</div>}
+                  }) : <div className={"p-5 text-sm uppercase tracking-[0.2em] " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{lnd.noResults}</div>}
                 </div>
               )}
             </div>
@@ -561,19 +561,19 @@ const LandingPage = () => {
               <FilterDropdown label={lnd.filterDiets} emoji="🦴" active={activeDiet ? getDietConfig(activeDiet).color : null} activeLabel={getDietLabel(activeDiet, lang)} onClear={() => setActiveDiet("")} isOpen={dietOpen} onToggle={() => { setDietOpen(d => !d); setTypeOpen(false); setSizeOpen(false); }} isLight={isLight}>
                 {usedDiets.map((dieta) => {
                   const cfg = getDietConfig(dieta); const th = cfg.color; const isActive = activeDiet === dieta;
-                  return (<button key={dieta} onClick={() => { setActiveDiet(isActive ? "" : dieta); setDietOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className="text-base shrink-0">{cfg.emoji}</span><span>{getDietLabel(dieta, lang)}</span></button>);
+                  return (<button key={dieta} onClick={() => { setActiveDiet(isActive ? "" : dieta); setDietOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#9a8a74]"))}><span className="text-base shrink-0">{cfg.emoji}</span><span>{getDietLabel(dieta, lang)}</span></button>);
                 })}
               </FilterDropdown>
               <FilterDropdown label={lnd.filterTypes} emoji="🦕" active={activeType ? groupTheme(activeType) : null} activeLabel={activeType ? cladeLabel(activeType, lang) : ""} onClear={() => setActiveType("")} isOpen={typeOpen} onToggle={() => { setTypeOpen(t => !t); setDietOpen(false); setSizeOpen(false); }} isLight={isLight}>
                 {availableTypes.map((tipo) => {
                   const th = groupTheme(tipo); const isActive = activeType === tipo;
-                  return (<button key={tipo} onClick={() => { setActiveType(isActive ? "" : tipo); setTypeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} /><span>{cladeLabel(tipo, lang)}</span></button>);
+                  return (<button key={tipo} onClick={() => { setActiveType(isActive ? "" : tipo); setTypeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#9a8a74]"))}><span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} /><span>{cladeLabel(tipo, lang)}</span></button>);
                 })}
               </FilterDropdown>
               <FilterDropdown label={lnd.size} emoji="📏" active={activeSizeCfg ? activeSizeCfg.theme : null} activeLabel={activeSizeCfg ? sizeNames[activeSizeCfg.id] : ""} onClear={() => setActiveSize("")} isOpen={sizeOpen} onToggle={() => { setSizeOpen(s => !s); setDietOpen(false); setTypeOpen(false); }} isLight={isLight}>
                 {SIZE_CATEGORIES.map((size) => {
                   const th = size.theme; const isActive = activeSize === size.id; const label = sizeNames[size.id];
-                  return (<button key={size.id} onClick={() => { setActiveSize(isActive ? "" : size.id); setSizeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#6b5e4e]"))}><span className="text-base shrink-0">{size.emoji}</span><span>{label}</span></button>);
+                  return (<button key={size.id} onClick={() => { setActiveSize(isActive ? "" : size.id); setSizeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#9a8a74]"))}><span className="text-base shrink-0">{size.emoji}</span><span>{label}</span></button>);
                 })}
               </FilterDropdown>
               <Link to={advancedSearchPath}
@@ -582,7 +582,7 @@ const LandingPage = () => {
               </Link>
               {anyFilter && (
                 <button onClick={() => { setActiveDiet(""); setActiveType(""); setActiveSize(""); if (!searchTerm) setShowDropdown(false); }}
-                  className={"flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all " + (isLight ? "text-stone-400 hover:text-stone-600" : "text-[#4a3f32] hover:text-[#6b5e4e]")}>
+                  className={"flex items-center gap-1.5 px-3 py-2.5 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all " + (isLight ? "text-stone-400 hover:text-stone-600" : "text-[#8f7f6a] hover:text-[#9a8a74]")}>
                   <X size={14} /> {lnd.clearFilters}
                 </button>
               )}
@@ -604,7 +604,7 @@ const LandingPage = () => {
           {/* Divisor con label */}
           <div className="flex items-center gap-3 mb-6">
             <div className={"flex-1 h-px " + (isLight ? "bg-stone-200" : "bg-[#2a2520]")} />
-            <span className={"text-[13px] tracking-[0.2em] uppercase " + (isLight ? "text-stone-400" : "text-[#4a3f32]")}>
+            <span className={"text-[13px] tracking-[0.2em] uppercase " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>
               {lnd.selectEra}
             </span>
             <div className={"flex-1 h-px " + (isLight ? "bg-stone-200" : "bg-[#2a2520]")} />

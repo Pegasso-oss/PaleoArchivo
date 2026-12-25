@@ -43,13 +43,13 @@ const Login = () => {
   const inputStyles = `w-full border rounded-xl py-4 pl-12 pr-12 text-lg focus:outline-none font-mono transition-all ${
     isLight
       ? "bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-300 focus:border-amber-500"
-      : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#2a2520] focus:border-amber-600"
+      : "bg-[#0f0e0d] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#8f7f6a] focus:border-amber-600"
   }`;
 
-  const labelStyles = "block text-[11px] tracking-[0.12em] font-bold uppercase mb-2 " + (isLight ? "text-stone-400" : "text-[#4a3f32]");
+  const labelStyles = "block text-[11px] tracking-[0.12em] font-bold uppercase mb-2 " + (isLight ? "text-stone-400" : "text-[#8f7f6a]");
 
   const eyeStyles = `absolute right-4 top-1/2 -translate-y-1/2 transition-colors hover:scale-110 active:scale-95 ${
-    isLight ? "text-stone-300 hover:text-amber-600" : "text-[#4a3f32] hover:text-amber-500"
+    isLight ? "text-stone-300 hover:text-amber-600" : "text-[#8f7f6a] hover:text-amber-500"
   }`;
 
   return (
@@ -67,7 +67,7 @@ const Login = () => {
         {/* Top */}
         <div>
           <div className="w-9 h-[3px] bg-amber-600 mb-8" />
-          <p className={`text-[11px] tracking-[0.15em] uppercase ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+          <p className={`text-[11px] tracking-[0.15em] uppercase ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
             PaleoArchivo
           </p>
         </div>
@@ -77,7 +77,7 @@ const Login = () => {
           <p className={`text-5xl font-black leading-[1.1] tracking-tight mb-4 ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>
             {lg.heroTitle.split("\n").map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)}
           </p>
-          <p className={`text-sm leading-relaxed ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
+          <p className={`text-sm leading-relaxed ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>
             {lg.heroText.split("\n").map((line, i) => <React.Fragment key={i}>{i > 0 && <br />}{line}</React.Fragment>)}
           </p>
         </div>
@@ -102,7 +102,7 @@ const Login = () => {
           {/* Logo pequeño */}
           <div className="flex items-center gap-3 mb-12">
             <img src={BrachioSkull} alt="Logo" className="w-10 h-10 object-contain opacity-80" />
-            <span className={`text-[18px] tracking-[0.12em] uppercase ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+            <span className={`text-[18px] tracking-[0.12em] uppercase ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
               PaleoArchivo
             </span>
           </div>
@@ -111,7 +111,7 @@ const Login = () => {
           <h1 className={`text-3xl font-black tracking-tight mb-1 ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>
             {lg.title}
           </h1>
-          <p className={`text-sm mb-10 ${isLight ? "text-stone-400" : "text-[#6b5e4e]"}`}>
+          <p className={`text-sm mb-10 ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>
             {lg.intro}
           </p>
 
@@ -120,7 +120,7 @@ const Login = () => {
             <div>
               <label htmlFor="login-identifier" className={labelStyles}>{lg.userOrEmail}</label>
               <div className="relative">
-                <User className={`absolute left-4 top-1/2 -translate-y-1/2 ${isLight ? "text-stone-300" : "text-[#4a3f32]"}`} size={18} />
+                <User className={`absolute left-4 top-1/2 -translate-y-1/2 ${isLight ? "text-stone-300" : "text-[#8f7f6a]"}`} size={18} />
                 <input
                   id="login-identifier" type="text" required autoComplete="username"
                   placeholder={lg.userPlaceholder}
@@ -135,7 +135,7 @@ const Login = () => {
             <div>
               <label htmlFor="login-password" className={labelStyles}>{lg.password}</label>
               <div className="relative">
-                <Lock className={`absolute left-4 top-1/2 -translate-y-1/2 ${isLight ? "text-stone-300" : "text-[#4a3f32]"}`} size={18} />
+                <Lock className={`absolute left-4 top-1/2 -translate-y-1/2 ${isLight ? "text-stone-300" : "text-[#8f7f6a]"}`} size={18} />
                 <input
                   id="login-password" type={showPassword ? "text" : "password"} required autoComplete="current-password"
                   placeholder="••••••••"
@@ -159,7 +159,7 @@ const Login = () => {
           </form>
 
           {/* Footer */}
-          <p className={`mt-8 text-xs text-center uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+          <p className={`mt-8 text-xs text-center uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
             {lg.noAccount}{" "}
             <Link to="/register" className="text-amber-600 font-bold hover:underline">
               {lg.signUp}
@@ -169,7 +169,7 @@ const Login = () => {
           <p className="mt-3 text-center">
             <button
               onClick={() => navigate("/")}
-              className={`text-[11px] uppercase tracking-widest transition-colors ${isLight ? "text-stone-300 hover:text-stone-500" : "text-[#2a2520] hover:text-[#4a3f32]"}`}
+              className={`text-[11px] uppercase tracking-widest transition-colors ${isLight ? "text-stone-300 hover:text-stone-500" : "text-[#2a2520] hover:text-[#8f7f6a]"}`}
             >
               ← {lg.backHome}
             </button>

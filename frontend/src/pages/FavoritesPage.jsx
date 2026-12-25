@@ -192,7 +192,7 @@ const FavoritesPage = () => {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder={s("searchPlh")}
-                  className={`flex-1 py-4 text-sm tracking-[0.06em] uppercase font-mono outline-none bg-transparent ${isLight ? "text-stone-700 placeholder:text-stone-300" : "text-stone-300 placeholder:text-stone-700"}`}
+                  className={`flex-1 py-4 text-sm tracking-[0.06em] uppercase font-mono outline-none bg-transparent ${isLight ? "text-stone-700 placeholder:text-stone-300" : "text-stone-300 placeholder:text-[#8f7f6a]"}`}
                 />
                 {search && (
                   <button onClick={() => setSearch("")} className="text-stone-500 hover:text-amber-500 transition-colors">

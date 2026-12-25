@@ -70,7 +70,7 @@ const Field = ({ label, value, onChange, type = "text", placeholder, isLight, ma
           className={`w-full font-mono text-base px-4 py-3.5 rounded-xl border outline-none transition-all focus:border-amber-500/60
             ${isLight
               ? "bg-stone-50 border-stone-200 text-stone-900 placeholder:text-stone-300"
-              : "bg-black/20 border-white/[0.08] text-white placeholder:text-stone-700"}`}
+              : "bg-black/20 border-white/[0.08] text-white placeholder:text-[#8f7f6a]"}`}
         />
         {isPassword && (
           <button type="button" onClick={() => setShow(s => !s)}
@@ -94,7 +94,7 @@ function EraBar({ label, counts, total, isLight }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-2.5">
-        <span className={`font-mono text-[12px] font-bold uppercase tracking-widest ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>{label}</span>
+        <span className={`font-mono text-[12px] font-bold uppercase tracking-widest ${isLight ? "text-stone-500" : "text-[#9a8a74]"}`}>{label}</span>
         <span className={`font-mono text-[13px] font-black ${isLight ? "text-stone-700" : "text-[#f5e6c8]"}`}>{total}</span>
       </div>
       {total === 0 ? (
@@ -121,7 +121,7 @@ function EraBar({ label, counts, total, isLight }) {
             return (
               <div key={era} className="flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: ERA_COLORS[era].color }} />
-                <span className={`font-mono text-[11px] ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>{eraNames[era]} · {n}</span>
+                <span className={`font-mono text-[11px] ${isLight ? "text-stone-500" : "text-[#9a8a74]"}`}>{eraNames[era]} · {n}</span>
               </div>
             );
           })}
@@ -180,7 +180,7 @@ function StatsSection({ user, favAnimals, isLight, pr }) {
             <div className="absolute inset-x-0 top-0 h-[2px]" style={{ backgroundColor: color }} />
             <div className="flex items-center gap-1.5 mt-1" style={{ color }}>
               {icon}
-              <span className={`font-mono text-[11px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{label}</span>
+              <span className={`font-mono text-[11px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>{label}</span>
             </div>
             <p className="font-mono text-3xl font-black" style={{ color }}>{value}</p>
           </div>
@@ -190,7 +190,7 @@ function StatsSection({ user, favAnimals, isLight, pr }) {
         <div className="flex items-center gap-3 px-5 py-4 rounded-xl border"
           style={{ borderColor: ERA_COLORS[eraFavorita].border, background: ERA_COLORS[eraFavorita].bg }}>
           <span className="w-2 h-2 rounded-full shrink-0" style={{ backgroundColor: ERA_COLORS[eraFavorita].color }} />
-          <span className={`font-mono text-[11px] uppercase tracking-widest ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>
+          <span className={`font-mono text-[11px] uppercase tracking-widest ${isLight ? "text-stone-500" : "text-[#9a8a74]"}`}>
             {pr.section.eraFavorite}
           </span>
           <span className="font-mono text-[14px] font-black uppercase tracking-wide ml-auto" style={{ color: ERA_COLORS[eraFavorita].color }}>
@@ -263,9 +263,9 @@ function HistorySection({ history, isLight, pr }) {
                 <p className={`font-mono text-sm font-bold uppercase tracking-wide truncate leading-tight mb-1 ${isLight ? "text-stone-800" : "text-[#f5e6c8]"}`}>
                   {animal.nombre}
                 </p>
-                <p className={`font-mono text-[11px] truncate ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>{periodNames[animal.era]}</p>
+                <p className={`font-mono text-[11px] truncate ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>{periodNames[animal.era]}</p>
               </div>
-              <span className={`font-mono text-[11px] shrink-0 ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+              <span className={`font-mono text-[11px] shrink-0 ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
                 {formatDate(entry.visitedAt)}
               </span>
             </button>
@@ -276,7 +276,7 @@ function HistorySection({ history, isLight, pr }) {
         <button onClick={() => setVisible(v => v + 8)}
           className={`mt-3 w-full py-3 rounded-xl border font-mono text-[11px] uppercase tracking-widest transition-all
             ${isLight ? "border-stone-200 text-stone-400 hover:border-stone-400 hover:text-stone-600"
-                      : "border-[#2a2520] text-[#4a3f32] hover:border-[#3a3028] hover:text-[#6b5e4e]"}`}>
+                      : "border-[#2a2520] text-[#8f7f6a] hover:border-[#3a3028] hover:text-[#9a8a74]"}`}>
           {Math.min(8, history.length - visible)} {pr.section.showMore} · {history.length - visible - Math.min(8, history.length - visible)} {pr.section.remaining}
         </button>
       )}
@@ -394,7 +394,7 @@ function MedallasGrid({ user, favAnimals, isLight }) {
               </span>
             )}
           </div>
-          <p className={`font-mono text-[10px] mb-1.5 ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+          <p className={`font-mono text-[10px] mb-1.5 ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
             {achT[ach.id].desc}
           </p>
           <p className={`font-mono text-[10px] font-bold ${unlocked ? "text-amber-500" : isLight ? "text-stone-500" : "text-stone-500"}`}>
@@ -410,7 +410,7 @@ function MedallasGrid({ user, favAnimals, isLight }) {
       {/* Botón acordeón — solo móvil */}
       <button
         className={`md:hidden w-full flex items-center justify-between px-3 py-2 rounded-xl border mb-2 transition-all
-          ${isLight ? "border-stone-200 text-stone-500" : "border-[#2a2520] text-[#6b5e4e]"}`}
+          ${isLight ? "border-stone-200 text-stone-500" : "border-[#2a2520] text-[#9a8a74]"}`}
         onClick={() => setOpen(o => !o)}
       >
         <span className="font-mono text-[10px] uppercase tracking-widest">
@@ -451,7 +451,7 @@ function MedallasGrid({ user, favAnimals, isLight }) {
                       <div className={`mt-1 h-1.5 rounded-full overflow-hidden ${isLight ? "bg-stone-200" : "bg-white/10"}`}>
                         <div className="h-full bg-amber-500 rounded-full" style={{ width: `${pct}%` }} />
                       </div>
-                      <p className={`font-mono text-[10px] mt-0.5 ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+                      <p className={`font-mono text-[10px] mt-0.5 ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
                         {progress} / {ach.total}
                       </p>
                     </>
@@ -702,7 +702,7 @@ const ProfilePage = () => {
             <Divider label={pr.section.stats} isLight={isLight} />
             <div className="flex items-center gap-2 mb-4">
               <BarChart2 size={14} className="text-amber-600" />
-              <span className={`font-mono text-[12px] uppercase tracking-widest font-bold ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>
+              <span className={`font-mono text-[12px] uppercase tracking-widest font-bold ${isLight ? "text-stone-500" : "text-[#9a8a74]"}`}>
                 {pr.section.statsSubtitle}
               </span>
             </div>
@@ -716,7 +716,7 @@ const ProfilePage = () => {
                 ${isLight ? "border-stone-200 hover:border-stone-300" : "border-[#2a2520] hover:border-[#3a3028]"}`}>
               <div className="flex items-center gap-2">
                 <Clock size={14} className="text-amber-600" />
-                <span className={`font-mono text-[12px] uppercase tracking-widest font-bold ${isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>
+                <span className={`font-mono text-[12px] uppercase tracking-widest font-bold ${isLight ? "text-stone-500" : "text-[#9a8a74]"}`}>
                   {showHistory
                     ? (pr.section.historyHide)
                     : (pr.section.historyShow)}
@@ -724,11 +724,11 @@ const ProfilePage = () => {
               </div>
               <div className="flex items-center gap-3">
                 {user?.history?.length > 0 && (
-                  <span className={`font-mono text-[11px] ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>
+                  <span className={`font-mono text-[11px] ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>
                     {user.history.length} / 50
                   </span>
                 )}
-                <span className={`transition-transform duration-200 text-sm ${showHistory ? "rotate-180" : ""} ${isLight ? "text-stone-400" : "text-[#4a3f32]"}`}>▾</span>
+                <span className={`transition-transform duration-200 text-sm ${showHistory ? "rotate-180" : ""} ${isLight ? "text-stone-400" : "text-[#8f7f6a]"}`}>▾</span>
               </div>
             </button>
             {showHistory && <HistorySection history={user?.history || []} isLight={isLight} pr={pr} />}

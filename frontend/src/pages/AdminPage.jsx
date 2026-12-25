@@ -43,7 +43,7 @@ const EDITOR_TABS = new Set(["animals", "revisions"]);
 function StatsTab({ isLight }) {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
-  const muted = isLight ? "text-stone-400" : "text-[#6b5e4e]";
+  const muted = isLight ? "text-stone-400" : "text-[#9a8a74]";
 
   useEffect(() => {
     axios.get(`${ADMIN_URL}/stats`, { headers: adminHeaders() })
@@ -83,7 +83,7 @@ function StatsTab({ isLight }) {
             <div key={a._id} className={`flex items-center gap-5 px-6 py-4 ${i < data.topAnimals.length - 1 ? isLight ? "border-b border-stone-100" : "border-b border-[#1a1816]" : ""}`}>
               <span className={`font-mono text-[13px] font-black w-6 text-center ${i === 0 ? "text-amber-500" : muted}`}>{i + 1}</span>
               <span className={`font-mono text-[13px] font-bold flex-1 uppercase ${isLight ? "text-stone-800" : "text-[#f5e6c8]"}`}>{a.nombre}</span>
-              <span className={`font-mono text-[12px] px-3 py-1 rounded-lg ${isLight ? "bg-stone-100 text-stone-500" : "bg-white/5 text-[#6b5e4e]"}`}>{a.count} visitas</span>
+              <span className={`font-mono text-[12px] px-3 py-1 rounded-lg ${isLight ? "bg-stone-100 text-stone-500" : "bg-white/5 text-[#9a8a74]"}`}>{a.count} visitas</span>
             </div>
           ))}
         </div>
@@ -101,7 +101,7 @@ function UsersTab({ isLight, onSelectUser }) {
   const [users, setUsers]     = useState([]);
   const [q, setQ]             = useState("");
   const [loading, setLoading] = useState(true);
-  const muted = isLight ? "text-stone-400" : "text-[#6b5e4e]";
+  const muted = isLight ? "text-stone-400" : "text-[#9a8a74]";
 
   const search = async () => {
     setLoading(true);
@@ -130,9 +130,9 @@ function UsersTab({ isLight, onSelectUser }) {
         <Search size={14} className={muted} />
         <input value={q} onChange={e => setQ(e.target.value)} onKeyDown={e => e.key === "Enter" && search()}
           placeholder="Buscar por nombre o email..."
-          className={`flex-1 bg-transparent font-mono text-[14px] outline-none ${isLight ? "text-stone-800 placeholder:text-stone-300" : "text-[#f5e6c8] placeholder:text-[#3a3028]"}`} />
+          className={`flex-1 bg-transparent font-mono text-[14px] outline-none ${isLight ? "text-stone-800 placeholder:text-stone-300" : "text-[#f5e6c8] placeholder:text-[#8f7f6a]"}`} />
         <button onClick={search} className={`font-mono text-[10px] uppercase tracking-widest px-3 py-1.5 rounded-lg transition-all
-          ${isLight ? "bg-stone-100 text-stone-500 hover:bg-stone-200" : "bg-white/5 text-[#6b5e4e] hover:bg-white/10"}`}>
+          ${isLight ? "bg-stone-100 text-stone-500 hover:bg-stone-200" : "bg-white/5 text-[#9a8a74] hover:bg-white/10"}`}>
           {loading ? <RefreshCw size={12} className="animate-spin" /> : "Buscar"}
         </button>
       </div>
@@ -141,7 +141,7 @@ function UsersTab({ isLight, onSelectUser }) {
       <div className={`rounded-2xl border overflow-hidden ${isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]"}`}>
         {/* Header tabla */}
         <div className={`grid grid-cols-[2fr_2fr_1fr_1fr_1fr_auto] gap-4 px-6 py-3 border-b text-[12px] font-mono uppercase tracking-widest
-          ${isLight ? "border-stone-100 bg-stone-50 text-stone-400" : "border-[#1a1816] bg-[#0c0b0a] text-[#4a3f32]"}`}>
+          ${isLight ? "border-stone-100 bg-stone-50 text-stone-400" : "border-[#1a1816] bg-[#0c0b0a] text-[#8f7f6a]"}`}>
           <span>Usuario</span>
           <span>ID</span>
           <span>Favs</span>
@@ -207,7 +207,7 @@ function UsersTab({ isLight, onSelectUser }) {
 
 // ── User detail drawer ─────────────────────────────────────────────────────
 function UserDrawer({ user, isLight, onClose }) {
-  const muted  = isLight ? "text-stone-400"   : "text-[#6b5e4e]";
+  const muted  = isLight ? "text-stone-400"   : "text-[#9a8a74]";
   const border = isLight ? "border-stone-200" : "border-[#2a2520]";
 
   if (!user) return null;
@@ -266,7 +266,7 @@ function AchievementsTab({ isLight }) {
   const [userData, setUserData] = useState(null);
   const [loading, setLoading]   = useState(false);
   const [msg, setMsg]           = useState("");
-  const muted  = isLight ? "text-stone-400"   : "text-[#6b5e4e]";
+  const muted  = isLight ? "text-stone-400"   : "text-[#9a8a74]";
 
   const load = async () => {
     if (!userId.trim()) return;
@@ -300,7 +300,7 @@ function AchievementsTab({ isLight }) {
         <input value={userId} onChange={e => setUserId(e.target.value)} onKeyDown={e => e.key === "Enter" && load()}
           placeholder="ID de MongoDB del usuario..."
           className={`flex-1 px-4 py-3 rounded-xl border font-mono text-[14px] outline-none transition-all
-            ${isLight ? "bg-white border-stone-200 text-stone-800 placeholder:text-stone-300" : "bg-[#0f0e0c] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#3a3028]"}`} />
+            ${isLight ? "bg-white border-stone-200 text-stone-800 placeholder:text-stone-300" : "bg-[#0f0e0c] border-[#2a2520] text-[#f5e6c8] placeholder:text-[#8f7f6a]"}`} />
         <button onClick={load}
           className="px-5 py-3 rounded-xl bg-red-500 text-white font-mono text-[11px] uppercase tracking-widest hover:bg-red-400 transition-all">
           {loading ? <RefreshCw size={13} className="animate-spin" /> : "Buscar"}
@@ -398,7 +398,7 @@ function SuggestionsTab({ isLight }) {
   const [users, setUsers]       = useState([]);
   const [loading, setLoading]   = useState(true);
   const [selected, setSelected] = useState(null);
-  const muted  = isLight ? "text-stone-400"   : "text-[#6b5e4e]";
+  const muted  = isLight ? "text-stone-400"   : "text-[#9a8a74]";
 
   const ESTADOS = [
     { id: "abierto",      label: "Abierto",      color: "text-green-400",  bg: "bg-green-400/10",  border: "border-green-400/30"  },
@@ -431,7 +431,7 @@ function SuggestionsTab({ isLight }) {
     <div className="flex flex-col gap-4">
       <div className={`rounded-2xl border overflow-hidden ${isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]"}`}>
         <div className={`grid grid-cols-[2fr_1fr_1fr_auto] gap-4 px-6 py-3 border-b text-[12px] font-mono uppercase tracking-widest
-          ${isLight ? "border-stone-100 bg-stone-50 text-stone-400" : "border-[#1a1816] bg-[#0c0b0a] text-[#4a3f32]"}`}>
+          ${isLight ? "border-stone-100 bg-stone-50 text-stone-400" : "border-[#1a1816] bg-[#0c0b0a] text-[#8f7f6a]"}`}>
           <span>Usuario</span>
           <span>Sugerencias</span>
           <span>Miembro desde</span>
@@ -568,7 +568,7 @@ function AnimalsTab({ isLight, onEdit }) {
   const [query, setQuery] = useState("");
   const [era, setEra] = useState("");
   const [onlyIssues, setOnlyIssues] = useState(false);
-  const muted = isLight ? "text-stone-400" : "text-[#6b5e4e]";
+  const muted = isLight ? "text-stone-400" : "text-[#9a8a74]";
   const panel = isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]";
 
   const catalog = useMemo(
@@ -639,7 +639,7 @@ function AnimalsTab({ isLight, onEdit }) {
               <Search size={15} className={muted} />
               <input value={query} onChange={event => setQuery(event.target.value)}
                 placeholder="Buscar por nombre, dieta, grupo o período"
-                className={`w-full bg-transparent outline-none font-mono text-[12px] ${isLight ? "text-stone-900 placeholder:text-stone-400" : "text-[#f5e6c8] placeholder:text-[#6b5e4e]"}`} />
+                className={`w-full bg-transparent outline-none font-mono text-[12px] ${isLight ? "text-stone-900 placeholder:text-stone-400" : "text-[#f5e6c8] placeholder:text-[#9a8a74]"}`} />
             </label>
             <select value={era} onChange={event => setEra(event.target.value)}
               aria-label="Filtrar por período"
@@ -685,12 +685,12 @@ function AnimalsTab({ isLight, onEdit }) {
                   {animalIssues.length > 0 && <span className="hidden sm:inline-flex rounded-md bg-red-500/10 px-2 py-1 font-mono text-[9px] uppercase tracking-widest font-black text-red-400">Revisar</span>}
                   <button onClick={() => onEdit(animal.id)}
                     aria-label={`Editar la ficha de ${animal.nombre}`}
-                    className={`p-2 rounded-lg transition-colors ${isLight ? "text-stone-400 hover:bg-amber-100 hover:text-amber-700" : "text-[#6b5e4e] hover:bg-amber-500/10 hover:text-amber-400"}`}>
+                    className={`p-2 rounded-lg transition-colors ${isLight ? "text-stone-400 hover:bg-amber-100 hover:text-amber-700" : "text-[#9a8a74] hover:bg-amber-500/10 hover:text-amber-400"}`}>
                     <Pencil size={15} />
                   </button>
                   <button onClick={() => navigate(`/animal/${encodeURIComponent(animal.nombre)}`)}
                     aria-label={`Abrir ficha de ${animal.nombre}`}
-                    className={`p-2 rounded-lg transition-colors ${isLight ? "text-stone-400 hover:bg-amber-100 hover:text-amber-700" : "text-[#6b5e4e] hover:bg-amber-500/10 hover:text-amber-400"}`}>
+                    className={`p-2 rounded-lg transition-colors ${isLight ? "text-stone-400 hover:bg-amber-100 hover:text-amber-700" : "text-[#9a8a74] hover:bg-amber-500/10 hover:text-amber-400"}`}>
                     <ExternalLink size={15} />
                   </button>
                 </div>
@@ -725,7 +725,7 @@ export default function AdminPage() {
   const bg     = isLight ? "bg-[#f5f2ed]" : "bg-[#0a0908]";
   const bgCard = isLight ? "bg-white"      : "bg-[#0f0e0c]";
   const border = isLight ? "border-stone-200" : "border-[#2a2520]";
-  const muted  = isLight ? "text-stone-400"   : "text-[#6b5e4e]";
+  const muted  = isLight ? "text-stone-400"   : "text-[#9a8a74]";
 
   useEffect(() => {
     if (!adminToken()) return;
@@ -816,7 +816,7 @@ export default function AdminPage() {
               className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl font-mono text-[13px] uppercase tracking-widest transition-all text-left
                 ${tab === id
                   ? "bg-red-500 text-white"
-                  : isLight ? "text-stone-500 hover:bg-stone-100 hover:text-stone-700" : "text-[#6b5e4e] hover:bg-white/5 hover:text-[#f5e6c8]"}`}>
+                  : isLight ? "text-stone-500 hover:bg-stone-100 hover:text-stone-700" : "text-[#9a8a74] hover:bg-white/5 hover:text-[#f5e6c8]"}`}>
               <Icon size={14} /> {label}
             </button>
           ))}
@@ -846,7 +846,7 @@ export default function AdminPage() {
           {tabs.map(({ id, label, icon: Icon }) => (
             <button key={id} onClick={() => { setTab(id); setSelectedUser(null); setEditing(null); }}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-lg font-mono text-[10px] uppercase tracking-widest whitespace-nowrap transition-all
-                ${tab === id ? "bg-red-500 text-white" : isLight ? "text-stone-500" : "text-[#6b5e4e]"}`}>
+                ${tab === id ? "bg-red-500 text-white" : isLight ? "text-stone-500" : "text-[#9a8a74]"}`}>
               <Icon size={12} /> {label}
             </button>
           ))}

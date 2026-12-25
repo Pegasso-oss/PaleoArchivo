@@ -40,7 +40,7 @@
 
 ## 📍 Estado del proyecto
 
-**Versión actual: v0.10 — Fichas completas.** El archivo reúne 219 fichas de 17 períodos geológicos, organizadas en un árbol de 132 clados que va de la Vida a cada especie. Cada ficha es un artículo de seis secciones con fuentes, escrito en español, inglés, francés e italiano, y la interfaz está traducida a los cuatro idiomas, comprobado en cada cambio.
+**Versión actual: v0.10 — Fichas completas.** El archivo reúne 220 fichas de 17 períodos geológicos, organizadas en un árbol de 132 clados que va de la Vida a cada especie. Cada ficha es un artículo de seis secciones con fuentes, escrito en español, inglés, francés e italiano, y la interfaz está traducida a los cuatro idiomas, comprobado en cada cambio.
 
 La ambición del proyecto es convertirse en una referencia de divulgación paleontológica en cuatro idiomas: fichas tan completas como un artículo de enciclopedia, interfaz traducida de verdad y un catálogo editable con garantías. El [roadmap](#️-roadmap) recoge el camino.
 
@@ -99,7 +99,7 @@ La ambición del proyecto es convertirse en una referencia de divulgación paleo
 
 ## 🗂️ Catálogo
 
-**219 fichas** en **17 períodos geológicos**:
+**220 fichas** en **17 períodos geológicos**:
 
 | Era | Periodos |
 |---|---|
@@ -176,7 +176,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 | Contenido | Ordovícico de 8 a 10 fichas (Megalograptus y Pentecopterus): catálogo a 214 fichas |
 | Contenido | Paleoceno de 9 a 10 fichas (Chriacus) y Oligoceno de 9 a 10 (Janjucetus): catálogo a 216 fichas |
 | Contenido | Carbonífero de 10 a 11 fichas (Edestus) y Silúrico de 10 a 11 (Parioscorpio): catálogo a 218 fichas |
-| Contenido | Mioceno de 13 a 14 fichas (Odobenocetops): catálogo a 219 fichas |
+| Contenido | Mioceno de 13 a 14 fichas (Odobenocetops) y Cámbrico de 11 a 12 (Titanokorys): catálogo a 220 fichas |
 
 ### 🗄️ v0.11 — Plataforma editorial
 

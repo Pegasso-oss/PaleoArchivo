@@ -34,6 +34,7 @@ export const ANIMAL_COORDS = {
   "HAIKOUICHTHYS": { lon: 102.8, lat: 24.7, region: "asia", site: "Haikou, Chengjiang, Yunnan, China" },
   "WAPTIA": { lon: -116.5, lat: 51.4, region: "north-america", site: "Esquisto de Burgess, Columbia Británica, Canadá" },
   "LEANCHOILIA": { lon: -116.5, lat: 51.4, region: "north-america", site: "Esquisto de Burgess, Columbia Británica, Canadá" },
+  "TITANOKORYS": { lon: -116.049167, lat: 50.883056, region: "north-america", site: "Marble Canyon, Parque Nacional Kootenay, Columbia Británica, Canadá" },
   // Ordovícico
   "EURYPTERIDA": { lon: 15, lat: 55, region: "europe", site: "Europa / Norteamérica" },
   "CAMEROCERAS": { lon: -85, lat: 43, region: "north-america", site: "Ohio / Ontario" },

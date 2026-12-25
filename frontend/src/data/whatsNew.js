@@ -128,13 +128,19 @@ export const WHATS_NEW = {
     },
     {
       emoji: "🦭",
-      title: { es: "Más Mioceno", en: "More Miocene", fr: "Plus de Miocène", it: "Più Miocene" },
+      title: { es: "Más Mioceno y Cámbrico", en: "More Miocene and Cambrian", fr: "Plus de Miocène et de Cambrien", it: "Più Miocene e Cambriano" },
       paragraphs: [
         {
-          es: "[Odobenocetops](/animal/odobenocetops) lleva el [Mioceno](/era/cenozoico/neogeno/mioceno) a 14 fichas y el archivo a 219: un pariente de los narvales con dos colmillos que apuntaban hacia atrás, que sorbía almejas del fondo del mar como una morsa.",
-          en: "[Odobenocetops](/animal/odobenocetops) brings the [Miocene](/era/cenozoico/neogeno/mioceno) to 14 records and the archive to 219: a narwhal relative with two backward-pointing tusks that sucked clams from the sea floor like a walrus.",
-          fr: "[Odobenocetops](/animal/odobenocetops) porte le [Miocène](/era/cenozoico/neogeno/mioceno) à 14 fiches et l'archive à 219 : un parent des narvals aux deux défenses dirigées vers l'arrière, qui aspirait des palourdes au fond de la mer comme un morse.",
-          it: "[Odobenocetops](/animal/odobenocetops) porta il [Miocene](/era/cenozoico/neogeno/mioceno) a 14 schede e l'archivio a 219: un parente dei narvali con due zanne rivolte all'indietro, che risucchiava vongole dal fondale come un tricheco.",
+          es: "[Odobenocetops](/animal/odobenocetops) lleva el [Mioceno](/era/cenozoico/neogeno/mioceno) a 14 fichas: un pariente de los narvales con dos colmillos que apuntaban hacia atrás, que sorbía almejas del fondo del mar como una morsa.",
+          en: "[Odobenocetops](/animal/odobenocetops) brings the [Miocene](/era/cenozoico/neogeno/mioceno) to 14 records: a narwhal relative with two backward-pointing tusks that sucked clams from the sea floor like a walrus.",
+          fr: "[Odobenocetops](/animal/odobenocetops) porte le [Miocène](/era/cenozoico/neogeno/mioceno) à 14 fiches : un parent des narvals aux deux défenses dirigées vers l'arrière, qui aspirait des palourdes au fond de la mer comme un morse.",
+          it: "[Odobenocetops](/animal/odobenocetops) porta il [Miocene](/era/cenozoico/neogeno/mioceno) a 14 schede: un parente dei narvali con due zanne rivolte all'indietro, che risucchiava vongole dal fondale come un tricheco.",
+        },
+        {
+          es: "Y [Titanokorys](/animal/titanokorys) lleva el [Cámbrico](/era/paleozoico/cambrico) a 12 y el archivo a 220: un pariente de Anomalocaris de medio metro, apodado «la nave nodriza» por el enorme caparazón con el que removía el fondo del mar.",
+          en: "And [Titanokorys](/animal/titanokorys) brings the [Cambrian](/era/paleozoico/cambrico) to 12 and the archive to 220: a half-metre relative of Anomalocaris, nicknamed 'the mothership' for the huge shield it used to stir up the sea floor.",
+          fr: "Et [Titanokorys](/animal/titanokorys) porte le [Cambrien](/era/paleozoico/cambrico) à 12 et l'archive à 220 : un parent d'Anomalocaris d'un demi-mètre, surnommé « le vaisseau-mère » pour l'énorme carapace avec laquelle il remuait le fond marin.",
+          it: "E [Titanokorys](/animal/titanokorys) porta il [Cambriano](/era/paleozoico/cambrico) a 12 e l'archivio a 220: un parente di Anomalocaris di mezzo metro, soprannominato «l'astronave madre» per l'enorme scudo con cui smuoveva il fondale.",
         },
       ],
     },

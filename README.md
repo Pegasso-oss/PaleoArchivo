@@ -40,7 +40,7 @@
 
 ## 📍 Estado del proyecto
 
-**Versión actual: v0.10 — Fichas completas.** El archivo reúne 223 fichas de 17 períodos geológicos, organizadas en un árbol de 132 clados que va de la Vida a cada especie. Cada ficha es un artículo de seis secciones con fuentes, escrito en español, inglés, francés e italiano, y la interfaz está traducida a los cuatro idiomas, comprobado en cada cambio.
+**Versión actual: v0.10 — Fichas completas.** El archivo reúne 224 fichas de 17 períodos geológicos, organizadas en un árbol de 132 clados que va de la Vida a cada especie. Cada ficha es un artículo de seis secciones con fuentes, escrito en español, inglés, francés e italiano, y la interfaz está traducida a los cuatro idiomas, comprobado en cada cambio.
 
 La ambición del proyecto es convertirse en una referencia de divulgación paleontológica en cuatro idiomas: fichas tan completas como un artículo de enciclopedia, interfaz traducida de verdad y un catálogo editable con garantías. El [roadmap](#️-roadmap) recoge el camino.
 
@@ -99,7 +99,7 @@ La ambición del proyecto es convertirse en una referencia de divulgación paleo
 
 ## 🗂️ Catálogo
 
-**223 fichas** en **17 períodos geológicos**:
+**224 fichas** en **17 períodos geológicos**:
 
 | Era | Periodos |
 |---|---|
@@ -178,6 +178,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 | Contenido | Carbonífero de 10 a 11 fichas (Edestus) y Silúrico de 10 a 11 (Parioscorpio): catálogo a 218 fichas |
 | Contenido | Mioceno de 13 a 14 fichas (Odobenocetops) y Cámbrico de 11 a 13 (Titanokorys y Sidneyia): catálogo a 221 fichas |
 | Contenido | Holoceno de 11 a 12 fichas (foca monje del Caribe) y Pérmico de 11 a 12 (Anteosaurus): catálogo a 223 fichas |
+| Contenido | Oligoceno de 10 a 11 fichas (Mammalodon): catálogo a 224 fichas |
 
 ### 🗄️ v0.11 — Plataforma editorial
 

@@ -89,6 +89,7 @@ Para las fichas del Ediacárico se han usado localidades documentadas por fuente
 - **Odobenocetops:** horizonte Sud-Sacaco de la Formación Pisco, Perú (de Muizon, 1993). Se usan las mismas coordenadas de la formación que en *Thalassocnus*.
 - **Parioscorpio:** biota de Waukesha, Formación Brandon Bridge, Wisconsin (Wendruff *et al.*, 2020). Se usan las coordenadas de [Waukesha](https://en.wikipedia.org/wiki/Waukesha,_Wisconsin).
 - **Edestus:** mina de carbón cerca de Lehigh, Iowa, de donde procede la primera pareja asociada de espirales dentales (Hay, 1912); el holotipo de *E. vorax* es de procedencia dudosa. Se usan las coordenadas de [Lehigh](https://en.wikipedia.org/wiki/Lehigh,_Iowa).
+- **Mammalodon:** Jan Juc, Victoria, Australia, donde se recogió el holotipo de *M. colliveri* en 1932 (Fitzgerald, 2010); mismas coordenadas que *Janjucetus*.
 - **Janjucetus:** Marga de Jan Juc, junto a la localidad de Jan Juc, Victoria, Australia, donde Staumn Hunder encontró el holotipo (Fitzgerald, 2006). Se usan las coordenadas de [Jan Juc](https://en.wikipedia.org/wiki/Jan_Juc).
 - **Chriacus:** cuenca de San Juan, Nuevo México, de donde procede la especie tipo, *C. pelvidens* (Cope, 1881). Se usan las coordenadas de la [cuenca](https://en.wikipedia.org/wiki/San_Juan_Basin).
 - **Megalograptus:** Formación Elkhorn, cerca de Liberty, Ohio, donde L. B. Welch encontró el material tipo de *M. welchi* (Miller, 1874). Se usan las coordenadas de [Liberty](https://en.wikipedia.org/wiki/Liberty,_Ohio).

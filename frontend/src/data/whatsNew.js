@@ -128,13 +128,19 @@ export const WHATS_NEW = {
     },
     {
       emoji: "🦈",
-      title: { es: "Más Carbonífero", en: "More Carboniferous", fr: "Plus de Carbonifère", it: "Più Carbonifero" },
+      title: { es: "Más Carbonífero y Silúrico", en: "More Carboniferous and Silurian", fr: "Plus de Carbonifère et de Silurien", it: "Più Carbonifero e Siluriano" },
       paragraphs: [
         {
-          es: "[Edestus](/animal/edestus) lleva el [Carbonífero](/era/paleozoico/carbonifero) a 11 fichas y el archivo a 217: el «tiburón tijera», un pariente de las quimeras de más de 6 metros con una sola hilera curva de dientes en cada mandíbula, quizá el mayor depredador marino hasta entonces.",
-          en: "[Edestus](/animal/edestus) brings the [Carboniferous](/era/paleozoico/carbonifero) to 11 records and the archive to 217: the 'scissor-tooth shark', a relative of chimaeras over 6 metres long with a single curved row of teeth in each jaw, perhaps the largest marine predator up to then.",
-          fr: "[Edestus](/animal/edestus) porte le [Carbonifère](/era/paleozoico/carbonifero) à 11 fiches et l'archive à 217 : le « requin-ciseaux », un parent des chimères de plus de 6 mètres avec une seule rangée courbe de dents à chaque mâchoire, peut-être le plus grand prédateur marin jusque-là.",
-          it: "[Edestus](/animal/edestus) porta il [Carbonifero](/era/paleozoico/carbonifero) a 11 schede e l'archivio a 217: lo «squalo forbice», un parente delle chimere lungo oltre 6 metri con un'unica fila curva di denti in ogni mascella, forse il più grande predatore marino fino ad allora.",
+          es: "[Edestus](/animal/edestus) lleva el [Carbonífero](/era/paleozoico/carbonifero) a 11 fichas: el «tiburón tijera», un pariente de las quimeras de más de 6 metros con una sola hilera curva de dientes en cada mandíbula, quizá el mayor depredador marino hasta entonces.",
+          en: "[Edestus](/animal/edestus) brings the [Carboniferous](/era/paleozoico/carbonifero) to 11 records: the 'scissor-tooth shark', a relative of chimaeras over 6 metres long with a single curved row of teeth in each jaw, perhaps the largest marine predator up to then.",
+          fr: "[Edestus](/animal/edestus) porte le [Carbonifère](/era/paleozoico/carbonifero) à 11 fiches : le « requin-ciseaux », un parent des chimères de plus de 6 mètres avec une seule rangée courbe de dents à chaque mâchoire, peut-être le plus grand prédateur marin jusque-là.",
+          it: "[Edestus](/animal/edestus) porta il [Carbonifero](/era/paleozoico/carbonifero) a 11 schede: lo «squalo forbice», un parente delle chimere lungo oltre 6 metri con un'unica fila curva di denti in ogni mascella, forse il più grande predatore marino fino ad allora.",
+        },
+        {
+          es: "Y [Parioscorpio](/animal/parioscorpio) lleva el [Silúrico](/era/paleozoico/silurico) a 11 y el archivo a 218: un pequeño cazador al acecho que en 2020 se presentó como el escorpión más antiguo y que, un año después, resultó no ser un escorpión.",
+          en: "And [Parioscorpio](/animal/parioscorpio) brings the [Silurian](/era/paleozoico/silurico) to 11 and the archive to 218: a small ambush hunter presented in 2020 as the oldest scorpion, which a year later turned out not to be a scorpion at all.",
+          fr: "Et [Parioscorpio](/animal/parioscorpio) porte le [Silurien](/era/paleozoico/silurico) à 11 et l'archive à 218 : un petit chasseur à l'affût présenté en 2020 comme le plus ancien scorpion, qui un an plus tard s'est révélé ne pas en être un.",
+          it: "E [Parioscorpio](/animal/parioscorpio) porta il [Siluriano](/era/paleozoico/silurico) a 11 e l'archivio a 218: un piccolo cacciatore all'agguato presentato nel 2020 come lo scorpione più antico, che un anno dopo si è rivelato non esserlo affatto.",
         },
       ],
     },

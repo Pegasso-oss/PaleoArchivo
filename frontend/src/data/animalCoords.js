@@ -56,6 +56,7 @@ export const ANIMAL_COORDS = {
   "PROTOTAXITES": { lon: -64.5, lat: 48.9, region: "north-america", site: "Gaspé, Quebec, Canadá" },
   "GUIYU": { lon: 103.8, lat: 25.5, region: "asia", site: "Qujing, Yunnan, China" },
   "PTERYGOTUS": { lon: -79, lat: 43, region: "north-america", site: "Ontario, Canadá" },
+  "PARIOSCORPIO": { lon: -88.231667, lat: 43.011667, region: "north-america", site: "Biota de Waukesha, Formación Brandon Bridge, Wisconsin, EE. UU." },
   // Devónico
   "DUNKLEOSTEUS": { lon: -82, lat: 41, region: "north-america", site: "Ohio, USA" },
   "TIKTAALIK": { lon: -85, lat: 75, region: "north-america", site: "Ártico canadiense" },

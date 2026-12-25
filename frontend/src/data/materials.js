@@ -57,6 +57,7 @@ export const MATERIALS = {
   "Exoesqueleto de calcita": { en: "Calcite exoskeleton", fr: "Exosquelette en calcite", it: "Esoscheletro di calcite" },
   "Ezhovo": { en: "Ezhovo", fr: "Ezhovo", it: "Ezhovo" },
   "Formación Aguja": { en: "Aguja Formation", fr: "Formation d'Aguja", it: "Formazione di Aguja" },
+  "Formación Brandon Bridge": { en: "Brandon Bridge Formation", fr: "Formation de Brandon Bridge", it: "Formazione Brandon Bridge" },
   "Formación Burgersdorp": { en: "Burgersdorp Formation", fr: "Formation de Burgersdorp", it: "Formazione di Burgersdorp" },
   "Formación Candeleros": { en: "Candeleros Formation", fr: "Formation de Candeleros", it: "Formazione di Candeleros" },
   "Formación Catskill": { en: "Catskill Formation", fr: "Formation de Catskill", it: "Formazione di Catskill" },

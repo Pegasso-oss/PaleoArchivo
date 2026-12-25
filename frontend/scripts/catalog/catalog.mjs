@@ -21,8 +21,9 @@ const LANGUAGE_NAMES = { es: "español", en: "inglés", fr: "francés", it: "ita
 export const COORDS_FILE = "animalCoords.js";
 
 // Aviso en la cabecera de los archivos generados.
-const GENERATED_NOTE = "// Formato generado desde el catálogo (scripts/catalog): si lo editas a mano, comprueba con\n"
-  + "// npm run catalog:roundtrip.\n";
+const GENERATED_NOTE = "// Generado desde el catálogo editorial (scripts/catalog). No lo edites a mano: las fichas se\n"
+  + "// cambian desde el panel (/admin → Animales). Si este archivo no coincide con el catálogo de Mongo,\n"
+  + "// la siguiente publicación que lo toque se detiene con un conflicto (docs/v0.11-plataforma-editorial.md).\n";
 
 const importData = async (path) => import(new URL(path, DATA_DIR).href);
 
@@ -128,7 +129,8 @@ function renderArticles(lang, period, eraName, fichas) {
     });
   if (!body.length) return null;
   return `// src/data/articles/${lang}/${period}.js\n`
-    + `// Artículos de las fichas del ${eraName} en ${LANGUAGE_NAMES[lang]}. Formato en docs/datos.md.\n\n`
+    + `// Artículos de las fichas del ${eraName} en ${LANGUAGE_NAMES[lang]}. Formato en docs/datos.md.\n`
+    + `${GENERATED_NOTE}\n`
     + `export default {\n${body.join("\n")}\n};\n`;
 }
 

@@ -1,5 +1,8 @@
 // src/data/articles/en/pleistoceno.js
 // Artículos de las fichas del Pleistoceno en inglés. Formato en docs/datos.md.
+// Generado desde el catálogo editorial (scripts/catalog). No lo edites a mano: las fichas se
+// cambian desde el panel (/admin → Animales). Si este archivo no coincide con el catálogo de Mongo,
+// la siguiente publicación que lo toque se detiene con un conflicto (docs/v0.11-plataforma-editorial.md).
 
 export default {
   58: {

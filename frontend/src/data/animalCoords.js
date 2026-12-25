@@ -1,6 +1,7 @@
 // src/data/animalCoords.js
-// Formato generado desde el catálogo (scripts/catalog): si lo editas a mano, comprueba con
-// npm run catalog:roundtrip.
+// Generado desde el catálogo editorial (scripts/catalog). No lo edites a mano: las fichas se
+// cambian desde el panel (/admin → Animales). Si este archivo no coincide con el catálogo de Mongo,
+// la siguiente publicación que lo toque se detiene con un conflicto (docs/v0.11-plataforma-editorial.md).
 // Coordenadas modernas del yacimiento de referencia de cada ficha, por nombre. Fuentes y criterio:
 // docs/datos.md#mapa-de-hallazgos. Las funciones que las usan están en paleomapCoords.js.
 

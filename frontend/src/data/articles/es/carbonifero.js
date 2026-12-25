@@ -1,5 +1,8 @@
 // src/data/articles/es/carbonifero.js
 // Artículos de las fichas del Carbonífero en español. Formato en docs/datos.md.
+// Generado desde el catálogo editorial (scripts/catalog). No lo edites a mano: las fichas se
+// cambian desde el panel (/admin → Animales). Si este archivo no coincide con el catálogo de Mongo,
+// la siguiente publicación que lo toque se detiene con un conflicto (docs/v0.11-plataforma-editorial.md).
 
 export default {
   34: {

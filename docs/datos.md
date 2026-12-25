@@ -38,6 +38,8 @@ Cada animal es un objeto JavaScript dentro del array `dinosaurios` de su archivo
 
 ## Añadir un animal nuevo
 
+> **Desde la importación del catálogo en Mongo (v0.11, fase 6), las fichas se crean y se corrigen desde el panel** (`/admin` → Animales), con revisión y fuente, y el servidor regenera estos archivos con un commit. Si se edita un archivo a mano, la siguiente publicación que lo toque se detiene con un conflicto. Las reglas de abajo siguen valiendo: son las que comprueba el validador antes de publicar.
+
 1. **Elige el archivo de periodo** (`jurasico.js`, `cretacico.js`, etc.).
 2. **Asigna un `id`** — debe ser el siguiente número correlativo al mayor existente en los archivos de `src/data/`. No presupongas el último ID indicado en documentación antigua: compruébalo antes de añadir la ficha.
 3. **Comprueba que `dieta`** coincide exactamente con una key de `dietConfig.js` (con tilde si la tiene: `"Carnívoro"`, `"Herbívoro"`...).

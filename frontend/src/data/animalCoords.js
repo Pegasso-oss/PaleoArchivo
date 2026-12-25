@@ -243,4 +243,5 @@ export const ANIMAL_COORDS = {
   "CUAGA": { lon: 24, lat: -31, region: "africa", site: "Karoo, Sudáfrica" },
   "PALOMA MIGRATORIA": { lon: -84.5, lat: 39.1, region: "north-america", site: "Zoo de Cincinnati, Ohio, EE. UU." },
   "URO": { lon: 20.55, lat: 52.08, region: "europe", site: "Jaktorów, Polonia" },
+  "FOCA MONJE DEL CARIBE": { lon: -79.833333, lat: 15.833333, region: "north-america", site: "Banco Serranilla, mar Caribe (último avistamiento, 1952)" },
 };

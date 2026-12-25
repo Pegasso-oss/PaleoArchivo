@@ -27,6 +27,7 @@ export const ALBUMS = {
   217: ["Edestus_(8074314212).jpg", "Edestus_skull_drawing.svg", "Illustration_of_revised_Edestus_species_whorls_and_teeth._pone.0220958.g009.png", "Edestus_mirus_Hay.jpg"], // EDESTUS
   220: ["Titanokorys_gainesi_paratype_ROMIP_65168.jpg", "20210909_Radiodonta_frontal_appendage_Titanokorys_gainesi.png", "Titanokorys_gainesi_ventral_view.jpg"], // TITANOKORYS
   219: ["Odobenocetops_peruvianus_female.JPG", "Odobenocetops_range_of_motion.png", "Odobenocetops_peruvianus_holotype_skull.png"], // ODOBENOCETOPS
+  222: ["Caribbean_monk_seals_New_York.jpg", "Monachus_tropicalis.gif"], // FOCA MONJE DEL CARIBE
   221: ["Sidneyia_minor.png", "Sidneyia_size_comparison.svg", "Bicknell_et_al._2018_Sidneyia_inexpectans.png"], // SIDNEYIA
   1: ["Trilobite_Walliserops_trifurcatus.jpg", "Worlds_largest_trilobite.jpg"], // TRILOBITE
   2: ["Anomalocaris_ecological.png"], // ANOMALOCARIS

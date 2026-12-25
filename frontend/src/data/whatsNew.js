@@ -127,6 +127,18 @@ export const WHATS_NEW = {
       ],
     },
     {
+      emoji: "🌊",
+      title: { es: "Más Holoceno", en: "More Holocene", fr: "Plus d'Holocène", it: "Più Olocene" },
+      paragraphs: [
+        {
+          es: "La [foca monje del Caribe](/animal/foca%20monje%20del%20caribe) lleva el [Holoceno](/era/cenozoico/cuaternario/holoceno) a 12 fichas y el archivo a 222: la única foca del Caribe, cazada durante siglos por su aceite desde los viajes de Colón; la última se vio en 1952.",
+          en: "The [Caribbean monk seal](/animal/foca%20monje%20del%20caribe) brings the [Holocene](/era/cenozoico/cuaternario/holoceno) to 12 records and the archive to 222: the Caribbean's only seal, hunted for its oil for centuries from Columbus's voyages onwards; the last one was seen in 1952.",
+          fr: "Le [phoque moine des Caraïbes](/animal/foca%20monje%20del%20caribe) porte l'[Holocène](/era/cenozoico/cuaternario/holoceno) à 12 fiches et l'archive à 222 : le seul phoque des Caraïbes, chassé pour son huile pendant des siècles depuis les voyages de Colomb ; le dernier fut vu en 1952.",
+          it: "La [foca monaca dei Caraibi](/animal/foca%20monje%20del%20caribe) porta l'[Olocene](/era/cenozoico/cuaternario/holoceno) a 12 schede e l'archivio a 222: l'unica foca dei Caraibi, cacciata per secoli per il suo olio fin dai viaggi di Colombo; l'ultima fu vista nel 1952.",
+        },
+      ],
+    },
+    {
       emoji: "🦭",
       title: { es: "Más Mioceno y Cámbrico", en: "More Miocene and Cambrian", fr: "Plus de Miocène et de Cambrien", it: "Più Miocene e Cambriano" },
       paragraphs: [

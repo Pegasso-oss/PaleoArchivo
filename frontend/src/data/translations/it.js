@@ -527,7 +527,7 @@ export default {
     trivia: {
       kicker: "Metti alla prova quello che sai",
       title: "Quiz",
-      intro: "Dieci domande tratte dalle 218 schede dell'archivio: periodi, diete, dimensioni ed estinzioni. Ogni risposta rimanda alla sua scheda.",
+      intro: "Dieci domande tratte dalle 219 schede dell'archivio: periodi, diete, dimensioni ed estinzioni. Ogni risposta rimanda alla sua scheda.",
       start: "Inizia",
       progress: "Domanda {n} di {total}",
       score: "Risposte giuste: {n}",

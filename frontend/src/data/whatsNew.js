@@ -127,6 +127,18 @@ export const WHATS_NEW = {
       ],
     },
     {
+      emoji: "🦭",
+      title: { es: "Más Mioceno", en: "More Miocene", fr: "Plus de Miocène", it: "Più Miocene" },
+      paragraphs: [
+        {
+          es: "[Odobenocetops](/animal/odobenocetops) lleva el [Mioceno](/era/cenozoico/neogeno/mioceno) a 14 fichas y el archivo a 219: un pariente de los narvales con dos colmillos que apuntaban hacia atrás, que sorbía almejas del fondo del mar como una morsa.",
+          en: "[Odobenocetops](/animal/odobenocetops) brings the [Miocene](/era/cenozoico/neogeno/mioceno) to 14 records and the archive to 219: a narwhal relative with two backward-pointing tusks that sucked clams from the sea floor like a walrus.",
+          fr: "[Odobenocetops](/animal/odobenocetops) porte le [Miocène](/era/cenozoico/neogeno/mioceno) à 14 fiches et l'archive à 219 : un parent des narvals aux deux défenses dirigées vers l'arrière, qui aspirait des palourdes au fond de la mer comme un morse.",
+          it: "[Odobenocetops](/animal/odobenocetops) porta il [Miocene](/era/cenozoico/neogeno/mioceno) a 14 schede e l'archivio a 219: un parente dei narvali con due zanne rivolte all'indietro, che risucchiava vongole dal fondale come un tricheco.",
+        },
+      ],
+    },
+    {
       emoji: "🦈",
       title: { es: "Más Carbonífero y Silúrico", en: "More Carboniferous and Silurian", fr: "Plus de Carbonifère et de Silurien", it: "Più Carbonifero e Siluriano" },
       paragraphs: [

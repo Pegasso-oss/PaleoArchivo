@@ -200,6 +200,7 @@ export const ANIMAL_COORDS = {
   "CHALICOTHERIUM": { lon: 15, lat: 48, region: "europe", site: "Europa / Asia" },
   "PHORUSRHACOS": { lon: -65, lat: -35, region: "south-america", site: "Argentina (Patagonia)" },
   "STUPENDEMYS": { lon: -70.27, lat: 11.2, region: "south-america", site: "Urumaco, Falcón, Venezuela" },
+  "ODOBENOCETOPS": { lon: -74.5, lat: -15.7, region: "south-america", site: "Horizonte Sud-Sacaco, Formación Pisco, Perú" },
   // Plioceno
   "DINOFELIS": { lon: 37, lat: -3, region: "africa", site: "África oriental / Asia" },
   "MACRAUCHENIA": { lon: -68, lat: -38, region: "south-america", site: "Patagonia, Argentina" },

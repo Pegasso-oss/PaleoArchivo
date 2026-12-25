@@ -3,7 +3,7 @@
 // código: si cambia qué datos se guardan o a qué servicios se envían, hay que actualizarla (y `updated`).
 // Borrador escrito a partir del código; conviene que lo revise quien publica la app.
 export const PRIVACY = {
-  updated: "2026-12-24",
+  updated: "2026-12-26",
   sections: [
     {
       title: { es: "Quién está detrás", en: "Who runs it", fr: "Qui est derrière", it: "Chi c'è dietro" },
@@ -63,6 +63,22 @@ export const PRIVACY = {
         en: "From your [profile](/perfil) you can change your name, email, bio, avatar and password, and delete your account: doing so immediately removes all its data (favourites, history, notes, achievements and suggestions). For any other request, such as getting a copy of your data, contact us through the channels above. If you are under age, create the account with permission from your family or school.",
         fr: "Depuis votre [profil](/perfil), vous pouvez modifier votre nom, votre e-mail, votre biographie, votre avatar et votre mot de passe, et supprimer votre compte : toutes ses données (favoris, historique, notes, succès et suggestions) sont alors effacées immédiatement. Pour toute autre demande, comme recevoir une copie de vos données, écrivez-nous par les moyens ci-dessus. Si vous êtes mineur, créez le compte avec l'accord de votre famille ou de votre établissement.",
         it: "Dal tuo [profilo](/perfil) puoi cambiare nome, email, biografia, avatar e password, ed eliminare l'account: così si cancellano subito tutti i suoi dati (preferiti, cronologia, note, traguardi e suggerimenti). Per qualsiasi altra richiesta, come ricevere una copia dei tuoi dati, scrivici tramite i canali sopra. Se sei minorenne, crea l'account con il permesso della tua famiglia o della tua scuola.",
+      }],
+    },
+    {
+      // Enlace propio (/privacidad#borrar-cuenta): es el que pide Google Play para borrar la cuenta.
+      id: "borrar-cuenta",
+      title: { es: "Borrar tu cuenta de PaleoArchivo", en: "Deleting your PaleoArchivo account", fr: "Supprimer votre compte PaleoArchivo", it: "Eliminare il tuo account PaleoArchivo" },
+      paragraphs: [{
+        es: "Puedes borrar tu cuenta de PaleoArchivo cuando quieras, desde la web o desde la app de Android: 1) inicia sesión; 2) abre «Mi perfil»; 3) baja hasta «Zona de peligro» y pulsa «Borrar mi cuenta»; 4) escribe tu contraseña para confirmar. La cuenta se borra en ese momento y no se puede recuperar.",
+        en: "You can delete your PaleoArchivo account at any time, on the website or in the Android app: 1) log in; 2) open \"My profile\"; 3) scroll down to \"Danger zone\" and tap \"Delete my account\"; 4) enter your password to confirm. The account is deleted straight away and cannot be recovered.",
+        fr: "Vous pouvez supprimer votre compte PaleoArchivo à tout moment, sur le site ou dans l'application Android : 1) connectez-vous ; 2) ouvrez « Mon profil » ; 3) descendez jusqu'à « Zone de danger » et touchez « Supprimer mon compte » ; 4) saisissez votre mot de passe pour confirmer. Le compte est supprimé immédiatement et ne peut pas être récupéré.",
+        it: "Puoi eliminare il tuo account PaleoArchivo quando vuoi, dal sito o dall'app Android: 1) accedi; 2) apri «Il mio profilo»; 3) scorri fino a «Zona pericolo» e tocca «Elimina il mio account»; 4) inserisci la password per confermare. L'account viene eliminato subito e non si può recuperare.",
+      }, {
+        es: "Se borran todos los datos de la cuenta: nombre de usuario, correo, contraseña cifrada, biografía, avatar, favoritos, historial de visitas, notas privadas, logros y sugerencias. No se conserva nada en la base de datos. Lo único que queda son los correos que ya recibió el responsable del proyecto con las sugerencias que enviaste; si quieres que también se borren, pídelo por los medios de arriba. Si no puedes entrar en tu cuenta, escríbenos y la borraremos por ti.",
+        en: "All account data is deleted: username, email, encrypted password, bio, avatar, favourites, visit history, private notes, achievements and suggestions. Nothing is kept in the database. The only thing left is the emails the person who runs the project already received with the suggestions you sent; if you want those deleted too, ask through the contact details above. If you cannot log in, get in touch and we will delete the account for you.",
+        fr: "Toutes les données du compte sont supprimées : nom d'utilisateur, e-mail, mot de passe chiffré, biographie, avatar, favoris, historique des visites, notes privées, succès et suggestions. Rien n'est conservé dans la base de données. Il ne reste que les e-mails déjà reçus par le responsable du projet avec les suggestions que vous avez envoyées ; si vous voulez qu'ils soient aussi supprimés, demandez-le par les moyens indiqués plus haut. Si vous ne pouvez pas vous connecter, écrivez-nous et nous supprimerons le compte pour vous.",
+        it: "Vengono eliminati tutti i dati dell'account: nome utente, email, password cifrata, biografia, avatar, preferiti, cronologia delle visite, note private, traguardi e suggerimenti. Nel database non resta nulla. Restano solo le email già ricevute da chi gestisce il progetto con i suggerimenti che hai inviato; se vuoi che vengano eliminate anche queste, chiedilo tramite i contatti indicati sopra. Se non riesci ad accedere, scrivici e lo elimineremo noi.",
       }],
     },
   ],

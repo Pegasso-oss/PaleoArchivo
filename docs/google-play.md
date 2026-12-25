@@ -121,6 +121,8 @@ Nombre (30 caracteres como máximo): **PaleoArchivo**
 
 ## Seguridad de los datos
 
+**URL de eliminación de cuentas:** `https://paleoarchivo.vercel.app/privacidad#borrar-cuenta` (pasos, datos que se borran y lo que se conserva, en los 4 idiomas). **Método de inicio de sesión:** nombre de usuario o correo y contraseña. **Borrar algunos datos sin borrar la cuenta:** no, de momento.
+
 Respuestas según lo que hace el código y la política de privacidad (si cambia una, hay que cambiar la otra):
 
 | Pregunta | Respuesta |

@@ -1,6 +1,8 @@
 import React from 'react';
 import { inject } from '@vercel/analytics';
-inject();
+// Visitas anónimas de Vercel, solo en la web: la app de Android sirve la web desde el propio teléfono
+// (https://localhost), donde no está el punto de recogida de Vercel.
+if (!window.Capacitor?.isNativePlatform?.()) inject();
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import App from './App.jsx'

@@ -139,7 +139,7 @@ PaleoArchivo/
 │   ├── middleware/             # Verificación JWT
 │   ├── models/                 # User (perfil, favoritos, notas, logros) y Animal (aún sin uso)
 │   └── routes/                 # auth, notas, sugerencias, logros, admin, traducción
-└── docs/                       # arquitectura.md, datos.md, api.md, traducciones.md
+└── docs/                       # arquitectura.md, datos.md, api.md, traducciones.md, google-play.md
 ```
 
 Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`](docs/api.md).
@@ -194,7 +194,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 
 - [x] Catálogo completo disponible sin conexión: tras la primera visita, un service worker guarda la web entera (todas las fichas y sus artículos en los 4 idiomas, unos 1,4 MB comprimidos) y las fotos a medida que se ven. *Pendiente: guardar por adelantado las fotos esenciales; en la app de Android no hace falta, porque ya lleva la web dentro.*
 - [x] Rendimiento en móvil: primera carga de 305 a unos 213 KB comprimidos (animaciones fuera de la portada, textos solo del idioma activo, logo en WebP) y fotos a su tamaño y con carga diferida en listas, tarjetas y árbol.
-- [ ] Preparación de la publicación en Google Play. *Hecho: [política de privacidad](https://paleoarchivo.vercel.app/privacidad) en 4 idiomas (borrador para revisar, enlazada en el pie), manifiesto con el nombre de la app. Falta: firma, ficha de la tienda, versión de la app (`versionName` sigue en "0.4").*
+- [ ] Preparación de la publicación en Google Play. *Hecho: [política de privacidad](https://paleoarchivo.vercel.app/privacidad) en 4 idiomas (borrador para revisar, enlazada en el pie), manifiesto con el nombre de la app, versión 0.11 (`versionCode` 11), firma de release con una clave que no entra en el repositorio, sin analítica dentro de la app, y [guía de publicación](docs/google-play.md) con la ficha de la tienda en 4 idiomas y las respuestas de seguridad de los datos. Falta, del dueño del proyecto: crear la clave de firma, las capturas y la imagen destacada, y subir el paquete a Google Play Console.*
 - [x] **Renovar el panel de la cronología geológica:** barra del tiempo a escala (cada período ocupa lo que duró en los 635 millones de años), períodos por era que se despliegan en su sitio con duración, clima, extinción y su dossier, especies representativas enlazadas y enlace a la página del período; tema claro y oscuro, textos con contraste suficiente y foco de teclado que entra al abrir y vuelve al cerrar.
 
 ### 🕰️ v0.13 — Contexto: tiempo y ecosistemas

@@ -80,6 +80,7 @@ export const ANIMAL_COORDS = {
   "PULMONOSCORPIUS": { lon: -3.6, lat: 55.9, region: "europe", site: "East Kirkton, Escocia, Reino Unido" },
   "CRASSIGYRINUS": { lon: -3.9, lat: 55.9, region: "europe", site: "Cowdenbeath, Escocia, Reino Unido" },
   "AMPHIBAMUS": { lon: -88.2, lat: 41.2, region: "north-america", site: "Mazon Creek, Illinois, EE. UU." },
+  "EDESTUS": { lon: -94.053333, lat: 42.3575, region: "north-america", site: "Mina de carbón cerca de Lehigh, Iowa, EE. UU." },
   // Pérmico
   "DIMETRODON": { lon: -97, lat: 35, region: "north-america", site: "Texas / Oklahoma, USA" },
   "MOSCHOPS": { lon: 25, lat: -32, region: "africa", site: "Sudáfrica (Cuenca de Karoo)" },

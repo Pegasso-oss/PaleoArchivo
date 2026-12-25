@@ -24,6 +24,7 @@ export const ALBUMS = {
   214: ["Pentecopterus_decorahensis_1.jpg", "Pentecopterus_decorahensis.JPG"], // PENTECOPTERUS
   215: ["Chriacus_skeleton.jpg"], // CHRIACUS
   216: ["Janjucetus_hunderi_holotype_at_Melbourne_Museum.jpg", "Janjucetus_NT_small.jpg", "Janjucetus_Lobodon_Canis_teeth.jpg"], // JANJUCETUS
+  217: ["Edestus_(8074314212).jpg", "Edestus_skull_drawing.svg", "Illustration_of_revised_Edestus_species_whorls_and_teeth._pone.0220958.g009.png", "Edestus_mirus_Hay.jpg"], // EDESTUS
   1: ["Trilobite_Walliserops_trifurcatus.jpg", "Worlds_largest_trilobite.jpg"], // TRILOBITE
   2: ["Anomalocaris_ecological.png"], // ANOMALOCARIS
   4: ["USNM_PAL_57628_Pikaia_gracilens.jpg", "Pikaia.png"], // PIKAIA

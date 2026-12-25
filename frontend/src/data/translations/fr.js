@@ -527,7 +527,7 @@ export default {
     trivia: {
       kicker: "Teste tes connaissances",
       title: "Quiz",
-      intro: "Dix questions tirées des 216 fiches de l'archive : périodes, régimes, tailles et extinctions. Chaque réponse renvoie à sa fiche.",
+      intro: "Dix questions tirées des 217 fiches de l'archive : périodes, régimes, tailles et extinctions. Chaque réponse renvoie à sa fiche.",
       start: "Commencer",
       progress: "Question {n} sur {total}",
       score: "Bonnes réponses : {n}",

@@ -201,7 +201,7 @@ Más detalle en [`docs/arquitectura.md`](docs/arquitectura.md) y [`docs/api.md`]
 ### 🕰️ v0.13 — Contexto: tiempo y ecosistemas
 
 - [ ] **¿Quién convivió con quién?:** línea de tiempo a escala con una barra por animal, de su aparición a su extinción; se eligen varios y se ve si coincidieron. Requiere un campo de aparición en todas las fichas, sacado de sus fuentes.
-- [ ] **Páginas de yacimientos:** Burgess, Solnhofen, Morrison, Hell Creek, Messel, La Brea y otros, con su edad, su ambiente, el mapa y los animales del archivo hallados allí, en los 4 idiomas.
+- [x] **Páginas de yacimientos:** [12 yacimientos](https://paleoarchivo.vercel.app/yacimientos), de Ediacara y Mistaken Point a La Brea, pasando por Chengjiang, Burgess, el Karoo, Morrison, Solnhofen, Flaming Cliffs, Hell Creek, Messel y el Fayum, con su edad, su ambiente, cómo se descubrieron, el mapa, una fuente y las 58 fichas halladas allí, en los 4 idiomas. Cada ficha enlaza a su yacimiento.
 - [ ] **Red trófica interactiva:** grafo de quién se comía a quién por período o yacimiento, construido con las rivalidades y las dietas; al pulsar un animal se iluminan sus presas y depredadores. Requiere ampliar las rivalidades con pruebas publicadas.
 - [ ] **Su pariente vivo:** en cada ficha, el animal actual más cercano con su foto (Megatherium y los perezosos, el dodo y la paloma de Nicobar), o la indicación de que no dejó descendientes.
 - [x] **Fósiles cerca de ti:** con permiso de ubicación, los yacimientos del archivo más cercanos y sus animales, con la distancia.

@@ -108,6 +108,15 @@ Cada punto lleva también `region`, el continente actual del yacimiento: `africa
 
 ---
 
+## Yacimientos
+
+`frontend/src/data/sites.js` describe los grandes yacimientos del archivo (`/yacimientos` y `/yacimientos/:id`), ordenados del más antiguo al más moderno. Cada uno lleva nombre, lugar, ambiente, texto y descubrimiento en los 4 idiomas, su edad (`ma: [desde, hasta]` en millones de años, o `years` en años), los períodos de `timelineData.js`, el año de Patrimonio Mundial si lo es, una fuente y la lista de fichas (`fichas`, por id).
+
+- Una ficha entra en un yacimiento solo si su artículo la sitúa allí; no basta con que lo cite como comparación.
+- El mapa usa las coordenadas de una de sus fichas (`coordsFrom`), para no repetir coordenadas.
+- La ficha muestra un enlace a cada yacimiento en el que aparece (Hallucigenia, por ejemplo, está en Chengjiang y en Burgess).
+- `npm run validate:catalog` comprueba ids, textos, fichas, coordenadas, períodos, edad y fuente.
+
 ## Artículos
 
 Cada ficha se completa con un artículo escrito en los cuatro idiomas (v0.10). Los artículos viven en `frontend/src/data/articles/<idioma>/<período>.js`, un archivo por idioma y período con el mismo nombre que el archivo de datos del período. Cada uno exporta por defecto un objeto cuyas claves son los `id` de las fichas:

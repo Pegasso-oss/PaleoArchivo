@@ -1,5 +1,6 @@
 // src/components/AnimalMap.jsx
-// Mini mapa de hallazgo — globo geoOrthographic centrado en el punto de hallazgo
+// Mini mapa de hallazgo — globo geoOrthographic centrado en el punto de hallazgo. Sirve para la ficha
+// (`animal`) y para los yacimientos (`coords` y `label` propios, `site` con el nombre traducido).
 
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
@@ -23,7 +24,7 @@ async function fetchGeo() {
 }
 
 // ── Componente ────────────────────────────────────────────────────────────────
-export default function AnimalMap({ animal, hex }) {
+export default function AnimalMap({ animal, hex, coords: coordsProp, label, site }) {
   const { theme } = useUser();
   const { tSection } = useTranslation();
   const am = tSection("animalMap");
@@ -35,7 +36,7 @@ export default function AnimalMap({ animal, hex }) {
 
   const [geo, setGeo] = useState({ nombre: null, geojson: null });
 
-  const coords = ANIMAL_COORDS[animal?.nombre?.toUpperCase()];
+  const coords = coordsProp ?? ANIMAL_COORDS[animal?.nombre?.toUpperCase()];
 
   useEffect(() => {
     const ro = new ResizeObserver(([e]) => setW(Math.round(e.contentRect.width)));
@@ -43,7 +44,7 @@ export default function AnimalMap({ animal, hex }) {
     return () => ro.disconnect();
   }, []);
 
-  const nombre = animal?.nombre;
+  const nombre = animal?.nombre ?? label;
   const hasCoords = Boolean(coords);
   useEffect(() => {
     if (!hasCoords) return;
@@ -106,7 +107,7 @@ export default function AnimalMap({ animal, hex }) {
         <div className="flex items-center gap-2">
           <MapPin size={12} style={{ color: hex }} />
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] font-bold" style={{ color: hex }}>
-            {am.discoveryZone}
+            {label ?? am.discoveryZone}
           </span>
         </div>
         <div className="flex items-center gap-2">
@@ -153,7 +154,7 @@ export default function AnimalMap({ animal, hex }) {
 
         {!loading && (
           <div className="absolute bottom-2 left-2 bg-black/65 backdrop-blur-sm rounded-lg px-2 py-1 pointer-events-none">
-            <span className="block font-mono text-[9px] text-stone-200">{coords.site}</span>
+            <span className="block font-mono text-[9px] text-stone-200">{site ?? coords.site}</span>
             <span className="font-mono text-[8px]" style={{ color: hex }}>
               {Math.abs(coords.lat).toFixed(1)}°{coords.lat >= 0 ? "N" : "S"}{" "}
               {Math.abs(coords.lon).toFixed(1)}°{coords.lon >= 0 ? "E" : "W"}

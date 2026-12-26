@@ -59,6 +59,7 @@ const ROUTE_SUBTITLES = {
   "/reconstrucciones": ["header", "reconstructions"],
   "/datos-abiertos": ["header", "openData"],
   "/beta": ["beta", "nav"],
+  "/yacimientos": ["sites", "nav"],
   "/privacidad": ["privacy", "title"],
   "/trivia": ["trivia", "title"],
   "/museo": ["museum", "title"],
@@ -172,7 +173,8 @@ const Header = () => {
       );
       return animal ? animal.nombre : decodeURIComponent(animalMatch.params.id);
     }
-    const route = ROUTE_SUBTITLES[location.pathname];
+    // /rutas/:id, /yacimientos/:id…: el título de la sección.
+    const route = ROUTE_SUBTITLES[location.pathname] ?? ROUTE_SUBTITLES[`/${location.pathname.split("/")[1]}`];
     return route ? tSection(route[0])[route[1]] : t.subtitleDefault;
   };
 

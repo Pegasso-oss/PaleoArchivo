@@ -44,6 +44,7 @@ import AnimalNickname from "../components/AnimalNickname";
 import PrintMenu from "../components/PrintMenu";
 import PrintSheet from "../components/PrintSheet";
 import { buildPrintRecord } from "../data/printRecord";
+import { sitesForAnimal } from "../data/sites";
 
 const MotionDiv = motion.div;
 
@@ -309,6 +310,7 @@ const DinoDetailPage = () => {
   const { tSection } = useTranslation();
   const showAchievement = useAchievementToast();
   const dd = tSection("dinoDetail");
+  const st = tSection("sites");
   const ex = tSection("extinction");
   const regionLabels = tSection("regions");
   const related = tSection("related");
@@ -595,6 +597,15 @@ const DinoDetailPage = () => {
               </div>
             )}
             <AnimalMap animal={dino} hex={hex} />
+            {/* Yacimiento del archivo en el que se halló (data/sites.js) */}
+            {sitesForAnimal(dino.id).map((site) => (
+              <Link key={site.id} to={`/yacimientos/${site.id}`}
+                style={{ borderColor: `${hex}40`, color: hex }}
+                className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-widest border rounded-xl px-4 py-2.5 hover:opacity-80 transition-all">
+                <span>⛏️ {st.recordLink.replace("{name}", site.name[language])}</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+            ))}
             <button
               onClick={() => navigate(`/comparador?a=${encodeURIComponent(dino.nombre.toLowerCase())}`)}
               style={{ borderColor: `${hex}40`, color: hex }}

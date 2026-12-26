@@ -282,6 +282,38 @@ export function validateRoutes({ animals, routes }) {
   return errors;
 }
 
+// Yacimientos (sites.js): id único, textos en los 4 idiomas, fichas existentes y sin repetir, la ficha de
+// las coordenadas entre las suyas y con coordenadas, períodos existentes, una edad y una fuente.
+export function validateSites({ animals, sites, coords, periodIds }) {
+  const errors = [];
+  const byId = new Map(animals.map((a) => [a.id, a]));
+  const langs = ["es", "en", "fr", "it"];
+  const seenIds = new Set();
+  sites.forEach((site, i) => {
+    const label = `Yacimiento "${site.id ?? i + 1}"`;
+    if (seenIds.has(site.id)) errors.push({ nombre: label, message: "Id repetido." });
+    seenIds.add(site.id);
+    ["name", "place", "environment", "text", "discovery"].forEach((field) => langs.forEach((lang) => {
+      if (!hasText(site[field]?.[lang])) errors.push({ nombre: label, message: `Falta ${field} en ${lang}.` });
+    }));
+    const seen = new Set();
+    (site.fichas ?? []).forEach((id) => {
+      if (!byId.has(id)) errors.push({ nombre: label, message: `No existe la ficha #${id}.` });
+      if (seen.has(id)) errors.push({ nombre: label, message: `La ficha #${id} aparece dos veces.` });
+      seen.add(id);
+    });
+    if (!site.fichas?.length) errors.push({ nombre: label, message: "No tiene fichas." });
+    const from = byId.get(site.coordsFrom);
+    if (!seen.has(site.coordsFrom)) errors.push({ nombre: label, message: "La ficha de las coordenadas no está entre sus fichas." });
+    else if (!coords[from?.nombre?.toUpperCase()]) errors.push({ nombre: label, message: `La ficha #${site.coordsFrom} no tiene coordenadas.` });
+    if (!site.periods?.length || !site.periods.every((id) => periodIds.includes(id))) errors.push({ nombre: label, message: "Período desconocido." });
+    const age = site.ma ?? site.years;
+    if (!Array.isArray(age) || age.length !== 2 || !(age[0] >= age[1]) || !(age[1] > 0)) errors.push({ nombre: label, message: "Edad no válida: [desde, hasta]." });
+    if (!hasHttpUrl(site.source?.url) || !hasText(site.source?.title)) errors.push({ nombre: label, message: "Falta la fuente." });
+  });
+  return errors;
+}
+
 // Glosario: cada término con formas y definición en los 4 idiomas, sin identificadores repetidos.
 export function validateGlossary({ glossary }) {
   const errors = [];

@@ -31,3 +31,6 @@ Thumbs.db
 .vscode/
 .idea/
 *.swp
+
+# Vídeo promocional de Google Play: 17 MB, se sube a YouTube y no al repositorio.
+docs/google-play/*.webm

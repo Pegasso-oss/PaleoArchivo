@@ -4,11 +4,12 @@ La app es la web compilada dentro de un contenedor de Capacitor (`frontend/andro
 
 ## Lo que ya está preparado
 
-- **Versión:** `versionCode 11` y `versionName "0.11"` en `frontend/android/app/build.gradle`. En cada subida nueva a Google Play, `versionCode` tiene que ser mayor que el anterior.
+- **Versión:** `versionCode 12` y `versionName "0.12"` en `frontend/android/app/build.gradle` (la 11, «0.11», fue la primera subida). En cada subida nueva a Google Play, `versionCode` tiene que ser mayor que el anterior.
 - **Firma:** `build.gradle` firma la versión de release con la clave que indique `frontend/android/keystore.properties`. Ese archivo, la clave (`*.jks`, `*.keystore`) y sus contraseñas están en `.gitignore` y no se suben nunca al repositorio. Sin el archivo, la compilación de release sale sin firmar.
 - **SDK:** `targetSdkVersion 36`, el que exige Google Play para apps nuevas.
 - **Política de privacidad:** [paleoarchivo.vercel.app/privacidad](https://paleoarchivo.vercel.app/privacidad), en los cuatro idiomas. Es un borrador escrito a partir del código: revísalo antes de publicar.
 - **Analítica:** la app no envía visitas a Vercel Web Analytics; solo la web.
+- **Permisos:** internet, estado de la conexión (para mostrar sin conexión las fotos ya vistas) y ubicación aproximada o precisa, desde la 0.12, para «Fósiles cerca de ti». La ubicación solo se usa en el teléfono, así que en «Seguridad de los datos» sigue sin marcarse como recogida.
 
 ## Lo que tiene que hacer el dueño del proyecto
 
@@ -60,6 +61,25 @@ El paquete queda en `frontend/android/app/build/outputs/bundle/release/app-relea
 - **Público objetivo:** si se marca que va dirigida también a menores de 13 años, Google aplica la política de familias. Lo más sencillo es «13 años o más», aunque la puedan usar colegios con un adulto.
 - **Seguridad de los datos:** las respuestas de abajo.
 
+## Recursos de la ficha (`docs/google-play/`)
+
+| Archivo | Para qué | Tamaño |
+|---|---|---|
+| `icono.png` | Icono de la aplicación (el mismo de la app instalada) | 512 × 512 |
+| `grafico-funciones.png` | Gráfico de funciones | 1024 × 500 |
+| `encabezado.png` | Encabezado de la página de desarrollador | 4096 × 2304 |
+| `capturas/1-portada.png` … `8-trivia.png` | Capturas de teléfono, en este orden | 1080 × 1920 |
+| `traducciones-ficha.txt` | Ficha en inglés, francés e italiano para «Importar traducciones» | — |
+| `video-promocional.webm` | Vídeo de 36 s para subir a YouTube; no está en el repositorio (`.gitignore`) | 1920 × 1080 |
+
+Las tres imágenes salen de los HTML del mismo nombre, con Chrome sin interfaz y al tamaño exacto, por ejemplo:
+
+```powershell
+& "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --hide-scrollbars --force-device-scale-factor=1 --window-size=512,512 --screenshot="$PWD\docs\google-play\icono.png" "$PWD\docs\google-play\icono.html"
+```
+
+Las capturas son de la web publicada en un móvil simulado de 360 × 640 a 3x, en español y tema oscuro, con la pestaña del menú bajada para que no tape texto.
+
 ## Textos de la ficha
 
 Nombre (30 caracteres como máximo): **PaleoArchivo**
@@ -77,7 +97,7 @@ Nombre (30 caracteres como máximo): **PaleoArchivo**
 >
 > • Más de 200 fichas en 17 períodos geológicos, en español, inglés, francés e italiano.
 > • Cronología geológica a escala, extinciones masivas, mitos y leyendas, rutas guiadas y glosario.
-> • Mapa de hallazgos, fósiles cerca de ti, comparador de tamaños y desfile de especies.
+> • Mapa de hallazgos, comparador de tamaños y desfile de especies.
 > • Trivia, guía para reconocer fósiles e historia de la paleontología.
 > • Funciona sin conexión. Con una cuenta, guarda favoritos, notas privadas y logros.
 >
@@ -89,7 +109,7 @@ Nombre (30 caracteres como máximo): **PaleoArchivo**
 >
 > • Over 200 records across 17 geological periods, in English, Spanish, French and Italian.
 > • A to-scale geological timeline, mass extinctions, myths and legends, guided routes and a glossary.
-> • A map of finds, fossils near you, a size comparer and a species parade.
+> • A map of finds, a size comparer and a species parade.
 > • A quiz, a guide to recognising fossils and a history of palaeontology.
 > • Works offline. With an account, keep favourites, private notes and achievements.
 >
@@ -101,7 +121,7 @@ Nombre (30 caracteres como máximo): **PaleoArchivo**
 >
 > • Plus de 200 fiches sur 17 périodes géologiques, en français, espagnol, anglais et italien.
 > • Une chronologie géologique à l'échelle, les extinctions de masse, mythes et légendes, parcours guidés et glossaire.
-> • Une carte des découvertes, les fossiles près de chez vous, un comparateur de tailles et un défilé des espèces.
+> • Une carte des découvertes, un comparateur de tailles et un défilé des espèces.
 > • Un quiz, un guide pour reconnaître les fossiles et une histoire de la paléontologie.
 > • Fonctionne hors connexion. Avec un compte, gardez favoris, notes privées et succès.
 >
@@ -113,7 +133,7 @@ Nombre (30 caracteres como máximo): **PaleoArchivo**
 >
 > • Oltre 200 schede in 17 periodi geologici, in italiano, spagnolo, inglese e francese.
 > • Una cronologia geologica in scala, le estinzioni di massa, miti e leggende, percorsi guidati e glossario.
-> • Una mappa dei ritrovamenti, i fossili vicino a te, un comparatore di dimensioni e una sfilata delle specie.
+> • Una mappa dei ritrovamenti, un comparatore di dimensioni e una sfilata delle specie.
 > • Un quiz, una guida per riconoscere i fossili e una storia della paleontologia.
 > • Funziona offline. Con un account, conserva preferiti, note private e traguardi.
 >

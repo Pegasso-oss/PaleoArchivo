@@ -1,11 +1,43 @@
 // src/data/whatsNew.js
 // Novedades desde la v0.10: lo que cuenta la tarjeta "Novedades" (WhatsNew), por apartados y redactado.
 // En los párrafos, [texto](/ruta) es un enlace dentro de la web. Al publicar novedades nuevas, cambia
-// `id`: quien ya visitó la web verá la tarjeta una vez más al entrar.
+// `id`: quien ya visitó la web verá la tarjeta una vez más al entrar. Un párrafo con `beta: true` solo sale
+// mientras la beta de Android está abierta y fuera de la app (data/beta.js).
 export const WHATS_NEW = {
-  id: "2026-12-24b",
-  date: "2026-12-24",
+  id: "2026-12-26",
+  date: "2026-12-26",
   sections: [
+    {
+      emoji: "📱",
+      title: { es: "Una cronología nueva, y la app de Android en camino", en: "A new timeline, and the Android app on its way", fr: "Une nouvelle chronologie, et l'appli Android en route", it: "Una nuova cronologia, e l'app Android in arrivo" },
+      paragraphs: [
+        {
+          beta: true, // solo mientras dure la beta y fuera de la app (data/beta.js)
+          es: "¿Tienes un móvil Android? La app de PaleoArchivo está casi lista y busco 12 personas que la prueben durante 14 días antes de publicarla en Google Play. [Apúntate a la beta](/beta): solo hace falta tu correo de Google, y quien la pruebe se lleva un logro secreto.",
+          en: "Got an Android phone? The PaleoArchivo app is almost ready, and I'm looking for 12 people to test it for 14 days before it goes on Google Play. [Join the beta](/beta): all it takes is your Google email, and testers earn a secret achievement.",
+          fr: "Vous avez un téléphone Android ? L'appli PaleoArchivo est presque prête, et je cherche 12 personnes pour la tester pendant 14 jours avant de la publier sur Google Play. [Inscrivez-vous à la bêta](/beta) : il suffit de votre e-mail Google, et les testeurs gagnent un succès secret.",
+          it: "Hai un telefono Android? L'app di PaleoArchivo è quasi pronta e cerco 12 persone che la provino per 14 giorni prima di pubblicarla su Google Play. [Iscriviti alla beta](/beta): basta la tua email Google, e chi la prova ottiene un traguardo segreto.",
+        },
+        {
+          es: "El botón «Cronología» (en el móvil, en el menú) abre un panel nuevo: una barra con cada período a escala de lo que duró, y debajo cada era con sus períodos, que se despliegan con su duración, su clima, su extinción y algunas especies, enlazadas a sus fichas.",
+          en: "The \"Timeline\" button (on mobile, in the menu) opens a new panel: a bar with each period to the scale of how long it lasted, and below it each era with its periods, which open up to show their length, climate, extinction and a few species, linked to their records.",
+          fr: "Le bouton « Chronologie » (sur mobile, dans le menu) ouvre un nouveau panneau : une barre où chaque période est à l'échelle de sa durée, et en dessous chaque ère avec ses périodes, qui se déplient pour montrer leur durée, leur climat, leur extinction et quelques espèces, avec un lien vers leurs fiches.",
+          it: "Il pulsante «Cronologia» (sul telefono, nel menu) apre un nuovo pannello: una barra con ogni periodo in scala rispetto alla sua durata, e sotto ogni era con i suoi periodi, che si aprono mostrando durata, clima, estinzione e alcune specie, con il link alle loro schede.",
+        },
+        {
+          es: "El «Historial de cambios» de las fichas ya muestra las 185 correcciones que se hicieron en la v0.10, campo por campo y en tu idioma. Y en el móvil, la cabecera cabe en los cuatro idiomas, el [comparador de tamaño](/comparador) adapta su escala a pantallas estrechas y la línea de las [extinciones](/extinciones) ya no monta unos nombres sobre otros.",
+          en: "The records' \"Change history\" now shows the 185 corrections made in v0.10, field by field and in your language. And on mobile, the header fits in all four languages, the [size comparison](/comparador) adapts its scale to narrow screens, and the [extinctions](/extinciones) timeline no longer stacks names on top of each other.",
+          fr: "L'« Historique des modifications » des fiches montre maintenant les 185 corrections faites dans la v0.10, champ par champ et dans votre langue. Et sur mobile, l'en-tête tient dans les quatre langues, le [comparateur de taille](/comparador) adapte son échelle aux écrans étroits et la frise des [extinctions](/extinciones) ne superpose plus les noms.",
+          it: "La «Cronologia delle modifiche» delle schede mostra ora le 185 correzioni fatte nella v0.10, campo per campo e nella tua lingua. E sul telefono l'intestazione entra nelle quattro lingue, il [confronto delle dimensioni](/comparador) adatta la scala agli schermi stretti e la linea delle [estinzioni](/extinciones) non sovrappone più i nomi.",
+        },
+        {
+          es: "Si vas a usar la web sin cobertura, en el [Archivo completo](/archivo) puedes guardar de una vez la foto principal de todas las fichas: ocupa unos 50 MB, así que mejor con wifi.",
+          en: "If you'll be using the site without signal, in the [Full archive](/archivo) you can save the main photo of every record in one go: it takes about 50 MB, so better on wifi.",
+          fr: "Si vous comptez utiliser le site sans réseau, dans l'[Archive complète](/archivo) vous pouvez enregistrer d'un coup la photo principale de toutes les fiches : environ 50 Mo, donc plutôt en wifi.",
+          it: "Se userai il sito senza campo, nell'[Archivio completo](/archivo) puoi salvare in una volta la foto principale di tutte le schede: occupa circa 50 MB, quindi meglio con il wifi.",
+        },
+      ],
+    },
     {
       emoji: "⚡",
       title: { es: "Más rápida, también sin conexión", en: "Faster, and offline too", fr: "Plus rapide, même hors connexion", it: "Più veloce, anche offline" },

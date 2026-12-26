@@ -10,6 +10,7 @@ import { useTranslation } from "../hooks/useTranslation";
 import { WHATS_NEW } from "../data/whatsNew";
 import { OPEN_WHATS_NEW_EVENT } from "./openWhatsNew";
 import LinkedText from "./LinkedText";
+import { showBeta } from "../data/beta";
 
 const SEEN_KEY = "paleo-whats-new";
 
@@ -39,7 +40,7 @@ export function WhatsNewCard({ onClose }) {
               <span className="text-base">{section.emoji}</span> {section.title[language]}
             </h3>
             <div className="flex flex-col gap-3">
-              {section.paragraphs.map((paragraph) => (
+              {section.paragraphs.filter((paragraph) => !paragraph.beta || showBeta).map((paragraph) => (
                 <LinkedText key={paragraph.es} text={paragraph[language]} onNavigate={onClose} />
               ))}
             </div>

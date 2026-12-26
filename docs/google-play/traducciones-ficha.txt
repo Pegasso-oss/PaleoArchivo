@@ -1,0 +1,61 @@
+PaleoArchivo — Store listing translations / Traductions de la fiche / Traduzioni della scheda
+
+
+=== English (United States) — en-US ===
+
+App name:
+PaleoArchivo
+
+Short description:
+An encyclopedia of prehistoric life: sourced records, a map and a quiz
+
+Full description:
+PaleoArchivo is an encyclopedia of prehistoric life, from the first animals of the Ediacaran to those that died out recently. Each record has an article with its scientific sources, photos, its fossil site on the map, its size next to a person and its place in the tree of life.
+
+• Over 200 records across 17 geological periods, in English, Spanish, French and Italian.
+• A to-scale geological timeline, mass extinctions, myths and legends, guided routes and a glossary.
+• A map of finds, a size comparer and a species parade.
+• A quiz, a guide to recognising fossils and a history of palaeontology.
+• Works offline. With an account, keep favourites, private notes and achievements.
+
+No ads and no commercial purpose. Corrected records show their change history with sources.
+
+
+=== Français (France) — fr-FR ===
+
+Nom de l'application :
+PaleoArchivo
+
+Description courte :
+Encyclopédie de la vie préhistorique : fiches sourcées, carte et quiz
+
+Description complète :
+PaleoArchivo est une encyclopédie de la vie préhistorique, des premiers animaux de l'Édiacarien à ceux qui ont disparu récemment. Chaque fiche a un article avec ses sources scientifiques, des photos, son gisement sur la carte, sa taille à côté de celle d'une personne et sa place dans l'arbre du vivant.
+
+• Plus de 200 fiches sur 17 périodes géologiques, en français, espagnol, anglais et italien.
+• Une chronologie géologique à l'échelle, les extinctions de masse, mythes et légendes, parcours guidés et glossaire.
+• Une carte des découvertes, un comparateur de tailles et un défilé des espèces.
+• Un quiz, un guide pour reconnaître les fossiles et une histoire de la paléontologie.
+• Fonctionne hors connexion. Avec un compte, gardez favoris, notes privées et succès.
+
+Sans publicité ni but commercial. Les fiches corrigées affichent leur historique des modifications avec leurs sources.
+
+
+=== Italiano (Italia) — it-IT ===
+
+Nome dell'app:
+PaleoArchivo
+
+Descrizione breve:
+Enciclopedia della vita preistorica: schede con fonti, mappa e quiz
+
+Descrizione completa:
+PaleoArchivo è un'enciclopedia della vita preistorica, dai primi animali dell'Ediacarano a quelli estinti di recente. Ogni scheda ha un articolo con le sue fonti scientifiche, foto, il giacimento sulla mappa, le dimensioni accanto a una persona e il suo posto nell'albero della vita.
+
+• Oltre 200 schede in 17 periodi geologici, in italiano, spagnolo, inglese e francese.
+• Una cronologia geologica in scala, le estinzioni di massa, miti e leggende, percorsi guidati e glossario.
+• Una mappa dei ritrovamenti, un comparatore di dimensioni e una sfilata delle specie.
+• Un quiz, una guida per riconoscere i fossili e una storia della paleontologia.
+• Funziona offline. Con un account, conserva preferiti, note private e traguardi.
+
+Senza pubblicità né scopi commerciali. Le schede corrette mostrano la cronologia delle modifiche con le fonti.

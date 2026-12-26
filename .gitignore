@@ -34,3 +34,5 @@ Thumbs.db
 
 # Vídeo promocional de Google Play: 17 MB, se sube a YouTube y no al repositorio.
 docs/google-play/*.webm
+# …salvo las traducciones de la ficha de Google Play, que son documentación.
+!docs/google-play/traducciones-ficha.txt

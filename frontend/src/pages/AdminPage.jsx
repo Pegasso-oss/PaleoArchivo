@@ -22,7 +22,7 @@ import BetaTab from "../components/admin/BetaTab";
 
 const ACHIEVEMENT_IDS = [
   "first_visit","first_fav","first_note","time_traveler","carnivore_fan",
-  "herbivore_fan","contributor","explorer_bronze","explorer_silver","explorer_gold",
+  "herbivore_fan","contributor","beta_tester","explorer_bronze","explorer_silver","explorer_gold",
   "collector_bronze","collector_silver","collector_gold",
   "notes_bronze","notes_silver","notes_gold",
 ];

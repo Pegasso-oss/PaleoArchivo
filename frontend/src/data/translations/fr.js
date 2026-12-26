@@ -429,6 +429,10 @@ export default {
         name: "Contributeur",
         desc: "Envoie une suggestion d'espèce",
       },
+      beta_tester: {
+        name: "Testeur de la bêta",
+        desc: "Teste la bêta fermée de l'appli Android",
+      },
       herbivore_fan: {
         name: "Fan des herbivores",
         desc: "5 herbivores en favoris",

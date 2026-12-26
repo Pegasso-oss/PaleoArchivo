@@ -4,6 +4,7 @@
 const express = require('express');
 const router = express.Router();
 const BetaTester = require('../models/BetaTester');
+const User = require('../models/User');
 const adminAuth = require('../middleware/adminAuth');
 const { betaLimit } = require('../middleware/rateLimit');
 
@@ -43,7 +44,13 @@ router.post('/testers/anadidos', adminAuth, async (req, res) => {
   const ids = Array.isArray(req.body?.ids) ? req.body.ids.filter((id) => /^[a-f0-9]{24}$/i.test(String(id))) : [];
   try {
     await BetaTester.updateMany({ _id: { $in: ids } }, { $set: { anadido: true } });
-    res.json({ ok: true, marcados: ids.length });
+    // Las cuentas de PaleoArchivo con el mismo correo reciben el logro «Tester de la beta» al momento.
+    const emails = (await BetaTester.find({ _id: { $in: ids } }, 'email').lean()).map((t) => t.email);
+    const logros = emails.length ? await User.updateMany(
+      { email: { $in: emails }, 'achievements.id': { $ne: 'beta_tester' } },
+      { $push: { achievements: { id: 'beta_tester', unlockedAt: new Date() } } },
+    ) : { modifiedCount: 0 };
+    res.json({ ok: true, marcados: ids.length, logros: logros.modifiedCount ?? 0 });
   } catch (err) {
     console.error(err);
     res.status(500).json({ msg: 'Error de servidor' });

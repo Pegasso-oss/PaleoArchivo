@@ -295,6 +295,7 @@ const ACHIEVEMENTS_CONFIG = [
   { id: "carnivore_fan",    emoji: "🦷", tier: null, total: 5,  field: "carnivores" },
   { id: "herbivore_fan",    emoji: "🌿", tier: null, total: 5,  field: "herbivores" },
   { id: "contributor",      emoji: "💡", tier: null, total: 1,  field: "suggestions"},
+  { id: "beta_tester",      emoji: "📱", tier: null, total: 1,  field: "beta"       },
 
   // ── Exploración lineal ──
   { id: "explorer_bronze",  emoji: "🧭", tier: "bronze", group: "explorer", total: 10, field: "history"   },

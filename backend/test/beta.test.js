@@ -13,6 +13,7 @@ const BetaTester = require('../models/BetaTester');
 const betaRoutes = require('../routes/beta');
 
 let rows;
+let granted;
 let server;
 let base;
 const accounts = { a1: { _id: 'a1', email: 'admin@example.com', rol: 'admin' }, e1: { _id: 'e1', email: 'ed@example.com', rol: 'editor' } };
@@ -24,7 +25,18 @@ before(() => {
   BetaTester.updateOne = async ({ email }, { $setOnInsert }) => {
     if (!rows.some((r) => r.email === email)) rows.push({ _id: 'b'.repeat(23) + rows.length, ...$setOnInsert, anadido: false });
   };
-  BetaTester.find = () => ({ sort: () => ({ lean: async () => rows }) });
+  BetaTester.find = (query = {}) => {
+    const ids = query._id?.$in;
+    const found = ids ? rows.filter((r) => ids.includes(r._id)) : rows;
+    return { sort: () => ({ lean: async () => found }), lean: async () => found };
+  };
+  BetaTester.updateMany = async ({ _id: { $in: ids } }, { $set }) => {
+    rows.filter((r) => ids.includes(r._id)).forEach((r) => Object.assign(r, $set));
+  };
+  User.updateMany = async (query, update) => {
+    granted.push({ query, update });
+    return { modifiedCount: query.email.$in.length };
+  };
   const app = express();
   app.use(express.json());
   app.use('/api/beta', betaRoutes);
@@ -34,6 +46,7 @@ before(() => {
 after(() => server.close());
 beforeEach(() => {
   rows = [];
+  granted = [];
   Object.values(limits).forEach((l) => l.reset?.());
 });
 
@@ -77,4 +90,20 @@ test('la lista solo la ve un administrador del panel', async () => {
   const admin = await fetch(`${base}/testers`, { headers: { 'x-auth-token': panelToken('a1') } });
   assert.equal(admin.status, 200);
   assert.deepEqual((await admin.json()).map((r) => r.email), ['ana@gmail.com']);
+});
+
+test('marcar como añadidos da el logro de tester a las cuentas con ese correo', async () => {
+  await signUp({ email: 'ana@gmail.com' });
+  await signUp({ email: 'luis@gmail.com' });
+  const res = await fetch(`${base}/testers/anadidos`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-auth-token': panelToken('a1') },
+    body: JSON.stringify({ ids: [rows[0]._id, 'no-es-un-id'] }),
+  });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).logros, 1);
+  assert.deepEqual(rows.map((r) => r.anadido), [true, false]);
+  assert.deepEqual(granted[0].query.email, { $in: ['ana@gmail.com'] });
+  assert.equal(granted[0].query['achievements.id'].$ne, 'beta_tester');
+  assert.equal(granted[0].update.$push.achievements.id, 'beta_tester');
 });

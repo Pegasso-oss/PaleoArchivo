@@ -281,7 +281,7 @@ Las pruebas están en `backend/test` (`npm test` en `backend/`, sin base de dato
 
 `POST /api/beta/testers` (público, sin sesión) con `{ email, idioma }` apunta un correo de Google a la beta cerrada (`frontend/src/pages/BetaPage.jsx`). Responde siempre `201 { ok: true }`, también si el correo ya estaba, para no revelar quién se ha apuntado; `400 { code: "INVALID_EMAIL" }` si no parece un correo. Un campo trampa (`web`) descarta a los robots sin guardar nada. Modelo: `backend/models/BetaTester.js` (`email` único en minúsculas, `idioma`, `anadido`, fechas).
 
-Solo para administradores del panel (`x-auth-token`): `GET /api/beta/testers` lista los correos, `POST /api/beta/testers/anadidos` con `{ ids }` los marca como ya añadidos en Play Console y `DELETE /api/beta/testers/:id` borra uno. Los usa la pestaña «Beta» del panel (`frontend/src/components/admin/BetaTab.jsx`).
+Solo para administradores del panel (`x-auth-token`): `GET /api/beta/testers` lista los correos, `POST /api/beta/testers/anadidos` con `{ ids }` los marca como ya añadidos en Play Console y `DELETE /api/beta/testers/:id` borra uno. Los usa la pestaña «Beta» del panel (`frontend/src/components/admin/BetaTab.jsx`). Al marcar como añadidos, las cuentas de PaleoArchivo con ese mismo correo reciben el logro `beta_tester` («Tester de la beta»); `checkAchievements` también lo da si el correo de la cuenta está en la lista como añadido. Si alguien se apuntó con otro correo, se le da a mano desde la ficha del usuario en el panel.
 
 ## Límite de intentos
 

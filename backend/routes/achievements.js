@@ -1,7 +1,9 @@
 const express = require('express');
 const router  = express.Router();
 const authMiddleware = require('../middleware/auth');
+const mongoose = require('mongoose');
 const User = require('../models/User');
+const BetaTester = require('../models/BetaTester');
 
 const ERA_MAP = {
   "Cámbrico": "Paleozoico", "Ordovícico": "Paleozoico", "Silúrico": "Paleozoico",
@@ -20,6 +22,9 @@ const ACHIEVEMENTS = [
   { id: "first_fav",       check: (u) => u.favorites.length >= 1 },
   { id: "first_note",      check: (u) => u.notes.length >= 1 },
   { id: "contributor",     check: (u) => (Array.isArray(u.suggestions) ? u.suggestions.length : (u.suggestions || 0)) >= 1 },
+  // Tester de la beta cerrada de Android: su correo de la cuenta está en la lista de /beta y ya se
+  // añadió en Play Console. Si se apuntó con otro correo, el admin se lo da a mano desde el panel.
+  { id: "beta_tester",     check: (u) => u.betaTester === true },
   { id: "time_traveler",   check: (u) => {
     const eras = new Set(u.history.map(h => ERA_MAP[h.animalEra]).filter(Boolean));
     return eras.size >= 3;
@@ -43,6 +48,17 @@ const ACHIEVEMENTS = [
   { id: "notes_gold",   prerequisite: "notes_silver", check: (u) => u.notes.length >= 25 },
 ];
 
+// ¿Este correo está en la lista de la beta y ya añadido en Play Console? Sin conexión a Mongo (las
+// pruebas) responde que no en vez de esperar a que se conecte.
+async function isAddedBetaTester(email) {
+  if (!email || mongoose.connection.readyState !== 1) return false;
+  try {
+    return Boolean(await BetaTester.exists({ email: String(email).toLowerCase(), anadido: true }));
+  } catch {
+    return false;
+  }
+}
+
 // ── Función principal ──────────────────────────────────────────────────────
 async function checkAchievements(user, extraData = {}) {
   if (!user.history)      user.history      = [];
@@ -53,6 +69,8 @@ async function checkAchievements(user, extraData = {}) {
   const unlocked = new Set(user.achievements.map(a => a.id));
   const newOnes  = [];
 
+  const betaTester = !unlocked.has('beta_tester') && await isAddedBetaTester(user.email);
+
   const enriched = {
     ...user.toObject(),
     history:     user.history     || [],
@@ -61,6 +79,7 @@ async function checkAchievements(user, extraData = {}) {
     achievements:user.achievements|| [],
     favDietas:   extraData.favDietas   || {},
     suggestions: extraData.suggestions || 0,
+    betaTester,
   };
 
   for (const achievement of ACHIEVEMENTS) {

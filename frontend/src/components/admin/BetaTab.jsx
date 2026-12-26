@@ -18,6 +18,7 @@ export default function BetaTab({ isLight }) {
   const [manual, setManual] = useState("");
   const [manualLang, setManualLang] = useState("es");
   const [manualMsg, setManualMsg] = useState(null); // { ok, text }
+  const [markMsg, setMarkMsg] = useState(null);     // { ok, text } tras marcar como añadidos
   const muted = isLight ? "text-stone-400" : "text-[#9a8a74]";
   const card = `rounded-2xl border ${isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]"}`;
   const button = `inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-widest border transition-colors disabled:opacity-40
@@ -40,8 +41,20 @@ export default function BetaTab({ isLight }) {
     setTimeout(() => setCopied(false), 2000);
   };
   const markAdded = async () => {
-    await axios.post(`${BETA_URL}/testers/anadidos`, { ids: pending.map((t) => t._id) }, { headers: adminHeaders() });
-    load();
+    try {
+      const r = await axios.post(`${BETA_URL}/testers/anadidos`, { ids: pending.map((t) => t._id) }, { headers: adminHeaders() });
+      // El logro solo llega a las cuentas de PaleoArchivo con el mismo correo; el resto se da a mano.
+      const { marcados = 0, logros = 0 } = r.data;
+      const sinCuenta = marcados - logros;
+      setMarkMsg({
+        ok: true,
+        text: `${marcados} marcado${marcados === 1 ? "" : "s"} · ${logros} cuenta${logros === 1 ? " ha" : "s han"} recibido el logro «Tester de la beta»`
+          + (sinCuenta > 0 ? ` · ${sinCuenta} sin cuenta con ese correo (o ya lo tenía${sinCuenta === 1 ? "" : "n"}): dáselo a mano en Usuarios si hace falta` : ""),
+      });
+      load();
+    } catch {
+      setMarkMsg({ ok: false, text: "No se han podido marcar" });
+    }
   };
   const addManual = async (e) => {
     e.preventDefault();
@@ -85,6 +98,9 @@ export default function BetaTab({ isLight }) {
           </button>
           <button type="button" onClick={load} className={button}><RefreshCw size={13} /> Recargar</button>
         </div>
+        {markMsg && (
+          <p role="status" className={`font-mono text-[11px] leading-relaxed ${markMsg.ok ? "text-green-500" : "text-red-400"}`}>{markMsg.text}</p>
+        )}
       </div>
 
       <form onSubmit={addManual} className={`${card} p-5 flex flex-col gap-3`}>

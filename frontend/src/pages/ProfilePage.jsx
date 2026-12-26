@@ -285,7 +285,8 @@ function HistorySection({ history, isLight, pr }) {
 }
 
 // ── Config logros ──────────────────────────────────────────────────────────
-// Únicos: un solo tier. Lineales: serie de bronce→plata→oro con mismo icono.
+// Únicos: un solo tier. Lineales: serie de bronce→plata→oro con mismo icono. `hidden`: logro secreto,
+// solo se ve (y cuenta en el total) cuando ya está desbloqueado.
 const ACHIEVEMENTS_CONFIG = [
   // ── Únicos ──
   { id: "first_visit",      emoji: "🦶", tier: null, total: 1,  field: "history"    },
@@ -295,7 +296,8 @@ const ACHIEVEMENTS_CONFIG = [
   { id: "carnivore_fan",    emoji: "🦷", tier: null, total: 5,  field: "carnivores" },
   { id: "herbivore_fan",    emoji: "🌿", tier: null, total: 5,  field: "herbivores" },
   { id: "contributor",      emoji: "💡", tier: null, total: 1,  field: "suggestions"},
-  { id: "beta_tester",      emoji: "📱", tier: null, total: 1,  field: "beta"       },
+  // Oculto: no aparece ni cuenta en el total hasta que se desbloquea (testers de la beta de Android).
+  { id: "beta_tester",      emoji: "📱", tier: null, total: 1,  field: "beta", hidden: true },
 
   // ── Exploración lineal ──
   { id: "explorer_bronze",  emoji: "🧭", tier: "bronze", group: "explorer", total: 10, field: "history"   },
@@ -313,6 +315,9 @@ const ACHIEVEMENTS_CONFIG = [
   { id: "notes_gold",       emoji: "📝", tier: "gold",   group: "notes", total: 25, field: "notes"     },
 ];
 
+// Total de logros que se cuentan: los ocultos solo si ya están desbloqueados.
+const achievementsTotal = (unlockedIds) => ACHIEVEMENTS_CONFIG.filter(a => !a.hidden || unlockedIds.has(a.id)).length;
+
 // Para los grupos lineales, mostrar solo el tier más alto desbloqueado (o el bronce si ninguno)
 function getDisplayAchievements(unlockedIds) {
   const groups = ["explorer", "collector", "notes"];
@@ -320,7 +325,7 @@ function getDisplayAchievements(unlockedIds) {
   const shown  = new Set();
 
   // Únicos — siempre se muestran
-  ACHIEVEMENTS_CONFIG.filter(a => !a.group).forEach(a => shown.add(a.id));
+  ACHIEVEMENTS_CONFIG.filter(a => !a.group && (!a.hidden || unlockedIds.has(a.id))).forEach(a => shown.add(a.id));
 
   // Lineales — mostrar el tier más alto desbloqueado, o el bronce si ninguno
   groups.forEach(group => {
@@ -415,7 +420,7 @@ function MedallasGrid({ user, favAnimals, isLight }) {
         onClick={() => setOpen(o => !o)}
       >
         <span className="font-mono text-[10px] uppercase tracking-widest">
-          🏅 {achT.title} · {unlockedCount}/{ACHIEVEMENTS_CONFIG.length}
+          🏅 {achT.title} · {unlockedCount}/{achievementsTotal(unlockedIds)}
         </span>
         <span className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}>▾</span>
       </button>

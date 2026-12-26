@@ -57,6 +57,17 @@ export const PRIVACY = {
       }],
     },
     {
+      // Beta cerrada de Android (data/beta.js, backend/routes/beta.js). Quitar cuando se borre la lista.
+      id: "beta",
+      title: { es: "Beta de la app de Android", en: "Android app beta", fr: "Bêta de l'appli Android", it: "Beta dell'app Android" },
+      paragraphs: [{
+        es: "Si te apuntas a la beta cerrada de la app de Android en [/beta](/beta), guardamos el correo de Google que escribas y tu idioma, sin necesidad de cuenta. Solo lo ve el responsable del proyecto, que lo añade a la lista de testers de Google Play Console para que Google te deje instalar la beta; desde ese momento Google también lo trata según su propia política de privacidad. Lo borramos de nuestra base de datos y de la lista de Google Play al terminar la beta. Si quieres quitarlo antes, escríbenos por GitHub o @PaleoArchivo.",
+        en: "If you sign up for the closed beta of the Android app at [/beta](/beta), we store the Google email you enter and your language, with no account needed. Only the person who runs the project sees it, and adds it to the testers list in Google Play Console so that Google lets you install the beta; from then on Google also handles it under its own privacy policy. We delete it from our database and from the Google Play list when the beta ends. If you want it removed sooner, write to us on GitHub or @PaleoArchivo.",
+        fr: "Si vous vous inscrivez à la bêta fermée de l'appli Android sur [/beta](/beta), nous enregistrons l'adresse Google que vous saisissez et votre langue, sans besoin de compte. Seul le responsable du projet la voit, et l'ajoute à la liste des testeurs de Google Play Console pour que Google vous laisse installer la bêta ; dès lors, Google la traite aussi selon sa propre politique de confidentialité. Nous la supprimons de notre base de données et de la liste Google Play à la fin de la bêta. Pour la retirer avant, écrivez-nous sur GitHub ou @PaleoArchivo.",
+        it: "Se ti iscrivi alla beta chiusa dell'app Android su [/beta](/beta), salviamo l'email Google che scrivi e la tua lingua, senza bisogno di un account. La vede solo il responsabile del progetto, che la aggiunge alla lista dei tester di Google Play Console perché Google ti lasci installare la beta; da quel momento anche Google la tratta secondo la propria informativa sulla privacy. La cancelliamo dal nostro database e dalla lista di Google Play alla fine della beta. Se vuoi toglierla prima, scrivici su GitHub o @PaleoArchivo.",
+      }],
+    },
+    {
       title: { es: "Tus datos, tus decisiones", en: "Your data, your choice", fr: "Vos données, vos choix", it: "I tuoi dati, le tue scelte" },
       paragraphs: [{
         es: "Desde tu [perfil](/perfil) puedes cambiar tu nombre, correo, biografía, avatar y contraseña, y borrar tu cuenta: al hacerlo se eliminan de inmediato todos sus datos (favoritos, historial, notas, logros y sugerencias). Para cualquier otra petición, como recibir una copia de tus datos, escríbenos por los medios de arriba. Si eres menor de edad, crea la cuenta con permiso de tu familia o de tu centro.",

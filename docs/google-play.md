@@ -63,12 +63,12 @@ El paquete queda en `frontend/android/app/build/outputs/bundle/release/app-relea
 
 ### 6. Prueba cerrada: buscar testers
 
-La web anuncia la beta en la portada y en [`/beta`](https://paleoarchivo.vercel.app/beta), con los pasos en 4 idiomas. Los enlaces están en `frontend/src/data/beta.js`:
+La prueba cerrada usa una **lista de correos**. La web la anuncia en la portada y en [`/beta`](https://paleoarchivo.vercel.app/beta), con los pasos en 4 idiomas: cada tester deja ahí su correo de Google, sin cuenta, y queda guardado en la base de datos (`POST /api/beta/testers`, ver `docs/api.md`).
 
-1. Crear el grupo de Google `paleoarchivo-testers` en [groups.google.com](https://groups.google.com) (dirección `paleoarchivo-testers@googlegroups.com`). En la configuración: *Quién puede buscar el grupo:* cualquier usuario de la web; *Quién puede unirse:* cualquier usuario; *Quién puede ver a los miembros:* solo los administradores del grupo; *Quién puede publicar:* solo los propietarios del grupo. Si se usa otro nombre, cambiar `groupUrl` en `beta.js`.
-2. En Play Console → *Pruebas → Prueba cerrada → Testers*, elegir *Grupos de Google* y añadir esa dirección.
-3. Comprobar que el *enlace de participación* que da Play Console es `https://play.google.com/apps/testing/com.pegasso.paleoarchivo` (es el `optInUrl` de `beta.js`).
-4. Cuando la app esté en producción, poner `open: false` en `beta.js`: desaparecen el aviso, el enlace del menú y la página.
+1. En Play Console → *Pruebas → Prueba cerrada → Testers*, elegir *Listas de correo electrónico*, crear una lista (por ejemplo «Testers PaleoArchivo») y marcarla.
+2. Para añadir testers: en `/admin`, pestaña **Beta**, pulsar *Copiar pendientes* (los correos separados por comas), pegarlos en la lista de Play Console, guardar y pulsar *Marcar como añadidos*.
+3. Comprobar que el *enlace de participación* que da Play Console es `https://play.google.com/apps/testing/com.pegasso.paleoarchivo` (es el `optInUrl` de `frontend/src/data/beta.js`). Google no avisa a los testers: la página `/beta` les dice que vuelvan en uno o dos días a abrir ese enlace.
+4. Al terminar la beta: poner `open: false` en `beta.js` (desaparecen el aviso, el enlace del menú y la página), borrar los correos de la pestaña Beta y la lista de Play Console, y quitar el apartado «Beta de la app de Android» de la política de privacidad (`frontend/src/data/privacy.js`), que promete borrarlos.
 
 Google pide al menos 12 testers durante 14 días seguidos. Conviene buscar unos cuantos más, porque algunos se desinstalan la app antes de tiempo.
 

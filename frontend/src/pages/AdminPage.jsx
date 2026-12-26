@@ -7,7 +7,7 @@ import {
   BarChart2, Users, Trophy, Lightbulb,
   Search, Trash2, Plus, X, RefreshCw, LogOut,
   ChevronRight, ChevronDown, Award, LibraryBig, ExternalLink, ImageOff,
-  ShieldCheck, ShieldAlert, GitPullRequest, Pencil
+  ShieldCheck, ShieldAlert, GitPullRequest, Pencil, Smartphone
 } from "lucide-react";
 import { allAnimals } from "../data/allData";
 import { DIET_CONFIG } from "../data/dietConfig";
@@ -18,6 +18,7 @@ import { animalPath, cladeLabel } from "../data/taxonomy";
 import { ADMIN_URL, adminHeaders, adminToken, adminRole, saveAdminSession, clearAdminSession } from "../api/adminApi";
 import RecordEditor from "../components/admin/RecordEditor";
 import RevisionsTab from "../components/admin/RevisionsTab";
+import BetaTab from "../components/admin/BetaTab";
 
 const ACHIEVEMENT_IDS = [
   "first_visit","first_fav","first_note","time_traveler","carnivore_fan",
@@ -33,6 +34,7 @@ const TABS = [
   { id: "suggestions",  label: "Sugerencias",  icon: Lightbulb  },
   { id: "animals",      label: "Animales",     icon: LibraryBig },
   { id: "revisions",    label: "Revisiones",   icon: GitPullRequest },
+  { id: "beta",         label: "Beta",         icon: Smartphone },
 ];
 // Un editor solo ve el catálogo y las revisiones; el resto de pestañas es de administración.
 const EDITOR_TABS = new Set(["animals", "revisions"]);
@@ -864,6 +866,7 @@ export default function AdminPage() {
           {tab === "suggestions"  && <SuggestionsTab isLight={isLight} />}
           {tab === "animals"      && <AnimalsTab isLight={isLight} onEdit={openEditor} />}
           {tab === "revisions"    && <RevisionsTab isLight={isLight} onOpen={openEditor} />}
+          {tab === "beta"         && <BetaTab isLight={isLight} />}
           </>
           )}
         </div>

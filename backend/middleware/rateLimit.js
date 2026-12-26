@@ -40,6 +40,8 @@ module.exports = {
   registerLimit: rateLimit({ windowMs: 60 * MINUTE, max: 5, name: 'register' }),
   adminLoginLimit: rateLimit({ windowMs: 15 * MINUTE, max: 10, name: 'admin-login' }),
   suggestionLimit: rateLimit({ windowMs: 60 * MINUTE, max: 10, name: 'suggestions' }),
+  // Apuntarse a la beta no pide cuenta: pocas veces por hora para no llenar la lista de correos falsos.
+  betaLimit: rateLimit({ windowMs: 60 * MINUTE, max: 5, name: 'beta' }),
   // Cambiar la contraseña o borrar la cuenta piden la actual: mismo freno que el inicio de sesión.
   passwordCheckLimit: rateLimit({ windowMs: 15 * MINUTE, max: 10, name: 'password-check' }),
 };

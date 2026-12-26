@@ -1,0 +1,80 @@
+// test/beta.test.js — npm test (en backend/)
+// Beta cerrada de Android: cualquiera se apunta con su correo, la respuesta no revela si ya estaba y
+// solo un administrador del panel ve la lista. Mongo se sustituye en memoria.
+const { test, before, after, beforeEach } = require('node:test');
+const assert = require('node:assert/strict');
+const express = require('express');
+const jwt = require('jsonwebtoken');
+const limits = require('../middleware/rateLimit');
+
+process.env.JWT_SECRET = 'secreto-de-prueba';
+const User = require('../models/User');
+const BetaTester = require('../models/BetaTester');
+const betaRoutes = require('../routes/beta');
+
+let rows;
+let server;
+let base;
+const accounts = { a1: { _id: 'a1', email: 'admin@example.com', rol: 'admin' }, e1: { _id: 'e1', email: 'ed@example.com', rol: 'editor' } };
+const panelToken = (id) => jwt.sign({ user: { id }, panel: true }, process.env.JWT_SECRET);
+const signUp = (body) => fetch(`${base}/testers`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+
+before(() => {
+  User.findById = async (id) => accounts[id] ?? null;
+  BetaTester.updateOne = async ({ email }, { $setOnInsert }) => {
+    if (!rows.some((r) => r.email === email)) rows.push({ _id: 'b'.repeat(23) + rows.length, ...$setOnInsert, anadido: false });
+  };
+  BetaTester.find = () => ({ sort: () => ({ lean: async () => rows }) });
+  const app = express();
+  app.use(express.json());
+  app.use('/api/beta', betaRoutes);
+  server = app.listen(0);
+  base = `http://127.0.0.1:${server.address().port}/api/beta`;
+});
+after(() => server.close());
+beforeEach(() => {
+  rows = [];
+  Object.values(limits).forEach((l) => l.reset?.());
+});
+
+test('se apunta un correo válido, en minúsculas y con su idioma', async () => {
+  const res = await signUp({ email: '  Ana.Paleo@Gmail.com ', idioma: 'fr' });
+  assert.equal(res.status, 201);
+  assert.deepEqual(rows.map(({ email, idioma }) => ({ email, idioma })), [{ email: 'ana.paleo@gmail.com', idioma: 'fr' }]);
+});
+
+test('apuntarse dos veces da la misma respuesta y no duplica', async () => {
+  const first = await signUp({ email: 'ana@gmail.com' });
+  const second = await signUp({ email: 'ANA@gmail.com' });
+  assert.equal(first.status, 201);
+  assert.equal(second.status, 201);
+  assert.deepEqual(await first.json(), await second.json());
+  assert.equal(rows.length, 1);
+  assert.equal(rows[0].idioma, 'es');
+});
+
+test('rechaza correos no válidos y no guarda lo que llega por el campo trampa', async () => {
+  for (const email of ['', 'sin-arroba', 'a@b', 'a b@gmail.com', '<x>@gmail.com', `${'a'.repeat(250)}@gmail.com`, 42]) {
+    limits.betaLimit.reset();
+    const res = await signUp({ email });
+    assert.equal(res.status, 400, String(email));
+  }
+  const bot = await signUp({ email: 'bot@gmail.com', web: 'http://spam' });
+  assert.equal(bot.status, 201);
+  assert.equal(rows.length, 0);
+});
+
+test('limita cuántas veces se puede apuntar una misma IP', async () => {
+  for (let i = 0; i < 5; i++) assert.equal((await signUp({ email: `t${i}@gmail.com` })).status, 201);
+  assert.equal((await signUp({ email: 't6@gmail.com' })).status, 429);
+});
+
+test('la lista solo la ve un administrador del panel', async () => {
+  await signUp({ email: 'ana@gmail.com' });
+  assert.equal((await fetch(`${base}/testers`)).status, 401);
+  const editor = await fetch(`${base}/testers`, { headers: { 'x-auth-token': panelToken('e1') } });
+  assert.equal(editor.status, 403);
+  const admin = await fetch(`${base}/testers`, { headers: { 'x-auth-token': panelToken('a1') } });
+  assert.equal(admin.status, 200);
+  assert.deepEqual((await admin.json()).map((r) => r.email), ['ana@gmail.com']);
+});

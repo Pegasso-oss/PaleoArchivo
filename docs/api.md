@@ -277,6 +277,12 @@ Las pruebas están en `backend/test` (`npm test` en `backend/`, sin base de dato
 
 ---
 
+### Beta cerrada de Android (`/api/beta`)
+
+`POST /api/beta/testers` (público, sin sesión) con `{ email, idioma }` apunta un correo de Google a la beta cerrada (`frontend/src/pages/BetaPage.jsx`). Responde siempre `201 { ok: true }`, también si el correo ya estaba, para no revelar quién se ha apuntado; `400 { code: "INVALID_EMAIL" }` si no parece un correo. Un campo trampa (`web`) descarta a los robots sin guardar nada. Modelo: `backend/models/BetaTester.js` (`email` único en minúsculas, `idioma`, `anadido`, fechas).
+
+Solo para administradores del panel (`x-auth-token`): `GET /api/beta/testers` lista los correos, `POST /api/beta/testers/anadidos` con `{ ids }` los marca como ya añadidos en Play Console y `DELETE /api/beta/testers/:id` borra uno. Los usa la pestaña «Beta» del panel (`frontend/src/components/admin/BetaTab.jsx`).
+
 ## Límite de intentos
 
 Para frenar a quien prueba contraseñas o crea cuentas en masa, algunas rutas limitan las peticiones por dirección IP (`backend/middleware/rateLimit.js`, en memoria; la IP real llega del proxy de Render gracias a `trust proxy`):
@@ -287,6 +293,7 @@ Para frenar a quien prueba contraseñas o crea cuentas en masa, algunas rutas li
 | `POST /api/auth/register` | 5 cada hora |
 | `POST /api/admin/login` | 10 cada 15 minutos |
 | `POST /api/auth/suggestions` | 10 cada hora |
+| `POST /api/beta/testers` | 5 cada hora |
 | `PUT /api/auth/user/:id/password` y `DELETE /api/auth/user/:id` (piden la contraseña actual) | 10 cada 15 minutos, juntas |
 
 Al pasarlo, la respuesta es `429` con `{ code: "TOO_MANY_REQUESTS" }` y la cabecera `Retry-After` en segundos.

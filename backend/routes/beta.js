@@ -1,0 +1,64 @@
+// backend/routes/beta.js
+// Beta cerrada de la app de Android. Cualquiera puede apuntarse con su correo de Google, sin cuenta;
+// solo los administradores ven la lista, para copiarla en Play Console (Prueba cerrada → Testers).
+const express = require('express');
+const router = express.Router();
+const BetaTester = require('../models/BetaTester');
+const adminAuth = require('../middleware/adminAuth');
+const { betaLimit } = require('../middleware/rateLimit');
+
+const EMAIL = /^[^\s@<>()[\]\,;:"]+@[^\s@<>()[\]\,;:"]+\.[a-z]{2,}$/i;
+const IDIOMAS = ['es', 'en', 'fr', 'it'];
+
+// Siempre la misma respuesta, esté o no ya apuntado: así no se puede averiguar quién se ha apuntado.
+router.post('/testers', betaLimit, async (req, res) => {
+  const email = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+  const idioma = IDIOMAS.includes(req.body?.idioma) ? req.body.idioma : 'es';
+  // Campo trampa: la gente no lo ve ni lo rellena; los robots que rellenan todo, sí.
+  if (req.body?.web) return res.status(201).json({ ok: true });
+  if (!email || email.length > 254 || !EMAIL.test(email))
+    return res.status(400).json({ code: 'INVALID_EMAIL' });
+  try {
+    await BetaTester.updateOne({ email }, { $setOnInsert: { email, idioma } }, { upsert: true });
+    res.status(201).json({ ok: true });
+  } catch (err) {
+    if (err?.code === 11000) return res.status(201).json({ ok: true });
+    console.error(err);
+    res.status(500).json({ msg: 'Error de servidor' });
+  }
+});
+
+router.get('/testers', adminAuth, async (req, res) => {
+  try {
+    const testers = await BetaTester.find({}, 'email idioma anadido createdAt').sort({ createdAt: 1 }).lean();
+    res.json(testers);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ msg: 'Error de servidor' });
+  }
+});
+
+// Marca los correos como ya añadidos en Play Console (todos los que se pasen en `ids`).
+router.post('/testers/anadidos', adminAuth, async (req, res) => {
+  const ids = Array.isArray(req.body?.ids) ? req.body.ids.filter((id) => /^[a-f0-9]{24}$/i.test(String(id))) : [];
+  try {
+    await BetaTester.updateMany({ _id: { $in: ids } }, { $set: { anadido: true } });
+    res.json({ ok: true, marcados: ids.length });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ msg: 'Error de servidor' });
+  }
+});
+
+router.delete('/testers/:id', adminAuth, async (req, res) => {
+  if (!/^[a-f0-9]{24}$/i.test(req.params.id)) return res.status(400).json({ msg: 'Id no válido' });
+  try {
+    await BetaTester.deleteOne({ _id: req.params.id });
+    res.json({ ok: true });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ msg: 'Error de servidor' });
+  }
+});
+
+module.exports = router;

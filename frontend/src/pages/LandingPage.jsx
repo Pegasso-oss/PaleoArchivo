@@ -6,7 +6,7 @@ import { ERAS } from "../data/timelineData";
 import { allAnimals } from "../data/allData";
 import { DIET_CONFIG, getDietConfig, getDietLabel } from "../data/dietConfig";
 import {
-  Search, X, ShieldCheck, ChevronDown, Lightbulb, RefreshCw, ArrowRight,
+  Search, X, ShieldCheck, ChevronDown, Lightbulb, RefreshCw, ArrowRight, Smartphone,
 } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
@@ -19,6 +19,7 @@ import { MAJOR_GROUPS, cladeLabel, isInClade } from "../data/taxonomy";
 import { groupTheme } from "../data/groupThemes";
 import AnimalNickname from "../components/AnimalNickname";
 import { sizedImage } from "../data/imageFit";
+import { BETA, showBeta } from "../data/beta";
 
 const SIZE_CATEGORIES = [
   { id: "pequeño", emoji: "🔬", theme: { text: "text-green-400",  bg: "bg-green-400/10",  border: "border-green-400/40",  hoverBg: "hover:bg-green-400/10",  hoverText: "hover:text-green-300",  hoverBorder: "hover:border-green-400/40"  } },
@@ -148,6 +149,28 @@ const DatoCurioso = ({ isLight }) => {
         <RefreshCw size={15} className={animating ? "animate-spin" : ""} />
       </button>
     </div>
+  );
+};
+
+// BetaBanner: aviso de la beta cerrada de Android, lleva a /beta
+const BetaBanner = ({ isLight }) => {
+  const bt = useTranslation().tSection("beta");
+  return (
+    <Link to="/beta" className={"w-full rounded-xl border px-5 py-4 flex items-center gap-4 transition-all group " + (isLight ? "bg-amber-50 border-amber-300/60 hover:border-amber-500" : "bg-amber-500/[0.07] border-amber-600/30 hover:border-amber-500/60")}>
+      <div className={"shrink-0 w-9 h-9 rounded-xl flex items-center justify-center " + (isLight ? "bg-amber-100" : "bg-amber-500/15")}>
+        <Smartphone size={17} className="text-amber-500" />
+      </div>
+      <div className="flex-1 text-left min-w-0">
+        <p className={"text-[11px] uppercase tracking-[0.12em] font-black " + (isLight ? "text-amber-700" : "text-amber-500")}>{bt.bannerTitle}</p>
+        <p className={"text-[13px] font-mono leading-snug mt-0.5 " + (isLight ? "text-stone-600" : "text-[#a89880]")}>
+          {bt.bannerDesc.replace("{n}", BETA.testers).replace("{days}", BETA.days)}
+        </p>
+      </div>
+      <span className={"shrink-0 hidden sm:flex items-center gap-1 text-[10px] font-black uppercase tracking-widest " + (isLight ? "text-amber-700" : "text-amber-500")}>
+        {bt.bannerAction} <ArrowRight size={13} className="transition-transform group-hover:translate-x-0.5" />
+      </span>
+      <ArrowRight size={15} className={"shrink-0 sm:hidden " + (isLight ? "text-amber-700" : "text-amber-500")} />
+    </Link>
   );
 };
 
@@ -593,6 +616,13 @@ const LandingPage = () => {
           {hasFilter && (
             <div className="sm:hidden mb-6">
               <ArchivoShortcut activeDiet={activeDiet} activeType={activeType} activeSize={activeSize} isLight={isLight} lang={lang} />
+            </div>
+          )}
+
+          {/* Beta cerrada de la app de Android (data/beta.js) */}
+          {showBeta && !kiosk && (
+            <div className="mb-3 max-w-2xl">
+              <BetaBanner isLight={isLight} />
             </div>
           )}
 

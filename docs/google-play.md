@@ -61,6 +61,17 @@ El paquete queda en `frontend/android/app/build/outputs/bundle/release/app-relea
 - **Público objetivo:** si se marca que va dirigida también a menores de 13 años, Google aplica la política de familias. Lo más sencillo es «13 años o más», aunque la puedan usar colegios con un adulto.
 - **Seguridad de los datos:** las respuestas de abajo.
 
+### 6. Prueba cerrada: buscar testers
+
+La web anuncia la beta en la portada y en [`/beta`](https://paleoarchivo.vercel.app/beta), con los pasos en 4 idiomas. Los enlaces están en `frontend/src/data/beta.js`:
+
+1. Crear el grupo de Google `paleoarchivo-testers` en [groups.google.com](https://groups.google.com) (dirección `paleoarchivo-testers@googlegroups.com`). En la configuración: *Quién puede buscar el grupo:* cualquier usuario de la web; *Quién puede unirse:* cualquier usuario; *Quién puede ver a los miembros:* solo los administradores del grupo; *Quién puede publicar:* solo los propietarios del grupo. Si se usa otro nombre, cambiar `groupUrl` en `beta.js`.
+2. En Play Console → *Pruebas → Prueba cerrada → Testers*, elegir *Grupos de Google* y añadir esa dirección.
+3. Comprobar que el *enlace de participación* que da Play Console es `https://play.google.com/apps/testing/com.pegasso.paleoarchivo` (es el `optInUrl` de `beta.js`).
+4. Cuando la app esté en producción, poner `open: false` en `beta.js`: desaparecen el aviso, el enlace del menú y la página.
+
+Google pide al menos 12 testers durante 14 días seguidos. Conviene buscar unos cuantos más, porque algunos se desinstalan la app antes de tiempo.
+
 ## Recursos de la ficha (`docs/google-play/`)
 
 | Archivo | Para qué | Tamaño |

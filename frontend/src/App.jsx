@@ -26,6 +26,7 @@ const ReconstruccionesPage = lazy(() => import("./pages/ReconstruccionesPage.jsx
 const NovedadesPage = lazy(() => import("./pages/NovedadesPage.jsx"));
 const EmbedPage = lazy(() => import("./pages/EmbedPage.jsx"));
 const DatosAbiertosPage = lazy(() => import("./pages/DatosAbiertosPage.jsx"));
+const BetaPage = lazy(() => import("./pages/BetaPage.jsx"));
 const PrivacidadPage = lazy(() => import("./pages/PrivacidadPage.jsx"));
 const TriviaPage = lazy(() => import("./pages/TriviaPage.jsx"));
 const MuseoPage = lazy(() => import("./pages/MuseoPage.jsx"));
@@ -130,6 +131,7 @@ function App() {
           <Route path="/novedades"     element={<NovedadesPage />} />
           <Route path="/insertar/:id"  element={<EmbedPage />} />
           <Route path="/datos-abiertos" element={<DatosAbiertosPage />} />
+          <Route path="/beta"          element={<BetaPage />} />
           <Route path="/privacidad"    element={<PrivacidadPage />} />
           <Route path="/trivia"        element={<TriviaPage />} />
           <Route path="/museo"         element={<MuseoPage />} />

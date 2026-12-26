@@ -40,4 +40,9 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Saber si hay conexión, para mostrar sin ella las fotos ya vistas (MainActivity). No pide nada al usuario. -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- "Fósiles cerca de ti" pide la ubicación desde la web; Capacitor muestra el aviso de Android y la pasa
+         a la página, que solo la usa en el teléfono para calcular distancias (no se envía a ningún sitio).
+         Capacitor pide las dos; desde Android 12 basta con que el usuario conceda la aproximada. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 </manifest>

@@ -120,8 +120,20 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
   const humanRight = LEFT_MARGIN + humanPxW + GAP;
   const rectARight = humanRight + (rectA?.w || lonA ? Math.round((lonA||0) * PX_PER_M) : 0) + GAP;
 
+  // En pantallas estrechas la escala se encoge: una marca cada 1, 2, 5… m para que queden al menos a 14 px,
+  // y el nombre y la longitud solo van dentro (o debajo) del rectángulo si caben; si no, a la leyenda.
+  const tickStep = [1, 2, 5, 10, 20, 50, 100].find((step) => step * PX_PER_M >= 14) ?? 100;
+  const ticks = Array.from({ length: Math.floor(maxAltM / tickStep) + 1 }, (_, i) => i * tickStep);
+  const textW = (text, size) => String(text).length * size * 0.62;
+  const fits = (rect, animal) => !!rect && rect.w >= textW(animal.nombre, 10) + 10 && rect.h >= 18;
+  const lengthFits = (rect, animal) => !!rect && rect.w >= textW(`↔ ${formatMeasure(animal.longitud, language)}`, 8);
+  // Alto del dibujo: si manda el ancho (móvil), los animales quedan bajos y la caja se ajusta a ellos.
+  const drawnH = Math.min(CANVAS_H, Math.max(maxAltM * PX_PER_M, 70));
+  const legend = [[animalA, rectA, colorA], [animalB, rectB, colorB]]
+    .filter(([animal, rect]) => animal && rect && (!fits(rect, animal) || !lengthFits(rect, animal)));
+
   return (
-    <div ref={containerRef} className={`relative rounded-xl overflow-hidden ${isLight ? "bg-stone-50" : "bg-[#0c0b0a]"}`} style={{ minHeight: CANVAS_H + 80 + 20 }}>
+    <div ref={containerRef} className={`relative rounded-xl overflow-hidden ${isLight ? "bg-stone-50" : "bg-[#0c0b0a]"}`} style={{ minHeight: drawnH + 100 + (legend.length ? 30 : 0) }}>
       <svg className="absolute inset-0 w-full h-full pointer-events-none" style={{ opacity: isLight ? 0.1 : 0.06 }}>
         <defs>
           <pattern id="g-s" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -135,44 +147,55 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
         <rect width="100%" height="100%" fill="url(#g-l)" />
       </svg>
 
-      <div className="absolute left-2 pointer-events-none" style={{ bottom: 40, height: CANVAS_H }}>
-        {Array.from({ length: Math.ceil(maxAltM) + 1 }).map((_, i) => (
-          <div key={i} style={{ position: "absolute", bottom: i * PX_PER_M, left: 0, display: "flex", alignItems: "center", gap: 3 }}>
-            <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor }}>{i}m</span>
+      <div className="absolute left-2 pointer-events-none" style={{ bottom: 40, height: drawnH }}>
+        {ticks.map((m) => (
+          <div key={m} style={{ position: "absolute", bottom: m * PX_PER_M, left: 0, display: "flex", alignItems: "center", gap: 3, transform: "translateY(50%)" }}>
+            <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor }}>{m}m</span>
             <div style={{ width: 6, height: 1, background: mutedColor, opacity: 0.4 }} />
           </div>
         ))}
       </div>
 
-      <div style={{ position: "relative", paddingBottom: 40, paddingTop: 16, minHeight: CANVAS_H + 68 }}>
+      {/* Ocupa toda la caja: los animales se apoyan en la misma línea de suelo que la escala (bottom: 40). */}
+      <div style={{ position: "absolute", inset: 0 }}>
         <div style={{ position: "absolute", bottom: 40, left: LEFT_MARGIN, display: "flex", flexDirection: "column", alignItems: "center" }}>
           <img src={humanUrl} alt={cm.human} style={{ height: humanPxH, width: "auto", objectFit: "contain", objectPosition: "bottom", filter: isLight ? "brightness(0) opacity(0.3)" : "brightness(0) invert(1) opacity(0.25)" }} />
-          <span style={{ fontFamily: "monospace", fontSize: 8, color: mutedColor, marginTop: 3 }}>1.75m</span>
+          {humanPxW + GAP >= textW("1.75m", 8) && (
+            <span style={{ position: "absolute", top: "100%", fontFamily: "monospace", fontSize: 8, color: mutedColor, marginTop: 3, whiteSpace: "nowrap" }}>1.75m</span>
+          )}
         </div>
 
         {rectA && (
           <div style={{ position: "absolute", bottom: 40, left: humanRight }}>
             <div style={{ width: rectA.w, height: rectA.h, background: `${colorA}30`, border: `2px solid ${colorA}`, borderRadius: 4, boxShadow: `0 0 16px ${colorA}30`, position: "relative" }}>
-              <span style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", fontFamily: "monospace", fontSize: 10, color: colorA, fontWeight: "bold", textTransform: "uppercase", textShadow: "0 1px 4px rgba(0,0,0,0.7)", whiteSpace: "nowrap" }}>
-                {animalA.nombre}
-              </span>
+              {fits(rectA, animalA) && (
+                <span style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", fontFamily: "monospace", fontSize: 10, color: colorA, fontWeight: "bold", textTransform: "uppercase", textShadow: "0 1px 4px rgba(0,0,0,0.7)", whiteSpace: "nowrap" }}>
+                  {animalA.nombre}
+                </span>
+              )}
             </div>
-            <div style={{ display: "flex", justifyContent: "center", marginTop: 3 }}>
-              <span style={{ fontFamily: "monospace", fontSize: 8, color: `${colorA}99` }}>↔ {formatMeasure(animalA.longitud, language)}</span>
-            </div>
+            {lengthFits(rectA, animalA) && (
+              <div style={{ position: "absolute", top: "100%", left: 0, right: 0, display: "flex", justifyContent: "center", marginTop: 3 }}>
+                <span style={{ fontFamily: "monospace", fontSize: 8, color: `${colorA}99`, whiteSpace: "nowrap" }}>↔ {formatMeasure(animalA.longitud, language)}</span>
+              </div>
+            )}
           </div>
         )}
 
         {rectB && (
           <div style={{ position: "absolute", bottom: 40, left: rectARight }}>
             <div style={{ width: rectB.w, height: rectB.h, background: `${colorB}30`, border: `2px solid ${colorB}`, borderRadius: 4, boxShadow: `0 0 16px ${colorB}30`, position: "relative" }}>
-              <span style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", fontFamily: "monospace", fontSize: 10, color: colorB, fontWeight: "bold", textTransform: "uppercase", textShadow: "0 1px 4px rgba(0,0,0,0.7)", whiteSpace: "nowrap" }}>
-                {animalB.nombre}
-              </span>
+              {fits(rectB, animalB) && (
+                <span style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", fontFamily: "monospace", fontSize: 10, color: colorB, fontWeight: "bold", textTransform: "uppercase", textShadow: "0 1px 4px rgba(0,0,0,0.7)", whiteSpace: "nowrap" }}>
+                  {animalB.nombre}
+                </span>
+              )}
             </div>
-            <div style={{ display: "flex", justifyContent: "center", marginTop: 3 }}>
-              <span style={{ fontFamily: "monospace", fontSize: 8, color: `${colorB}99` }}>↔ {formatMeasure(animalB.longitud, language)}</span>
-            </div>
+            {lengthFits(rectB, animalB) && (
+              <div style={{ position: "absolute", top: "100%", left: 0, right: 0, display: "flex", justifyContent: "center", marginTop: 3 }}>
+                <span style={{ fontFamily: "monospace", fontSize: 8, color: `${colorB}99`, whiteSpace: "nowrap" }}>↔ {formatMeasure(animalB.longitud, language)}</span>
+              </div>
+            )}
           </div>
         )}
 
@@ -195,6 +218,17 @@ function ScaleVisualizer({ animalA, animalB, colorA, colorB, isLight, cm }) {
           </div>
         )}
       </div>
+
+      {legend.length > 0 && (
+        <ul className="absolute top-3 right-3 flex flex-col items-end gap-1 pointer-events-none">
+          {legend.map(([animal, , color]) => (
+            <li key={animal.id} style={{ fontFamily: "monospace", fontSize: 9, fontWeight: "bold", color, textTransform: "uppercase", display: "flex", alignItems: "center", gap: 5 }}>
+              <span style={{ width: 9, height: 9, borderRadius: 2, background: `${color}40`, border: `1.5px solid ${color}` }} />
+              {animal.nombre} · {formatMeasure(animal.longitud, language)}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <div className="absolute left-0 right-0 h-[2px]" style={{ bottom: 40, background: isLight ? "rgba(0,0,0,0.1)" : "rgba(255,255,255,0.08)" }} />
       <div className="absolute bottom-2 right-4 flex items-center gap-4 pointer-events-none">

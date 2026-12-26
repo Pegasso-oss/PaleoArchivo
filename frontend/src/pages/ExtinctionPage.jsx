@@ -19,6 +19,12 @@ const ERA_BANDS = ERAS.filter(e => e.era !== "Precámbrico").map(e => ({
   name: e.era, color: e.eraTextColor,
   start: Math.max(...e.periodos.map(p => p.inicio)), end: Math.min(...e.periodos.map(p => p.fin)),
 }));
+// Los nombres largos ("Ordovícico-Silúrico") se parten por el guion en dos líneas: en el móvil la línea del
+// tiempo mide unos 280 px y, en una sola, chocan entre sí. "K-Pg" es corto y no se parte.
+const labelLines = (label) => {
+  const match = label.length > 8 && label.match(/^(.+?[-–])(.+)$/);
+  return match ? [match[1], match[2]] : [label];
+};
 const recordNo = (d) => `EX-${String(EXTINCTIONS.indexOf(d) + 1).padStart(2, "0")}`;
 
 function GeoTimeline({ activeId, language, isLight }) {
@@ -30,28 +36,30 @@ function GeoTimeline({ activeId, language, isLight }) {
         <p className={`text-[11px] font-black uppercase tracking-[0.25em] ${isLight ? "text-stone-600" : "text-[#c8b89a]"}`}>{xx.timelineTitle}</p>
         <p className={`text-[10px] uppercase tracking-widest ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{xx.timelineHint}</p>
       </div>
-      <div className="relative h-24 mx-2">
+      <div className="relative h-[112px] mx-2">
         {/* bandas de era */}
-        <div className="absolute inset-x-0 top-12 h-3 rounded-full overflow-hidden flex">
+        <div className="absolute inset-x-0 top-[60px] h-3 rounded-full overflow-hidden flex">
           {ERA_BANDS.map(b => (
             <div key={b.name} title={b.name} style={{ width: `${((b.start - b.end) / TIMELINE_START) * 100}%`, backgroundColor: `${b.color}66` }} />
           ))}
         </div>
-        <div className="absolute inset-x-0 top-[66px] flex">
-          {ERA_BANDS.map(b => (
-            <span key={b.name} className="text-[9px] uppercase tracking-widest truncate" style={{ width: `${((b.start - b.end) / TIMELINE_START) * 100}%`, color: b.color }}>{b.name}</span>
+        <div className="absolute inset-x-0 top-[78px] flex">
+          {ERA_BANDS.map((b, i) => (
+            // El Cenozoico es estrecho: su nombre se alinea a la derecha y ocupa el sitio que haga falta.
+            <span key={b.name} className={`text-[9px] uppercase tracking-widest whitespace-nowrap ${i === ERA_BANDS.length - 1 ? "flex justify-end" : "truncate"}`}
+              style={{ width: `${((b.start - b.end) / TIMELINE_START) * 100}%`, color: b.color }}>{b.name}</span>
           ))}
         </div>
-        <span className={`absolute top-[84px] left-0 text-[9px] ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>541 Ma</span>
-        <span className={`absolute top-[84px] right-0 text-[9px] ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{xx.now}</span>
+        <span className={`absolute top-[96px] left-0 text-[9px] ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>541 Ma</span>
+        <span className={`absolute top-[96px] right-0 text-[9px] ${isLight ? "text-stone-400" : "text-[#9a8a74]"}`}>{xx.now}</span>
         {/* marcadores */}
         {EXTINCTIONS.map(d => {
           const active = d.id === activeId;
           return (
             <Link key={d.id} to={`/extincion/${d.id}`} aria-label={textFor(d, language).name}
               className="group absolute top-0 -translate-x-1/2 flex flex-col items-center" style={{ left: pos(d.ma) }}>
-              <span className="text-[10px] font-black whitespace-nowrap mb-1 transition-opacity" style={{ color: d.accent, opacity: active || !activeId ? 1 : 0.55 }}>
-                {textFor(d, language).short}
+              <span className="h-[26px] mb-1 flex flex-col items-center justify-end text-[10px] leading-[13px] font-black whitespace-nowrap text-center transition-opacity" style={{ color: d.accent, opacity: active || !activeId ? 1 : 0.55 }}>
+                {labelLines(textFor(d, language).short).map((line) => <span key={line}>{line}</span>)}
               </span>
               <span className="w-[2px] h-7" style={{ backgroundColor: d.accent }} />
               <span className={`w-4 h-4 rounded-full border-2 -mt-0.5 transition-transform group-hover:scale-125 ${active ? "scale-125" : ""}`}

@@ -39,6 +39,29 @@ router.get('/testers', adminAuth, async (req, res) => {
   }
 });
 
+// El admin añade correos a mano (gente que los mandó por otra vía). Acepta varios separados por comas,
+// espacios o saltos de línea; los que ya estaban no se duplican. Devuelve cuántos son nuevos y cuáles
+// no parecen correos.
+router.post('/testers/manual', adminAuth, async (req, res) => {
+  const raw = typeof req.body?.emails === 'string' ? req.body.emails : '';
+  const idioma = IDIOMAS.includes(req.body?.idioma) ? req.body.idioma : 'es';
+  const items = [...new Set(raw.split(/[\s,;]+/).map((e) => e.trim().toLowerCase()).filter(Boolean))];
+  if (items.length > 200) return res.status(400).json({ code: 'TOO_LONG' });
+  const validos = items.filter((e) => e.length <= 254 && EMAIL.test(e));
+  const invalidos = items.filter((e) => !validos.includes(e));
+  try {
+    let nuevos = 0;
+    for (const email of validos) {
+      const r = await BetaTester.updateOne({ email }, { $setOnInsert: { email, idioma } }, { upsert: true });
+      nuevos += r?.upsertedCount ?? 0;
+    }
+    res.json({ ok: true, nuevos, repetidos: validos.length - nuevos, invalidos });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ msg: 'Error de servidor' });
+  }
+});
+
 // Marca los correos como ya añadidos en Play Console (todos los que se pasen en `ids`).
 router.post('/testers/anadidos', adminAuth, async (req, res) => {
   const ids = Array.isArray(req.body?.ids) ? req.body.ids.filter((id) => /^[a-f0-9]{24}$/i.test(String(id))) : [];

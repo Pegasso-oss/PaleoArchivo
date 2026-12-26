@@ -1,10 +1,11 @@
 // src/components/admin/BetaTab.jsx
 // Pestaña «Beta» del panel (solo administradores): correos de quienes se apuntaron en /beta a la prueba
 // cerrada de Android. Se copian los pendientes, se pegan en Play Console (Prueba cerrada → Testers →
-// lista de correos) y se marcan como añadidos para no copiarlos otra vez.
+// lista de correos) y se marcan como añadidos para no copiarlos otra vez. También se pueden añadir
+// correos a mano (los que llegan por redes o en persona).
 import React, { useEffect, useState } from "react";
 import axios from "axios";
-import { Copy, Check, Trash2, RefreshCw } from "lucide-react";
+import { Copy, Check, Trash2, RefreshCw, UserPlus } from "lucide-react";
 import { ADMIN_URL, adminHeaders } from "../../api/adminApi";
 import { BETA } from "../../data/beta";
 
@@ -14,6 +15,9 @@ export default function BetaTab({ isLight }) {
   const [testers, setTesters] = useState(null);
   const [error, setError] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [manual, setManual] = useState("");
+  const [manualLang, setManualLang] = useState("es");
+  const [manualMsg, setManualMsg] = useState(null); // { ok, text }
   const muted = isLight ? "text-stone-400" : "text-[#9a8a74]";
   const card = `rounded-2xl border ${isLight ? "bg-white border-stone-200" : "bg-[#0f0e0c] border-[#2a2520]"}`;
   const button = `inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-[11px] font-bold uppercase tracking-widest border transition-colors disabled:opacity-40
@@ -38,6 +42,23 @@ export default function BetaTab({ isLight }) {
   const markAdded = async () => {
     await axios.post(`${BETA_URL}/testers/anadidos`, { ids: pending.map((t) => t._id) }, { headers: adminHeaders() });
     load();
+  };
+  const addManual = async (e) => {
+    e.preventDefault();
+    try {
+      const r = await axios.post(`${BETA_URL}/testers/manual`, { emails: manual, idioma: manualLang }, { headers: adminHeaders() });
+      const { nuevos, repetidos, invalidos } = r.data;
+      setManualMsg({
+        ok: !invalidos.length,
+        text: `${nuevos} añadido${nuevos === 1 ? "" : "s"}`
+          + (repetidos ? ` · ${repetidos} ya estaba${repetidos === 1 ? "" : "n"}` : "")
+          + (invalidos.length ? ` · no válido${invalidos.length === 1 ? "" : "s"}: ${invalidos.join(", ")}` : ""),
+      });
+      setManual(invalidos.join(", "));
+      load();
+    } catch (err) {
+      setManualMsg({ ok: false, text: err.response?.data?.code === "TOO_LONG" ? "Como mucho 200 correos de una vez" : "No se han podido añadir" });
+    }
   };
   const remove = async (tester) => {
     if (!window.confirm(`¿Borrar ${tester.email} de la lista?`)) return;
@@ -65,6 +86,24 @@ export default function BetaTab({ isLight }) {
           <button type="button" onClick={load} className={button}><RefreshCw size={13} /> Recargar</button>
         </div>
       </div>
+
+      <form onSubmit={addManual} className={`${card} p-5 flex flex-col gap-3`}>
+        <label htmlFor="beta-manual" className="font-mono text-[12px] font-black uppercase tracking-widest text-amber-500">Añadir a mano</label>
+        <p className={`font-mono text-[12px] leading-relaxed ${muted}`}>
+          Para quien te pase su correo por redes o en persona. Puedes pegar varios, separados por comas, espacios o saltos de línea.
+        </p>
+        <textarea id="beta-manual" rows={2} value={manual} onChange={(e) => { setManual(e.target.value); setManualMsg(null); }}
+          placeholder="nombre@gmail.com, otra@gmail.com" className={`rounded-xl border px-3 py-2.5 font-mono text-[12px] focus:outline-none focus:border-amber-500 ${isLight ? "bg-white border-stone-200 text-stone-800" : "bg-black/30 border-[#2a2520] text-[#f5e6c8]"} resize-y`} />
+        <div className="flex flex-wrap items-center gap-2">
+          <select aria-label="Idioma" value={manualLang} onChange={(e) => setManualLang(e.target.value)} className={`rounded-xl border px-3 py-2.5 font-mono text-[12px] focus:outline-none focus:border-amber-500 ${isLight ? "bg-white border-stone-200 text-stone-800" : "bg-black/30 border-[#2a2520] text-[#f5e6c8]"} uppercase`}>
+            {["es", "en", "fr", "it"].map((l) => <option key={l} value={l}>{l}</option>)}
+          </select>
+          <button type="submit" disabled={!manual.trim()} className={button}><UserPlus size={13} /> Añadir</button>
+          {manualMsg && (
+            <span role="status" className={`font-mono text-[11px] ${manualMsg.ok ? "text-green-500" : "text-red-400"}`}>{manualMsg.text}</span>
+          )}
+        </div>
+      </form>
 
       <div className={`${card} overflow-hidden`}>
         {testers.length === 0 ? (

@@ -23,7 +23,9 @@ const signUp = (body) => fetch(`${base}/testers`, { method: 'POST', headers: { '
 before(() => {
   User.findById = async (id) => accounts[id] ?? null;
   BetaTester.updateOne = async ({ email }, { $setOnInsert }) => {
-    if (!rows.some((r) => r.email === email)) rows.push({ _id: 'b'.repeat(23) + rows.length, ...$setOnInsert, anadido: false });
+    if (rows.some((r) => r.email === email)) return { upsertedCount: 0 };
+    rows.push({ _id: 'b'.repeat(23) + rows.length, ...$setOnInsert, anadido: false });
+    return { upsertedCount: 1 };
   };
   BetaTester.find = (query = {}) => {
     const ids = query._id?.$in;
@@ -106,4 +108,18 @@ test('marcar como añadidos da el logro de tester a las cuentas con ese correo',
   assert.deepEqual(granted[0].query.email, { $in: ['ana@gmail.com'] });
   assert.equal(granted[0].query['achievements.id'].$ne, 'beta_tester');
   assert.equal(granted[0].update.$push.achievements.id, 'beta_tester');
+});
+
+test('el admin añade varios correos a mano; los repetidos y los no válidos se cuentan aparte', async () => {
+  await signUp({ email: 'ana@gmail.com' });
+  const add = (token, body) => fetch(`${base}/testers/manual`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-auth-token': token },
+    body: JSON.stringify(body),
+  });
+  assert.equal((await add(panelToken('e1'), { emails: 'x@gmail.com' })).status, 403);
+  const res = await add(panelToken('a1'), { emails: 'Ana@gmail.com, luis@gmail.com\nmal-correo; luis@gmail.com  eva@gmail.com', idioma: 'it' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true, nuevos: 2, repetidos: 1, invalidos: ['mal-correo'] });
+  assert.deepEqual(rows.map((r) => `${r.email}:${r.idioma}`), ['ana@gmail.com:es', 'luis@gmail.com:it', 'eva@gmail.com:it']);
 });

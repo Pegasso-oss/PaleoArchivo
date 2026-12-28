@@ -13,8 +13,9 @@ import { EXTERNAL, isRecord, recordOf, trophicLevels, webByPeriod } from "../dat
 
 const ORDER = ERAS.flatMap((e) => e.periodos.map((p) => p.nombre));
 const W = 340;
-const ROW = 104;
-const R = 22;
+const ROW = 150;
+const R = 36; // radio de cada foto: hasta 3 por fila en 340 de ancho
+const TOP = R + 10;
 const EAT = "#ef4444";
 const COMPETE = "#f59e0b";
 
@@ -31,12 +32,14 @@ function Group({ group, selected, onSelect, language, isLight, t }) {
   const top = Math.max(...levels.values());
   const rows = Array.from({ length: top + 1 }, (_, i) => group.nodes.filter((n) => levels.get(n) === top - i));
   const pos = new Map();
-  rows.forEach((row, r) => row.forEach((n, i) => pos.set(n, [((i + 1) * W) / (row.length + 1), 34 + r * ROW])));
-  const H = 34 + top * ROW + 54;
+  rows.forEach((row, r) => row.forEach((n, i) => pos.set(n, [((i + 1) * W) / (row.length + 1), TOP + r * ROW])));
+  const H = TOP + top * ROW + R + 34;
   const name = (n) => (isRecord(n) ? recordOf(n)?.nombre : EXTERNAL[n].name[language]);
   const touches = (l) => selected !== null && (l.from === selected || l.to === selected);
   const dim = (n) => selected !== null && n !== selected && !group.links.some((l) => touches(l) && (l.from === n || l.to === n));
   const ink = isLight ? "#44403c" : "#e7e5e4";
+  // Contorno del color del panel alrededor de los nombres, para leerlos aunque una flecha pase por detrás.
+  const halo = isLight ? "#ffffff" : "#1c1a18";
 
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[420px] h-auto mx-auto block" role="img" aria-label={t.groupLabel}>
@@ -50,20 +53,23 @@ function Group({ group, selected, onSelect, language, isLight, t }) {
         const [x2, y2] = pos.get(l.from);
         const len = Math.hypot(x2 - x1, y2 - y1) || 1;
         const k = (R + 4) / len;
+        // Si la flecha llega desde abajo, se detiene bajo el nombre del depredador para que su punta se vea.
+        const uy = (y1 - y2) / len;
+        const kEnd = uy > 0.3 ? Math.min((R + 30) / (uy * len), 0.45) : k;
         const opacity = selected === null || touches(l) ? 1 : 0.15;
         // La flecha va de la presa al depredador; los competidores se unen con una línea discontinua.
         return l.kind === "competes" ? (
           <line key={`${l.from}-${l.to}`} x1={x1 + (x2 - x1) * k} y1={y1 + (y2 - y1) * k} x2={x2 - (x2 - x1) * k} y2={y2 - (y2 - y1) * k}
             stroke={COMPETE} strokeWidth={2} strokeDasharray="5 4" opacity={opacity} />
         ) : (
-          <line key={`${l.from}-${l.to}`} x1={x1 + (x2 - x1) * k} y1={y1 + (y2 - y1) * k} x2={x2 - (x2 - x1) * k} y2={y2 - (y2 - y1) * k}
+          <line key={`${l.from}-${l.to}`} x1={x1 + (x2 - x1) * k} y1={y1 + (y2 - y1) * k} x2={x2 - (x2 - x1) * kEnd} y2={y2 - (y2 - y1) * kEnd}
             stroke={EAT} strokeWidth={2} markerEnd="url(#fw-arrow)" opacity={opacity} />
         );
       })}
       {group.nodes.map((n) => {
         const [cx, cy] = pos.get(n);
         const record = recordOf(n);
-        const img = record?.imagen && sizedImage(record.imagen, "thumb");
+        const img = record?.imagen && sizedImage(record.imagen, "card");
         const clip = `fw-clip-${String(n)}`;
         return (
           <g key={String(n)} transform={`translate(${cx},${cy})`} className="cursor-pointer" opacity={dim(n) ? 0.3 : 1}
@@ -72,9 +78,10 @@ function Group({ group, selected, onSelect, language, isLight, t }) {
             <circle r={R + 2} fill={isLight ? "#fff" : "#1c1917"} stroke={selected === n ? "#f59e0b" : isLight ? "#d6d3d1" : "#44403c"}
               strokeWidth={selected === n ? 3 : 1.5} strokeDasharray={record ? undefined : "4 3"} />
             {img ? <image href={img} x={-R} y={-R} width={R * 2} height={R * 2} clipPath={`url(#${clip})`} preserveAspectRatio="xMidYMid slice" />
-              : <text textAnchor="middle" dy="6" fontSize="16" fill={ink}>?</text>}
+              : <text textAnchor="middle" dy="8" fontSize="24" fill={ink}>?</text>}
             {lines(name(n)).map((ln, i) => (
-              <text key={ln} y={R + 14 + i * 11} textAnchor="middle" fontSize="9.5" fontFamily="monospace" fontWeight="700" fill={ink}>{ln}</text>
+              <text key={ln} y={R + 15 + i * 12} textAnchor="middle" fontSize="10.5" fontFamily="monospace" fontWeight="700" fill={ink}
+                stroke={halo} strokeWidth={4} paintOrder="stroke" strokeLinejoin="round">{ln}</text>
             ))}
           </g>
         );

@@ -31,6 +31,7 @@ const SitesPage = lazy(() => import("./pages/SitesPage.jsx"));
 const PangeaPage = lazy(() => import("./pages/PangeaPage.jsx"));
 const ConvivenciaPage = lazy(() => import("./pages/ConvivenciaPage.jsx"));
 const TimeTreePage = lazy(() => import("./pages/TimeTreePage.jsx"));
+const FoodWebPage = lazy(() => import("./pages/FoodWebPage.jsx"));
 const PrivacidadPage = lazy(() => import("./pages/PrivacidadPage.jsx"));
 const TriviaPage = lazy(() => import("./pages/TriviaPage.jsx"));
 const MuseoPage = lazy(() => import("./pages/MuseoPage.jsx"));
@@ -140,6 +141,7 @@ function App() {
           <Route path="/pangea"          element={<PangeaPage />} />
           <Route path="/convivencia"     element={<ConvivenciaPage />} />
           <Route path="/arbol-tiempo"    element={<TimeTreePage />} />
+          <Route path="/red-trofica"     element={<FoodWebPage />} />
           <Route path="/yacimientos/:id" element={<SitesPage />} />
           <Route path="/privacidad"    element={<PrivacidadPage />} />
           <Route path="/trivia"        element={<TriviaPage />} />

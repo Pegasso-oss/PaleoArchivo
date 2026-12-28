@@ -152,6 +152,15 @@ Hay que volver a ejecutarlo cuando cambien las coordenadas o el período de una 
 - `EXTANT` lista los clados que siguen vivos aunque no tengan fichas vivas (los mamíferos, las aves, las lampreas dentro de los agnatos, Rhabdopleura dentro de los graptolitos…): su rama sigue punteada hasta hoy. Al añadir un clado nuevo hay que decidir si va en la lista; `npm run validate:catalog` comprueba que todos sus clados existan.
 - `BIG_FIVE` son las cinco grandes extinciones; las que tienen dossier enlazan a él. Un grupo «termina» en una si su última ficha está a menos de 3 millones de años.
 
+## Red trófica
+
+`/red-trofica` muestra, por período, los grupos de animales unidos por quién se comía a quién, con los depredadores arriba. `frontend/src/data/foodWeb.js` junta dos fuentes:
+
+- Las rivalidades del catálogo (`rival`, ver «Añadir rivales a un animal»), con el artículo de la ficha como fuente.
+- `LINKS`: enlaces con su prueba (`stomach`, `bite`, `healed`, `association`, `den`, `isotopes`, `history`) y una fuente publicada. Pueden unir fichas (por id) o animales sin ficha de `EXTERNAL` (el lagarto que comió Compsognathus, el águila de Haast…), que se dibujan con borde discontinuo. Un enlace entre dos fichas que ya son rivales en el catálogo les da una fuente propia.
+- Solo entra una relación con prueba directa; la dieta de una ficha no basta. `era` fija el período si la prueba es de otro que la ficha.
+- `npm run validate:catalog` comprueba que existan las fichas y los animales externos, el tipo, la prueba, la fuente y que dos fichas enlazadas sean del mismo período.
+
 ## Artículos
 
 Cada ficha se completa con un artículo escrito en los cuatro idiomas (v0.10). Los artículos viven en `frontend/src/data/articles/<idioma>/<período>.js`, un archivo por idioma y período con el mismo nombre que el archivo de datos del período. Cada uno exporta por defecto un objeto cuyas claves son los `id` de las fichas:

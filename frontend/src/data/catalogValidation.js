@@ -364,6 +364,31 @@ export function validateLifespans({ animals, appearances, bases, lifespan, perio
   return errors;
 }
 
+// Red trófica (foodWeb.js): cada enlace une fichas que existen o animales de EXTERNAL, con un tipo, una prueba
+// y una fuente válidos; dos fichas enlazadas tienen que ser del mismo período, salvo que el enlace fije `era`.
+export function validateFoodWeb({ animals, links, external, evidence, periodNames }) {
+  const errors = [];
+  const byId = new Map(animals.map((a) => [Number(a.id), a]));
+  links.forEach((l, i) => {
+    const label = `Enlace trófico ${i + 1} (${l.from} > ${l.to})`;
+    [l.from, l.to].forEach((n) => {
+      if (typeof n === "number" ? !byId.has(n) : !external[n]) errors.push({ nombre: label, message: `No existe: ${n}.` });
+    });
+    if (!["eats", "competes"].includes(l.kind)) errors.push({ nombre: label, message: `Tipo desconocido: ${l.kind}.` });
+    if (!evidence.includes(l.evidence)) errors.push({ nombre: label, message: `Prueba desconocida: ${l.evidence}.` });
+    if (!hasHttpUrl(l.source?.url) || !hasText(l.source?.titulo)) errors.push({ nombre: label, message: "Falta la fuente." });
+    if (l.era && !periodNames.includes(l.era)) errors.push({ nombre: label, message: `Período desconocido: ${l.era}.` });
+    const a = byId.get(l.from);
+    const b = byId.get(l.to);
+    if (a && b && !l.era && a.era !== b.era) errors.push({ nombre: label, message: "Las dos fichas son de períodos distintos." });
+  });
+  Object.entries(external).forEach(([key, e]) => {
+    if (!periodNames.includes(e.era)) errors.push({ nombre: `Animal externo "${key}"`, message: "Período desconocido." });
+    ["es", "en", "fr", "it"].forEach((lang) => { if (!hasText(e.name?.[lang])) errors.push({ nombre: `Animal externo "${key}"`, message: `Falta el nombre en ${lang}.` }); });
+  });
+  return errors;
+}
+
 // Glosario: cada término con formas y definición en los 4 idiomas, sin identificadores repetidos.
 export function validateGlossary({ glossary }) {
   const errors = [];

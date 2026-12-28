@@ -144,6 +144,14 @@ Hay que volver a ejecutarlo cuando cambien las coordenadas o el período de una 
 - Con `p` no se sabe cuándo apareció la ficha, así que la página no afirma separaciones con ella y solo dice que coincidió con otra si esa otra seguía viva cuando ella se extinguió.
 - Al añadir una ficha hay que añadir su aparición; `npm run validate:catalog` comprueba que estén todas, que ninguna aparezca después de extinguirse y que las `p` empiecen con su período.
 
+## Árbol de la vida en el tiempo
+
+`/arbol-tiempo` dibuja los grandes grupos de `taxonomy.js` sobre un eje de 640 millones de años, y cada uno se despliega en sus subgrupos. Lo calcula `frontend/src/data/cladeTimes.js` a partir de las fichas:
+
+- Cada rama va de la aparición más antigua de sus fichas a su extinción más reciente (`lifespans.js` y `extincion`). No es el origen real del grupo, que suele ser anterior, y la página lo dice.
+- `EXTANT` lista los clados que siguen vivos aunque no tengan fichas vivas (los mamíferos, las aves, las lampreas dentro de los agnatos, Rhabdopleura dentro de los graptolitos…): su rama sigue punteada hasta hoy. Al añadir un clado nuevo hay que decidir si va en la lista; `npm run validate:catalog` comprueba que todos sus clados existan.
+- `BIG_FIVE` son las cinco grandes extinciones; las que tienen dossier enlazan a él. Un grupo «termina» en una si su última ficha está a menos de 3 millones de años.
+
 ## Artículos
 
 Cada ficha se completa con un artículo escrito en los cuatro idiomas (v0.10). Los artículos viven en `frontend/src/data/articles/<idioma>/<período>.js`, un archivo por idioma y período con el mismo nombre que el archivo de datos del período. Cada uno exporta por defecto un objeto cuyas claves son los `id` de las fichas:

@@ -22,6 +22,7 @@ import { SITES } from "../src/data/sites.js";
 import { RELATIVES, RELATIONS, relationFor } from "../src/data/livingRelatives.js";
 import { CLADES } from "../src/data/taxonomy.js";
 import { APPEARANCES, BASES, lifespan, PERIOD_START } from "../src/data/lifespans.js";
+import { EXTANT } from "../src/data/cladeTimes.js";
 
 const ARTICLES_DIR = new URL("../src/data/articles/", import.meta.url);
 
@@ -69,6 +70,9 @@ const relativeErrors = validateRelatives({ animals: allAnimals, relatives: RELAT
 
 const lifespanErrors = validateLifespans({ animals: allAnimals, appearances: APPEARANCES, bases: BASES, lifespan, periodStart: PERIOD_START });
 
+// Árbol en el tiempo: los clados vivos de cladeTimes.js tienen que existir en taxonomy.js.
+const extantErrors = [...EXTANT].filter((id) => !CLADES.some((c) => c.id === id)).map((id) => ({ nombre: `Clado vivo "${id}"`, message: "No existe en taxonomy.js." }));
+
 const uniqueIds = new Set(allAnimals.map((animal) => animal?.id)).size;
 console.log(`Catálogo validado: ${allAnimals.length} fichas, ${uniqueIds} IDs y ${mappedCount} puntos cartográficos.`);
 console.log(`Artículos completos en 4 idiomas: ${articles.complete}/${allAnimals.length}.`);
@@ -89,5 +93,6 @@ printIssues("Errores en la guía de fósiles", fossilGuideErrors);
 printIssues("Errores en los yacimientos", siteErrors);
 printIssues("Errores en los parientes vivos", relativeErrors);
 printIssues("Errores en las apariciones", lifespanErrors);
+printIssues("Errores en los clados vivos", extantErrors);
 
-if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length || albumErrors.length || reconstructionErrors.length || historyErrors.length || fossilGuideErrors.length || siteErrors.length || relativeErrors.length || lifespanErrors.length) process.exitCode = 1;
+if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length || albumErrors.length || reconstructionErrors.length || historyErrors.length || fossilGuideErrors.length || siteErrors.length || relativeErrors.length || lifespanErrors.length || extantErrors.length) process.exitCode = 1;

@@ -1,52 +1,91 @@
 // src/components/CladeTree.jsx
-// Lista de clados con fichas en orden de árbol (taxonomy.js → usedClades), sangrada con margen
-// real: los <select> nativos no alinean bien la sangría hecha con espacios.
-// La usan el filtro de grupos de la portada y el de la búsqueda avanzada.
+// Selector de clados con fichas (taxonomy.js → usedClades) que se recorre por niveles: cada vista
+// muestra solo los hijos de un clado, todos alineados, y los que tienen subgrupos se abren con la
+// flecha. El árbol llega a 23 niveles, imposibles de sangrar en un móvil (ni en un <select> nativo).
+// Lo usan el filtro de grupos de la portada y el de la búsqueda avanzada.
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { allAnimals } from "../data/allData";
-import { cladeLabel, cladePath, getClade, usedClades } from "../data/taxonomy";
+import { CLADES, cladeLabel, getClade, isInClade, usedClades } from "../data/taxonomy";
 import { cladeTheme } from "../data/groupThemes";
+import { useTranslation } from "../hooks/useTranslation";
 
-// Sin la raíz "Vida". El árbol real llega a 22 niveles, demasiados para un móvil: cada clado se sangra
-// solo por los grandes grupos (y los reinos: Animales, Plantas…) que tiene por encima. Así los grandes
-// grupos anidan entre sí (Tetrápodos > Sinápsidos > Mamíferos) y sus subclados quedan un paso dentro.
-const isLevel = (c) => c.group || c.parent === "Vida";
-const cladeTreeOptions = () => usedClades(allAnimals).filter((c) => c.depth > 0).map((c) => ({
-  id: c.id,
-  depth: cladePath(c.id).slice(1, -1).filter((id) => isLevel(getClade(id))).length,
-}));
+const ROOT = "Vida";
+
+// Hijos con fichas de cada clado y número de fichas de cada uno (se calcula una vez).
+let cache = null;
+function cladeIndex() {
+  if (cache) return cache;
+  const used = new Set(usedClades(allAnimals).map((c) => c.id));
+  const children = new Map();
+  CLADES.forEach((c) => {
+    if (!used.has(c.id) || !c.parent) return;
+    if (!children.has(c.parent)) children.set(c.parent, []);
+    children.get(c.parent).push(c.id);
+  });
+  const counts = new Map([...used].map((id) => [id, allAnimals.filter((a) => isInClade(a, id)).length]));
+  cache = { children, counts };
+  return cache;
+}
 
 export function CladeTree({ value, onSelect, lang, isLight, anyLabel }) {
-  const options = cladeTreeOptions();
+  const { tSection } = useTranslation();
+  const t = tSection("search");
+  const { children, counts } = cladeIndex();
+  // Se abre en el nivel del grupo elegido, para que se vea marcado.
+  const [node, setNode] = useState(() => (value && getClade(value)?.parent) || ROOT);
   const muted = isLight ? "text-stone-600" : "text-[#9a8a74]";
-  const row = "w-full flex items-center gap-2 py-2 pr-3 rounded-lg border text-left text-[11px] uppercase tracking-wide transition-all ";
+  const faint = isLight ? "text-stone-400" : "text-[#6f604f]";
+  const hover = isLight ? "hover:bg-stone-100" : "hover:bg-white/5";
+  const row = "flex-1 min-w-0 flex items-center gap-2 px-3 py-2 rounded-lg border text-left text-[11px] uppercase tracking-wide transition-all ";
+  const parent = getClade(node)?.parent;
+  const kids = children.get(node) || [];
+
+  const option = (id, label, bold) => {
+    const th = cladeTheme(id);
+    const active = value === id;
+    return (
+      <button type="button" aria-pressed={active} onClick={() => onSelect(active ? "" : id)}
+        className={row + (bold ? "font-black " : "font-semibold ") + (active ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + muted)}>
+        <span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} />
+        <span className="min-w-0 flex-1">{label}</span>
+        <span className={"font-mono text-[10px] normal-case tracking-normal shrink-0 " + faint}>{counts.get(id)}</span>
+      </button>
+    );
+  };
+
   return (
-    <ul className="flex flex-col gap-0.5" role="listbox">
-      {anyLabel && (
-        <li>
-          <button type="button" role="option" aria-selected={!value} onClick={() => onSelect("")}
-            className={row + "pl-3 font-black " + (!value ? "border-amber-600/40 bg-amber-600/10 text-amber-500" : "border-transparent " + muted + (isLight ? " hover:bg-stone-100" : " hover:bg-white/5"))}>
+    <div className="flex flex-col gap-0.5">
+      {node === ROOT ? (
+        anyLabel && (
+          <button type="button" aria-pressed={!value} onClick={() => onSelect("")}
+            className={row + "font-black " + (!value ? "border-amber-600/40 bg-amber-600/10 text-amber-500" : "border-transparent " + muted + " " + hover)}>
             {anyLabel}
           </button>
-        </li>
+        )
+      ) : (
+        <>
+          <button type="button" onClick={() => setNode(parent)} aria-label={t.cladeBack.replace("{name}", parent === ROOT ? t.cladeTop : cladeLabel(parent, lang))}
+            className={"flex items-center gap-1.5 px-2 py-2 rounded-lg text-[10px] font-black uppercase tracking-widest " + faint + " " + hover}>
+            <ChevronLeft size={14} className="shrink-0" />
+            <span className="truncate">{parent === ROOT ? t.cladeTop : cladeLabel(parent, lang)}</span>
+          </button>
+          {option(node, `${cladeLabel(node, lang)} · ${t.cladeWhole}`, true)}
+          <div className={"my-1 border-t " + (isLight ? "border-stone-200" : "border-[#2a2520]")} />
+        </>
       )}
-      {options.map(({ id, depth }) => {
-        const th = cladeTheme(id);
-        const active = value === id;
-        const group = getClade(id)?.group;
-        return (
-          <li key={id}>
-            <button type="button" role="option" aria-selected={active} onClick={() => onSelect(active ? "" : id)}
-              style={{ paddingLeft: `${0.75 + depth * 0.85}rem` }}
-              className={row + (group ? "font-black " : "font-semibold ") + (active ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + muted)}>
-              <span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} />
-              <span className="min-w-0">{cladeLabel(id, lang)}</span>
+      {kids.map((id) => (
+        <div key={id} className="flex items-stretch gap-1">
+          {option(id, cladeLabel(id, lang), getClade(id)?.group)}
+          {children.has(id) && (
+            <button type="button" onClick={() => setNode(id)} aria-label={t.cladeOpen.replace("{name}", cladeLabel(id, lang))}
+              className={"shrink-0 w-9 flex items-center justify-center rounded-lg border border-transparent " + faint + " " + hover}>
+              <ChevronRight size={15} />
             </button>
-          </li>
-        );
-      })}
-    </ul>
+          )}
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -69,7 +108,7 @@ export function CladeSelect({ value, onChange, lang, isLight, anyLabel, label, c
   }, [open]);
   return (
     <div ref={ref} className="relative">
-      <button type="button" aria-haspopup="listbox" aria-expanded={open} aria-label={label} onClick={() => setOpen((o) => !o)}
+      <button type="button" aria-expanded={open} aria-label={label} onClick={() => setOpen((o) => !o)}
         className={"w-full flex items-center justify-between gap-2 text-left " + className}>
         <span className="truncate">{value ? cladeLabel(value, lang) : anyLabel}</span>
         <ChevronDown size={14} className={"shrink-0 transition-transform " + (open ? "rotate-180" : "")} />

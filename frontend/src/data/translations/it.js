@@ -638,6 +638,16 @@ export default {
       bannerDesc: "Servono {n} persone per {days} giorni per pubblicarla su Google Play.",
       bannerAction: "Voglio provarla",
     },
+    relative: {
+      title: "Il suo parente vivente",
+      alive: "Ancora vivo",
+      species: "La sua specie vive ancora",
+      descendants: "Ha discendenti viventi",
+      closest: "Parente vivente più stretto",
+      ended: "Senza discendenti viventi",
+      photo: "Foto: Wikimedia Commons",
+      source: "Fonte",
+    },
     sites: {
       nav: "Giacimenti",
       kicker: "Luoghi di fossili",

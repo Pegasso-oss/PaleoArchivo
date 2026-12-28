@@ -45,6 +45,7 @@ import PrintMenu from "../components/PrintMenu";
 import PrintSheet from "../components/PrintSheet";
 import { buildPrintRecord } from "../data/printRecord";
 import { sitesForAnimal } from "../data/sites";
+import LivingRelative from "../components/LivingRelative";
 
 const MotionDiv = motion.div;
 
@@ -612,6 +613,8 @@ const DinoDetailPage = () => {
                 <span aria-hidden="true">→</span>
               </Link>
             ))}
+            {/* Su pariente vivo (data/livingRelatives.js) */}
+            <LivingRelative animal={dino} hex={hex} isLight={isLight} />
             <button
               onClick={() => navigate(`/comparador?a=${encodeURIComponent(dino.nombre.toLowerCase())}`)}
               style={{ borderColor: `${hex}40`, color: hex }}

@@ -638,6 +638,16 @@ export default {
       bannerDesc: "Il faut {n} personnes pendant {days} jours pour la publier sur Google Play.",
       bannerAction: "Je veux l'essayer",
     },
+    relative: {
+      title: "Son parent vivant",
+      alive: "Toujours vivant",
+      species: "Son espèce vit toujours",
+      descendants: "A des descendants vivants",
+      closest: "Plus proche parent vivant",
+      ended: "Sans descendants vivants",
+      photo: "Photo : Wikimedia Commons",
+      source: "Source",
+    },
     sites: {
       nav: "Gisements",
       kicker: "Lieux de fossiles",

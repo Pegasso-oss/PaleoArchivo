@@ -314,6 +314,36 @@ export function validateSites({ animals, sites, coords, periodIds }) {
   return errors;
 }
 
+// Parientes vivos (livingRelatives.js): cada regla con fichas existentes o un clado conocido, un tipo válido,
+// un pariente existente (salvo «alive»), textos en los 4 idiomas y una fuente; ninguna ficha nombrada dos veces.
+export function validateRelatives({ animals, relatives, relations, cladeIds }) {
+  const errors = [];
+  const ids = new Set(animals.map((a) => Number(a.id)));
+  const kinds = ["alive", "species", "descendants", "closest", "ended"];
+  const langs = ["es", "en", "fr", "it"];
+  const named = new Set();
+  Object.entries(relatives).forEach(([key, r]) => {
+    const label = `Pariente "${key}"`;
+    if (!hasText(r.sci)) errors.push({ nombre: label, message: "Falta el nombre científico." });
+    langs.forEach((lang) => { if (!hasText(r.name?.[lang])) errors.push({ nombre: label, message: `Falta el nombre en ${lang}.` }); });
+  });
+  relations.forEach((rule, i) => {
+    const label = `Regla de parientes ${i + 1} (${rule.clade ?? rule.ids?.join(", ")})`;
+    if (!rule.clade && !rule.ids?.length) errors.push({ nombre: label, message: "Necesita ids o clade." });
+    (rule.ids ?? []).forEach((id) => {
+      if (!ids.has(id)) errors.push({ nombre: label, message: `No existe la ficha #${id}.` });
+      if (named.has(id)) errors.push({ nombre: label, message: `La ficha #${id} está en dos reglas.` });
+      named.add(id);
+    });
+    [rule.clade, rule.except].filter(Boolean).forEach((c) => { if (!cladeIds.includes(c)) errors.push({ nombre: label, message: `Clado desconocido: ${c}.` }); });
+    if (!kinds.includes(rule.kind)) errors.push({ nombre: label, message: `Tipo desconocido: ${rule.kind}.` });
+    if (rule.kind !== "alive" && !relatives[rule.rel]) errors.push({ nombre: label, message: `Pariente desconocido: ${rule.rel}.` });
+    langs.forEach((lang) => { if (!hasText(rule.text?.[lang])) errors.push({ nombre: label, message: `Falta el texto en ${lang}.` }); });
+    if (!hasHttpUrl(rule.source?.url) || !hasText(rule.source?.titulo)) errors.push({ nombre: label, message: "Falta la fuente." });
+  });
+  return errors;
+}
+
 // Glosario: cada término con formas y definición en los 4 idiomas, sin identificadores repetidos.
 export function validateGlossary({ glossary }) {
   const errors = [];

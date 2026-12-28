@@ -642,6 +642,16 @@ export default {
       bannerDesc: "Hacen falta {n} personas durante {days} días para publicarla en Google Play.",
       bannerAction: "Quiero probarla",
     },
+    relative: {
+      title: "Su pariente vivo",
+      alive: "Sigue vivo",
+      species: "Su especie sigue viva",
+      descendants: "Tiene descendientes vivos",
+      closest: "Pariente vivo más cercano",
+      ended: "Sin descendientes vivos",
+      photo: "Foto: Wikimedia Commons",
+      source: "Fuente",
+    },
     sites: {
       nav: "Yacimientos",
       kicker: "Lugares de fósiles",

@@ -638,6 +638,16 @@ export default {
       bannerDesc: "{n} people are needed for {days} days to publish it on Google Play.",
       bannerAction: "I want to try it",
     },
+    relative: {
+      title: "Its living relative",
+      alive: "Still alive",
+      species: "Its species lives on",
+      descendants: "Has living descendants",
+      closest: "Closest living relative",
+      ended: "No living descendants",
+      photo: "Photo: Wikimedia Commons",
+      source: "Source",
+    },
     sites: {
       nav: "Fossil sites",
       kicker: "Fossil sites",

@@ -1,6 +1,6 @@
 // src/pages/LandingPage.jsx
 import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import EraCard from "../components/EraCard";
 import { ERAS } from "../data/timelineData";
 import { allAnimals } from "../data/allData";
@@ -21,6 +21,8 @@ import { CladeTree } from "../components/CladeTree";
 import AnimalNickname from "../components/AnimalNickname";
 import { sizedImage } from "../data/imageFit";
 import { BETA, showBeta } from "../data/beta";
+import { openWhatsNew } from "../components/openWhatsNew";
+import { animalPath, pickRandomAnimal } from "../data/randomAnimal";
 
 const SIZE_CATEGORIES = [
   { id: "pequeño", emoji: "🔬", theme: { text: "text-green-400",  bg: "bg-green-400/10",  border: "border-green-400/40",  hoverBg: "hover:bg-green-400/10",  hoverText: "hover:text-green-300",  hoverBorder: "hover:border-green-400/40"  } },
@@ -332,6 +334,7 @@ const LandingPage = () => {
   const filtersRef = useRef(null);
   const searchRef = useRef(null);
   const location = useLocation();
+  const navigate = useNavigate();
   const [showLogoutMsg, setShowLogoutMsg] = useState(false);
   const { theme, language: lang } = useUser();
   const isLight = theme === "light";
@@ -482,6 +485,17 @@ const LandingPage = () => {
                   className={"flex items-center gap-3 px-3 py-2 rounded-xl transition-all font-mono text-[11px] uppercase tracking-wide font-bold " + (isLight ? "text-stone-600 hover:bg-amber-50 hover:text-amber-700" : "text-[#c8b89a] hover:bg-amber-600/10 hover:text-amber-500")}>
                   <span className="text-base w-5 text-center">{emoji}</span>{tSection(section)[key]}
                 </Link>
+              ))}
+              {/* Lo que el menú de tres rayas añade a la lista: novedades y ficha al azar */}
+              <div className={"my-1.5 mx-3 h-px " + (isLight ? "bg-stone-200" : "bg-[#2a2520]")} />
+              {[
+                { emoji: "✨", label: tSection("header").whatsNew, onClick: openWhatsNew },
+                { emoji: "🎲", label: tSection("header").randomAnimal, onClick: () => navigate(animalPath(pickRandomAnimal(null))) },
+              ].map(({ emoji, label, onClick }) => (
+                <button key={emoji} type="button" onClick={onClick}
+                  className={"flex items-center gap-3 px-3 py-2 rounded-xl w-full text-left transition-all font-mono text-[11px] uppercase tracking-wide font-bold " + (isLight ? "text-stone-600 hover:bg-amber-50 hover:text-amber-700" : "text-[#c8b89a] hover:bg-amber-600/10 hover:text-amber-500")}>
+                  <span className="text-base w-5 text-center">{emoji}</span>{label}
+                </button>
               ))}
             </nav>
 

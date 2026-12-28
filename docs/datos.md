@@ -69,7 +69,7 @@ En la versión actual es una herramienta de **revisión editorial**: los datos s
 
 ## Mapa de hallazgos
 
-Las coordenadas modernas de cada ficha viven en `frontend/src/data/animalCoords.js` (las funciones del mapa que las usan, en `paleomapCoords.js`). Representan el yacimiento o la localidad fosilífera de referencia —no la posición de un espécimen individual— y el mapa las usa únicamente para situar los hallazgos en la Tierra actual.
+Las coordenadas modernas de cada ficha viven en `frontend/src/data/animalCoords.js` (las funciones del mapa que las usan, en `paleomapCoords.js`). Representan el yacimiento o la localidad fosilífera de referencia —no la posición de un espécimen individual— y el mapa las usa únicamente para situar los hallazgos en la Tierra actual. Los dos mapas con arrastre y zoom (`/mapa` y `/cerca`) usan `components/LeafletMap.jsx`, con las teselas estándar de OpenStreetMap (sin clave; su política pide atribución y uso moderado), oscurecidas con un filtro en el tema oscuro. «Fósiles cerca de ti» busca el lugar en Nominatim solo al pulsar «Buscar», como pide su política, y los hallazgos cercanos en la API pública de la Paleobiology Database (CC BY 4.0).
 
 Para las fichas del Ediacárico se han usado localidades documentadas por fuentes científicas o institucionales:
 

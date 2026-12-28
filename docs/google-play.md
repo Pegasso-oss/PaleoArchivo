@@ -9,7 +9,7 @@ La app es la web compilada dentro de un contenedor de Capacitor (`frontend/andro
 - **SDK:** `targetSdkVersion 36`, el que exige Google Play para apps nuevas.
 - **Política de privacidad:** [paleoarchivo.vercel.app/privacidad](https://paleoarchivo.vercel.app/privacidad), en los cuatro idiomas. Es un borrador escrito a partir del código: revísalo antes de publicar.
 - **Analítica:** la app no envía visitas a Vercel Web Analytics; solo la web.
-- **Permisos:** internet, estado de la conexión (para mostrar sin conexión las fotos ya vistas) y ubicación aproximada o precisa, desde la 0.12, para «Fósiles cerca de ti». La ubicación solo se usa en el teléfono, así que en «Seguridad de los datos» sigue sin marcarse como recogida.
+- **Permisos:** internet y estado de la conexión (para mostrar sin conexión las fotos ya vistas). La app ya no pide la ubicación: desde la 0.13, «Fósiles cerca de ti» funciona con un pueblo o una ciudad que escribe la persona. Hay que subir una versión nueva para que el permiso desaparezca de la ficha de Play.
 
 ## Lo que tiene que hacer el dueño del proyecto
 
@@ -165,7 +165,7 @@ Respuestas según lo que hace el código y la política de privacidad (si cambia
 | Fotos | Avatar del perfil y foto de una sugerencia, opcionales, para la funcionalidad de la app. |
 | Actividad en la app | Fichas visitadas (historial) y favoritos, para la funcionalidad de la app; el ranking de Top favoritos los usa de forma agregada y sin nombres. |
 | Otro contenido generado por el usuario | Notas privadas, biografía y sugerencias, para la funcionalidad de la app. |
-| Ubicación | No se recoge: «Fósiles cerca de ti» la usa solo en el teléfono. |
+| Ubicación | No se recoge: la app no tiene permiso de ubicación. «Fósiles cerca de ti» busca el pueblo o la ciudad que escribe la persona en OpenStreetMap (Nominatim) y envía la zona elegida a la Paleobiology Database; no es la ubicación del dispositivo. |
 | Analítica, publicidad | No. |
 
 Sin cuenta, la app no envía ningún dato personal.

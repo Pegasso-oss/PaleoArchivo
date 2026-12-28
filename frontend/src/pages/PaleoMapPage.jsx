@@ -1,5 +1,5 @@
 // src/pages/PaleoMapPage.jsx
-// Paleogeografía: el mapa (PaleoMap, sin cambios) presentado como una lámina del archivo,
+// Paleogeografía: el mapa de hallazgos (PaleoMap, con LeafletMap) presentado como una lámina del archivo,
 // con guía de uso, cifras del catálogo y hallazgos por región.
 import React from "react";
 import { Link } from "react-router-dom";

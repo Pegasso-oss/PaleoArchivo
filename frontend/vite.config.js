@@ -27,7 +27,7 @@ const pwa = VitePWA({
     runtimeCaching: [
       {
         // Fotos de las fichas: se guardan al verlas y se sirven desde la caché después.
-        urlPattern: ({ request, sameOrigin }) => request.destination === 'image' && !sameOrigin,
+        urlPattern: ({ request, sameOrigin, url }) => request.destination === 'image' && !sameOrigin && !url.hostname.endsWith('tile.openstreetmap.org'),
         handler: 'CacheFirst',
         options: {
           cacheName: 'fotos',
@@ -36,9 +36,20 @@ const pwa = VitePWA({
         },
       },
       {
-        // Costas de Pangea en movimiento (public/pangea): 67 archivos, se guardan al verse y no en la copia inicial.
-        urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/pangea/'),
+        // Teselas de los mapas (Leaflet, OpenStreetMap): caché propia y limitada, para no desplazar las fotos de las fichas.
+        urlPattern: ({ url }) => url.hostname.endsWith('tile.openstreetmap.org'),
         handler: 'CacheFirst',
+        options: {
+          cacheName: 'mapas',
+          expiration: { maxEntries: 300, maxAgeSeconds: 60 * 60 * 24 * 30 },
+          cacheableResponse: { statuses: [0, 200] },
+        },
+      },
+      {
+        // Costas de Pangea en movimiento (public/pangea): 67 archivos, se guardan al verse y no en la copia inicial.
+        // Se revalidan en segundo plano por si se regeneran con npm run paleogeography.
+        urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/pangea/'),
+        handler: 'StaleWhileRevalidate',
         options: {
           cacheName: 'pangea',
           expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 90 },

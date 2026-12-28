@@ -1,5 +1,5 @@
 // src/pages/LandingPage.jsx
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
 import EraCard from "../components/EraCard";
 import { ERAS } from "../data/timelineData";
@@ -15,8 +15,9 @@ import BrachioSkull from "../assets/CBrachio.webp";
 import { navSectionsFor } from "../data/navSections";
 import { useKiosk } from "../hooks/useKiosk";
 import { getSizeCategory } from "../data/sizeUtils";
-import { MAJOR_GROUPS, cladeLabel, isInClade } from "../data/taxonomy";
-import { groupTheme } from "../data/groupThemes";
+import { cladeLabel, isInClade } from "../data/taxonomy";
+import { cladeTheme } from "../data/groupThemes";
+import { CladeTree } from "../components/CladeTree";
 import AnimalNickname from "../components/AnimalNickname";
 import { sizedImage } from "../data/imageFit";
 import { BETA, showBeta } from "../data/beta";
@@ -183,7 +184,7 @@ const ArchivoShortcut = ({ activeDiet, activeType, activeSize, isLight, lang }) 
   const isDiet = !!activeDiet;
   const isTipo = !!activeType;
   const dietCfg = activeDiet ? getDietConfig(activeDiet) : null;
-  const typeCfg = activeType ? groupTheme(activeType) : null;
+  const typeCfg = activeType ? cladeTheme(activeType) : null;
   const sizeCfgFull = activeSize ? SIZE_CATEGORIES.find(s => s.id === activeSize) : null;
   const color = isDiet ? dietCfg.color : isTipo ? typeCfg : sizeCfgFull?.theme;
   const emoji = isDiet ? dietCfg.emoji : isTipo ? "🦕" : (sizeCfgFull?.emoji || "📏");
@@ -199,7 +200,7 @@ const ArchivoShortcut = ({ activeDiet, activeType, activeSize, isLight, lang }) 
     <Link to={href} className={"w-full rounded-xl border px-4 py-3 flex flex-col gap-1.5 transition-all hover:scale-[1.01] group justify-center " + (isLight ? "bg-stone-50 border-stone-200 hover:border-amber-400/40" : "bg-[#0f0e0d] border-[#2a2520] hover:border-amber-600/30")}>
       <div className="flex items-center gap-2">
         <span className={"w-6 h-6 rounded-md flex items-center justify-center text-sm border " + (color?.bg || "") + " " + (color?.border || "")}>{emoji}</span>
-        <p className={"text-[10px] uppercase tracking-[0.1em] font-bold " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{filterType} · {count} registros</p>
+        <p className={"text-[10px] uppercase tracking-[0.1em] font-bold " + (isLight ? "text-stone-400" : "text-[#8f7f6a]")}>{filterType} · {tSection("search").results.replace("{n}", count)}</p>
       </div>
       <div className="flex items-center justify-between gap-1">
         <p className={"text-xs font-black uppercase tracking-wide leading-tight " + (color?.text || "")}>{lnd.browseArchive} {label}</p>
@@ -210,10 +211,19 @@ const ArchivoShortcut = ({ activeDiet, activeType, activeSize, isLight, lang }) 
 };
 
 // FilterDropdown
-const FilterDropdown = ({ label, emoji, active, activeLabel, onClear, isOpen, onToggle, isLight, children }) => {
+const FilterDropdown = ({ label, emoji, active, activeLabel, onClear, isOpen, onToggle, isLight, wide, children }) => {
   const th = active;
   const listRef = useRef(null);
+  const panelRef = useRef(null);
   const [hasMore, setHasMore] = useState(false);
+  // Si el panel se saldría por la derecha de la pantalla (en móvil, el botón de la segunda columna), se corre a la izquierda.
+  useLayoutEffect(() => {
+    const el = panelRef.current;
+    if (!isOpen || !el) return;
+    el.style.left = "0px";
+    const over = el.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+    if (over > 0) el.style.left = `${-over}px`;
+  }, [isOpen]);
   useEffect(() => {
     const el = listRef.current;
     if (!el) return;
@@ -236,8 +246,8 @@ const FilterDropdown = ({ label, emoji, active, activeLabel, onClear, isOpen, on
         <ChevronDown size={13} className={"transition-transform duration-200 " + (isOpen ? "rotate-180" : "")} />
       </button>
       {isOpen && (
-        <div className={"absolute top-full left-0 mt-2 w-64 rounded-xl border shadow-2xl z-[25] overflow-hidden " + (isLight ? "bg-white border-stone-200" : "bg-[#0f0e0d] border-[#2a2520]")}>
-          <div ref={listRef} className="p-2 grid grid-cols-2 gap-1 max-h-64 overflow-y-auto hide-scrollbar">
+        <div ref={panelRef} className={"absolute top-full left-0 mt-2 max-w-[calc(100vw-1rem)] rounded-xl border shadow-2xl z-[25] overflow-hidden " + (wide ? "w-72 " : "w-64 ") + (isLight ? "bg-white border-stone-200" : "bg-[#0f0e0d] border-[#2a2520]")}>
+          <div ref={listRef} className={"p-2 max-h-80 overflow-y-auto hide-scrollbar " + (wide ? "" : "grid grid-cols-2 gap-1")}>
             {children}
           </div>
           {hasMore && (
@@ -380,8 +390,6 @@ const LandingPage = () => {
     { id: "mesozoico",  name: eraNames["Mesozoico"].toUpperCase(),  age: "252 – 66 Ma",  image: "https://i.pinimg.com/736x/7e/0f/a7/7e0fa7367f9c74319d952ab3c700ba57.jpg", desc: lnd.eraDescMesozoico },
     { id: "cenozoico",  name: eraNames["Cenozoico"].toUpperCase(),  age: "66 Ma – " + lnd.today, image: "https://i.pinimg.com/736x/fa/50/eb/fa50eb31911ad031402b4d316d3e9f80.jpg", desc: lnd.eraDescCenozoico },
   ];
-
-  const availableTypes = MAJOR_GROUPS.filter(g => allAnimals.some(a => isInClade(a, g.id))).map(g => g.id);
 
   const filteredDinos = Array.from(
     new Map(allAnimals.map((dino) => [dino.nombre.toLowerCase(), dino])).values()
@@ -587,11 +595,9 @@ const LandingPage = () => {
                   return (<button key={dieta} onClick={() => { setActiveDiet(isActive ? "" : dieta); setDietOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#9a8a74]"))}><span className="text-base shrink-0">{cfg.emoji}</span><span>{getDietLabel(dieta, lang)}</span></button>);
                 })}
               </FilterDropdown>
-              <FilterDropdown label={lnd.filterTypes} emoji="🦕" active={activeType ? groupTheme(activeType) : null} activeLabel={activeType ? cladeLabel(activeType, lang) : ""} onClear={() => setActiveType("")} isOpen={typeOpen} onToggle={() => { setTypeOpen(t => !t); setDietOpen(false); setSizeOpen(false); }} isLight={isLight}>
-                {availableTypes.map((tipo) => {
-                  const th = groupTheme(tipo); const isActive = activeType === tipo;
-                  return (<button key={tipo} onClick={() => { setActiveType(isActive ? "" : tipo); setTypeOpen(false); if (!isActive) setShowDropdown(true); }} className={"flex items-center gap-2 px-3 py-2.5 rounded-lg border transition-all text-left font-black text-[10px] uppercase tracking-wide " + (isActive ? th.bg + " " + th.border + " " + th.text : "border-transparent " + th.hoverBg + " " + th.hoverText + " " + th.hoverBorder + " " + (isLight ? "text-stone-600" : "text-[#9a8a74]"))}><span className={"w-2 h-2 rounded-full shrink-0 border " + th.bg + " " + th.border} /><span>{cladeLabel(tipo, lang)}</span></button>);
-                })}
+              <FilterDropdown wide label={lnd.filterTypes} emoji="🦕" active={activeType ? cladeTheme(activeType) : null} activeLabel={activeType ? cladeLabel(activeType, lang) : ""} onClear={() => setActiveType("")} isOpen={typeOpen} onToggle={() => { setTypeOpen(t => !t); setDietOpen(false); setSizeOpen(false); }} isLight={isLight}>
+                {/* Mismo árbol de grupos que la búsqueda avanzada (taxonomy.js) */}
+                <CladeTree value={activeType} lang={lang} isLight={isLight} onSelect={(id) => { setActiveType(id); setTypeOpen(false); if (id) setShowDropdown(true); }} />
               </FilterDropdown>
               <FilterDropdown label={lnd.size} emoji="📏" active={activeSizeCfg ? activeSizeCfg.theme : null} activeLabel={activeSizeCfg ? sizeNames[activeSizeCfg.id] : ""} onClear={() => setActiveSize("")} isOpen={sizeOpen} onToggle={() => { setSizeOpen(s => !s); setDietOpen(false); setTypeOpen(false); }} isLight={isLight}>
                 {SIZE_CATEGORIES.map((size) => {

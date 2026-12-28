@@ -69,7 +69,7 @@ const ArticleSections = ({ article, sources, hex, isLight }) => {
             <h2 className="font-mono text-[11px] font-black uppercase tracking-[0.25em] mb-3" style={{ color: hex }}>
               {at[section]}
             </h2>
-            <p className={`text-[15px] leading-relaxed ${text}`}>
+            <p className={`text-[15px] leading-relaxed text-justify hyphens-auto ${text}`}>
               <RichText text={article[section]} hex={hex} />
             </p>
           </article>

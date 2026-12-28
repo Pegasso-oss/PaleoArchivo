@@ -132,10 +132,10 @@ function SiteView({ site, st, periodNames, language, isLight, muted, panel, head
             <h2 className="text-[12px] font-black uppercase tracking-widest text-amber-500">{st.environment}</h2>
             <p className={`mt-1 text-[15px] font-bold ${heading}`}>{site.environment[language]}</p>
           </div>
-          <p className={`text-[15px] leading-relaxed ${body}`}>{site.text[language]}</p>
+          <p className={`text-[15px] leading-relaxed text-justify hyphens-auto ${body}`}>{site.text[language]}</p>
           <div>
             <h2 className="text-[12px] font-black uppercase tracking-widest text-amber-500">{st.discovery}</h2>
-            <p className={`mt-1 text-[15px] leading-relaxed ${body}`}>{site.discovery[language]}</p>
+            <p className={`mt-1 text-[15px] leading-relaxed text-justify hyphens-auto ${body}`}>{site.discovery[language]}</p>
           </div>
           <a href={site.source.url} target="_blank" rel="noreferrer"
             className={`self-start inline-flex items-center gap-1 text-[11px] uppercase tracking-widest hover:text-amber-500 ${muted}`}>

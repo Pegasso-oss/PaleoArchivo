@@ -1,7 +1,7 @@
 // src/data/groupThemes.js
 // Clases de Tailwind por gran grupo taxonómico (taxonomy.js → `group`). Escritas enteras para que
 // Tailwind las detecte. Única fuente de colores de grupo en filtros y archivo.
-import { animalGroup } from "./taxonomy.js";
+import { animalGroup, cladePath, getClade } from "./taxonomy.js";
 
 export const GROUP_THEMES = {
   Fungi: { text: "text-stone-400", bg: "bg-stone-400/10", border: "border-stone-400/40", hoverBg: "hover:bg-stone-400/10", hoverText: "hover:text-stone-300", hoverBorder: "hover:border-stone-400/40" },
@@ -29,3 +29,6 @@ const FALLBACK = { text: "text-amber-400", bg: "bg-amber-400/10", border: "borde
 
 export const groupTheme = (groupId) => GROUP_THEMES[groupId] || FALLBACK;
 export const animalGroupTheme = (animal) => groupTheme(animalGroup(animal)?.id);
+
+// Tema del gran grupo más cercano por encima de un clado cualquiera (o el propio, si es gran grupo).
+export const cladeTheme = (cladeId) => groupTheme([...cladePath(cladeId)].reverse().find((id) => getClade(id)?.group));

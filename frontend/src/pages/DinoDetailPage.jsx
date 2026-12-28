@@ -48,6 +48,12 @@ import { sitesForAnimal } from "../data/sites";
 
 const MotionDiv = motion.div;
 
+// En móvil el título baja de tamaño según su palabra más larga, para no partir nombres como «Anomalocaris».
+const titleSize = (name = "") => {
+  const longest = Math.max(0, ...name.split(/\s+/).map((w) => w.length));
+  return longest > 16 ? "text-2xl" : longest > 13 ? "text-3xl" : longest > 10 ? "text-4xl" : "text-5xl";
+};
+
 
 const RIVAL_STYLE = {
   presa:      { border: "border-blue-500/40",   bg: "bg-blue-500/5",   text: "text-blue-400" },
@@ -440,7 +446,7 @@ const DinoDetailPage = () => {
             {/* Título */}
             <div>
               <div className="flex items-start justify-between gap-3">
-                <h1 className="text-5xl lg:text-7xl font-black italic uppercase tracking-tighter leading-[0.85] break-words min-w-0">
+                <h1 className={`${titleSize(dino.nombre)} sm:text-5xl lg:text-7xl font-black italic uppercase tracking-tighter leading-[0.85] break-words min-w-0`}>
                   {dino.nombre}
                 </h1>
                 <div className="hidden lg:flex items-center gap-2 shrink-0 mt-2">
@@ -486,7 +492,7 @@ const DinoDetailPage = () => {
             </div>
 
             {/* Descripción */}
-            <p className={`text-base leading-relaxed font-light border rounded-xl p-5
+            <p className={`text-base leading-relaxed text-justify hyphens-auto font-light border rounded-xl p-5
               ${isLight ? "text-stone-600 bg-white border-stone-100" : "text-stone-400 bg-white/[0.03] border-white/[0.06]"}`}>
               {article ? <RichText text={article.resumen} hex={hex} /> : "..."}
             </p>
@@ -533,7 +539,7 @@ const DinoDetailPage = () => {
             {dino.conservacion && (
               <MotionDiv initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}
                 className={`rounded-xl border overflow-hidden ${isLight ? "bg-white border-stone-100" : "bg-white/[0.04] border-white/[0.06]"}`}>
-                <div className="px-5 py-3.5 flex items-center justify-between"
+                <div className="px-5 py-3.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-2"
                   style={{ background: `linear-gradient(90deg, ${hex}12 0%, transparent 70%)`, borderBottom: `1px solid ${hex}18` }}>
                   <div className="flex items-center gap-2">
                     <Pickaxe size={12} style={{ color: hex }} />
@@ -561,9 +567,9 @@ const DinoDetailPage = () => {
                   </div>
                 </div>
                 {fossilFields.length > 0 && (
-                  <div className={`grid border-t
-                    ${fossilFields.length === 3 ? "grid-cols-3" : fossilFields.length === 2 ? "grid-cols-2" : "grid-cols-1"}
-                    ${isLight ? "border-stone-100 divide-x divide-stone-100" : "border-white/[0.06] divide-x divide-white/[0.06]"}`}>
+                  <div className={`grid border-t divide-y sm:divide-y-0 sm:divide-x
+                    ${fossilFields.length === 3 ? "sm:grid-cols-3" : fossilFields.length === 2 ? "sm:grid-cols-2" : ""}
+                    ${isLight ? "border-stone-100 divide-stone-100" : "border-white/[0.06] divide-white/[0.06]"}`}>
                     {fossilFields.map(({ label, value, icon }) => (
                       <div key={label} className="px-5 py-4">
                         <div className="flex items-center gap-1.5 mb-1.5 text-[9px] font-black uppercase tracking-[0.2em] text-stone-500">

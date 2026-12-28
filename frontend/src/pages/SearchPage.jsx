@@ -12,7 +12,8 @@ import { ERAS } from "../data/timelineData";
 import { REGIONS, getAnimalCoords } from "../data/paleomapCoords";
 import { getSizeCategory, parseSizeMeters } from "../data/sizeUtils";
 import DinoCard from "../components/DinoCard";
-import { cladeLabel, isInClade, usedClades } from "../data/taxonomy";
+import { isInClade } from "../data/taxonomy";
+import { CladeSelect } from "../components/CladeTree";
 
 const FILTER_KEYS = ["q", "dieta", "grupo", "tamano", "periodo", "estado", "conservacion", "region", "orden"];
 
@@ -73,13 +74,10 @@ export default function SearchPage() {
   const activeCount = FILTER_KEYS.filter(k => k !== "orden" && f[k]).length;
 
   const usedDiets = Object.keys(DIET_CONFIG).filter(d => allAnimals.some(a => a.dieta === d));
-  // Todos los clados con fichas, en orden de árbol y sangrados por nivel (sin la raíz "Vida").
-  const groupOptions = usedClades(allAnimals).filter(c => c.depth > 0)
-    .map(c => [c.id, `${"\u00a0\u00a0".repeat(c.depth - 1)}${cladeLabel(c.id, language)}`]);
 
   const selects = [
     { key: "dieta", label: t.diet, options: usedDiets.map(d => [d, getDietLabel(d, language)]) },
-    { key: "grupo", label: t.type, options: groupOptions },
+    { key: "grupo", label: t.type, tree: true },
     { key: "tamano", label: t.size, options: [["pequeño", t.small], ["mediano", t.medium], ["grande", t.large], ["gigante", t.giant]] },
     { key: "periodo", label: t.period, options: PERIODS.map(p => [p, periodNames[p] || p]) },
     { key: "estado", label: t.status, options: [["EXTINTO", dd.extinct], ["VIVO", dd.alive]] },
@@ -109,7 +107,14 @@ export default function SearchPage() {
               className="w-full bg-transparent outline-none text-base" />
           </label>
           <div className="grid gap-3 mt-3 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-            {selects.map(({ key, label, options }) => (
+            {selects.map(({ key, label, options, tree }) => tree ? (
+              // Grupos: lista en árbol propia; el <select> nativo no alinea la sangría.
+              <div key={key} className="flex flex-col gap-1.5">
+                <span className={`text-[10px] uppercase tracking-[0.2em] ${muted}`}>{label}</span>
+                <CladeSelect value={f[key]} onChange={v => setFilter(key, v)} lang={language} isLight={isLight} anyLabel={t.any} label={label}
+                  className={`rounded-xl border px-3 py-2.5 text-sm outline-none ${field} ${f[key] ? "!border-amber-600" : ""}`} />
+              </div>
+            ) : (
               <label key={key} className="flex flex-col gap-1.5">
                 <span className={`text-[10px] uppercase tracking-[0.2em] ${muted}`}>{label}</span>
                 <select value={f[key]} onChange={e => setFilter(key, e.target.value)} aria-label={label}

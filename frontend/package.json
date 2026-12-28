@@ -13,7 +13,8 @@
     "validate:i18n": "node scripts/validate-i18n.mjs",
     "catalog:export": "node scripts/catalog/export.mjs",
     "catalog:regenerate": "node scripts/catalog/regenerate.mjs",
-    "catalog:roundtrip": "node scripts/catalog/roundtrip.mjs"
+    "catalog:roundtrip": "node scripts/catalog/roundtrip.mjs",
+    "paleogeography": "node scripts/build-paleogeography.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.1",

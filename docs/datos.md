@@ -126,6 +126,15 @@ Cada punto lleva también `region`, el continente actual del yacimiento: `africa
 - Una ficha sin regla no muestra el bloque. Solo se añade una relación cuando un estudio la sostiene; los parentescos discutidos (mosasaurios, placodermos, euriptéridos…) se quedan fuera.
 - `npm run validate:catalog` comprueba fichas, clados, tipos, parientes, textos y fuentes, y que ninguna ficha esté en dos reglas por id.
 
+## Pangea en movimiento
+
+`/pangea` mueve los continentes de hace 640 millones de años a hoy con el modelo de placas de Merdith et al. (2021), a través del [GPlates Web Service](https://gws.gplates.org). Los datos no se piden al servicio desde el navegador: se generan una vez con `npm run paleogeography` (en `frontend/`), que escribe:
+
+- `public/pangea/<ma>.json`: las costas de 67 momentos (0, 1, 3 y cada 10 millones de años hasta 640), simplificadas para que cada una pese pocos KB.
+- `src/data/paleogeography.js`: los momentos, la fuente y, para cada momento, la posición de entonces del yacimiento de cada ficha que vivía en él (según su período en `timelineData.js`).
+
+Hay que volver a ejecutarlo cuando cambien las coordenadas o el período de una ficha. Mientras tanto, la página no dibuja las fichas cuyas coordenadas actuales no coinciden con las reconstruidas.
+
 ## Artículos
 
 Cada ficha se completa con un artículo escrito en los cuatro idiomas (v0.10). Los artículos viven en `frontend/src/data/articles/<idioma>/<período>.js`, un archivo por idioma y período con el mismo nombre que el archivo de datos del período. Cada uno exporta por defecto un objeto cuyas claves son los `id` de las fichas:

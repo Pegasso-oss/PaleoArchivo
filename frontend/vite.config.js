@@ -35,6 +35,16 @@ const pwa = VitePWA({
           cacheableResponse: { statuses: [0, 200] },
         },
       },
+      {
+        // Costas de Pangea en movimiento (public/pangea): 67 archivos, se guardan al verse y no en la copia inicial.
+        urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/pangea/'),
+        handler: 'CacheFirst',
+        options: {
+          cacheName: 'pangea',
+          expiration: { maxEntries: 80, maxAgeSeconds: 60 * 60 * 24 * 90 },
+          cacheableResponse: { statuses: [200] },
+        },
+      },
     ],
   },
 })

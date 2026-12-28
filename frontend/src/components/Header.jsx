@@ -60,6 +60,7 @@ const ROUTE_SUBTITLES = {
   "/datos-abiertos": ["header", "openData"],
   "/beta": ["beta", "nav"],
   "/yacimientos": ["sites", "nav"],
+  "/pangea": ["pangea", "nav"],
   "/privacidad": ["privacy", "title"],
   "/trivia": ["trivia", "title"],
   "/museo": ["museum", "title"],

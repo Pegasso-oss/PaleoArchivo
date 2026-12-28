@@ -80,6 +80,13 @@ export default function PaleoMapPage() {
           <figcaption className={`mt-3 px-1 text-[11px] leading-relaxed ${muted}`}>{t.caption}</figcaption>
         </figure>
 
+        {/* Pangea en movimiento: los mismos hallazgos sobre los continentes de su época */}
+        <Link to="/pangea"
+          className={`mt-4 flex items-center justify-between gap-3 rounded-xl border px-4 py-3 text-[12px] uppercase tracking-widest text-amber-600 hover:border-amber-600/60 transition-colors ${isLight ? "border-stone-200 bg-white/60" : "border-[#2a2520] bg-white/[0.02]"}`}>
+          <span>🌍 {tSection("pangea").title}</span>
+          <span aria-hidden="true">→</span>
+        </Link>
+
         <div className="mt-8">
           <ArchivePanel title={t.byRegion} icon={MapPin}>
             <p className={`text-[11px] mb-4 ${muted}`}>{t.byRegionHint}</p>

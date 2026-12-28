@@ -12,10 +12,12 @@ import { sizedImage } from "../data/imageFit";
 import { EXTERNAL, isRecord, recordOf, trophicLevels, webByPeriod } from "../data/foodWeb";
 
 const ORDER = ERAS.flatMap((e) => e.periodos.map((p) => p.nombre));
-const W = 340;
-const ROW = 150;
-const R = 36; // radio de cada foto: hasta 3 por fila en 340 de ancho
-const TOP = R + 10;
+const SLOT = 150; // ancho de cada animal dentro de su fila
+const ROW = 160;
+const HW = 56; // media anchura de cada foto (rectangular, 3:2)
+const HH = 38; // media altura
+const SCALE = 1.5; // en pantallas anchas cada unidad del dibujo ocupa 1,5 px (fotos de unos 170 × 115 px)
+const TOP = HH + 10;
 const EAT = "#ef4444";
 const COMPETE = "#f59e0b";
 
@@ -31,9 +33,10 @@ function Group({ group, selected, onSelect, language, isLight, t }) {
   const levels = trophicLevels(group);
   const top = Math.max(...levels.values());
   const rows = Array.from({ length: top + 1 }, (_, i) => group.nodes.filter((n) => levels.get(n) === top - i));
+  const W = Math.max(2, ...rows.map((row) => row.length)) * SLOT;
   const pos = new Map();
-  rows.forEach((row, r) => row.forEach((n, i) => pos.set(n, [((i + 1) * W) / (row.length + 1), TOP + r * ROW])));
-  const H = TOP + top * ROW + R + 34;
+  rows.forEach((row, r) => row.forEach((n, i) => pos.set(n, [W / 2 + (i - (row.length - 1) / 2) * SLOT, TOP + r * ROW])));
+  const H = TOP + top * ROW + HH + 34;
   const name = (n) => (isRecord(n) ? recordOf(n)?.nombre : EXTERNAL[n].name[language]);
   const touches = (l) => selected !== null && (l.from === selected || l.to === selected);
   const dim = (n) => selected !== null && n !== selected && !group.links.some((l) => touches(l) && (l.from === n || l.to === n));
@@ -42,7 +45,7 @@ function Group({ group, selected, onSelect, language, isLight, t }) {
   const halo = isLight ? "#ffffff" : "#1c1a18";
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="w-full max-w-[420px] h-auto mx-auto block" role="img" aria-label={t.groupLabel}>
+    <svg viewBox={`0 0 ${W} ${H}`} className="h-auto mx-auto block" style={{ width: W * SCALE, maxWidth: "100%" }} role="img" aria-label={t.groupLabel}>
       <defs>
         <marker id="fw-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" fill={EAT} />
@@ -52,10 +55,13 @@ function Group({ group, selected, onSelect, language, isLight, t }) {
         const [x1, y1] = pos.get(l.to);
         const [x2, y2] = pos.get(l.from);
         const len = Math.hypot(x2 - x1, y2 - y1) || 1;
-        const k = (R + 4) / len;
-        // Si la flecha llega desde abajo, se detiene bajo el nombre del depredador para que su punta se vea.
+        const ux = Math.abs(x2 - x1) / len;
         const uy = (y1 - y2) / len;
-        const kEnd = uy > 0.3 ? Math.min((R + 30) / (uy * len), 0.45) : k;
+        // Distancia del centro al borde del rectángulo en la dirección de la flecha.
+        const edge = Math.min(ux ? HW / ux : Infinity, uy ? HH / Math.abs(uy) : Infinity);
+        const k = (edge + 4) / len;
+        // Si la flecha llega desde abajo, se detiene bajo el nombre del depredador para que su punta se vea.
+        const kEnd = uy > 0.3 ? Math.min((HH + 30) / (uy * len), 0.45) : k;
         const opacity = selected === null || touches(l) ? 1 : 0.15;
         // La flecha va de la presa al depredador; los competidores se unen con una línea discontinua.
         return l.kind === "competes" ? (
@@ -74,13 +80,13 @@ function Group({ group, selected, onSelect, language, isLight, t }) {
         return (
           <g key={String(n)} transform={`translate(${cx},${cy})`} className="cursor-pointer" opacity={dim(n) ? 0.3 : 1}
             onClick={() => onSelect(selected === n ? null : n)} role="button" aria-pressed={selected === n} aria-label={name(n)}>
-            <clipPath id={clip}><circle r={R} /></clipPath>
-            <circle r={R + 2} fill={isLight ? "#fff" : "#1c1917"} stroke={selected === n ? "#f59e0b" : isLight ? "#d6d3d1" : "#44403c"}
+            <clipPath id={clip}><rect x={-HW} y={-HH} width={HW * 2} height={HH * 2} rx={8} /></clipPath>
+            <rect x={-HW - 2} y={-HH - 2} width={HW * 2 + 4} height={HH * 2 + 4} rx={10} fill={isLight ? "#fff" : "#1c1917"} stroke={selected === n ? "#f59e0b" : isLight ? "#d6d3d1" : "#44403c"}
               strokeWidth={selected === n ? 3 : 1.5} strokeDasharray={record ? undefined : "4 3"} />
-            {img ? <image href={img} x={-R} y={-R} width={R * 2} height={R * 2} clipPath={`url(#${clip})`} preserveAspectRatio="xMidYMid slice" />
+            {img ? <image href={img} x={-HW} y={-HH} width={HW * 2} height={HH * 2} clipPath={`url(#${clip})`} preserveAspectRatio="xMidYMid slice" />
               : <text textAnchor="middle" dy="8" fontSize="24" fill={ink}>?</text>}
             {lines(name(n)).map((ln, i) => (
-              <text key={ln} y={R + 15 + i * 12} textAnchor="middle" fontSize="10.5" fontFamily="monospace" fontWeight="700" fill={ink}
+              <text key={ln} y={HH + 15 + i * 12} textAnchor="middle" fontSize="10.5" fontFamily="monospace" fontWeight="700" fill={ink}
                 stroke={halo} strokeWidth={4} paintOrder="stroke" strokeLinejoin="round">{ln}</text>
             ))}
           </g>

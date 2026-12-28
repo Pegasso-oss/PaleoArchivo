@@ -7,7 +7,7 @@ import { allAnimals } from "../src/data/allData.js";
 import { DIET_CONFIG } from "../src/data/dietConfig.js";
 import { ERAS } from "../src/data/timelineData.js";
 import { ANIMAL_COORDS, REGIONS } from "../src/data/paleomapCoords.js";
-import { validateCatalog, validateMyths, validateRoutes, validateGlossary, validateAlbums, validateReconstructions, validateHistory, validateFossilGuide, validateSites, validateRelatives } from "../src/data/catalogValidation.js";
+import { validateCatalog, validateMyths, validateRoutes, validateGlossary, validateAlbums, validateReconstructions, validateHistory, validateFossilGuide, validateSites, validateRelatives, validateLifespans } from "../src/data/catalogValidation.js";
 import { HISTORY } from "../src/data/history.js";
 import { FOSSILS, STEPS, PSEUDOFOSSILS, LAW } from "../src/data/fossilGuide.js";
 import { EXTINCTIONS } from "../src/data/extinctionData.js";
@@ -21,6 +21,7 @@ import { RECONSTRUCTIONS } from "../src/data/reconstructions.js";
 import { SITES } from "../src/data/sites.js";
 import { RELATIVES, RELATIONS, relationFor } from "../src/data/livingRelatives.js";
 import { CLADES } from "../src/data/taxonomy.js";
+import { APPEARANCES, BASES, lifespan, PERIOD_START } from "../src/data/lifespans.js";
 
 const ARTICLES_DIR = new URL("../src/data/articles/", import.meta.url);
 
@@ -66,11 +67,14 @@ const siteErrors = validateSites({ animals: allAnimals, sites: SITES, coords: AN
 
 const relativeErrors = validateRelatives({ animals: allAnimals, relatives: RELATIVES, relations: RELATIONS, cladeIds: CLADES.map((c) => c.id) });
 
+const lifespanErrors = validateLifespans({ animals: allAnimals, appearances: APPEARANCES, bases: BASES, lifespan, periodStart: PERIOD_START });
+
 const uniqueIds = new Set(allAnimals.map((animal) => animal?.id)).size;
 console.log(`Catálogo validado: ${allAnimals.length} fichas, ${uniqueIds} IDs y ${mappedCount} puntos cartográficos.`);
 console.log(`Artículos completos en 4 idiomas: ${articles.complete}/${allAnimals.length}.`);
 console.log(`Yacimientos: ${SITES.length}, con ${SITES.reduce((n, s) => n + s.fichas.length, 0)} fichas.`);
 console.log(`Parientes vivos: ${allAnimals.filter((a) => relationFor(a)).length} fichas, con ${RELATIONS.length} reglas.`);
+console.log(`Apariciones: ${allAnimals.filter((a) => APPEARANCES[a.id]?.[1] && APPEARANCES[a.id][1] !== "p").length} fichas con fecha propia y ${allAnimals.filter((a) => APPEARANCES[a.id]?.[1] === "p").length} solo con su período.`);
 console.log(`Álbumes de fotos: ${Object.keys(ALBUMS).length} fichas, ${Object.values(ALBUMS).flat().length} fotos extra.`);
 printIssues("Advertencias", warnings);
 printIssues("Errores", errors);
@@ -84,5 +88,6 @@ printIssues("Errores en la historia de la paleontología", historyErrors);
 printIssues("Errores en la guía de fósiles", fossilGuideErrors);
 printIssues("Errores en los yacimientos", siteErrors);
 printIssues("Errores en los parientes vivos", relativeErrors);
+printIssues("Errores en las apariciones", lifespanErrors);
 
-if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length || albumErrors.length || reconstructionErrors.length || historyErrors.length || fossilGuideErrors.length || siteErrors.length || relativeErrors.length) process.exitCode = 1;
+if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length || albumErrors.length || reconstructionErrors.length || historyErrors.length || fossilGuideErrors.length || siteErrors.length || relativeErrors.length || lifespanErrors.length) process.exitCode = 1;

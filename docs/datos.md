@@ -135,6 +135,15 @@ Cada punto lleva también `region`, el continente actual del yacimiento: `africa
 
 Hay que volver a ejecutarlo cuando cambien las coordenadas o el período de una ficha. Mientras tanto, la página no dibuja las fichas cuyas coordenadas actuales no coinciden con las reconstruidas.
 
+## Convivencia
+
+`/convivencia` («¿Quién convivió con quién?») dibuja una barra por ficha, de su aparición a su extinción, y dice si dos fichas coincidieron o cuánto tiempo las separa. La selección queda en la dirección (`?f=13,134`).
+
+- La extinción es la del catálogo (`extincion`), la misma que muestra la ficha.
+- La aparición está en `frontend/src/data/lifespans.js`, en millones de años, con su origen: `a` una cifra del artículo de la ficha, `t` una etapa que nombra el artículo pasada a millones de años con la tabla cronoestratigráfica internacional (ICS), `s` la edad de su yacimiento en `sites.js`, o `p` solo su período (se usa el comienzo del período y la barra se difumina).
+- Con `p` no se sabe cuándo apareció la ficha, así que la página no afirma separaciones con ella y solo dice que coincidió con otra si esa otra seguía viva cuando ella se extinguió.
+- Al añadir una ficha hay que añadir su aparición; `npm run validate:catalog` comprueba que estén todas, que ninguna aparezca después de extinguirse y que las `p` empiecen con su período.
+
 ## Artículos
 
 Cada ficha se completa con un artículo escrito en los cuatro idiomas (v0.10). Los artículos viven en `frontend/src/data/articles/<idioma>/<período>.js`, un archivo por idioma y período con el mismo nombre que el archivo de datos del período. Cada uno exporta por defecto un objeto cuyas claves son los `id` de las fichas:

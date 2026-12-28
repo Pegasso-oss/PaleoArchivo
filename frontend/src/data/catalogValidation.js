@@ -344,6 +344,26 @@ export function validateRelatives({ animals, relatives, relations, cladeIds }) {
   return errors;
 }
 
+// Convivencia (lifespans.js): cada ficha con su aparición, de un tipo conocido, no posterior a su extinción
+// ni a su período; si solo se sabe el período («p»), la aparición es el comienzo del período.
+export function validateLifespans({ animals, appearances, bases, lifespan, periodStart }) {
+  const errors = [];
+  const ids = new Set(animals.map((a) => Number(a.id)));
+  Object.keys(appearances).forEach((id) => { if (!ids.has(Number(id))) errors.push({ nombre: `Aparición #${id}`, message: "No existe la ficha." }); });
+  animals.forEach((a) => {
+    const label = a.nombre;
+    const entry = appearances[Number(a.id)];
+    if (!entry) { errors.push({ nombre: label, message: "Falta su aparición en lifespans.js." }); return; }
+    const [from, basis] = entry;
+    if (!bases.includes(basis)) errors.push({ nombre: label, message: `Origen de la fecha desconocido: ${basis}.` });
+    const span = lifespan(a);
+    if (!span) errors.push({ nombre: label, message: "No tiene extinción con la que cerrar la barra." });
+    else if (from < span.to) errors.push({ nombre: label, message: `Aparece (${from} Ma) después de extinguirse (${span.to} Ma).` });
+    if (basis === "p" && from !== periodStart[a.era]) errors.push({ nombre: label, message: "Con «p», la aparición es el comienzo de su período." });
+  });
+  return errors;
+}
+
 // Glosario: cada término con formas y definición en los 4 idiomas, sin identificadores repetidos.
 export function validateGlossary({ glossary }) {
   const errors = [];

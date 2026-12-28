@@ -61,6 +61,7 @@ const ROUTE_SUBTITLES = {
   "/beta": ["beta", "nav"],
   "/yacimientos": ["sites", "nav"],
   "/pangea": ["pangea", "nav"],
+  "/convivencia": ["coexist", "nav"],
   "/privacidad": ["privacy", "title"],
   "/trivia": ["trivia", "title"],
   "/museo": ["museum", "title"],

@@ -14,6 +14,7 @@ export const NAV_SECTIONS = [
   { to: "/mapa",             emoji: "🌍", label: ["header", "paleogeography"] },
   { to: "/yacimientos",      emoji: "⛏️", label: ["sites", "nav"] },
   { to: "/pangea",           emoji: "🌍", label: ["pangea", "nav"] },
+  { to: "/convivencia",      emoji: "⏳", label: ["coexist", "nav"] },
   { to: "/top-favoritos",    emoji: "🏆", label: ["header", "topFavorites"] },
   { to: "/comparador",       emoji: "⚖️", label: ["header", "comparator"] },
   { to: "/desfile",          emoji: "📏", label: ["header", "parade"] },

@@ -14,6 +14,7 @@ export default function LivingRelative({ animal, hex, isLight }) {
   const relative = relation.rel ? RELATIVES[relation.rel] : null;
   const muted = isLight ? "text-stone-500" : "text-stone-400";
   const ended = relation.kind === "ended";
+  const debated = relation.kind === "debated";
 
   return (
     <section aria-label={t.title}
@@ -23,9 +24,11 @@ export default function LivingRelative({ animal, hex, isLight }) {
         <h2 className="flex items-center gap-2 font-mono text-[14px] font-black uppercase tracking-[0.25em]" style={{ color: hex }}>
           <Leaf size={12} /> {t.title}
         </h2>
-        <span className={`font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-lg border ${ended
-          ? (isLight ? "text-stone-500 border-stone-300 bg-stone-100" : "text-stone-400 border-white/15 bg-white/5")
-          : "text-emerald-500 border-emerald-500/40 bg-emerald-500/10"}`}>
+        <span className={`font-mono text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-lg border ${debated
+          ? "text-amber-500 border-amber-500/40 bg-amber-500/10"
+          : ended
+            ? (isLight ? "text-stone-500 border-stone-300 bg-stone-100" : "text-stone-400 border-white/15 bg-white/5")
+            : "text-emerald-500 border-emerald-500/40 bg-emerald-500/10"}`}>
           {t[relation.kind]}
         </span>
       </div>

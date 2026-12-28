@@ -645,6 +645,7 @@ export default {
       descendants: "Ha discendenti viventi",
       closest: "Parente vivente più stretto",
       ended: "Senza discendenti viventi",
+      debated: "Parentela discussa",
       photo: "Foto: Wikimedia Commons",
       source: "Fonte",
     },

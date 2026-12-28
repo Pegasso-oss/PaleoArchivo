@@ -122,9 +122,9 @@ Cada punto lleva también `region`, el continente actual del yacimiento: `africa
 `frontend/src/data/livingRelatives.js` da a cada ficha su pariente vivo más cercano, con foto, o indica que sigue viva o que su linaje no dejó descendientes. La ficha lo muestra en el bloque «Su pariente vivo», bajo el mapa.
 
 - `RELATIVES` son los animales actuales: nombre científico (`sci`), nombre en los 4 idiomas y, si hay, la foto de Wikimedia Commons (`file`, el nombre del archivo; se carga con `Special:FilePath` y enlaza a su página para la licencia).
-- `RELATIONS` son las reglas: para fichas concretas (`ids`) o para todo un clado de `taxonomy.js` (`clade`, menos `except`). Gana la regla que nombra la ficha por id y, si no, la del clado más concreto. Cada regla lleva el tipo (`alive`, `species`, `descendants`, `closest` o `ended`), un texto en los 4 idiomas y una fuente publicada con DOI.
-- Una ficha sin regla no muestra el bloque. Solo se añade una relación cuando un estudio la sostiene; los parentescos discutidos (mosasaurios, placodermos, euriptéridos…) se quedan fuera.
-- `npm run validate:catalog` comprueba fichas, clados, tipos, parientes, textos y fuentes, y que ninguna ficha esté en dos reglas por id.
+- `RELATIONS` son las reglas: para fichas concretas (`ids`) o para todo un clado de `taxonomy.js` (`clade`, menos `except`). Gana la regla que nombra la ficha por id y, si no, la del clado más concreto. Cada regla lleva el tipo (`alive`, `species`, `descendants`, `closest`, `ended` o `debated`), un texto en los 4 idiomas y una fuente publicada.
+- Todas las fichas tienen su regla. Cuando el parentesco se discute (trilobites, euriptéridos, mosasaurios, Ediacara…), el tipo es `debated`: el texto explica la discusión sin tomar partido y, si hay, se muestra el grupo vivo más amplio. Una ficha nueva sin regla no muestra el bloque hasta que se le añada.
+- `npm run validate:catalog` comprueba fichas, clados, tipos, parientes (opcionales en `alive` y `debated`), textos y fuentes, y que ninguna ficha esté en dos reglas por id.
 
 ## Pangea en movimiento
 

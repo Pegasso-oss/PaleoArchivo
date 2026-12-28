@@ -645,6 +645,7 @@ export default {
       descendants: "A des descendants vivants",
       closest: "Plus proche parent vivant",
       ended: "Sans descendants vivants",
+      debated: "Parenté discutée",
       photo: "Photo : Wikimedia Commons",
       source: "Source",
     },

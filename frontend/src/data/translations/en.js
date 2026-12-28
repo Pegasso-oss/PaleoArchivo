@@ -645,6 +645,7 @@ export default {
       descendants: "Has living descendants",
       closest: "Closest living relative",
       ended: "No living descendants",
+      debated: "Relationship debated",
       photo: "Photo: Wikimedia Commons",
       source: "Source",
     },

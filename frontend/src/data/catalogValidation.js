@@ -315,11 +315,11 @@ export function validateSites({ animals, sites, coords, periodIds }) {
 }
 
 // Parientes vivos (livingRelatives.js): cada regla con fichas existentes o un clado conocido, un tipo válido,
-// un pariente existente (salvo «alive»), textos en los 4 idiomas y una fuente; ninguna ficha nombrada dos veces.
+// un pariente existente (opcional en «alive» y «debated»), textos en los 4 idiomas y una fuente; ninguna ficha nombrada dos veces.
 export function validateRelatives({ animals, relatives, relations, cladeIds }) {
   const errors = [];
   const ids = new Set(animals.map((a) => Number(a.id)));
-  const kinds = ["alive", "species", "descendants", "closest", "ended"];
+  const kinds = ["alive", "species", "descendants", "closest", "ended", "debated"];
   const langs = ["es", "en", "fr", "it"];
   const named = new Set();
   Object.entries(relatives).forEach(([key, r]) => {
@@ -337,7 +337,7 @@ export function validateRelatives({ animals, relatives, relations, cladeIds }) {
     });
     [rule.clade, rule.except].filter(Boolean).forEach((c) => { if (!cladeIds.includes(c)) errors.push({ nombre: label, message: `Clado desconocido: ${c}.` }); });
     if (!kinds.includes(rule.kind)) errors.push({ nombre: label, message: `Tipo desconocido: ${rule.kind}.` });
-    if (rule.kind !== "alive" && !relatives[rule.rel]) errors.push({ nombre: label, message: `Pariente desconocido: ${rule.rel}.` });
+    if (rule.rel ? !relatives[rule.rel] : !["alive", "debated"].includes(rule.kind)) errors.push({ nombre: label, message: `Pariente desconocido: ${rule.rel}.` });
     langs.forEach((lang) => { if (!hasText(rule.text?.[lang])) errors.push({ nombre: label, message: `Falta el texto en ${lang}.` }); });
     if (!hasHttpUrl(rule.source?.url) || !hasText(rule.source?.titulo)) errors.push({ nombre: label, message: "Falta la fuente." });
   });

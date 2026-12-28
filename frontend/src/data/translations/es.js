@@ -649,6 +649,7 @@ export default {
       descendants: "Tiene descendientes vivos",
       closest: "Pariente vivo más cercano",
       ended: "Sin descendientes vivos",
+      debated: "Parentesco discutido",
       photo: "Foto: Wikimedia Commons",
       source: "Fuente",
     },

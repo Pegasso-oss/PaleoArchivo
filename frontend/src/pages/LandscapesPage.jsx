@@ -20,7 +20,7 @@ export default function LandscapesPage() {
   const muted = isLight ? "text-stone-500" : "text-stone-400";
   return (
     <div className={`min-h-screen px-4 pt-10 pb-20 font-mono ${isLight ? "bg-[#f5f2ed] text-stone-900" : "bg-[#141210] text-white"}`}>
-      <div className="max-w-[1720px] mx-auto flex flex-col gap-5">
+      <div className="max-w-[1400px] mx-auto flex flex-col gap-5">
         <header>
           <p className="text-[11px] uppercase tracking-[0.2em] text-amber-500 flex items-center gap-2"><Leaf size={13} /> {t.kicker}</p>
           <h1 className={`text-4xl md:text-6xl font-black italic uppercase tracking-tighter mt-2 ${isLight ? "text-stone-900" : "text-[#fef3c7]"}`}>{t.title}</h1>

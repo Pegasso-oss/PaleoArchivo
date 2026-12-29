@@ -6,6 +6,7 @@
 import { useEffect, useRef } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { useTranslation } from "../hooks/useTranslation";
 
 const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
@@ -17,6 +18,20 @@ const DARK_FILTER = "invert(1) hue-rotate(180deg) brightness(0.9) contrast(0.9) 
 // place: { lat, lon, label } para la chincheta del lugar elegido; radiusKm dibuja un círculo a su alrededor.
 export default function LeafletMap({ markers, selectedId, onSelect, view, place, radiusKm, isLight, className = "h-[420px]", label }) {
   const el = useRef(null);
+  const { tSection } = useTranslation();
+  const tz = tSection("chartZoom");
+  // Títulos de los botones de zoom en el idioma elegido (Leaflet los trae en inglés).
+  const zoomTitles = useRef(tz);
+  useEffect(() => {
+    zoomTitles.current = tz;
+    // Al cambiar de idioma con el mapa ya creado.
+    const box = el.current;
+    if (!box) return;
+    box.querySelector(".leaflet-control-zoom-in")?.setAttribute("title", tz.zoomIn);
+    box.querySelector(".leaflet-control-zoom-in")?.setAttribute("aria-label", tz.zoomIn);
+    box.querySelector(".leaflet-control-zoom-out")?.setAttribute("title", tz.zoomOut);
+    box.querySelector(".leaflet-control-zoom-out")?.setAttribute("aria-label", tz.zoomOut);
+  }, [tz]);
   const map = useRef(null);
   const tiles = useRef(null);
   const layer = useRef(null);
@@ -27,8 +42,9 @@ export default function LeafletMap({ markers, selectedId, onSelect, view, place,
   // Crear el mapa una vez.
   useEffect(() => {
     // tolerance agranda la zona sensible de cada punto, para pulsarlos con el dedo.
-    const m = L.map(el.current, { worldCopyJump: true, minZoom: 2, maxZoom: 18, renderer: L.canvas({ tolerance: 8 }), zoomSnap: 0.5 })
+    const m = L.map(el.current, { worldCopyJump: true, minZoom: 2, maxZoom: 18, renderer: L.canvas({ tolerance: 8 }), zoomSnap: 0.5, zoomControl: false })
       .setView([20, 10], 2);
+    L.control.zoom({ zoomInTitle: zoomTitles.current.zoomIn, zoomOutTitle: zoomTitles.current.zoomOut }).addTo(m);
     layer.current = L.layerGroup().addTo(m);
     placeLayer.current = L.layerGroup().addTo(m);
     map.current = m;

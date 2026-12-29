@@ -681,7 +681,7 @@ export default {
       newer: "Next moment",
       slider: "Moment in millions of years",
       source: "Plate model",
-      note: "Coastlines are approximate and simplified so the map loads quickly; records are placed at the reconstructed position of their site.",
+      note: "Coastlines come from the plate model, in full detail when you zoom in, but they are still a reconstruction: the older the moment, the less certain the shape of the continents. Records are placed at the reconstructed position of their site.",
     },
     coexist: {
       bc: "{n} BC",

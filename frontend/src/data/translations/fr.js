@@ -681,7 +681,7 @@ export default {
       newer: "Moment suivant",
       slider: "Moment en millions d'années",
       source: "Modèle de plaques",
-      note: "Les côtes sont approximatives et simplifiées pour que la carte se charge vite ; les fiches sont placées à la position reconstituée de leur gisement.",
+      note: "Les côtes viennent du modèle de plaques, avec tout leur détail quand on agrandit la carte, mais elles restent une reconstitution : plus le moment est ancien, plus la forme des continents est incertaine. Les fiches sont placées à la position reconstituée de leur gisement.",
     },
     coexist: {
       bc: "{n} av. J.-C.",

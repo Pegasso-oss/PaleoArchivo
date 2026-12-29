@@ -1,6 +1,6 @@
 // src/data/paleogeography.js
 // Generado por scripts/build-paleogeography.mjs (npm run paleogeography). No lo edites a mano.
-// Costas en public/pangea/<ma>.json. Modelo de placas: Merdith et al. (2021), a través del GPlates Web Service.
+// Costas en public/pangea/<ma>.json y <ma>-hd.json. Modelo de placas: Merdith et al. (2021), a través del GPlates Web Service.
 
 export const PALEO_MODEL = {
   name: "Merdith et al. (2021)",

@@ -685,7 +685,7 @@ export default {
       newer: "Momento siguiente",
       slider: "Momento en millones de años",
       source: "Modelo de placas",
-      note: "Las costas son aproximadas y están simplificadas para que el mapa cargue rápido; las fichas se sitúan en la posición reconstruida de su yacimiento.",
+      note: "Las costas son las del modelo de placas, con todo su detalle al ampliar el mapa, pero siguen siendo una reconstrucción: cuanto más antiguo es el momento, más incierta es la forma de los continentes. Las fichas se sitúan en la posición reconstruida de su yacimiento.",
     },
     coexist: {
       bc: "{n} a. C.",

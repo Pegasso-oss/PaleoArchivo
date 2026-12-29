@@ -5,7 +5,6 @@
 // data/paleogeography.js, ambos generados por scripts/build-paleogeography.mjs.
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import * as d3 from "d3";
 import { ChevronLeft, ChevronRight, Globe2, Loader, Pause, Play } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
@@ -14,7 +13,8 @@ import { ANIMAL_COORDS } from "../data/animalCoords";
 import { ERAS } from "../data/timelineData";
 import { sizedImage } from "../data/imageFit";
 import { PALEO_FROM, PALEO_MODEL, PALEO_POINTS, PALEO_STEPS } from "../data/paleogeography";
-import ZoomControls from "../components/ZoomControls";
+import PangeaMap from "../components/PangeaMap";
+import { decodeRings } from "../data/pangeaCoast";
 
 const ERA_COLORS = { Precámbrico: "#9b7bd6", Paleozoico: "#6aafc5", Mesozoico: "#6abf6a", Cenozoico: "#cf9a5a" };
 const PERIODS = ERAS.flatMap((e) => e.periodos.map((p) => ({ ...p, era: e.nombre })));
@@ -22,18 +22,19 @@ const periodAt = (t) => PERIODS.find((p) => t <= p.inicio && t >= p.fin) ?? PERI
 const byId = new Map(allAnimals.map((a) => [Number(a.id), a]));
 // Del más antiguo al más reciente, para que el deslizador avance hacia hoy.
 const TIMELINE = [...PALEO_STEPS].sort((a, b) => b - a);
-const W = 960;
-const H = 480;
 
+// Costas de cada momento en dos niveles: la vista general (<ma>.json) y el detalle (<ma>-hd.json), que solo
+// se pide al ampliar el mapa. Se guardan ya decodificadas.
 const coastCache = new Map();
-function loadCoast(t) {
-  if (!coastCache.has(t)) {
-    coastCache.set(t, fetch(`/pangea/${t}.json`).then((r) => {
+function loadCoast(t, hd) {
+  const key = `${t}${hd ? "-hd" : ""}`;
+  if (!coastCache.has(key)) {
+    coastCache.set(key, fetch(`/pangea/${key}.json`).then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.json();
-    }).catch((err) => { coastCache.delete(t); throw err; }));
+    }).then((data) => ({ t, hd, rings: decodeRings(data) })).catch((err) => { coastCache.delete(key); throw err; }));
   }
-  return coastCache.get(t);
+  return coastCache.get(key);
 }
 
 // Solo las fichas cuyas coordenadas actuales coinciden con las reconstruidas.
@@ -47,11 +48,6 @@ function pointsAt(t) {
   }).filter(Boolean);
 }
 
-// Los trozos de la Antártida que GPlates corta por la línea de 180° llevan vértices justo en el polo y en
-// ±180°; con ellos d3 recorta mal el anillo y pinta de tierra todo el resto del mapa (pasaba en «Hoy»).
-// Separarlos un poco del polo y del antimeridiano basta, y a esta escala no se nota.
-const safeRing = (ring) => ring.map(([lon, lat]) => [Math.max(-179.95, Math.min(179.95, lon)), Math.max(-89.5, Math.min(89.5, lat))]);
-
 export default function PangeaPage() {
   const { theme, language } = useUser();
   const { tSection } = useTranslation();
@@ -61,56 +57,31 @@ export default function PangeaPage() {
   // Abre con Pangea entera, hace 200 millones de años.
   const [index, setIndex] = useState(() => Math.max(0, TIMELINE.indexOf(200)));
   const [coast, setCoast] = useState(null);
+  const [detail, setDetail] = useState(false); // el mapa está ampliado: se carga el detalle
   const [failed, setFailed] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [selected, setSelected] = useState(null);
   const timer = useRef(null);
-  const svgRef = useRef(null);
-  // Unidades del mapa por píxel de pantalla, para que los puntos midan lo mismo en el móvil y en el ordenador.
-  const [unit, setUnit] = useState(1);
-  useEffect(() => {
-    const el = svgRef.current;
-    if (!el || typeof ResizeObserver === "undefined") return undefined;
-    const ro = new ResizeObserver(([entry]) => { if (entry.contentRect.width) setUnit(W / entry.contentRect.width); });
-    ro.observe(el);
-    return () => ro.disconnect();
-  }, []);
   const t = TIMELINE[index];
   const period = periodAt(t);
   const color = ERA_COLORS[period.era] ?? "#cf9a5a";
   const points = useMemo(() => pointsAt(t), [t]);
-  const projection = useMemo(() => d3.geoEquirectangular().fitSize([W, H], { type: "Sphere" }), []);
-  const path = useMemo(() => d3.geoPath(projection), [projection]);
+  const markers = useMemo(() => points.map(({ animal, lon, lat }) => ({ id: animal.id, lon, lat, color, label: animal.nombre })), [points, color]);
 
-  // Zoom y arrastre del mapa con d3-zoom (rueda, pellizco, arrastre y doble clic), hasta ×8. Los puntos y
-  // las líneas conservan su tamaño en pantalla; el zoom se mantiene al cambiar de momento.
-  const [view, setView] = useState(d3.zoomIdentity);
-  const zoomer = useRef(null);
-  useEffect(() => {
-    const el = svgRef.current;
-    if (!el) return undefined;
-    const z = d3.zoom().scaleExtent([1, 8]).extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]])
-      .on("zoom", (e) => setView(e.transform));
-    zoomer.current = z;
-    d3.select(el).call(z);
-    return () => { d3.select(el).on(".zoom", null); };
-  }, []);
-  const zoomBy = (k) => { if (zoomer.current) d3.select(svgRef.current).transition().duration(250).call(zoomer.current.scaleBy, k); };
-  const mapZoom = {
-    zoomed: view.k > 1.001,
-    zoomIn: () => zoomBy(1.6),
-    zoomOut: () => zoomBy(1 / 1.6),
-    reset: () => { if (zoomer.current) d3.select(svgRef.current).transition().duration(250).call(zoomer.current.transform, d3.zoomIdentity); },
-  };
-  const u = unit / view.k; // tamaño en el mapa de un píxel de pantalla, con el zoom
 
   useEffect(() => {
     let alive = true;
-    loadCoast(t).then((data) => { if (alive) { setCoast(data); setFailed(false); } }).catch(() => { if (alive) setFailed(true); });
+    // Primero la vista general, que llega antes; con el mapa ampliado, después el detalle la sustituye.
+    loadCoast(t, false).then((data) => {
+      if (!alive) return;
+      setCoast((cur) => (cur?.t === t && cur.hd ? cur : data));
+      setFailed(false);
+      if (detail) loadCoast(t, true).then((hd) => { if (alive) setCoast(hd); }).catch(() => {});
+    }).catch(() => { if (alive) setFailed(true); });
     const next = TIMELINE[index + 1];
-    if (next !== undefined) loadCoast(next).catch(() => {});
+    if (next !== undefined) loadCoast(next, false).catch(() => {});
     return () => { alive = false; };
-  }, [t, index]);
+  }, [t, index, detail]);
 
   useEffect(() => {
     if (!playing) return undefined;
@@ -148,32 +119,10 @@ export default function PangeaPage() {
             </p>
           </div>
 
-          <div className="px-4 pt-3">
-            <ZoomControls zoom={mapZoom} isLight={isLight} range={`×${view.k.toLocaleString(language, { maximumFractionDigits: 1 })}`} />
-          </div>
-          <div className="relative" style={{ background: isLight ? "#dbe7ef" : "#0b1620" }}>
-            <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block cursor-grab active:cursor-grabbing select-none" role="img" aria-label={`${pt.title}: ${ago}`}>
-              <g transform={view.toString()}>
-              <path d={path({ type: "Sphere" })} fill="none" stroke={isLight ? "#b9cbd8" : "#1c2c3a"} vectorEffect="non-scaling-stroke" />
-              <path d={path(d3.geoGraticule10())} fill="none" stroke={isLight ? "#c9d8e2" : "#142230"} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
-              {coast?.rings.map((ring, i) => (
-                <path key={`${coast.t}-${i}`} d={path({ type: "Polygon", coordinates: [safeRing(ring)] })}
-                  fill={isLight ? "#e9dcc3" : "#3a3226"} stroke={isLight ? "#c8b48f" : "#5a4c38"} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
-              ))}
-              {points.map(({ animal, lon, lat }) => {
-                const xy = projection([lon, lat]);
-                if (!xy) return null;
-                const active = shown?.id === animal.id;
-                return (
-                  <g key={animal.id} transform={`translate(${xy[0]},${xy[1]})`} className="cursor-pointer"
-                    onClick={() => setSelected(active ? null : animal)}>
-                    <circle r={16 * u} fill="transparent" />
-                    <circle r={(active ? 7 : 5) * u} fill={color} stroke={isLight ? "#fff" : "#141210"} strokeWidth={1.5 * u} />
-                  </g>
-                );
-              })}
-              </g>
-            </svg>
+          <div className="relative">
+            <PangeaMap rings={coast?.rings} points={markers} selectedId={shown?.id ?? null} isLight={isLight}
+              label={`${pt.title}: ${ago}`} onDetailChange={setDetail}
+              onSelect={(id) => setSelected((cur) => (cur?.id === id ? null : byId.get(Number(id)) ?? null))} />
             {(!coast || coast.t !== t) && !failed && (
               <div className="absolute top-2 right-2 flex items-center gap-1.5 bg-black/55 text-white/80 rounded-lg px-2 py-1 text-[10px] uppercase tracking-widest">
                 <Loader size={11} className="animate-spin" /> {pt.loading}

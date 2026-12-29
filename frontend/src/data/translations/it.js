@@ -681,7 +681,7 @@ export default {
       newer: "Momento successivo",
       slider: "Momento in milioni di anni",
       source: "Modello delle placche",
-      note: "Le coste sono approssimative e semplificate perché la mappa si carichi in fretta; le schede sono collocate nella posizione ricostruita del loro giacimento.",
+      note: "Le coste vengono dal modello delle placche, con tutto il loro dettaglio quando si ingrandisce la mappa, ma restano una ricostruzione: più il momento è antico, più incerta è la forma dei continenti. Le schede sono collocate nella posizione ricostruita del loro giacimento.",
     },
     coexist: {
       bc: "{n} a.C.",

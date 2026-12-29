@@ -4,9 +4,33 @@
 // `id`: quien ya visitó la web verá la tarjeta una vez más al entrar. Un párrafo con `beta: true` solo sale
 // mientras la beta de Android está abierta y fuera de la app (data/beta.js).
 export const WHATS_NEW = {
-  id: "2026-12-26",
-  date: "2026-12-26",
+  id: "2026-12-29",
+  date: "2026-12-29",
   sections: [
+    {
+      emoji: "🌍",
+      title: { es: "Tiempo y ecosistemas", en: "Time and ecosystems", fr: "Le temps et les écosystèmes", it: "Il tempo e gli ecosistemi" },
+      paragraphs: [
+        {
+          es: "[Pangea en movimiento](/pangea) mueve los continentes de hace 640 millones de años a hoy, con cada ficha donde estaba entonces su yacimiento; el mapa se amplía con todo el detalle de las costas. Los [yacimientos](/yacimientos), de Ediacara a La Brea, tienen ya su página, y en [Fósiles cerca de ti](/cerca) escribes tu pueblo o ciudad y ves los hallazgos de alrededor.",
+          en: "[Pangaea in motion](/pangea) moves the continents from 640 million years ago to today, with each record where its site was at the time; the map zooms in to the full detail of the coastlines. The [fossil sites](/yacimientos), from Ediacara to La Brea, now have their own pages, and in [Fossils near you](/cerca) you type your town or city and see the finds around it.",
+          fr: "[La Pangée en mouvement](/pangea) déplace les continents d'il y a 640 millions d'années à aujourd'hui, avec chaque fiche là où se trouvait alors son gisement ; la carte s'agrandit avec tout le détail des côtes. Les [gisements](/yacimientos), d'Ediacara à La Brea, ont désormais leur page, et dans [Fossiles près de chez toi](/cerca), on tape sa ville ou son village pour voir les découvertes alentour.",
+          it: "[Pangea in movimento](/pangea) muove i continenti da 640 milioni di anni fa a oggi, con ogni scheda dove si trovava allora il suo giacimento; la mappa si ingrandisce con tutto il dettaglio delle coste. I [giacimenti](/yacimientos), da Ediacara a La Brea, hanno ora la loro pagina, e in [Fossili vicino a te](/cerca) scrivi il tuo paese o la tua città e vedi i ritrovamenti intorno.",
+        },
+        {
+          es: "[¿Quién convivió con quién?](/convivencia) pone hasta cinco fichas en una línea de tiempo y dice si coincidieron o cuánto tiempo las separa. El [árbol de la vida en el tiempo](/arbol-tiempo) dibuja cada gran grupo sobre 640 millones de años y qué linajes cruzaron cada extinción, y la [red trófica](/red-trofica) muestra quién se comía a quién, cada relación con su prueba y su fuente.",
+          en: "[Who lived with whom?](/convivencia) puts up to five records on a timeline and tells you whether they overlapped or how much time separates them. The [tree of life through time](/arbol-tiempo) draws each major group over 640 million years and which lineages crossed each extinction, and the [food web](/red-trofica) shows who ate whom, each link with its evidence and source.",
+          fr: "[Qui a vécu avec qui ?](/convivencia) place jusqu'à cinq fiches sur une frise et dit si elles ont coïncidé ou combien de temps les sépare. L'[arbre de la vie dans le temps](/arbol-tiempo) trace chaque grand groupe sur 640 millions d'années et les lignées qui ont traversé chaque extinction, et le [réseau trophique](/red-trofica) montre qui mangeait qui, chaque relation avec sa preuve et sa source.",
+          it: "[Chi visse con chi?](/convivencia) mette fino a cinque schede su una linea del tempo e dice se coincisero o quanto tempo le separa. L'[albero della vita nel tempo](/arbol-tiempo) disegna ogni grande gruppo su 640 milioni di anni e quali stirpi superarono ogni estinzione, e la [rete trofica](/red-trofica) mostra chi mangiava chi, ogni relazione con la sua prova e la sua fonte.",
+        },
+        {
+          es: "La [curva de la biodiversidad](/biodiversidad) cuenta los géneros de animales de cada etapa desde el Cámbrico, con las cinco grandes extinciones y las fichas como puntos, y el [clima de cada período](/clima) enseña la temperatura media y el CO₂ de los últimos 487 millones de años; las dos gráficas se amplían. Y cada ficha dice ya cuál es su pariente vivo más cercano, con su foto.",
+          en: "The [biodiversity curve](/biodiversidad) counts the animal genera of each stage since the Cambrian, with the big five extinctions and the records as dots, and the [climate of each period](/clima) shows the average temperature and CO₂ of the last 487 million years; both charts zoom in. And every record now names its closest living relative, with a photo.",
+          fr: "La [courbe de la biodiversité](/biodiversidad) compte les genres d'animaux de chaque étage depuis le Cambrien, avec les cinq grandes extinctions et les fiches en points, et le [climat de chaque période](/clima) montre la température moyenne et le CO₂ des 487 derniers millions d'années ; les deux graphiques s'agrandissent. Et chaque fiche indique désormais son plus proche parent vivant, avec sa photo.",
+          it: "La [curva della biodiversità](/biodiversidad) conta i generi di animali di ogni piano dal Cambriano, con le cinque grandi estinzioni e le schede come punti, e il [clima di ogni periodo](/clima) mostra la temperatura media e la CO₂ degli ultimi 487 milioni di anni; entrambi i grafici si ingrandiscono. E ogni scheda indica ora il suo parente vivente più vicino, con la sua foto.",
+        },
+      ],
+    },
     {
       emoji: "📱",
       title: { es: "Una cronología nueva, y la app de Android en camino", en: "A new timeline, and the Android app on its way", fr: "Une nouvelle chronologie, et l'appli Android en route", it: "Una nuova cronologia, e l'app Android in arrivo" },

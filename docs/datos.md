@@ -156,8 +156,8 @@ Hay que volver a ejecutarlo cuando cambien las coordenadas o el período de una 
 
 `/red-trofica` muestra, por período, los grupos de animales unidos por quién se comía a quién, con los depredadores arriba. `frontend/src/data/foodWeb.js` junta dos fuentes:
 
-- Las rivalidades del catálogo (`rival`, ver «Añadir rivales a un animal»), con el artículo de la ficha como fuente.
-- `LINKS`: enlaces con su prueba (`stomach`, `bite`, `healed`, `association`, `den`, `isotopes`, `history`) y una fuente publicada. Pueden unir fichas (por id) o animales sin ficha de `EXTERNAL` (el lagarto que comió Compsognathus, el águila de Haast…), que se dibujan con borde discontinuo. Un enlace entre dos fichas que ya son rivales en el catálogo les da una fuente propia.
+- Solo `LINKS`: enlaces con su prueba (`stomach`, `bite`, `healed`, `association`, `den`, `isotopes`, `history` y, solo para competidores, `samePrey`) y una fuente publicada (`S(título, doi)`, o `SU(título, url)` si no tiene DOI). Pueden unir fichas (por id) o animales sin ficha de `EXTERNAL` (el lagarto que comió Compsognathus, el águila de Haast…), que se dibujan con borde discontinuo.
+- Las rivalidades del catálogo (`rival`, ver «Añadir rivales a un animal») no entran solas: una rivalidad sale en la red solo si `LINKS` le da su prueba y su fuente.
 - Solo entra una relación con prueba directa; la dieta de una ficha no basta. `era` fija el período si la prueba es de otro que la ficha.
 - `npm run validate:catalog` comprueba que existan las fichas y los animales externos, el tipo, la prueba, la fuente y que dos fichas enlazadas sean del mismo período.
 

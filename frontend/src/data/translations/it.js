@@ -746,9 +746,8 @@ export default {
       ev_den: "resti nella sua tana",
       ev_isotopes: "isotopi delle sue ossa",
       ev_history: "documenti storici e archeologici",
-      ev_article: "quella riportata nell'articolo della scheda",
+      ev_samePrey: "i loro denti e le loro dimensioni indicano che cacciavano le stesse prede",
       source: "Fonte",
-      sourceArticle: "Fonte: l'articolo della scheda, con i suoi riferimenti.",
       note: "La rete raccoglie solo relazioni provate, quindi è molto incompleta: quasi tutti questi animali mangiavano molte altre cose. Gli animali senza scheda hanno il bordo tratteggiato.",
     },
     sites: {

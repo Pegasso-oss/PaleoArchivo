@@ -746,9 +746,8 @@ export default {
       ev_den: "restes dans sa tanière",
       ev_isotopes: "isotopes de ses os",
       ev_history: "archives historiques et archéologiques",
-      ev_article: "celle que donne l'article de la fiche",
+      ev_samePrey: "leurs dents et leur taille montrent qu'ils chassaient les mêmes proies",
       source: "Source",
-      sourceArticle: "Source : l'article de la fiche, avec ses références.",
       note: "Le réseau ne retient que les relations prouvées, il est donc très incomplet : presque tous ces animaux mangeaient bien d'autres choses. Les animaux sans fiche ont un contour en pointillé.",
     },
     sites: {

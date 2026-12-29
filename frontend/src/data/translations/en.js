@@ -746,9 +746,8 @@ export default {
       ev_den: "remains in its den",
       ev_isotopes: "isotopes in its bones",
       ev_history: "historical and archaeological records",
-      ev_article: "as given in the record's article",
+      ev_samePrey: "their teeth and size show they hunted the same prey",
       source: "Source",
-      sourceArticle: "Source: the record's article, with its references.",
       note: "The web only includes relationships with evidence, so it is very incomplete: almost all of these animals ate many more things. Animals without a record have a dashed outline.",
     },
     sites: {

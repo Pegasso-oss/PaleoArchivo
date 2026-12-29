@@ -1,15 +1,14 @@
 // src/data/foodWeb.js
 // «Red trófica interactiva» (v0.13): quién se comía a quién, solo con pruebas publicadas.
-// Se juntan dos fuentes:
-//   1. Las rivalidades del catálogo (`rival` de cada ficha: presa, depredador o competidor). Su fuente es el
-//      artículo de la ficha, salvo que LINKS dé una fuente propia para el mismo par.
-//   2. LINKS: enlaces nuevos con su prueba (contenido estomacal, marcas de dientes…) y su fuente. Pueden unir
-//      fichas del archivo (por id) o animales que no tienen ficha (EXTERNAL, por clave).
+// Cada enlace de LINKS lleva su prueba (contenido estomacal, marcas de dientes…) y su fuente publicada. Puede
+// unir fichas del archivo (por id) o animales que no tienen ficha (EXTERNAL, por clave). Las rivalidades del
+// catálogo (`rival` de cada ficha) solo entran si aquí tienen su fuente: sin ella siguen en la ficha, no en la red.
 // Formato y reglas en docs/datos.md (Red trófica).
 import { allAnimals } from "./allData.js";
 
 const N = (es, en, fr, it) => ({ es, en, fr, it });
 const S = (titulo, doi) => ({ titulo, url: `https://doi.org/${doi}` });
+const SU = (titulo, url) => ({ titulo, url }); // fuente sin DOI (capítulo de libro)
 
 // Animales sin ficha en el archivo, con el período en que aparecen en la red.
 export const EXTERNAL = {
@@ -28,12 +27,16 @@ export const EXTERNAL = {
 };
 
 // Pruebas posibles (las etiquetas están en translations → foodWeb.ev_*).
-export const EVIDENCE = ["stomach", "bite", "healed", "association", "den", "isotopes", "history", "article"];
+// samePrey solo para competidores: sus dientes y su tamaño muestran que cazaban las mismas presas.
+export const EVIDENCE = ["stomach", "bite", "healed", "association", "den", "isotopes", "history", "samePrey"];
 
 // from = el que come, to = el comido; o, con kind "competes", dos competidores. `era` fija el período de la
 // red si la prueba es de otro período que la ficha (el cubil de Homotherium es del Pleistoceno superior).
 export const LINKS = [
-  // Fuentes propias para rivalidades que ya están en el catálogo
+  // Rivalidades del catálogo con su fuente
+  { from: 10, to: 13, kind: "eats", evidence: "healed", source: SU("Carpenter, Sanders, McWhinney y Wood (2005), The Carnivorous Dinosaurs (Indiana University Press): Evidence for predator-prey relationships: examples for Allosaurus and Stegosaurus", "https://iupress.org/9780253345394/the-carnivorous-dinosaurs/") },
+  { from: 195, to: 191, kind: "eats", evidence: "bite", source: S("Horton y Wright (1981), Archaeology in Oceania: Cuts on Lancefield bones: carnivorous Thylacoleo, not humans, the cause", "10.1002/j.1834-4453.1981.tb00009.x") },
+  { from: 50, to: 102, kind: "competes", evidence: "samePrey", source: S("Lambert et al. (2010), Nature: The giant bite of a new raptorial sperm whale from the Miocene epoch of Peru", "10.1038/nature09067") },
   { from: 134, to: 147, kind: "eats", evidence: "healed", source: S("DePalma et al. (2013), PNAS: Physical evidence of predatory behavior in Tyrannosaurus rex", "10.1073/pnas.1216534110") },
   { from: 134, to: 135, kind: "eats", evidence: "bite", source: S("Erickson et al. (1996), Nature: Bite-force estimation for Tyrannosaurus rex from tooth-marked bones", "10.1038/382706a0") },
   { from: 136, to: 150, kind: "eats", evidence: "bite", source: S("Hone, Choiniere y Sullivan (2010), Palaeogeography, Palaeoclimatology, Palaeoecology: New evidence for a trophic relationship between the dinosaurs Velociraptor and Protoceratops", "10.1016/j.palaeo.2010.03.028") },
@@ -54,23 +57,9 @@ export const LINKS = [
 ];
 
 const byId = new Map(allAnimals.map((a) => [Number(a.id), a]));
-const pairKey = (a, b) => `${a}>${b}`;
 
-// Todos los enlaces, sin repetir: { from, to, kind, evidence, source | null (artículo de la ficha) }.
-export function allLinks() {
-  const out = new Map();
-  allAnimals.forEach((animal) => {
-    (animal.rival ?? []).forEach((r) => {
-      const self = Number(animal.id);
-      const other = Number(r.id);
-      if (r.rol === "presa") out.set(pairKey(self, other), { from: self, to: other, kind: "eats", evidence: "article", source: null });
-      else if (r.rol === "depredador") out.set(pairKey(other, self), { from: other, to: self, kind: "eats", evidence: "article", source: null });
-      else if (r.rol === "competidor" && self < other) out.set(pairKey(self, other), { from: self, to: other, kind: "competes", evidence: "article", source: null });
-    });
-  });
-  LINKS.forEach((l) => out.set(pairKey(l.from, l.to), l));
-  return [...out.values()];
-}
+// Todos los enlaces: { from, to, kind, evidence, source, era? }.
+export const allLinks = () => LINKS;
 
 export const isRecord = (node) => typeof node === "number";
 export const nodeEra = (node) => (isRecord(node) ? byId.get(node)?.era : EXTERNAL[node]?.era);

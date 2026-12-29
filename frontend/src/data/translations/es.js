@@ -750,9 +750,8 @@ export default {
       ev_den: "restos en su cubil",
       ev_isotopes: "isótopos de sus huesos",
       ev_history: "registros históricos y arqueológicos",
-      ev_article: "la que recoge el artículo de la ficha",
+      ev_samePrey: "sus dientes y su tamaño indican que cazaban las mismas presas",
       source: "Fuente",
-      sourceArticle: "Fuente: el artículo de la ficha, con sus referencias.",
       note: "La red solo recoge relaciones con pruebas, así que está muy incompleta: casi todos estos animales comían muchas más cosas. Los animales sin ficha aparecen con borde discontinuo.",
     },
     sites: {

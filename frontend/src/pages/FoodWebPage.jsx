@@ -157,11 +157,7 @@ export default function FoodWebPage() {
                 {nodeLink(l.from)} {l.kind === "eats" ? t.ate : t.competedWith} {nodeLink(l.to, true)}.
                 {" "}<span className={muted}>{t.evidence}: {t[`ev_${l.evidence}`]}.</span>
               </p>
-              {l.source ? (
-                <a href={l.source.url} target="_blank" rel="noopener noreferrer" className="text-[11px] text-amber-500 hover:underline break-words">{t.source}: {l.source.titulo}</a>
-              ) : (
-                <span className={`text-[11px] ${muted}`}>{t.sourceArticle}</span>
-              )}
+              <a href={l.source.url} target="_blank" rel="noopener noreferrer" className="text-[11px] text-amber-500 hover:underline break-words">{t.source}: {l.source.titulo}</a>
             </li>
           ))}
         </ul>

@@ -14,6 +14,10 @@ import './app.css'
 import './index.css'
 import { getInitialLanguage } from './context/initialLanguage'
 import { loadLanguage } from './data/i18n'
+import { reloadOnce } from './utils/reloadOnce'
+
+// Un archivo de una versión anterior que ya no existe (páginas, idiomas, PDF): se recarga la dirección una vez.
+window.addEventListener('vite:preloadError', () => reloadOnce())
 
 // Sin conexión: el service worker (vite.config.js) se registra en producción y en el navegador; no
 // dentro de la app de Android, que ya lleva la web dentro. Se carga aparte para no retrasar la web.

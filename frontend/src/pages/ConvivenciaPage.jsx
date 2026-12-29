@@ -13,7 +13,7 @@ import { lifespan, THIS_YEAR } from "../data/lifespans";
 
 const MAX = 5;
 const byId = new Map(allAnimals.map((a) => [Number(a.id), a]));
-const ERA_OF = Object.fromEntries(ERAS.flatMap((e) => e.periodos.map((p) => [p.nombre, e.nombre])));
+const ERA_OF = Object.fromEntries(ERAS.flatMap((e) => e.periodos.map((p) => [p.nombre, e.era])));
 const ERA_COLORS = { Precámbrico: "#9b7bd6", Paleozoico: "#6aafc5", Mesozoico: "#6abf6a", Cenozoico: "#cf9a5a" };
 const colorOf = (animal) => ERA_COLORS[ERA_OF[animal.era]] ?? "#cf9a5a";
 const PRESETS = [[13, 134], [38, 134], [136, 150], [55, 58, 110], [1, 2, 6]];

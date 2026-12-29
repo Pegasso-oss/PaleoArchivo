@@ -11,6 +11,7 @@ export const NAV_SECTIONS = [
   { to: "/buscar",           emoji: "🔎", label: ["search", "advanced"] },
   { to: "/arbol",            emoji: "🌳", label: ["header", "treeOfLife"] },
   { to: "/arbol-tiempo",     emoji: "🕰️", label: ["timeTree", "nav"] },
+  { to: "/biodiversidad",    emoji: "📈", label: ["biodiversity", "nav"] },
   { to: "/extinciones",      emoji: "☄️", label: ["extinction", "indexTitle"] },
   { to: "/mapa",             emoji: "🌍", label: ["header", "paleogeography"] },
   { to: "/yacimientos",      emoji: "⛏️", label: ["sites", "nav"] },

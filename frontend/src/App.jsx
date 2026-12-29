@@ -39,6 +39,7 @@ const SitesPage = page(() => import("./pages/SitesPage.jsx"));
 const PangeaPage = page(() => import("./pages/PangeaPage.jsx"));
 const ConvivenciaPage = page(() => import("./pages/ConvivenciaPage.jsx"));
 const TimeTreePage = page(() => import("./pages/TimeTreePage.jsx"));
+const BiodiversityPage = page(() => import("./pages/BiodiversityPage.jsx"));
 const FoodWebPage = page(() => import("./pages/FoodWebPage.jsx"));
 const PrivacidadPage = page(() => import("./pages/PrivacidadPage.jsx"));
 const TriviaPage = page(() => import("./pages/TriviaPage.jsx"));
@@ -149,6 +150,7 @@ function App() {
           <Route path="/pangea"          element={<PangeaPage />} />
           <Route path="/convivencia"     element={<ConvivenciaPage />} />
           <Route path="/arbol-tiempo"    element={<TimeTreePage />} />
+          <Route path="/biodiversidad"   element={<BiodiversityPage />} />
           <Route path="/red-trofica"     element={<FoodWebPage />} />
           <Route path="/yacimientos/:id" element={<SitesPage />} />
           <Route path="/privacidad"    element={<PrivacidadPage />} />

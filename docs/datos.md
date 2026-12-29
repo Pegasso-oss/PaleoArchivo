@@ -135,6 +135,14 @@ Cada punto lleva también `region`, el continente actual del yacimiento: `africa
 
 Hay que volver a ejecutarlo cuando cambien las coordenadas o el período de una ficha. Mientras tanto, la página no dibuja las fichas cuyas coordenadas actuales no coinciden con las reconstruidas.
 
+## Curva de la biodiversidad
+
+`/biodiversidad` dibuja cuántos géneros de animales (Metazoa) se conocen en cada etapa geológica, del Cámbrico al Pleistoceno, con las cinco grandes extinciones de `cladeTimes.js` (`BIG_FIVE`) y cada ficha como un punto en su aparición (`lifespans.js`). Los datos no se piden desde el navegador: se descargan una vez con `npm run biodiversity` (en `frontend/`), que consulta la API de diversidad de la [Paleobiology Database](https://paleobiodb.org) (CC BY 4.0) y escribe `src/data/biodiversity.js` (no editar a mano).
+
+- La cifra de cada etapa es la diversidad «range-through» de la API (`xft + xbl + xfl + xbt`): los géneros hallados en la etapa y los que se conocen antes y después. Es un conteo bruto, sin corregir el muestreo, y la página lo advierte.
+- Las tres etapas del Holoceno se descartan: casi ningún hallazgo de la base se data por etapa dentro del Holoceno. La base tampoco da cifras del Ediacárico, así que sus fichas quedan sobre la línea de base, antes de la curva.
+- La caída que se muestra en cada extinción compara la etapa que termina más cerca de su fecha con la siguiente.
+
 ## Convivencia
 
 `/convivencia` («¿Quién convivió con quién?») dibuja una barra por ficha, de su aparición a su extinción, y dice si dos fichas coincidieron o cuánto tiempo las separa. La selección queda en la dirección (`?f=13,134`).

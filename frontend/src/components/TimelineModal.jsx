@@ -288,7 +288,7 @@ export default function TimelineModal() {
         role="dialog"
         aria-modal="true"
         aria-label={tl.title}
-        inert={!isOpen}
+        aria-hidden={!isOpen}
         style={{
           position: "fixed", top: 0, right: 0, bottom: 0,
           width: "min(480px, 100vw)",
@@ -296,7 +296,10 @@ export default function TimelineModal() {
           display: "flex",
           flexDirection: "column",
           transform: isOpen ? "translateX(0)" : "translateX(100%)",
-          transition: "transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)",
+          // Cerrado, `visibility: hidden` lo saca del teclado y de los clics (en lugar de `inert`, que Opera GX
+          // no deshacía al abrir); al cerrar espera a que acabe el deslizamiento.
+          visibility: isOpen ? "visible" : "hidden",
+          transition: `transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear ${isOpen ? "0s" : "0.3s"}`,
         }}
       >
         <div className={`flex items-center justify-between px-5 py-3.5 border-b shrink-0 ${isLight ? "border-stone-200" : "border-[#2a2520]"}`}>

@@ -504,10 +504,12 @@ const Header = () => {
       )}
 
       {/* Menú lateral con todas las secciones (móvil y ordenador) */}
-      <div inert={!isDrawerOpen}
+      {/* Cerrado, `invisible` (visibility: hidden) lo saca del teclado y de los clics; se usaba `inert`, pero Opera GX
+          no reactivaba los enlaces al quitarlo. Al cerrar, la visibilidad cambia cuando acaba el deslizamiento. */}
+      <div aria-hidden={!isDrawerOpen && dragX === null}
         style={dragX !== null ? { transform: `translateX(${dragX - DRAWER_WIDTH}px)`, transition: "none" } : undefined}
-        className={`print:hidden fixed top-0 left-0 h-full w-72 z-[70] flex flex-col transition-transform duration-300 ease-in-out
-        ${isDrawerOpen ? "translate-x-0" : "-translate-x-full"}
+        className={`print:hidden fixed top-0 left-0 h-full w-72 z-[70] flex flex-col transition-[transform,visibility] duration-300 ease-in-out
+        ${isDrawerOpen ? "translate-x-0 visible" : `-translate-x-full ${dragX !== null ? "visible" : "invisible"}`}
         ${isLight ? "bg-[#f0ebe3] border-r border-stone-200" : "bg-[#0f0e0c] border-r border-[#2a2520]"}`}>
 
         <div className={`flex items-center justify-between px-4 py-4 border-b ${isLight ? "border-stone-200" : "border-[#2a2520]"}`}>

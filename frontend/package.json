@@ -15,7 +15,8 @@
     "catalog:regenerate": "node scripts/catalog/regenerate.mjs",
     "catalog:roundtrip": "node scripts/catalog/roundtrip.mjs",
     "paleogeography": "node scripts/build-paleogeography.mjs",
-    "biodiversity": "node scripts/build-biodiversity.mjs"
+    "biodiversity": "node scripts/build-biodiversity.mjs",
+    "climate": "node scripts/build-climate.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.3.1",

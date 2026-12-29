@@ -64,6 +64,7 @@ const ROUTE_SUBTITLES = {
   "/convivencia": ["coexist", "nav"],
   "/arbol-tiempo": ["timeTree", "nav"],
   "/biodiversidad": ["biodiversity", "nav"],
+  "/clima": ["climate", "nav"],
   "/red-trofica": ["foodWeb", "nav"],
   "/privacidad": ["privacy", "title"],
   "/trivia": ["trivia", "title"],

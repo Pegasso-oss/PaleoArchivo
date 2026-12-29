@@ -143,6 +143,14 @@ Hay que volver a ejecutarlo cuando cambien las coordenadas o el período de una 
 - Las tres etapas del Holoceno se descartan: casi ningún hallazgo de la base se data por etapa dentro del Holoceno. La base tampoco da cifras del Ediacárico, así que sus fichas quedan sobre la línea de base, antes de la curva.
 - La caída que se muestra en cada extinción compara la etapa que termina más cerca de su fecha con la siguiente.
 
+## Clima de cada período
+
+`/clima` dibuja la temperatura media global en superficie y el CO₂ atmosférico de las etapas de los últimos 487 millones de años según la reconstrucción PhanDA (Judd et al. 2024, *Science*, doi:10.1126/science.adk3705). Los datos se descargan una vez con `npm run climate` (en `frontend/`), que lee `5_Outputs/PhanDA_GMSTandCO2_percentiles.csv` del repositorio de los autores ([EJJudd/PhanDA](https://github.com/EJJudd/PhanDA), CC BY 4.0) y escribe `src/data/climate.js` (no editar a mano).
+
+- De cada etapa se guardan la mediana y los percentiles 16 y 84 de las dos series: la página dibuja la mediana como línea y ese intervalo como franja.
+- El CO₂ va en escala logarítmica. La línea de referencia es la etapa del Holoceno de la propia serie.
+- El resumen de un período usa las etapas cuyo punto medio cae dentro de él (fechas de `timelineData.js`); el Cámbrico no aparece porque la serie empieza en el Ordovícico.
+
 ## Convivencia
 
 `/convivencia` («¿Quién convivió con quién?») dibuja una barra por ficha, de su aparición a su extinción, y dice si dos fichas coincidieron o cuánto tiempo las separa. La selección queda en la dirección (`?f=13,134`).

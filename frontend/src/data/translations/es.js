@@ -769,6 +769,12 @@ export default {
       article: "Artículo",
       data: "Datos",
     },
+    chartZoom: {
+      zoomIn: "Ampliar",
+      zoomOut: "Reducir",
+      reset: "Ver todo",
+      hint: "Rueda del ratón o pellizco para ampliar; arrastra para moverte.",
+    },
     foodWeb: {
       nav: "Red trófica",
       kicker: "Quién se comía a quién",

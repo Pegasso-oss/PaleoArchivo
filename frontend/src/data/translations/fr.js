@@ -765,6 +765,12 @@ export default {
       article: "Article",
       data: "Données",
     },
+    chartZoom: {
+      zoomIn: "Agrandir",
+      zoomOut: "Réduire",
+      reset: "Tout voir",
+      hint: "Molette de la souris ou pincement pour zoomer ; faites glisser pour vous déplacer.",
+    },
     foodWeb: {
       nav: "Réseau trophique",
       kicker: "Qui mangeait qui",

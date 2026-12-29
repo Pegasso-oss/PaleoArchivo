@@ -3,15 +3,16 @@
 // 487 millones de años según la reconstrucción PhanDA (Judd et al. 2024, data/climate.js), con la mediana,
 // la franja de una desviación típica, los períodos marcados y una línea de referencia en el Holoceno.
 // Al pasar por la gráfica (o tocarla) se lee la etapa; al elegir un período, su resumen.
-import React, { useMemo, useRef, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { Thermometer } from "lucide-react";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { ERAS } from "../data/timelineData";
 import { BIG_FIVE } from "../data/cladeTimes";
 import { CLIMATE, CLIMATE_SOURCE } from "../data/climate";
+import { useTimeZoom, timeTicks, formatTime } from "../hooks/useTimeZoom";
+import ZoomControls from "../components/ZoomControls";
 
-const W = 1000;
 const M = { left: 66, right: 12 };
 const PANEL = 190; // alto de cada gráfica
 const GAP = 34;
@@ -21,28 +22,21 @@ const BAND_Y = C_TOP + PANEL + 6;
 const BAND = 16;
 const H = BAND_Y + BAND + 30;
 const MAX_MA = 490;
-const X_TICKS = [400, 300, 200, 100, 0];
 const T_RANGE = [8, 40];
 const T_TICKS = [10, 15, 20, 25, 30, 35, 40];
 const C_RANGE = [150, 6000];
 const C_TICKS = [200, 500, 1000, 2000, 5000];
 
-const x = (ma) => M.left + ((MAX_MA - ma) / MAX_MA) * (W - M.left - M.right);
-const maAt = (px) => MAX_MA - ((px - M.left) / (W - M.left - M.right)) * MAX_MA;
 const yT = (v) => T_TOP + PANEL - ((v - T_RANGE[0]) / (T_RANGE[1] - T_RANGE[0])) * PANEL;
 const yC = (v) => C_TOP + PANEL - ((Math.log(v) - Math.log(C_RANGE[0])) / (Math.log(C_RANGE[1]) - Math.log(C_RANGE[0]))) * PANEL;
 
 // Escalones por etapa: la mediana como línea y el intervalo del 16 al 84 % como franja.
-const stepLine = (idx, y) => CLIMATE.map((s, i) => `${i ? "L" : "M"}${x(s[1]).toFixed(1)},${y(s[idx]).toFixed(1)} L${x(s[2]).toFixed(1)},${y(s[idx]).toFixed(1)}`).join(" ");
-const stepBand = (lo, hi, y) => {
+const stepLine = (x, idx, y) => CLIMATE.map((s, i) => `${i ? "L" : "M"}${x(s[1]).toFixed(1)},${y(s[idx]).toFixed(1)} L${x(s[2]).toFixed(1)},${y(s[idx]).toFixed(1)}`).join(" ");
+const stepBand = (x, lo, hi, y) => {
   const top = CLIMATE.map((s, i) => `${i ? "L" : "M"}${x(s[1]).toFixed(1)},${y(s[hi]).toFixed(1)} L${x(s[2]).toFixed(1)},${y(s[hi]).toFixed(1)}`).join(" ");
   const bottom = [...CLIMATE].reverse().map((s) => `L${x(s[2]).toFixed(1)},${y(s[lo]).toFixed(1)} L${x(s[1]).toFixed(1)},${y(s[lo]).toFixed(1)}`).join(" ");
   return `${top} ${bottom} Z`;
 };
-const T_LINE = stepLine(4, yT);
-const T_BAND = stepBand(3, 5, yT);
-const C_LINE = stepLine(7, yC);
-const C_BAND = stepBand(6, 8, yC);
 const HOLOCENE = CLIMATE.at(-1);
 
 const PERIODS = ERAS.flatMap((e) => e.periodos).filter((p) => p.fin < MAX_MA);
@@ -55,9 +49,11 @@ export default function ClimatePage() {
   const t = tSection("climate");
   const periodNames = tSection("periodNames");
   const isLight = theme === "light";
-  const svgRef = useRef(null);
   const [stage, setStage] = useState(null);
   const [period, setPeriod] = useState(null);
+  const zoom = useTimeZoom({ maxMa: MAX_MA, minSpan: 0.5, margin: M });
+  const { x, width: W, bindSvg, handlers, maAtPx } = zoom;
+  const xTicks = timeTicks(zoom.view, Math.max(3, Math.floor(W / 130)));
 
   const summaries = useMemo(() => Object.fromEntries(PERIODS.map((p) => {
     const st = stagesOf(p);
@@ -75,12 +71,11 @@ export default function ClimatePage() {
       : t.agoYears.replace("{n}", (Math.round(mid * 1e6 / 1000) * 1000).toLocaleString(language));
   };
 
+  // Leer la etapa bajo el puntero (sin cambiar de período mientras se arrastra para moverse).
   const pick = (ev) => {
-    const svg = svgRef.current;
-    if (!svg) return;
-    const rect = svg.getBoundingClientRect();
-    const px = ((ev.clientX - rect.left) / rect.width) * W;
-    const found = stageAt(Math.max(0, Math.min(MAX_MA, maAt(px))));
+    if (zoom.dragged()) return;
+    const px = ev.clientX - ev.currentTarget.getBoundingClientRect().left;
+    const found = stageAt(Math.max(0, Math.min(MAX_MA, maAtPx(px))));
     if (found) { setStage(found); setPeriod(null); }
   };
 
@@ -104,7 +99,13 @@ export default function ClimatePage() {
         <div className="flex flex-wrap gap-2" role="group" aria-label={t.periods}>
           {PERIODS.filter((p) => summaries[p.id]).map((p) => (
             <button key={p.id} type="button" aria-pressed={period === p.id}
-              onClick={() => { setPeriod(period === p.id ? null : p.id); setStage(null); }}
+              onClick={() => {
+                const next = period === p.id ? null : p.id;
+                setPeriod(next);
+                setStage(null);
+                // Elegir un período lo amplía en la gráfica; volver a pulsarlo vuelve a verlo todo.
+                if (next) zoom.showRange(Math.min(p.inicio, MAX_MA), p.fin); else zoom.reset();
+              }}
               className={`px-3 py-1.5 rounded-lg border text-[11px] uppercase tracking-wide transition-colors ${period === p.id ? "border-amber-500/60 bg-amber-500/10 text-amber-500" : panel}`}>
               <span className="inline-block w-2 h-2 rounded-full mr-1.5 align-middle" style={{ background: p.acento }} />
               {periodNames[p.nombre] ?? p.nombre}
@@ -113,10 +114,31 @@ export default function ClimatePage() {
         </div>
 
         <section className={`rounded-2xl border p-3 sm:p-4 ${panel}`}>
-          {/* En el móvil la gráfica conserva un ancho legible y se desplaza de lado. */}
-          <div className="overflow-x-auto -mx-1 px-1">
-            <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[720px] h-auto" role="img" aria-label={t.chartLabel}
-              onPointerMove={pick} onPointerDown={pick}>
+          <ZoomControls zoom={zoom} isLight={isLight}
+            range={`${formatTime(zoom.view[0], language, t.today)} – ${formatTime(zoom.view[1], language, t.today)}`} />
+          <div>
+            <svg ref={bindSvg} width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.chartLabel}
+              className="block max-w-full select-none cursor-grab active:cursor-grabbing" style={{ touchAction: "pan-y" }}
+              {...handlers}
+              onPointerMove={(ev) => { handlers.onPointerMove(ev); pick(ev); }}
+              onPointerDown={(ev) => { handlers.onPointerDown(ev); pick(ev); }}>
+              <defs>
+                <clipPath id="climate-plot"><rect x={M.left} y={0} width={W - M.left - M.right} height={H} /></clipPath>
+              </defs>
+              {/* Escalas (fuera del recorte) */}
+              {T_TICKS.map((v) => (
+                <g key={v}>
+                  <line x1={M.left} x2={W - M.right} y1={yT(v)} y2={yT(v)} stroke={grid} />
+                  <text x={M.left - 6} y={yT(v) + 4} textAnchor="end" fontSize="12" fill={axisText}>{v} °C</text>
+                </g>
+              ))}
+              {C_TICKS.map((v) => (
+                <g key={v}>
+                  <line x1={M.left} x2={W - M.right} y1={yC(v)} y2={yC(v)} stroke={grid} />
+                  <text x={M.left - 6} y={yC(v) + 4} textAnchor="end" fontSize="12" fill={axisText}>{n0(v)}</text>
+                </g>
+              ))}
+              <g clipPath="url(#climate-plot)">
               {/* Períodos: líneas de separación y la franja de abajo */}
               {PERIODS.map((p) => {
                 const left = x(Math.min(p.inicio, MAX_MA));
@@ -129,8 +151,8 @@ export default function ClimatePage() {
                     <rect x={left} y={BAND_Y} width={width} height={BAND} fill={p.acento} fillOpacity={active ? 0.95 : 0.55}>
                       <title>{periodNames[p.nombre] ?? p.nombre}</title>
                     </rect>
-                    {width > 78 && (
-                      <text x={left + width / 2} y={BAND_Y + BAND - 4} textAnchor="middle" fontSize="10" fill="#0c0a09" fontWeight="700">
+                    {Math.min(left + width, W - M.right) - Math.max(left, M.left) > 78 && (
+                      <text x={(Math.max(left, M.left) + Math.min(left + width, W - M.right)) / 2} y={BAND_Y + BAND - 4} textAnchor="middle" fontSize="10" fill="#0c0a09" fontWeight="700">
                         {periodNames[p.nombre] ?? p.nombre}
                       </text>
                     )}
@@ -142,27 +164,13 @@ export default function ClimatePage() {
               ))}
 
               {/* Temperatura */}
-              {T_TICKS.map((v) => (
-                <g key={v}>
-                  <line x1={M.left} x2={W - M.right} y1={yT(v)} y2={yT(v)} stroke={grid} />
-                  <text x={M.left - 6} y={yT(v) + 4} textAnchor="end" fontSize="12" fill={axisText}>{v} °C</text>
-                </g>
-              ))}
-              <text x={M.left + 4} y={T_TOP + 12} fontSize="12" fontWeight="700" fill="#ef4444">{t.temperature}</text>
-              <path d={T_BAND} fill="#ef4444" fillOpacity="0.18" />
-              <path d={T_LINE} fill="none" stroke="#ef4444" strokeWidth="2" strokeLinejoin="round" />
+              <path d={stepBand(x, 3, 5, yT)} fill="#ef4444" fillOpacity="0.18" />
+              <path d={stepLine(x, 4, yT)} fill="none" stroke="#ef4444" strokeWidth="2" strokeLinejoin="round" />
               <line x1={M.left} x2={W - M.right} y1={yT(HOLOCENE[4])} y2={yT(HOLOCENE[4])} stroke={ref} strokeOpacity="0.6" strokeDasharray="2 4" />
 
               {/* CO₂ (escala logarítmica) */}
-              {C_TICKS.map((v) => (
-                <g key={v}>
-                  <line x1={M.left} x2={W - M.right} y1={yC(v)} y2={yC(v)} stroke={grid} />
-                  <text x={M.left - 6} y={yC(v) + 4} textAnchor="end" fontSize="12" fill={axisText}>{n0(v)}</text>
-                </g>
-              ))}
-              <text x={M.left + 4} y={C_TOP + 12} fontSize="12" fontWeight="700" fill="#38bdf8">{t.co2}</text>
-              <path d={C_BAND} fill="#38bdf8" fillOpacity="0.18" />
-              <path d={C_LINE} fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinejoin="round" />
+              <path d={stepBand(x, 6, 8, yC)} fill="#38bdf8" fillOpacity="0.18" />
+              <path d={stepLine(x, 7, yC)} fill="none" stroke="#38bdf8" strokeWidth="2" strokeLinejoin="round" />
               <line x1={M.left} x2={W - M.right} y1={yC(HOLOCENE[7])} y2={yC(HOLOCENE[7])} stroke={ref} strokeOpacity="0.6" strokeDasharray="2 4" />
 
               {stage && (
@@ -173,9 +181,13 @@ export default function ClimatePage() {
                 </g>
               )}
 
-              {X_TICKS.map((v) => (
-                <text key={v} x={x(v)} y={H - 8} textAnchor={v === 0 ? "end" : "middle"} fontSize="12" fill={axisText}>
-                  {v === 0 ? t.today : `${v} Ma`}
+              </g>
+              <text x={M.left + 4} y={T_TOP + 12} fontSize="12" fontWeight="700" fill="#ef4444">{t.temperature}</text>
+              <text x={M.left + 4} y={C_TOP + 12} fontSize="12" fontWeight="700" fill="#38bdf8">{t.co2}</text>
+              {xTicks.map((v) => (
+                <text key={v} x={x(v)} y={H - 8} fontSize="12" fill={axisText}
+                  textAnchor={x(v) > W - M.right - 30 ? "end" : x(v) < M.left + 30 ? "start" : "middle"}>
+                  {formatTime(v, language, t.today)}
                 </text>
               ))}
             </svg>

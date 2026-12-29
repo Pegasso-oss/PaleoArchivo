@@ -765,6 +765,12 @@ export default {
       article: "Article",
       data: "Data",
     },
+    chartZoom: {
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      reset: "Show all",
+      hint: "Mouse wheel or pinch to zoom; drag to move around.",
+    },
     foodWeb: {
       nav: "Food web",
       kicker: "Who ate whom",

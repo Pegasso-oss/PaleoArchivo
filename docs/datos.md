@@ -142,6 +142,7 @@ Hay que volver a ejecutarlo cuando cambien las coordenadas o el período de una 
 - La cifra de cada etapa es la diversidad «range-through» de la API (`xft + xbl + xfl + xbt`): los géneros hallados en la etapa y los que se conocen antes y después. Es un conteo bruto, sin corregir el muestreo, y la página lo advierte.
 - Las tres etapas del Holoceno se descartan: casi ningún hallazgo de la base se data por etapa dentro del Holoceno. La base tampoco da cifras del Ediacárico, así que sus fichas quedan sobre la línea de base, antes de la curva.
 - La caída que se muestra en cada extinción compara la etapa que termina más cerca de su fecha con la siguiente.
+- Las dos gráficas (biodiversidad y clima) comparten el zoom del eje del tiempo de `hooks/useTimeZoom.js`: rueda del ratón, pellizco con dos dedos, arrastre y los botones de `components/ZoomControls.jsx`. Se dibujan al ancho real de su contenedor, sin desplazamiento lateral en el móvil. En el clima, elegir un período lo amplía.
 
 ## Clima de cada período
 

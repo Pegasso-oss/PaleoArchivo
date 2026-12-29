@@ -14,18 +14,14 @@ import { lifespan } from "../data/lifespans";
 import { BIG_FIVE } from "../data/cladeTimes";
 import { BIODIVERSITY_SOURCE, STAGES } from "../data/biodiversity";
 import { animalPath } from "../data/randomAnimal";
+import { useTimeZoom, timeTicks, formatTime } from "../hooks/useTimeZoom";
+import ZoomControls from "../components/ZoomControls";
 
-const W = 1000;
-const H = 400;
 const M = { left: 66, right: 12, top: 18, bottom: 54 };
 const MAX_MA = 580;
 const MAX_GENERA = Math.ceil(Math.max(...STAGES.map((s) => s[3])) / 1000) * 1000;
-const X_TICKS = [500, 400, 300, 200, 100, 0];
 const Y_TICKS = Array.from({ length: MAX_GENERA / 1000 + 1 }, (_, i) => i * 1000);
 const BAND = 16; // alto de la franja de períodos
-
-const x = (ma) => M.left + ((MAX_MA - ma) / MAX_MA) * (W - M.left - M.right);
-const y = (n) => H - M.bottom - (n / MAX_GENERA) * (H - M.top - M.bottom);
 const CURVE_START = STAGES[0][1];
 
 // Géneros de la etapa que contiene ese momento; 0 antes de la curva.
@@ -37,10 +33,6 @@ function generaAt(ma) {
 const PERIODS = ERAS.flatMap((e) => e.periodos);
 const ERA_OF = Object.fromEntries(ERAS.flatMap((e) => e.periodos.map((p) => [p.nombre, e.era])));
 const ERA_COLORS = { Precámbrico: "#9b7bd6", Paleozoico: "#6aafc5", Mesozoico: "#6abf6a", Cenozoico: "#cf9a5a" };
-
-// Escalón por etapa: cada etapa es un tramo horizontal, unido con el siguiente por un tramo vertical.
-const CURVE_PATH = STAGES.map(([, from, to, n], i) => `${i ? "L" : "M"}${x(from).toFixed(1)},${y(n).toFixed(1)} L${x(to).toFixed(1)},${y(n).toFixed(1)}`).join(" ");
-const AREA_PATH = `${CURVE_PATH} L${x(STAGES.at(-1)[2]).toFixed(1)},${y(0)} L${x(CURVE_START).toFixed(1)},${y(0)} Z`;
 
 // La caída de cada extinción: la etapa que termina con ella frente a la que empieza.
 function dropAt(ma) {
@@ -62,13 +54,21 @@ export default function BiodiversityPage() {
   const isLight = theme === "light";
   const [event, setEvent] = useState("permian");
   const [focus, setFocus] = useState(null);
+  const zoom = useTimeZoom({ maxMa: MAX_MA, minSpan: 2, margin: M });
+  const { x, width: W, bindSvg, handlers } = zoom;
+  const H = Math.round(Math.max(300, Math.min(400, W * 0.42)));
+  const y = (v) => H - M.bottom - (v / MAX_GENERA) * (H - M.top - M.bottom);
+
+  // Escalón por etapa: cada etapa es un tramo horizontal, unido con el siguiente por un tramo vertical.
+  const curvePath = STAGES.map(([, from, to, v], i) => `${i ? "L" : "M"}${x(from).toFixed(1)},${y(v).toFixed(1)} L${x(to).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+  const areaPath = `${curvePath} L${x(STAGES.at(-1)[2]).toFixed(1)},${y(0)} L${x(CURVE_START).toFixed(1)},${y(0)} Z`;
 
   const points = useMemo(() => allAnimals.map((animal) => {
     const span = lifespan(animal);
     if (!span) return null;
-    const from = Math.min(span.from, MAX_MA);
-    return { animal, from: span.from, cx: x(from), cy: y(generaAt(from)), color: ERA_COLORS[ERA_OF[animal.era]] ?? "#cf9a5a" };
+    return { animal, from: span.from, at: Math.min(span.from, MAX_MA), genera: generaAt(Math.min(span.from, MAX_MA)), color: ERA_COLORS[ERA_OF[animal.era]] ?? "#cf9a5a" };
   }).filter(Boolean), []);
+  const xTicks = timeTicks(zoom.view, Math.max(3, Math.floor(W / 130)));
 
   const chosen = BIG_FIVE.find((e) => e.key === event);
   const drop = chosen ? dropAt(chosen.ma) : null;
@@ -106,9 +106,14 @@ export default function BiodiversityPage() {
         )}
 
         <section className={`rounded-2xl border p-3 sm:p-4 ${panel}`}>
-          {/* En el móvil la gráfica conserva un ancho legible y se desplaza de lado. */}
-          <div className="overflow-x-auto -mx-1 px-1">
-          <svg viewBox={`0 0 ${W} ${H}`} className="w-full min-w-[720px] h-auto" role="img" aria-label={t.chartLabel}>
+          <ZoomControls zoom={zoom} isLight={isLight}
+            range={`${formatTime(zoom.view[0], language, t.today)} – ${formatTime(zoom.view[1], language, t.today)}`} />
+          <div>
+          <svg ref={bindSvg} width={W} height={H} viewBox={`0 0 ${W} ${H}`} role="img" aria-label={t.chartLabel}
+            className="block max-w-full select-none cursor-grab active:cursor-grabbing" style={{ touchAction: "pan-y" }} {...handlers}>
+            <defs>
+              <clipPath id="bio-plot"><rect x={M.left} y={0} width={W - M.left - M.right} height={H} /></clipPath>
+            </defs>
             {Y_TICKS.map((v) => (
               <g key={v}>
                 <line x1={M.left} x2={W - M.right} y1={y(v)} y2={y(v)} stroke={grid} />
@@ -117,8 +122,9 @@ export default function BiodiversityPage() {
             ))}
             <text x={12} y={y(MAX_GENERA / 2)} transform={`rotate(-90 12 ${y(MAX_GENERA / 2)})`} textAnchor="middle" fontSize="12" fill={axisText}>{t.genera}</text>
 
-            <path d={AREA_PATH} fill={curve} fillOpacity={isLight ? 0.12 : 0.1} />
-            <path d={CURVE_PATH} fill="none" stroke={curve} strokeOpacity="0.8" strokeWidth="1.5" strokeLinejoin="round" />
+            <g clipPath="url(#bio-plot)">
+            <path d={areaPath} fill={curve} fillOpacity={isLight ? 0.12 : 0.1} />
+            <path d={curvePath} fill="none" stroke={curve} strokeOpacity="0.8" strokeWidth="1.5" strokeLinejoin="round" />
 
             {BIG_FIVE.map((e) => (
               <line key={e.key} x1={x(e.ma)} x2={x(e.ma)} y1={M.top} y2={y(0)} stroke="#ef4444"
@@ -133,30 +139,37 @@ export default function BiodiversityPage() {
                   if (focus !== p) setFocus(p); else navigate(animalPath(p.animal));
                 }}
                 onMouseEnter={() => setFocus(p)} onFocus={() => setFocus(p)}>
-                <circle cx={p.cx} cy={p.cy} r="9" fill="transparent" />
-                <circle cx={p.cx} cy={p.cy} r={focus === p ? 6.5 : 4.5} fill={p.color}
+                <circle cx={x(p.at)} cy={y(p.genera)} r="9" fill="transparent" />
+                <circle cx={x(p.at)} cy={y(p.genera)} r={focus === p ? 6.5 : 4.5} fill={p.color}
                   stroke={isLight ? "#fff" : "#141210"} strokeWidth="1" />
               </a>
             ))}
 
             {/* Franja de períodos y escala */}
-            {PERIODS.filter((p) => p.inicio > 0.02).map((p) => (
-              <g key={p.id}>
-                <rect x={x(Math.min(p.inicio, MAX_MA))} y={y(0) + 4} width={Math.max(x(p.fin) - x(Math.min(p.inicio, MAX_MA)), 1)} height={BAND}
-                  fill={p.acento} fillOpacity="0.55">
-                  <title>{periodNames[p.nombre] ?? p.nombre}</title>
-                </rect>
-                {x(p.fin) - x(Math.min(p.inicio, MAX_MA)) > 78 && (
-                  <text x={(x(Math.min(p.inicio, MAX_MA)) + x(p.fin)) / 2} y={y(0) + 4 + BAND - 4} textAnchor="middle" fontSize="10"
-                    fill="#0c0a09" fontWeight="700">
-                    {periodNames[p.nombre] ?? p.nombre}
-                  </text>
-                )}
-              </g>
-            ))}
-            {X_TICKS.map((v) => (
-              <text key={v} x={x(v)} y={H - 12} textAnchor={v === 0 ? "end" : "middle"} fontSize="12" fill={axisText}>
-                {v === 0 ? t.today : `${v} Ma`}
+            {PERIODS.filter((p) => p.inicio > 0.02).map((p) => {
+              const left = x(Math.min(p.inicio, MAX_MA));
+              const right = x(p.fin);
+              // La etiqueta va en el centro de la parte visible del período.
+              const visL = Math.max(left, M.left);
+              const visR = Math.min(right, W - M.right);
+              return (
+                <g key={p.id}>
+                  <rect x={left} y={y(0) + 4} width={Math.max(right - left, 1)} height={BAND} fill={p.acento} fillOpacity="0.55">
+                    <title>{periodNames[p.nombre] ?? p.nombre}</title>
+                  </rect>
+                  {visR - visL > 78 && (
+                    <text x={(visL + visR) / 2} y={y(0) + 4 + BAND - 4} textAnchor="middle" fontSize="10" fill="#0c0a09" fontWeight="700">
+                      {periodNames[p.nombre] ?? p.nombre}
+                    </text>
+                  )}
+                </g>
+              );
+            })}
+            </g>
+            {xTicks.map((v) => (
+              <text key={v} x={x(v)} y={H - 12} fontSize="12" fill={axisText}
+                textAnchor={x(v) > W - M.right - 30 ? "end" : x(v) < M.left + 30 ? "start" : "middle"}>
+                {formatTime(v, language, t.today)}
               </text>
             ))}
           </svg>

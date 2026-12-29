@@ -785,6 +785,7 @@ export default {
       kicker: "La vegetación de cada período",
       title: "Paisajes y plantas",
       intro: "Cómo era la vegetación de cada período, de los tapetes de microbios del Ediacárico a los campos del Holoceno: las primeras plantas en tierra, los primeros bosques, las selvas del carbón, la llegada de las flores y la de la hierba. Cada apartado lleva su fuente.",
+      photo: "Imagen",
       heading: "Paisaje",
       source: "Fuente",
       seeAll: "Ver los paisajes de todos los períodos",

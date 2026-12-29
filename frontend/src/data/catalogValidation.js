@@ -402,6 +402,10 @@ export function validateLandscapes({ landscapes, periodNames }) {
       if (!hasText(l.text?.[lang])) errors.push({ nombre: label, message: `Falta el texto en ${lang}.` });
     });
     if (!l.sources?.length || l.sources.some((s) => !hasText(s.label) || !hasHttpUrl(s.url))) errors.push({ nombre: label, message: "Falta una fuente con título y enlace." });
+    if (l.photo) {
+      if (!hasText(l.photo.file) || !hasText(l.photo.author) || !hasText(l.photo.license)) errors.push({ nombre: label, message: "La foto necesita archivo, autor y licencia." });
+      ["es", "en", "fr", "it"].forEach((lang) => { if (!hasText(l.photo.caption?.[lang])) errors.push({ nombre: label, message: `Falta el pie de foto en ${lang}.` }); });
+    }
   });
   return errors;
 }

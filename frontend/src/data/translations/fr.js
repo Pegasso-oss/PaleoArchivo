@@ -781,6 +781,7 @@ export default {
       kicker: "La végétation de chaque période",
       title: "Paysages et plantes",
       intro: "À quoi ressemblait la végétation de chaque période, des tapis microbiens de l'Édiacarien aux champs de l'Holocène : les premières plantes sur la terre ferme, les premières forêts, les forêts du charbon, l'arrivée des fleurs et celle de l'herbe. Chaque section a sa source.",
+      photo: "Image",
       heading: "Paysage",
       source: "Source",
       seeAll: "Voir les paysages de toutes les périodes",

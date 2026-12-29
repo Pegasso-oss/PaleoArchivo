@@ -781,6 +781,7 @@ export default {
       kicker: "La vegetazione di ogni periodo",
       title: "Paesaggi e piante",
       intro: "Com'era la vegetazione di ogni periodo, dai tappeti microbici dell'Ediacarano ai campi dell'Olocene: le prime piante sulla terraferma, le prime foreste, le foreste del carbone, l'arrivo dei fiori e quello dell'erba. Ogni sezione ha la sua fonte.",
+      photo: "Immagine",
       heading: "Paesaggio",
       source: "Fonte",
       seeAll: "Vedi i paesaggi di tutti i periodi",

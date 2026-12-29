@@ -781,6 +781,7 @@ export default {
       kicker: "The vegetation of each period",
       title: "Landscapes and plants",
       intro: "What the vegetation of each period was like, from the microbial mats of the Ediacaran to the fields of the Holocene: the first plants on land, the first forests, the coal forests, the arrival of flowers and of grass. Each section comes with its source.",
+      photo: "Image",
       heading: "Landscape",
       source: "Source",
       seeAll: "See the landscapes of every period",

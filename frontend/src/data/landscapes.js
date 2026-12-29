@@ -4,6 +4,8 @@
 // /paisajes y el apartado «Paisaje» de cada período (components/LandscapeSection.jsx). La clave es el nombre
 // del período en timelineData.js. El texto solo afirma lo que dice su fuente o lo que es conocimiento común
 // de manual (p. ej., que el carbón viene de aquellas selvas). Validado en scripts/validate-catalog.mjs.
+// `photo` (opcional): un archivo de Wikimedia Commons con licencia libre, su autor y su licencia tal como
+// los da Commons, y un pie que dice qué es (fósil, reconstrucción o un ejemplo actual parecido).
 
 const S = (label, doi) => ({ label, url: `https://doi.org/${doi}` });
 
@@ -16,6 +18,17 @@ export const LANDSCAPES = {
       en: "There are still no plants on land. On shallow sea floors, mats of bacteria and algae cover the sand like a skin, and the Ediacaran organisms live on them; when they died, those mats wrapped around them and helped their imprint survive.",
       fr: "Il n'y a encore aucune plante sur la terre ferme. Sur les fonds marins peu profonds, des tapis de bactéries et d'algues recouvrent le sable comme une peau, et les organismes d'Ediacara vivent dessus ; à leur mort, ces tapis les enveloppaient et aidaient leur empreinte à se conserver.",
       it: "Sulla terraferma non ci sono ancora piante. Sui fondali marini poco profondi, tappeti di batteri e alghe coprono la sabbia come una pelle, e sopra vivono gli organismi di Ediacara; quando morivano, quei tappeti li avvolgevano e aiutavano a conservarne l'impronta.",
+    },
+    photo: {
+      file: "Living stromatolites, Shark Bay, Western Australia.png",
+      author: "Ed Landing & Markes E. Johnson",
+      license: "CC BY 4.0",
+      caption: {
+        es: "Estromatolitos vivos en Shark Bay (Australia): comunidades de microbios parecidas a las que cubrían los fondos del Ediacárico.",
+        en: "Living stromatolites in Shark Bay (Australia): microbial communities similar to those that covered Ediacaran sea floors.",
+        fr: "Stromatolithes vivants à Shark Bay (Australie) : des communautés microbiennes semblables à celles qui couvraient les fonds de l'Édiacarien.",
+        it: "Stromatoliti viventi a Shark Bay (Australia): comunità microbiche simili a quelle che coprivano i fondali dell'Ediacarano.",
+      },
     },
     sources: [S("Gehling (1999), PALAIOS 14: Microbial mats in terminal Proterozoic siliciclastics; Ediacaran death masks", "10.2307/3515360")],
   },
@@ -39,6 +52,17 @@ export const LANDSCAPES = {
       fr: "Les premières plantes arrivent sur la terre ferme : petites, sans vaisseaux pour l'eau et apparentées aux hépatiques actuelles. On ne les connaît que par leurs spores, comme celles d'Argentine, vieilles d'environ 470 millions d'années.",
       it: "Arrivano sulla terraferma le prime piante: piccole, senza vasi per l'acqua e imparentate con le epatiche attuali. Si conoscono solo dalle loro spore, come quelle dell'Argentina, di circa 470 milioni di anni fa.",
     },
+    photo: {
+      file: "Tetrade.jpg",
+      author: "PhilSteem",
+      license: "CC BY-SA 4.0",
+      caption: {
+        es: "Criptospora en tétrada (Tetrahedraletes medinensis): por esporas como esta se conocen las primeras plantas terrestres.",
+        en: "A cryptospore tetrad (Tetrahedraletes medinensis): the first land plants are known from spores like this one.",
+        fr: "Une cryptospore en tétrade (Tetrahedraletes medinensis) : c'est par des spores comme celle-ci qu'on connaît les premières plantes terrestres.",
+        it: "Una criptospora in tetrade (Tetrahedraletes medinensis): le prime piante terrestri si conoscono da spore come questa.",
+      },
+    },
     sources: [S("Rubinstein et al. (2010), New Phytologist 188: Early Middle Ordovician evidence for land plants in Argentina", "10.1111/j.1469-8137.2010.03433.x")],
   },
   Silúrico: {
@@ -50,6 +74,17 @@ export const LANDSCAPES = {
       fr: "Les plantes vasculaires, munies de vaisseaux pour transporter l'eau, s'étendent sur les rives humides. L'une des plus anciennes est Cooksonia : une tige ramifiée de quelques centimètres, sans feuilles ni racines, portant ses spores à l'extrémité.",
       it: "Le piante vascolari, con vasi per trasportare l'acqua, si diffondono lungo le rive umide. Una delle più antiche è Cooksonia: un fusto ramificato di pochi centimetri, senza foglie né radici, con le spore sulle punte.",
     },
+    photo: {
+      file: "Erdgeschichte, Silur Landschaft, Aquarell.png",
+      author: "Bassocantaro",
+      license: "CC BY-SA 4.0",
+      caption: {
+        es: "Acuarela de un paisaje del Silúrico con sus plantas típicas.",
+        en: "Watercolour of a Silurian landscape with its typical plants.",
+        fr: "Aquarelle d'un paysage du Silurien avec ses plantes typiques.",
+        it: "Acquerello di un paesaggio del Siluriano con le sue piante tipiche.",
+      },
+    },
     sources: [S("Edwards y Feehan (1980), Nature 287: Records of Cooksonia-type sporangia from late Wenlock strata in Ireland", "10.1038/287041a0")],
   },
   Devónico: {
@@ -60,6 +95,17 @@ export const LANDSCAPES = {
       en: "Plants grow upwards and the first forests appear. At Gilboa (New York), about 385 million years ago, there were trees some 8 metres tall that looked like tree ferns, and at nearby Cairo, Archaeopteris already had deep, branching roots like those of modern trees.",
       fr: "Les plantes poussent vers le haut et les premières forêts apparaissent. À Gilboa (New York), il y a environ 385 millions d'années, il y avait des arbres d'environ 8 mètres ressemblant à des fougères arborescentes, et tout près, à Cairo, Archaeopteris avait déjà des racines profondes et ramifiées comme celles des arbres actuels.",
       it: "Le piante crescono verso l'alto e nascono le prime foreste. A Gilboa (New York), circa 385 milioni di anni fa, c'erano alberi di circa 8 metri simili a felci arboree, e nella vicina Cairo Archaeopteris aveva già radici profonde e ramificate come quelle degli alberi attuali.",
+    },
+    photo: {
+      file: "Wattieza trunk.jpg",
+      author: "Skye McDavid",
+      license: "CC BY 4.0",
+      caption: {
+        es: "Tronco fósil de Wattieza (Eospermatopteris) del bosque de Gilboa, en el Museo del Estado de Nueva York.",
+        en: "Fossil trunk of Wattieza (Eospermatopteris) from the Gilboa forest, at the New York State Museum.",
+        fr: "Tronc fossile de Wattieza (Eospermatopteris) de la forêt de Gilboa, au New York State Museum.",
+        it: "Tronco fossile di Wattieza (Eospermatopteris) della foresta di Gilboa, al New York State Museum.",
+      },
     },
     sources: [
       S("Stein et al. (2007), Nature 446: Giant cladoxylopsid trees resolve the enigma of the Earth's earliest forest stumps at Gilboa", "10.1038/nature05705"),
@@ -75,6 +121,17 @@ export const LANDSCAPES = {
       fr: "De vastes marécages tropicaux couverts de lycophytes géants comme Lepidodendron, de prêles arborescentes, de fougères et de fougères à graines. Leurs restes enfouis forment aujourd'hui une bonne partie du charbon. Il y a environ 305 millions d'années, un climat plus sec les a morcelées en îlots de forêt.",
       it: "Grandi paludi tropicali coperte di licopodi giganti come Lepidodendron, equiseti arborei, felci e felci con semi. I loro resti sepolti formano oggi buona parte del carbone. Circa 305 milioni di anni fa un clima più secco le frammentò in isole di foresta.",
     },
+    photo: {
+      file: "Diorama of a Pennsylanian forest floor - Lepidodendron tree trunk 2 (45556187732).jpg",
+      author: "James St. John",
+      license: "CC BY 2.0",
+      caption: {
+        es: "Diorama del suelo de una selva del Carbonífero, con un tronco de Lepidodendron.",
+        en: "Diorama of a Carboniferous forest floor, with a Lepidodendron trunk.",
+        fr: "Diorama du sol d'une forêt du Carbonifère, avec un tronc de Lepidodendron.",
+        it: "Diorama del suolo di una foresta del Carbonifero, con un tronco di Lepidodendron.",
+      },
+    },
     sources: [S("Sahney, Benton y Falcon-Lang (2010), Geology 38: Rainforest collapse triggered Carboniferous tetrapod diversification in Euramerica", "10.1130/G31182.1")],
   },
   Pérmico: {
@@ -85,6 +142,17 @@ export const LANDSCAPES = {
       en: "Pangaea grows drier and, where there had been swamps, conifers and other seed plants that cope better with drought gain ground. In the south, in Gondwana, forests of Glossopteris dominate: trees with long, tongue-shaped leaves.",
       fr: "La Pangée devient plus sèche et, là où il y avait des marécages, les conifères et d'autres plantes à graines, qui supportent mieux la sécheresse, gagnent du terrain. Au sud, au Gondwana, dominent les forêts de Glossopteris, des arbres aux longues feuilles en forme de langue.",
       it: "La Pangea diventa più secca e, dove prima c'erano paludi, guadagnano terreno le conifere e altre piante con semi, che sopportano meglio la siccità. A sud, nel Gondwana, dominano le foreste di Glossopteris, alberi dalle foglie allungate a forma di lingua.",
+    },
+    photo: {
+      file: "Glossopteris fossil seed fern leaves in claystone (Illawarra Coal Measures, Upper Permian; Dunedoo area, New South Wales, Australia) (15448560516).jpg",
+      author: "James St. John",
+      license: "CC BY 2.0",
+      caption: {
+        es: "Hojas fósiles de Glossopteris del Pérmico de Australia (la imagen abarca 12,4 cm).",
+        en: "Fossil Glossopteris leaves from the Permian of Australia (the image is 12.4 cm across).",
+        fr: "Feuilles fossiles de Glossopteris du Permien d'Australie (l'image couvre 12,4 cm).",
+        it: "Foglie fossili di Glossopteris del Permiano dell'Australia (l'immagine copre 12,4 cm).",
+      },
     },
     sources: [
       S("DiMichele (2014), International Journal of Plant Sciences 175: Wetland-dryland vegetational dynamics in the Pennsylvanian ice age tropics", "10.1086/675235"),
@@ -100,6 +168,17 @@ export const LANDSCAPES = {
       fr: "Après la grande extinction de la fin du Permien, les forêts mettent des millions d'années à se rétablir ; entre-temps, le paysage est fait de petites plantes, avec les lycophytes en vedette. Ensuite, les conifères s'étendent à nouveau, avec les cycas, les ginkgos et les fougères.",
       it: "Dopo la grande estinzione della fine del Permiano, le foreste impiegano milioni di anni a riprendersi, e nel frattempo il paesaggio è fatto di piante piccole, con i licopodi come protagonisti. Poi tornano a diffondersi le conifere, insieme a cicadi, ginkgo e felci.",
     },
+    photo: {
+      file: "Pleuromeia restoration.png",
+      author: "Cindy V. Looy, Johanna H. A. van Konijnenburg-van Cittert et al.",
+      license: "CC BY 4.0",
+      caption: {
+        es: "Reconstrucción de Pleuromeia sternbergii, un licopodio del Triásico de Alemania.",
+        en: "Reconstruction of Pleuromeia sternbergii, a clubmoss from the Triassic of Germany.",
+        fr: "Reconstitution de Pleuromeia sternbergii, un lycophyte du Trias d'Allemagne.",
+        it: "Ricostruzione di Pleuromeia sternbergii, un licopodio del Triassico della Germania.",
+      },
+    },
     sources: [S("Looy et al. (1999), PNAS 96: The delayed resurgence of equatorial forests after the Permian–Triassic ecologic crisis", "10.1073/pnas.96.24.13857")],
   },
   Jurásico: {
@@ -111,6 +190,17 @@ export const LANDSCAPES = {
       fr: "Il n'y a encore ni fleurs ni herbe. Dominent les conifères, les cycas, les ginkgos et les fougères, et la végétation change surtout avec la latitude et l'humidité : plus luxuriante dans les zones humides et clairsemée dans les intérieurs secs des continents.",
       it: "Non ci sono ancora fiori né erba. Dominano conifere, cicadi, ginkgo e felci, e la vegetazione cambia soprattutto con la latitudine e l'umidità: più rigogliosa nelle zone umide e scarsa negli interni secchi dei continenti.",
     },
+    photo: {
+      file: "Araucaria mirabilis - La Matilde Formation - Houston Museum of Natural Science - DSC01874.jpg",
+      author: "Daderot",
+      license: "CC0",
+      caption: {
+        es: "Piña fósil de Araucaria mirabilis, una conífera de la formación La Matilde (Patagonia, Argentina).",
+        en: "Fossil cone of Araucaria mirabilis, a conifer from the La Matilde Formation (Patagonia, Argentina).",
+        fr: "Cône fossile d'Araucaria mirabilis, un conifère de la formation La Matilde (Patagonie, Argentine).",
+        it: "Pigna fossile di Araucaria mirabilis, una conifera della formazione La Matilde (Patagonia, Argentina).",
+      },
+    },
     sources: [S("Rees, Ziegler y Valdes (1999), en Warm Climates in Earth History: Jurassic phytogeography and climates: new data and model comparisons", "10.1017/CBO9780511564512.011")],
   },
   Cretácico: {
@@ -121,6 +211,17 @@ export const LANDSCAPES = {
       en: "Flowering plants appear. One of the oldest known is Archaefructus, from about 125 million years ago in China: an aquatic plant with seeds enclosed in fruits, but no petals. By the end of the period, flowering plants are part of many landscapes.",
       fr: "Les plantes à fleurs apparaissent. L'une des plus anciennes connues est Archaefructus, d'il y a environ 125 millions d'années en Chine : une plante aquatique aux graines enfermées dans des fruits, mais sans pétales. À la fin de la période, les plantes à fleurs font déjà partie de nombreux paysages.",
       it: "Compaiono le piante con fiori. Una delle più antiche conosciute è Archaefructus, di circa 125 milioni di anni fa in Cina: una pianta acquatica con i semi chiusi nei frutti, ma senza petali. Alla fine del periodo le piante con fiori fanno già parte di molti paesaggi.",
+    },
+    photo: {
+      file: "Archaefructus BMNHC.jpg",
+      author: "Jonathan Chen",
+      license: "CC BY 4.0",
+      caption: {
+        es: "Fósil de Archaefructus en el Museo Nacional de Historia Natural de China.",
+        en: "Archaefructus fossil at the National Natural History Museum of China.",
+        fr: "Fossile d'Archaefructus au Muséum national d'histoire naturelle de Chine.",
+        it: "Fossile di Archaefructus al Museo nazionale di storia naturale della Cina.",
+      },
     },
     sources: [S("Sun et al. (2002), Science 296: Archaefructaceae, a new basal angiosperm family", "10.1126/science.1069439")],
   },
@@ -143,6 +244,17 @@ export const LANDSCAPES = {
       en: "It is the warmest time in many millions of years, and forests reach very close to the poles. For some 800,000 years, about 49 million years ago, the Arctic Ocean was covered in Azolla, a small freshwater fern floating on its surface.",
       fr: "C'est l'époque la plus chaude depuis de nombreux millions d'années, et les forêts s'approchent des pôles. Pendant quelque 800 000 ans, il y a environ 49 millions d'années, l'océan Arctique s'est couvert d'Azolla, une petite fougère d'eau douce qui flottait à sa surface.",
       it: "È l'epoca più calda da molti milioni di anni e le foreste arrivano vicinissime ai poli. Per circa 800.000 anni, intorno a 49 milioni di anni fa, l'oceano Artico si coprì di Azolla, una piccola felce d'acqua dolce che galleggiava in superficie.",
+    },
+    photo: {
+      file: "Azolla filiculoides - Flickr - Kevin Thiele.jpg",
+      author: "Kevin Thiele",
+      license: "CC BY 2.0",
+      caption: {
+        es: "Azolla actual: un pequeño helecho que flota en el agua dulce, pariente del que cubrió el Ártico.",
+        en: "Living Azolla: a small fern floating on fresh water, a relative of the one that covered the Arctic.",
+        fr: "Azolla actuelle : une petite fougère qui flotte sur l'eau douce, parente de celle qui a couvert l'Arctique.",
+        it: "Azolla attuale: una piccola felce che galleggia sull'acqua dolce, parente di quella che coprì l'Artico.",
+      },
     },
     sources: [S("Brinkhuis et al. (2006), Nature 441: Episodic fresh surface waters in the Eocene Arctic Ocean", "10.1038/nature04692")],
   },
@@ -177,6 +289,17 @@ export const LANDSCAPES = {
       fr: "Un peu plus chaud qu'aujourd'hui : les forêts montaient plus au nord qu'à présent, la toundra occupait bien moins de place et il y avait moins de déserts, avec des savanes et des forêts là où se trouve aujourd'hui le Sahara.",
       it: "Un po' più caldo di oggi: le foreste arrivavano più a nord di adesso, la tundra occupava molto meno spazio e c'erano meno deserti, con savane e boschi dove oggi c'è il Sahara.",
     },
+    photo: {
+      file: "European Pliocene landscape.jpg",
+      author: "Márton Zsoldos",
+      license: "CC BY 4.0",
+      caption: {
+        es: "Reconstrucción de un paisaje del Plioceno en Europa central.",
+        en: "Reconstruction of a Pliocene landscape in central Europe.",
+        fr: "Reconstitution d'un paysage du Pliocène en Europe centrale.",
+        it: "Ricostruzione di un paesaggio del Pliocene nell'Europa centrale.",
+      },
+    },
     sources: [S("Salzmann et al. (2008), Global Ecology and Biogeography 17: A new global biome reconstruction and data-model comparison for the Middle Pliocene", "10.1111/j.1466-8238.2008.00381.x")],
   },
   Pleistoceno: {
@@ -187,6 +310,17 @@ export const LANDSCAPES = {
       en: "During the ice ages, much of northern Eurasia and America is a cold, dry steppe of grasses and flowers, the \"mammoth steppe\", the most extensive landscape on Earth at the time, which fed mammoths, bison and horses.",
       fr: "Pendant les glaciations, une grande partie du nord de l'Eurasie et de l'Amérique est une steppe froide et sèche d'herbes et de fleurs, la « steppe à mammouths », le paysage le plus étendu de la Terre à cette époque, qui nourrissait mammouths, bisons et chevaux.",
       it: "Durante le glaciazioni, gran parte del nord dell'Eurasia e dell'America è una steppa fredda e secca di erbe e fiori, la «steppa dei mammut», il paesaggio più esteso della Terra in quell'epoca, che nutriva mammut, bisonti e cavalli.",
+    },
+    photo: {
+      file: "Ice age fauna of northern Spain - Mauricio Antón.jpg",
+      author: "Mauricio Antón",
+      license: "CC BY 2.5",
+      caption: {
+        es: "Paisaje del final del Pleistoceno en el norte de España, con mamuts lanudos, caballos y leones de las cavernas.",
+        en: "Late Pleistocene landscape in northern Spain, with woolly mammoths, horses and cave lions.",
+        fr: "Paysage de la fin du Pléistocène dans le nord de l'Espagne, avec des mammouths laineux, des chevaux et des lions des cavernes.",
+        it: "Paesaggio della fine del Pleistocene nel nord della Spagna, con mammut lanosi, cavalli e leoni delle caverne.",
+      },
     },
     sources: [S("Zimov et al. (2012), Quaternary Science Reviews 57: Mammoth steppe: a high-productivity phenomenon", "10.1016/j.quascirev.2012.10.005")],
   },

@@ -12,11 +12,11 @@ import { sizedImage } from "../data/imageFit";
 import { EXTERNAL, isRecord, recordOf, trophicLevels, webByPeriod } from "../data/foodWeb";
 
 const ORDER = ERAS.flatMap((e) => e.periodos.map((p) => p.nombre));
-const SLOT = 150; // ancho de cada animal dentro de su fila
+const SLOT = 170; // ancho de cada animal dentro de su fila
 const ROW = 160;
-const HW = 56; // media anchura de cada foto (rectangular, 3:2)
+const HW = 68; // media anchura de cada foto (rectangular, apaisada)
 const HH = 38; // media altura
-const SCALE = 1.5; // en pantallas anchas cada unidad del dibujo ocupa 1,5 px (fotos de unos 170 × 115 px)
+const SCALE = 1.5; // en pantallas anchas cada unidad del dibujo ocupa 1,5 px (fotos de unos 200 × 115 px)
 const TOP = HH + 10;
 const EAT = "#ef4444";
 const COMPETE = "#f59e0b";

@@ -714,6 +714,24 @@ export default function AdminPage() {
   const { theme } = useUser();
   const isLight = theme === "light";
 
+  // Icono y título propios en la pestaña del navegador, para distinguir el panel de la web; al salir se restauran.
+  useEffect(() => {
+    const links = [...document.querySelectorAll("link[rel~='icon']")];
+    const saved = links.map((l) => [l.getAttribute("href"), l.getAttribute("type"), l.getAttribute("sizes")]);
+    const title = document.title;
+    links.forEach((l) => { l.setAttribute("href", "/favicon-admin.svg"); l.setAttribute("type", "image/svg+xml"); l.removeAttribute("sizes"); });
+    document.title = "Admin · PaleoArchivo";
+    return () => {
+      links.forEach((l, i) => {
+        const [href, type, sizes] = saved[i];
+        l.setAttribute("href", href);
+        if (type) l.setAttribute("type", type); else l.removeAttribute("type");
+        if (sizes) l.setAttribute("sizes", sizes);
+      });
+      document.title = title;
+    };
+  }, []);
+
   const [tab, setTab]           = useState(() => (adminRole() === "admin" ? "stats" : "animals"));
   const [editing, setEditing]   = useState(null);   // { animalId, revisionId } en el editor de fichas
   const [role, setRole]         = useState(adminRole);

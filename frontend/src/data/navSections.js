@@ -37,6 +37,7 @@ export const NAV_SECTIONS = [
   { to: "/red-trofica",      emoji: "🕸️", label: ["foodWeb", "nav"] },
   { to: "/biodiversidad",    emoji: "📈", label: ["biodiversity", "nav"] },
   { to: "/clima",            emoji: "🌡️", label: ["climate", "nav"] },
+  { to: "/paisajes",         emoji: "🌿", label: ["landscapes", "nav"] },
 ];
 
 export const navSectionsFor = (kiosk) => NAV_SECTIONS.filter((section) =>

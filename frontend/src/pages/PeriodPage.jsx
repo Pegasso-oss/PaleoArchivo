@@ -4,6 +4,7 @@ import { useUser } from '../context/useUser';
 import { useTranslation } from '../hooks/useTranslation';
 import DinoCard from '../components/DinoCard';
 import { motion } from 'framer-motion';
+import LandscapeSection from '../components/LandscapeSection';
 
 const PeriodPage = ({ data, period, accentColor = "text-amber-600", accentHex = "#d97706" }) => {
   const { theme } = useUser();
@@ -44,6 +45,11 @@ const PeriodPage = ({ data, period, accentColor = "text-amber-600", accentHex = 
             // {ep.classifiedAnimals}: {data.length} ({ep.wip})
           </p>
         </div>
+      </div>
+
+      {/* Paisaje y vegetación del período (v0.13, data/landscapes.js) */}
+      <div className="max-w-[1720px] mx-auto mb-12">
+        <LandscapeSection period={period} accentHex={accentHex} />
       </div>
 
       <div className="max-w-[1720px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">

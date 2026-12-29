@@ -7,7 +7,7 @@ import { allAnimals } from "../src/data/allData.js";
 import { DIET_CONFIG } from "../src/data/dietConfig.js";
 import { ERAS } from "../src/data/timelineData.js";
 import { ANIMAL_COORDS, REGIONS } from "../src/data/paleomapCoords.js";
-import { validateCatalog, validateMyths, validateRoutes, validateGlossary, validateAlbums, validateReconstructions, validateHistory, validateFossilGuide, validateSites, validateRelatives, validateLifespans, validateFoodWeb } from "../src/data/catalogValidation.js";
+import { validateCatalog, validateMyths, validateRoutes, validateGlossary, validateAlbums, validateReconstructions, validateHistory, validateFossilGuide, validateSites, validateRelatives, validateLifespans, validateFoodWeb, validateLandscapes } from "../src/data/catalogValidation.js";
 import { HISTORY } from "../src/data/history.js";
 import { FOSSILS, STEPS, PSEUDOFOSSILS, LAW } from "../src/data/fossilGuide.js";
 import { EXTINCTIONS } from "../src/data/extinctionData.js";
@@ -24,6 +24,7 @@ import { CLADES } from "../src/data/taxonomy.js";
 import { APPEARANCES, BASES, lifespan, PERIOD_START } from "../src/data/lifespans.js";
 import { EXTANT } from "../src/data/cladeTimes.js";
 import { LINKS, EXTERNAL, EVIDENCE } from "../src/data/foodWeb.js";
+import { LANDSCAPES } from "../src/data/landscapes.js";
 
 const ARTICLES_DIR = new URL("../src/data/articles/", import.meta.url);
 
@@ -76,6 +77,8 @@ const extantErrors = [...EXTANT].filter((id) => !CLADES.some((c) => c.id === id)
 
 const foodWebErrors = validateFoodWeb({ animals: allAnimals, links: LINKS, external: EXTERNAL, evidence: EVIDENCE, periodNames: ERAS.flatMap((e) => e.periodos.map((p) => p.nombre)) });
 
+const landscapeErrors = validateLandscapes({ landscapes: LANDSCAPES, periodNames: ERAS.flatMap((e) => e.periodos.map((p) => p.nombre)) });
+
 const uniqueIds = new Set(allAnimals.map((animal) => animal?.id)).size;
 console.log(`Catálogo validado: ${allAnimals.length} fichas, ${uniqueIds} IDs y ${mappedCount} puntos cartográficos.`);
 console.log(`Artículos completos en 4 idiomas: ${articles.complete}/${allAnimals.length}.`);
@@ -98,5 +101,6 @@ printIssues("Errores en los parientes vivos", relativeErrors);
 printIssues("Errores en las apariciones", lifespanErrors);
 printIssues("Errores en los clados vivos", extantErrors);
 printIssues("Errores en la red trófica", foodWebErrors);
+printIssues("Errores en los paisajes", landscapeErrors);
 
-if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length || albumErrors.length || reconstructionErrors.length || historyErrors.length || fossilGuideErrors.length || siteErrors.length || relativeErrors.length || lifespanErrors.length || extantErrors.length || foodWebErrors.length) process.exitCode = 1;
+if (errors.length || articles.errors.length || mythErrors.length || routeErrors.length || glossaryErrors.length || albumErrors.length || reconstructionErrors.length || historyErrors.length || fossilGuideErrors.length || siteErrors.length || relativeErrors.length || lifespanErrors.length || extantErrors.length || foodWebErrors.length || landscapeErrors.length) process.exitCode = 1;

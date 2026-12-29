@@ -776,6 +776,16 @@ export default {
       reset: "Vedi tutto",
       hint: "Rotella del mouse o pizzico per ingrandire; trascina per spostarti.",
     },
+    landscapes: {
+      nav: "Paesaggi e piante",
+      kicker: "La vegetazione di ogni periodo",
+      title: "Paesaggi e piante",
+      intro: "Com'era la vegetazione di ogni periodo, dai tappeti microbici dell'Ediacarano ai campi dell'Olocene: le prime piante sulla terraferma, le prime foreste, le foreste del carbone, l'arrivo dei fiori e quello dell'erba. Ogni sezione ha la sua fonte.",
+      heading: "Paesaggio",
+      source: "Fonte",
+      seeAll: "Vedi i paesaggi di tutti i periodi",
+      note: "Le schede di piante fossili arriveranno pian piano nell'archivio; nel frattempo, ogni periodo ha qui il suo paesaggio.",
+    },
     foodWeb: {
       nav: "Rete trofica",
       kicker: "Chi mangiava chi",

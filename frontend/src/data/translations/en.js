@@ -776,6 +776,16 @@ export default {
       reset: "Show all",
       hint: "Mouse wheel or pinch to zoom; drag to move around.",
     },
+    landscapes: {
+      nav: "Landscapes and plants",
+      kicker: "The vegetation of each period",
+      title: "Landscapes and plants",
+      intro: "What the vegetation of each period was like, from the microbial mats of the Ediacaran to the fields of the Holocene: the first plants on land, the first forests, the coal forests, the arrival of flowers and of grass. Each section comes with its source.",
+      heading: "Landscape",
+      source: "Source",
+      seeAll: "See the landscapes of every period",
+      note: "Fossil plant records will gradually join the archive; in the meantime, each period has its landscape here.",
+    },
     foodWeb: {
       nav: "Food web",
       kicker: "Who ate whom",

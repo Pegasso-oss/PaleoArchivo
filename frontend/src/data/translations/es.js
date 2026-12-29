@@ -780,6 +780,16 @@ export default {
       reset: "Ver todo",
       hint: "Rueda del ratón o pellizco para ampliar; arrastra para moverte.",
     },
+    landscapes: {
+      nav: "Paisajes y plantas",
+      kicker: "La vegetación de cada período",
+      title: "Paisajes y plantas",
+      intro: "Cómo era la vegetación de cada período, de los tapetes de microbios del Ediacárico a los campos del Holoceno: las primeras plantas en tierra, los primeros bosques, las selvas del carbón, la llegada de las flores y la de la hierba. Cada apartado lleva su fuente.",
+      heading: "Paisaje",
+      source: "Fuente",
+      seeAll: "Ver los paisajes de todos los períodos",
+      note: "Las fichas de plantas fósiles irán llegando al archivo; mientras tanto, cada período tiene aquí su paisaje.",
+    },
     foodWeb: {
       nav: "Red trófica",
       kicker: "Quién se comía a quién",

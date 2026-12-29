@@ -776,6 +776,16 @@ export default {
       reset: "Tout voir",
       hint: "Molette de la souris ou pincement pour zoomer ; faites glisser pour vous déplacer.",
     },
+    landscapes: {
+      nav: "Paysages et plantes",
+      kicker: "La végétation de chaque période",
+      title: "Paysages et plantes",
+      intro: "À quoi ressemblait la végétation de chaque période, des tapis microbiens de l'Édiacarien aux champs de l'Holocène : les premières plantes sur la terre ferme, les premières forêts, les forêts du charbon, l'arrivée des fleurs et celle de l'herbe. Chaque section a sa source.",
+      heading: "Paysage",
+      source: "Source",
+      seeAll: "Voir les paysages de toutes les périodes",
+      note: "Les fiches de plantes fossiles arriveront peu à peu dans l'archive ; en attendant, chaque période a ici son paysage.",
+    },
     foodWeb: {
       nav: "Réseau trophique",
       kicker: "Qui mangeait qui",

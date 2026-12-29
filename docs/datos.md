@@ -155,6 +155,10 @@ El mapa es Leaflet sin teselas (`components/PangeaMap.jsx`), en proyección equi
 - El nivel del mar es la curva «TGE» (tectono-glacio-eustática) de van der Meer et al. (2022, *Gondwana Research*, doi:10.1016/j.gr.2022.07.014, CC BY 4.0), en metros sobre el actual cada millón de años, con su mínimo y su máximo; el script la lee de la tabla suplementaria (`.xlsx`) sin dependencias y la guarda como `SEA_LEVEL` en `climate.js`.
 - El resumen de un período usa las etapas cuyo punto medio cae dentro de él (fechas de `timelineData.js`); el Cámbrico no aparece porque la serie empieza en el Ordovícico.
 
+## Paisajes y plantas
+
+`data/landscapes.js` guarda, por cada período de `timelineData.js` (la clave es su nombre), cómo era su vegetación: un título y un texto corto en los 4 idiomas y al menos una fuente con DOI comprobado. Lo muestran `/paisajes` y el apartado «Paisaje» de cada página de período (`components/LandscapeSection.jsx`). `validate:catalog` exige que estén los 17 períodos, con título y texto en los 4 idiomas y fuentes con enlace. El texto solo afirma lo que dice su fuente o lo que es de manual. Las fichas de plantas fósiles van al catálogo como cualquier ficha (desde `/admin`); las candidatas están en [`borrador-plantas.md`](borrador-plantas.md).
+
 ## Convivencia
 
 `/convivencia` («¿Quién convivió con quién?») dibuja una barra por ficha, de su aparición a su extinción, y dice si dos fichas coincidieron o cuánto tiempo las separa. La selección queda en la dirección (`?f=13,134`).

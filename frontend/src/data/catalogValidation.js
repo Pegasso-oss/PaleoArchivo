@@ -389,6 +389,23 @@ export function validateFoodWeb({ animals, links, external, evidence, periodName
   return errors;
 }
 
+// Paisajes (v0.13): un apartado por cada período, con título y texto en los 4 idiomas y al menos una fuente
+// con DOI o URL.
+export function validateLandscapes({ landscapes, periodNames }) {
+  const errors = [];
+  periodNames.forEach((p) => { if (!landscapes[p]) errors.push({ nombre: `Paisaje del ${p}`, message: "Falta." }); });
+  Object.entries(landscapes).forEach(([p, l]) => {
+    const label = `Paisaje del ${p}`;
+    if (!periodNames.includes(p)) errors.push({ nombre: label, message: "Período desconocido." });
+    ["es", "en", "fr", "it"].forEach((lang) => {
+      if (!hasText(l.title?.[lang])) errors.push({ nombre: label, message: `Falta el título en ${lang}.` });
+      if (!hasText(l.text?.[lang])) errors.push({ nombre: label, message: `Falta el texto en ${lang}.` });
+    });
+    if (!l.sources?.length || l.sources.some((s) => !hasText(s.label) || !hasHttpUrl(s.url))) errors.push({ nombre: label, message: "Falta una fuente con título y enlace." });
+  });
+  return errors;
+}
+
 // Glosario: cada término con formas y definición en los 4 idiomas, sin identificadores repetidos.
 export function validateGlossary({ glossary }) {
   const errors = [];

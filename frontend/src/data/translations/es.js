@@ -737,7 +737,7 @@ export default {
       intro: "Quién se comía a quién en cada período, solo con pruebas publicadas: contenido del estómago, marcas de dientes, heridas curadas o fósiles hallados juntos. Los depredadores están arriba y sus presas abajo. Pulsa un animal para ver sus relaciones.",
       periods: "Períodos",
       groupLabel: "Red trófica de un grupo de animales",
-      legendEats: "la flecha va de la presa al depredador",
+      legendEats: "la flecha va del depredador a la presa",
       legendCompetes: "competían por las mismas presas",
       notInArchive: "sin ficha en el archivo",
       ate: "comía",

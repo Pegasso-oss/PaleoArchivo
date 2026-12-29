@@ -733,7 +733,7 @@ export default {
       intro: "Qui mangeait qui à chaque période, uniquement avec des preuves publiées : contenu stomacal, traces de dents, blessures cicatrisées ou fossiles trouvés ensemble. Les prédateurs sont en haut et leurs proies en bas. Touchez un animal pour voir ses relations.",
       periods: "Périodes",
       groupLabel: "Réseau trophique d'un groupe d'animaux",
-      legendEats: "la flèche va de la proie au prédateur",
+      legendEats: "la flèche va du prédateur à la proie",
       legendCompetes: "rivalisaient pour les mêmes proies",
       notInArchive: "sans fiche dans l'archive",
       ate: "mangeait",

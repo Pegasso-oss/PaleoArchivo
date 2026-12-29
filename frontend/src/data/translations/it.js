@@ -733,7 +733,7 @@ export default {
       intro: "Chi mangiava chi in ogni periodo, solo con prove pubblicate: contenuto dello stomaco, segni di denti, ferite guarite o fossili trovati insieme. I predatori sono in alto e le prede in basso. Tocca un animale per vederne le relazioni.",
       periods: "Periodi",
       groupLabel: "Rete trofica di un gruppo di animali",
-      legendEats: "la freccia va dalla preda al predatore",
+      legendEats: "la freccia va dal predatore alla preda",
       legendCompetes: "competevano per le stesse prede",
       notInArchive: "senza scheda nell'archivio",
       ate: "mangiava",

@@ -733,7 +733,7 @@ export default {
       intro: "Who ate whom in each period, only with published evidence: stomach contents, tooth marks, healed wounds or fossils found together. Predators are at the top and their prey below. Tap an animal to see its relationships.",
       periods: "Periods",
       groupLabel: "Food web of a group of animals",
-      legendEats: "the arrow goes from prey to predator",
+      legendEats: "the arrow goes from predator to prey",
       legendCompetes: "competed for the same prey",
       notInArchive: "no record in the archive",
       ate: "ate",

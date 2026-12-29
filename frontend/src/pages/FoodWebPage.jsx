@@ -63,13 +63,13 @@ function Group({ group, selected, onSelect, language, isLight, t }) {
         // Si la flecha llega desde abajo, se detiene bajo el nombre del depredador para que su punta se vea.
         const kEnd = uy > 0.3 ? Math.min((HH + 30) / (uy * len), 0.45) : k;
         const opacity = selected === null || touches(l) ? 1 : 0.15;
-        // La flecha va de la presa al depredador; los competidores se unen con una línea discontinua.
+        // La flecha va del depredador a la presa (la punta, en la presa); los competidores se unen con una línea discontinua.
         return l.kind === "competes" ? (
           <line key={`${l.from}-${l.to}`} x1={x1 + (x2 - x1) * k} y1={y1 + (y2 - y1) * k} x2={x2 - (x2 - x1) * k} y2={y2 - (y2 - y1) * k}
             stroke={COMPETE} strokeWidth={2} strokeDasharray="5 4" opacity={opacity} />
         ) : (
           <line key={`${l.from}-${l.to}`} x1={x1 + (x2 - x1) * k} y1={y1 + (y2 - y1) * k} x2={x2 - (x2 - x1) * kEnd} y2={y2 - (y2 - y1) * kEnd}
-            stroke={EAT} strokeWidth={2} markerEnd="url(#fw-arrow)" opacity={opacity} />
+            stroke={EAT} strokeWidth={2} markerStart="url(#fw-arrow)" opacity={opacity} />
         );
       })}
       {group.nodes.map((n) => {

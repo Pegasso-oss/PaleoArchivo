@@ -135,6 +135,8 @@ Cada punto lleva también `region`, el continente actual del yacimiento: `africa
 
 Hay que volver a ejecutarlo cuando cambien las coordenadas o el período de una ficha. Mientras tanto, la página no dibuja las fichas cuyas coordenadas actuales no coinciden con las reconstruidas.
 
+El mapa se amplía hasta ×8 con d3-zoom (rueda, pellizco, arrastre, doble clic y los botones de `components/ZoomControls.jsx`); los puntos y las costas conservan su grosor en pantalla y el zoom se mantiene al cambiar de momento. Las costas se dibujan con `safeRing`, que separa del polo y de ±180° los vértices de los trozos de la Antártida que GPlates corta por el antimeridiano (si no, d3 invierte su relleno).
+
 ## Curva de la biodiversidad
 
 `/biodiversidad` dibuja cuántos géneros de animales (Metazoa) se conocen en cada etapa geológica, del Cámbrico al Pleistoceno, con las cinco grandes extinciones de `cladeTimes.js` (`BIG_FIVE`) y cada ficha como un punto en su aparición (`lifespans.js`). Los datos no se piden desde el navegador: se descargan una vez con `npm run biodiversity` (en `frontend/`), que consulta la API de diversidad de la [Paleobiology Database](https://paleobiodb.org) (CC BY 4.0) y escribe `src/data/biodiversity.js` (no editar a mano).

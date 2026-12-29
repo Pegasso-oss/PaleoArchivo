@@ -14,6 +14,7 @@ import { ANIMAL_COORDS } from "../data/animalCoords";
 import { ERAS } from "../data/timelineData";
 import { sizedImage } from "../data/imageFit";
 import { PALEO_FROM, PALEO_MODEL, PALEO_POINTS, PALEO_STEPS } from "../data/paleogeography";
+import ZoomControls from "../components/ZoomControls";
 
 const ERA_COLORS = { Precámbrico: "#9b7bd6", Paleozoico: "#6aafc5", Mesozoico: "#6abf6a", Cenozoico: "#cf9a5a" };
 const PERIODS = ERAS.flatMap((e) => e.periodos.map((p) => ({ ...p, era: e.nombre })));
@@ -81,6 +82,28 @@ export default function PangeaPage() {
   const projection = useMemo(() => d3.geoEquirectangular().fitSize([W, H], { type: "Sphere" }), []);
   const path = useMemo(() => d3.geoPath(projection), [projection]);
 
+  // Zoom y arrastre del mapa con d3-zoom (rueda, pellizco, arrastre y doble clic), hasta ×8. Los puntos y
+  // las líneas conservan su tamaño en pantalla; el zoom se mantiene al cambiar de momento.
+  const [view, setView] = useState(d3.zoomIdentity);
+  const zoomer = useRef(null);
+  useEffect(() => {
+    const el = svgRef.current;
+    if (!el) return undefined;
+    const z = d3.zoom().scaleExtent([1, 8]).extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]])
+      .on("zoom", (e) => setView(e.transform));
+    zoomer.current = z;
+    d3.select(el).call(z);
+    return () => { d3.select(el).on(".zoom", null); };
+  }, []);
+  const zoomBy = (k) => { if (zoomer.current) d3.select(svgRef.current).transition().duration(250).call(zoomer.current.scaleBy, k); };
+  const mapZoom = {
+    zoomed: view.k > 1.001,
+    zoomIn: () => zoomBy(1.6),
+    zoomOut: () => zoomBy(1 / 1.6),
+    reset: () => { if (zoomer.current) d3.select(svgRef.current).transition().duration(250).call(zoomer.current.transform, d3.zoomIdentity); },
+  };
+  const u = unit / view.k; // tamaño en el mapa de un píxel de pantalla, con el zoom
+
   useEffect(() => {
     let alive = true;
     loadCoast(t).then((data) => { if (alive) { setCoast(data); setFailed(false); } }).catch(() => { if (alive) setFailed(true); });
@@ -125,13 +148,17 @@ export default function PangeaPage() {
             </p>
           </div>
 
+          <div className="px-4 pt-3">
+            <ZoomControls zoom={mapZoom} isLight={isLight} range={`×${view.k.toLocaleString(language, { maximumFractionDigits: 1 })}`} />
+          </div>
           <div className="relative" style={{ background: isLight ? "#dbe7ef" : "#0b1620" }}>
-            <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block" role="img" aria-label={`${pt.title}: ${ago}`}>
-              <path d={path({ type: "Sphere" })} fill="none" stroke={isLight ? "#b9cbd8" : "#1c2c3a"} />
-              <path d={path(d3.geoGraticule10())} fill="none" stroke={isLight ? "#c9d8e2" : "#142230"} strokeWidth={0.6} />
+            <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto block cursor-grab active:cursor-grabbing select-none" role="img" aria-label={`${pt.title}: ${ago}`}>
+              <g transform={view.toString()}>
+              <path d={path({ type: "Sphere" })} fill="none" stroke={isLight ? "#b9cbd8" : "#1c2c3a"} vectorEffect="non-scaling-stroke" />
+              <path d={path(d3.geoGraticule10())} fill="none" stroke={isLight ? "#c9d8e2" : "#142230"} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
               {coast?.rings.map((ring, i) => (
                 <path key={`${coast.t}-${i}`} d={path({ type: "Polygon", coordinates: [safeRing(ring)] })}
-                  fill={isLight ? "#e9dcc3" : "#3a3226"} stroke={isLight ? "#c8b48f" : "#5a4c38"} strokeWidth={0.6} />
+                  fill={isLight ? "#e9dcc3" : "#3a3226"} stroke={isLight ? "#c8b48f" : "#5a4c38"} strokeWidth={0.6} vectorEffect="non-scaling-stroke" />
               ))}
               {points.map(({ animal, lon, lat }) => {
                 const xy = projection([lon, lat]);
@@ -140,11 +167,12 @@ export default function PangeaPage() {
                 return (
                   <g key={animal.id} transform={`translate(${xy[0]},${xy[1]})`} className="cursor-pointer"
                     onClick={() => setSelected(active ? null : animal)}>
-                    <circle r={16 * unit} fill="transparent" />
-                    <circle r={(active ? 7 : 5) * unit} fill={color} stroke={isLight ? "#fff" : "#141210"} strokeWidth={1.5 * unit} />
+                    <circle r={16 * u} fill="transparent" />
+                    <circle r={(active ? 7 : 5) * u} fill={color} stroke={isLight ? "#fff" : "#141210"} strokeWidth={1.5 * u} />
                   </g>
                 );
               })}
+              </g>
             </svg>
             {(!coast || coast.t !== t) && !failed && (
               <div className="absolute top-2 right-2 flex items-center gap-1.5 bg-black/55 text-white/80 rounded-lg px-2 py-1 text-[10px] uppercase tracking-widest">

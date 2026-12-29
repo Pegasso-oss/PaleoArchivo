@@ -20,19 +20,19 @@ export default function LandscapesPage() {
   const muted = isLight ? "text-stone-500" : "text-stone-400";
   return (
     <div className={`min-h-screen px-4 pt-10 pb-20 font-mono ${isLight ? "bg-[#f5f2ed] text-stone-900" : "bg-[#141210] text-white"}`}>
-      <div className="max-w-[900px] mx-auto flex flex-col gap-5">
+      <div className="max-w-[1720px] mx-auto flex flex-col gap-5">
         <header>
           <p className="text-[11px] uppercase tracking-[0.2em] text-amber-500 flex items-center gap-2"><Leaf size={13} /> {t.kicker}</p>
           <h1 className={`text-4xl md:text-6xl font-black italic uppercase tracking-tighter mt-2 ${isLight ? "text-stone-900" : "text-[#fef3c7]"}`}>{t.title}</h1>
-          <p className={`text-sm mt-3 leading-relaxed ${muted}`}>{t.intro}</p>
+          <p className={`text-sm mt-3 leading-relaxed max-w-4xl ${muted}`}>{t.intro}</p>
         </header>
-        <ol className="flex flex-col gap-4">
+        <ol className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {PERIODS.map((p) => (
-            <li key={p.id} className="flex flex-col gap-1.5">
+            <li key={p.id} className="flex flex-col gap-1.5 min-w-0">
               <Link to={p.path} className="self-start font-mono text-[11px] uppercase tracking-widest hover:underline" style={{ color: p.acento }}>
                 {periodNames[p.nombre] ?? p.nombre}
               </Link>
-              <LandscapeSection period={p.nombre} accentHex={p.acento} showLink={false} compact />
+              <LandscapeSection period={p.nombre} accentHex={p.acento} showLink={false} compact className="flex-1" />
             </li>
           ))}
         </ol>

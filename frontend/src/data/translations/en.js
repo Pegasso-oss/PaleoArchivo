@@ -59,6 +59,8 @@ export default {
       present: "Today",
       durationMa: "Lasted {n} million years",
       durationYears: "Has lasted {n} years so far",
+      yearsShort: "{n} yr",
+      rangePresent: "present",
       share: "{pct}% of the time shown",
       openPeriod: "See the period ({n} records)",
     },

@@ -59,6 +59,8 @@ export default {
       present: "Aujourd'hui",
       durationMa: "A duré {n} millions d'années",
       durationYears: "Dure depuis {n} ans",
+      yearsShort: "{n} ans",
+      rangePresent: "présent",
       share: "{pct} % du temps affiché",
       openPeriod: "Voir la période ({n} fiches)",
     },

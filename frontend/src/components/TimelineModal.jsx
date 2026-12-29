@@ -37,6 +37,18 @@ function useErasTranslated() {
   })), [td, periodNames, eraNames]);
 }
 
+// Las fechas de los periodos recientes (Pleistoceno y Holoceno) bajan de 1 Ma: se escriben en años y con
+// el separador de miles de cada idioma, en vez de mostrar tal cual el texto en español de timelineData.
+function formatRange(periodo, tl, language) {
+  if (periodo.fin >= 1) return periodo.ma;
+  const point = (v) => {
+    if (v === 0) return tl.rangePresent;
+    if (v < 1) return tl.yearsShort.replace("{n}", Math.round(v * 1e6).toLocaleString(language));
+    return `${v} Ma`; // con punto decimal, como el resto de fechas en Ma
+  };
+  return `${point(periodo.inicio)} – ${point(periodo.fin)}`;
+}
+
 function formatDuration(periodo, tl, language) {
   const ma = periodo.inicio - periodo.fin;
   if (ma < 1) return tl.durationYears.replace("{n}", Math.round(ma * 1e6).toLocaleString(language));
@@ -44,7 +56,7 @@ function formatDuration(periodo, tl, language) {
 }
 
 /* ─── barra del tiempo, proporcional ─────────────────────────────────────── */
-function TimeRibbon({ eras, selectedId, onSelect, tl, isLight }) {
+function TimeRibbon({ eras, selectedId, onSelect, tl, isLight, language }) {
   return (
     <div className="px-5 pt-4 pb-3">
       <p className={`font-mono text-[10px] uppercase tracking-widest mb-2 ${isLight ? "text-stone-600" : "text-[#9a8a74]"}`}>{tl.ribbonTitle}</p>
@@ -57,8 +69,8 @@ function TimeRibbon({ eras, selectedId, onSelect, tl, isLight }) {
               key={p.id}
               type="button"
               onClick={() => onSelect(p.id)}
-              title={`${p.nombre} · ${p.ma}`}
-              aria-label={`${p.nombre}, ${p.ma}`}
+              title={`${p.nombre} · ${formatRange(p, tl, language)}`}
+              aria-label={`${p.nombre}, ${formatRange(p, tl, language)}`}
               aria-pressed={selected}
               style={{ flexGrow: share, flexBasis: 0, minWidth: 3, background: p.acento, opacity: selectedId && !selected ? 0.35 : 1 }}
               className="h-full transition-opacity hover:opacity-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-white"
@@ -195,7 +207,7 @@ function PeriodList({ eras, selectedId, onToggle, tl, ex, onNavigate, isLight, l
                     >
                       {p.nombre}
                     </span>
-                    <span className={`font-mono text-[11px] shrink-0 ${isLight ? "text-stone-600" : "text-[#9a8a74]"}`}>{p.ma}</span>
+                    <span className={`font-mono text-[11px] shrink-0 ${isLight ? "text-stone-600" : "text-[#9a8a74]"}`}>{formatRange(p, tl, language)}</span>
                     <ChevronDown size={14} aria-hidden="true"
                       className={`shrink-0 transition-transform ${open ? "rotate-180" : ""} ${isLight ? "text-stone-500" : "text-[#8f7f6a]"}`} />
                   </button>
@@ -320,7 +332,7 @@ export default function TimelineModal() {
         </div>
 
         <div className={`shrink-0 border-b ${isLight ? "border-stone-200" : "border-[#2a2520]"}`}>
-          <TimeRibbon eras={eras} selectedId={selectedId} onSelect={selectFromRibbon} tl={tl} isLight={isLight} />
+          <TimeRibbon eras={eras} selectedId={selectedId} onSelect={selectFromRibbon} tl={tl} isLight={isLight} language={language} />
         </div>
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto overscroll-contain">

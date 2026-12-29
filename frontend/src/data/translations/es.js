@@ -60,6 +60,8 @@ export default {
       present: "Hoy",
       durationMa: "Duró {n} millones de años",
       durationYears: "Dura ya {n} años",
+      yearsShort: "{n} a",
+      rangePresent: "presente",
       share: "{pct} % del tiempo del panel",
       openPeriod: "Ver el período ({n} fichas)",
     },

@@ -35,6 +35,7 @@ export default function PangeaMap({ rings, points, selectedId, onSelect, onDetai
   const coastLayer = useRef(null);
   const gridLayer = useRef(null);
   const pointLayer = useRef(null);
+  const pointRenderer = useRef(null);
   const onSelectRef = useRef(onSelect);
   useEffect(() => { onSelectRef.current = onSelect; }, [onSelect]);
   const onDetailRef = useRef(onDetailChange);
@@ -67,6 +68,11 @@ export default function PangeaMap({ rings, points, selectedId, onSelect, onDetai
     };
     m.fitBounds(WORLD, { animate: false });
     fit();
+    // Los puntos van en su propio panel y lienzo, por encima del de las costas: con un solo lienzo, las costas
+    // que se vuelven a dibujar al cambiar de momento o al cargar el detalle quedaban encima de los puntos.
+    m.createPane("fichas");
+    m.getPane("fichas").style.zIndex = 620; // por encima de las costas (400), por debajo de las etiquetas (650)
+    pointRenderer.current = L.canvas({ pane: "fichas", tolerance: 8 });
     gridLayer.current = L.layerGroup().addTo(m);
     coastLayer.current = L.layerGroup().addTo(m);
     pointLayer.current = L.layerGroup().addTo(m);
@@ -113,6 +119,8 @@ export default function PangeaMap({ rings, points, selectedId, onSelect, onDetai
         weight: selected ? 3 : 1.5,
         fillColor: p.color,
         fillOpacity: 1,
+        pane: "fichas",
+        renderer: pointRenderer.current,
       })
         .bindTooltip(p.label, { direction: "top", offset: [0, -6] })
         .on("click", () => onSelectRef.current?.(p.id))

@@ -559,6 +559,7 @@ const Header = () => {
           <div className={`my-2 h-px ${isLight ? "bg-stone-200" : "bg-[#2a2520]"}`} />
 
           {[
+            { to: "/era/ediacarico", label: tSection("periodNames")["Ediacárico"], color: "#9b7bd6" },
             { to: "/era/paleozoico", label: eraNames.Paleozoico, color: "#6aafc5" },
             { to: "/era/mesozoico",  label: eraNames.Mesozoico,  color: "#6abf6a" },
             { to: "/era/cenozoico",  label: eraNames.Cenozoico,  color: "#cf9a5a" },

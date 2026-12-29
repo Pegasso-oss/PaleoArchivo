@@ -46,6 +46,11 @@ function pointsAt(t) {
   }).filter(Boolean);
 }
 
+// Los trozos de la Antártida que GPlates corta por la línea de 180° llevan vértices justo en el polo y en
+// ±180°; con ellos d3 recorta mal el anillo y pinta de tierra todo el resto del mapa (pasaba en «Hoy»).
+// Separarlos un poco del polo y del antimeridiano basta, y a esta escala no se nota.
+const safeRing = (ring) => ring.map(([lon, lat]) => [Math.max(-179.95, Math.min(179.95, lon)), Math.max(-89.5, Math.min(89.5, lat))]);
+
 export default function PangeaPage() {
   const { theme, language } = useUser();
   const { tSection } = useTranslation();
@@ -125,7 +130,7 @@ export default function PangeaPage() {
               <path d={path({ type: "Sphere" })} fill="none" stroke={isLight ? "#b9cbd8" : "#1c2c3a"} />
               <path d={path(d3.geoGraticule10())} fill="none" stroke={isLight ? "#c9d8e2" : "#142230"} strokeWidth={0.6} />
               {coast?.rings.map((ring, i) => (
-                <path key={`${coast.t}-${i}`} d={path({ type: "Polygon", coordinates: [ring] })}
+                <path key={`${coast.t}-${i}`} d={path({ type: "Polygon", coordinates: [safeRing(ring)] })}
                   fill={isLight ? "#e9dcc3" : "#3a3226"} stroke={isLight ? "#c8b48f" : "#5a4c38"} strokeWidth={0.6} />
               ))}
               {points.map(({ animal, lon, lat }) => {

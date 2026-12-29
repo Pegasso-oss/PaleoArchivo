@@ -88,7 +88,12 @@ function rings(geojson) {
     for (const poly of polys) {
       const outer = poly[0];
       if (!outer || planarArea(outer) < MIN_AREA) continue;
-      let ring = simplify(outer, TOLERANCE).map(([x, y]) => [Math.round(x * 10) / 10, Math.round(y * 10) / 10]);
+      // Sin vértices justo en el polo ni en ±180° (los trozos de la Antártida cortados por GPlates): d3 los
+      // recorta mal y pinta de tierra el resto del mapa. La página aplica el mismo ajuste (safeRing).
+      let ring = simplify(outer, TOLERANCE).map(([x, y]) => [
+        Math.max(-179.95, Math.min(179.95, Math.round(x * 10) / 10)),
+        Math.max(-89.5, Math.min(89.5, Math.round(y * 10) / 10)),
+      ]);
       if (ring.length < 4) continue;
       // d3 entiende el anillo exterior en sentido horario; si encierra más de medio globo, va al revés.
       if (geoArea({ type: "Polygon", coordinates: [ring] }) > 2 * Math.PI) ring = ring.reverse();

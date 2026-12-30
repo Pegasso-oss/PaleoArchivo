@@ -75,6 +75,7 @@ export const ANIMAL_COORDS = {
   "CEPHALASPIS": { lon: -4, lat: 52, region: "europe", site: "Gales, Reino Unido" },
   "AGLAOPHYTON": { lon: -2.84, lat: 57.33, region: "europe", site: "Sílex de Rhynie, Escocia" },
   "ARCHAEOPTERIS": { lon: -73.99, lat: 42.3, region: "north-america", site: "Cairo, Nueva York, EE. UU." },
+  "WATTIEZA": { lon: -74.45, lat: 42.4, region: "north-america", site: "Gilboa, Nueva York, EE. UU." },
   // Carbonífero
   "MEGANEURA": { lon: 3, lat: 46, region: "europe", site: "Francia" },
   "ARTHROPLEURA": { lon: -2, lat: 55, region: "europe", site: "Escocia / Norteamérica" },

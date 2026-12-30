@@ -100,6 +100,7 @@ export const ANIMAL_COORDS = {
   "ESTEMMENOSUCHUS": { lon: 56, lat: 58, region: "europe", site: "Óblast de Perm, Rusia" },
   "ANTEOSAURUS": { lon: 22.583333, lat: -32.35, region: "africa", site: "Beaufort West, cuenca del Karoo, Sudáfrica" },
   "GLOSSOPTERIS": { lon: 86.9, lat: 23.7, region: "asia", site: "India" },
+  "MEDULLOSA": { lon: 12.92, lat: 50.83, region: "europe", site: "Bosque petrificado de Chemnitz, Alemania" },
   // Triásico
   "EORAPTOR": { lon: -68, lat: -30, region: "south-america", site: "San Juan, Argentina" },
   "COELOPHYSIS": { lon: -108, lat: 36, region: "north-america", site: "Nuevo México, USA" },

@@ -73,6 +73,7 @@ export const ANIMAL_COORDS = {
   "STETHACANTHUS": { lon: -108.7, lat: 46.8, region: "north-america", site: "Bear Gulch, Montana, EE. UU." },
   "JAEKELOPTERUS": { lon: 7.6, lat: 50.3, region: "europe", site: "Willwerath, Renania, Alemania" },
   "CEPHALASPIS": { lon: -4, lat: 52, region: "europe", site: "Gales, Reino Unido" },
+  "AGLAOPHYTON": { lon: -2.84, lat: 57.33, region: "europe", site: "Sílex de Rhynie, Escocia" },
   // Carbonífero
   "MEGANEURA": { lon: 3, lat: 46, region: "europe", site: "Francia" },
   "ARTHROPLEURA": { lon: -2, lat: 55, region: "europe", site: "Escocia / Norteamérica" },

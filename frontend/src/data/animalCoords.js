@@ -180,6 +180,7 @@ export const ANIMAL_COORDS = {
   "ARSINOITHERIUM": { lon: 30.6, lat: 29.6, region: "africa", site: "Fayum, Egipto" },
   "ICARONYCTERIS": { lon: -110.7, lat: 41.8, region: "north-america", site: "Fossil Butte, Wyoming, EE. UU." },
   "BOVERISUCHUS": { lon: 11, lat: 51, region: "europe", site: "Alemania" },
+  "METASEQUOIA": { lon: -88.9, lat: 79.9, region: "north-america", site: "Isla Axel Heiberg, Nunavut, Canadá" },
   // Oligoceno
   "PARACERATHERIUM": { lon: 65, lat: 35, region: "asia", site: "Pakistán / China / Mongolia" },
   "ENTELODON": { lon: 10, lat: 48, region: "europe", site: "Europa / Asia" },

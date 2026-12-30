@@ -9,7 +9,7 @@ import { ArrowLeft, Check, Plus, RefreshCw, Save, Send, ShieldCheck, Trash2, X }
 import { ARTICLE_LANGUAGES, ARTICLE_SECTIONS } from "../../data/articles";
 import { REGIONS } from "../../data/paleomapCoords";
 import { catalogApi, adminRole, apiMessage } from "../../api/adminApi";
-import { loadPublished, diffRecords, preview, ESTADO_LABELS, ESTADO_COLORS } from "./editorial";
+import { loadPublished, newRecord, PERIOD_FILES, diffRecords, preview, ESTADO_LABELS, ESTADO_COLORS } from "./editorial";
 
 const LANG_NAMES = { es: "Español", en: "English", fr: "Français", it: "Italiano" };
 const LONG_FIELDS = new Set(["descripcion"]);
@@ -54,7 +54,8 @@ export default function RecordEditor({ animalId, revisionId, isLight, onClose })
     let cancelled = false;
     (async () => {
       try {
-        const published = await loadPublished(animalId);
+        // Una ficha que aún no existe (botón «Nueva ficha») parte de una plantilla vacía.
+        const published = (await loadPublished(animalId)) ?? newRecord();
         const existing = revisionId ? await catalogApi.revision(revisionId) : null;
         if (cancelled) return;
         const data = existing ? existing.datos : published;
@@ -89,6 +90,24 @@ export default function RecordEditor({ animalId, revisionId, isLight, onClose })
   }
 
   const editable = !revision || ["borrador", "rechazada"].includes(revision.estado);
+  const isNew = base?.origen === "nueva";
+  const objectFields = (ficha) => Object.fromEntries(Object.entries(ficha).filter(([, v]) => v !== null && typeof v === "object").map(([k, v]) => [k, JSON.stringify(v, null, 2)]));
+  // Rellena la ficha entera desde un JSON { periodo, ficha, coords, articulos, resumen, fuentes }.
+  const importJson = (text) => {
+    try {
+      const data = JSON.parse(text);
+      if (!data || typeof data !== "object" || !data.ficha || typeof data.ficha !== "object") throw new Error("Falta «ficha».");
+      if (data.periodo && !PERIOD_FILES.includes(data.periodo)) throw new Error(`Período desconocido: ${data.periodo}.`);
+      setDraft((d) => ({ periodo: data.periodo ?? d.periodo, ficha: data.ficha, coords: data.coords ?? null, articulos: data.articulos ?? {} }));
+      setJsonText(objectFields(data.ficha));
+      setJsonErrors({});
+      if (typeof data.resumen === "string") setResumen(data.resumen);
+      if (Array.isArray(data.fuentes) && data.fuentes.length) setFuentes(data.fuentes);
+      setMessage({ tipo: "ok", texto: "JSON cargado. Revisa los datos y guarda el borrador." });
+    } catch (err) {
+      setMessage({ tipo: "error", texto: `JSON no válido: ${err.message}` });
+    }
+  };
   const setFicha = (key, value) => setDraft((d) => ({ ...d, ficha: { ...d.ficha, [key]: value } }));
   const setCoord = (key, value) => setDraft((d) => ({ ...d, coords: { ...(d.coords ?? {}), [key]: value } }));
   const setArticle = (key, value) => setDraft((d) => ({ ...d, articulos: { ...d.articulos, [lang]: { ...(d.articulos[lang] ?? {}), [key]: value } } }));
@@ -182,9 +201,9 @@ export default function RecordEditor({ animalId, revisionId, isLight, onClose })
           </button>
           <div className="min-w-0 flex-1">
             <p className={`font-mono text-[10px] uppercase tracking-widest ${muted}`}>
-              #{animalId} · {base?.version ? `versión publicada ${base.version}` : "sin publicar desde el panel (datos de la web)"}
+              #{animalId} · {isNew ? "ficha nueva" : base?.version ? `versión publicada ${base.version}` : "sin publicar desde el panel (datos de la web)"}
             </p>
-            <h2 className={`font-mono text-2xl font-black uppercase italic truncate ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>{draft.ficha.nombre}</h2>
+            <h2 className={`font-mono text-2xl font-black uppercase italic truncate ${isLight ? "text-stone-900" : "text-[#f5e6c8]"}`}>{draft.ficha.nombre || "Nueva ficha"}</h2>
           </div>
           {revision && (
             <span className={`rounded-md px-2 py-1 font-mono text-[10px] uppercase tracking-widest font-black ${ESTADO_COLORS[revision.estado]}`}>
@@ -198,6 +217,23 @@ export default function RecordEditor({ animalId, revisionId, isLight, onClose })
       </div>
 
       <fieldset disabled={!editable || Boolean(busy)} className="flex flex-col gap-5 min-w-0">
+        {isNew && (
+          <section className={panel}>
+            <h3 className={heading}>Ficha nueva</h3>
+            <div className="grid gap-3 md:grid-cols-[220px_1fr]">
+              <Field label="Período (archivo)">
+                <select value={draft.periodo} onChange={(e) => setDraft((d) => ({ ...d, periodo: e.target.value }))} className={input}>
+                  {PERIOD_FILES.map((p) => <option key={p} value={p}>{p}</option>)}
+                </select>
+              </Field>
+              <Field label="Rellenar desde JSON (opcional)">
+                <textarea rows={3} placeholder='{ "periodo": "devonico", "ficha": { … }, "coords": { … }, "articulos": { "es": { … } }, "resumen": "…", "fuentes": [ … ] }'
+                  onBlur={(e) => e.target.value.trim() && importJson(e.target.value)} spellCheck={false} className={input} />
+              </Field>
+            </div>
+          </section>
+        )}
+
         {/* Datos de la ficha */}
         <section className={panel}>
           <h3 className={heading}>Datos de la ficha</h3>

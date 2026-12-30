@@ -17,6 +17,7 @@ import { validateCatalog } from "../data/catalogValidation";
 import { animalPath, cladeLabel } from "../data/taxonomy";
 import { ADMIN_URL, adminHeaders, adminToken, adminRole, saveAdminSession, clearAdminSession } from "../api/adminApi";
 import RecordEditor from "../components/admin/RecordEditor";
+import { nextAnimalId } from "../components/admin/editorial";
 import RevisionsTab from "../components/admin/RevisionsTab";
 import BetaTab from "../components/admin/BetaTab";
 
@@ -616,10 +617,16 @@ function AnimalsTab({ isLight, onEdit }) {
               Revisa la cobertura del archivo y localiza fichas. Con el lápiz editas una ficha: el cambio se guarda como revisión y la web no cambia hasta que se publica.
             </p>
           </div>
-          <button onClick={() => navigate("/archivo")}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-mono text-[11px] uppercase tracking-widest font-black transition-colors">
-            Ver archivo público <ExternalLink size={13} />
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <button onClick={async () => onEdit(await nextAnimalId())}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-amber-500/60 text-amber-500 hover:bg-amber-500/10 font-mono text-[11px] uppercase tracking-widest font-black transition-colors">
+              <Plus size={13} /> Nueva ficha
+            </button>
+            <button onClick={() => navigate("/archivo")}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-mono text-[11px] uppercase tracking-widest font-black transition-colors">
+              Ver archivo público <ExternalLink size={13} />
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-6">

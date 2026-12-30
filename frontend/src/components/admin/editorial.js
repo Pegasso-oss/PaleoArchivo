@@ -62,3 +62,27 @@ export const preview = (value) => {
   const text = typeof value === "string" ? value : JSON.stringify(value);
   return text.length > 160 ? `${text.slice(0, 160)}…` : text;
 };
+
+// Archivos de período del catálogo, en orden cronológico, para elegir dónde va una ficha nueva.
+export const PERIOD_FILES = [...new Set(allAnimals.map((a) => a.periodoArchivo))];
+
+// Una ficha nueva vacía, con los campos en el orden que usa el generador. `animalId` es el
+// siguiente libre: por encima de las fichas publicadas y de las revisiones que ya reservan uno.
+export function newRecord(periodo = PERIOD_FILES[0]) {
+  return {
+    periodo,
+    ficha: {
+      nombre: "", subName: "", clado: "", dieta: "", longitud: "", altura: "", estado: "EXTINTO", era: "",
+      metodo: "", material: "", extincion: { ma: 0 }, imagen: "", imagenFuente: "", descripcion: "", fuentes: [],
+    },
+    coords: null,
+    articulos: {},
+    version: 0,
+    origen: "nueva",
+  };
+}
+
+export async function nextAnimalId() {
+  const revisions = await catalogApi.revisions().catch(() => []);
+  return Math.max(0, ...allAnimals.map((a) => a.id), ...revisions.map((r) => r.animalId ?? 0)) + 1;
+}

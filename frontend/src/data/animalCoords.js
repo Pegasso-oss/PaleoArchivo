@@ -112,6 +112,7 @@ export const ANIMAL_COORDS = {
   "PLACERIAS": { lon: -109.6, lat: 34.5, region: "north-america", site: "Cantera Placerias, Arizona, EE. UU." },
   "CYNOGNATHUS": { lon: 26.5, lat: -31, region: "africa", site: "Cuenca del Karoo, Sudáfrica" },
   "EUDIMORPHODON": { lon: 9.65, lat: 45.75, region: "europe", site: "Cene, Bérgamo, Italia" },
+  "PLEUROMEIA": { lon: 11.74, lat: 51.8, region: "europe", site: "Bernburg, Alemania" },
   // Jurásico
   "ALLOSAURUS": { lon: -111, lat: 39, region: "north-america", site: "Utah, USA" },
   "BRACHIOSAURUS": { lon: -108, lat: 39, region: "north-america", site: "Colorado, USA / Tanzania" },

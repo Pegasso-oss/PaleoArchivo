@@ -157,6 +157,7 @@ export const ANIMAL_COORDS = {
   "MICRORAPTOR": { lon: 120.4, lat: 41.6, region: "asia", site: "Liaoning, China" },
   "CHLAMYDOSELACHUS": { lon: -10, lat: 50, region: "europe", site: "Europa occidental" },
   "MONTSECHIA": { lon: 0.95, lat: 42.02, region: "europe", site: "Montsec, Lleida, España" },
+  "ARCHAEFRUCTUS": { lon: 120.8, lat: 41.6, region: "asia", site: "Formación Yixian, Liaoning, China" },
   // Paleoceno
   "TITANOBOA": { lon: -74, lat: 11, region: "south-america", site: "Colombia (La Guajira)" },
   "GASTORNIS": { lon: 2, lat: 49, region: "europe", site: "Francia / Bélgica / Alemania" },

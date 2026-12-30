@@ -785,6 +785,7 @@ export default {
       heading: "Landscape",
       source: "Source",
       seeAll: "See the landscapes of every period",
+      plants: "Plants in the archive",
       note: "Fossil plant records will gradually join the archive; in the meantime, each period has its landscape here.",
     },
     foodWeb: {

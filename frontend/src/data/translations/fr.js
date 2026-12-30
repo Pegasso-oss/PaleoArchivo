@@ -785,6 +785,7 @@ export default {
       heading: "Paysage",
       source: "Source",
       seeAll: "Voir les paysages de toutes les périodes",
+      plants: "Plantes dans les archives",
       note: "Les fiches de plantes fossiles arriveront peu à peu dans l'archive ; en attendant, chaque période a ici son paysage.",
     },
     foodWeb: {

@@ -6,6 +6,12 @@ import { Link } from "react-router-dom";
 import { useUser } from "../context/useUser";
 import { useTranslation } from "../hooks/useTranslation";
 import { LANDSCAPES } from "../data/landscapes";
+import { allAnimals } from "../data/allData";
+import { animalPath } from "../data/randomAnimal";
+
+// Fichas de plantas del catálogo, por período, para enlazarlas desde su paisaje.
+const PLANT_CLADES = new Set(["Plantae", "Tracheophyta"]);
+const plantsOf = (period) => allAnimals.filter((a) => a.era === period && PLANT_CLADES.has(a.clado));
 
 const COMMONS = "https://commons.wikimedia.org/wiki/";
 const photoUrl = (file, width) => `${COMMONS}Special:FilePath/${encodeURIComponent(file)}?width=${width}`;
@@ -18,6 +24,7 @@ export default function LandscapeSection({ period, accentHex = "#d97706", showLi
   const isLight = theme === "light";
   const l = LANDSCAPES[period];
   if (!l) return null;
+  const plants = plantsOf(period);
   const muted = isLight ? "text-stone-500" : "text-stone-400";
   return (
     <section className={`rounded-2xl border ${compact ? "p-4" : "p-5"} ${className} ${isLight ? "bg-white border-stone-200" : "bg-white/[0.04] border-white/[0.08]"}`}
@@ -45,6 +52,17 @@ export default function LandscapeSection({ period, accentHex = "#d97706", showLi
           </figure>
         )}
       </div>
+      {plants.length > 0 && (
+        <div className="mt-3 flex flex-wrap items-center gap-1.5">
+          <span className={`font-mono text-[11px] uppercase tracking-wide ${muted}`}>{t.plants}:</span>
+          {plants.map((p) => (
+            <Link key={p.id} to={animalPath(p)} className="rounded-full border px-2.5 py-0.5 text-xs italic hover:underline"
+              style={{ color: accentHex, borderColor: `${accentHex}55` }}>
+              {p.nombre.charAt(0) + p.nombre.slice(1).toLowerCase()}
+            </Link>
+          ))}
+        </div>
+      )}
       <div className={`mt-3 text-[11px] leading-relaxed ${muted}`}>
         <span className="font-mono uppercase tracking-wide">{t.source}: </span>
         {l.sources.map((s, i) => (

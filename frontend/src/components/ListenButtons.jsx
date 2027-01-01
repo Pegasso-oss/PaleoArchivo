@@ -1,35 +1,11 @@
 // src/components/ListenButtons.jsx
 // "Escuchar la ficha": lee en voz alta el artículo en el idioma activo y pronuncia el nombre, con la
-// síntesis de voz del navegador. El texto se lee frase a frase, porque algunos navegadores cortan
-// los enunciados largos. Si el navegador no tiene síntesis de voz, no se muestra.
+// síntesis de voz del navegador (hooks/speech.js). Si el navegador no tiene síntesis de voz, no se muestra.
 import React, { useEffect, useState } from "react";
 import { Volume2, Square, AudioLines } from "lucide-react";
 import { useTranslation } from "../hooks/useTranslation";
-import { ARTICLE_SECTIONS, plainText } from "../data/articles";
-
-const VOICE_LANG = { es: "es-ES", en: "en-GB", fr: "fr-FR", it: "it-IT" };
-const supported = typeof window !== "undefined" && "speechSynthesis" in window;
-
-// Voz del idioma pedido, si el sistema tiene una; si no, el navegador elige con `lang`.
-function voiceFor(language) {
-  const prefix = VOICE_LANG[language].slice(0, 2);
-  return window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(prefix)) ?? null;
-}
-
-function speak(texts, language, onEnd) {
-  const synth = window.speechSynthesis;
-  synth.cancel();
-  const voice = voiceFor(language);
-  texts.forEach((text, i) => {
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = VOICE_LANG[language];
-    if (voice) u.voice = voice;
-    if (i === texts.length - 1) u.onend = onEnd;
-    synth.speak(u);
-  });
-}
-
-const sentences = (text) => plainText(text).match(/[^.!?]+[.!?]*/g).map((s) => s.trim()).filter(Boolean);
+import { ARTICLE_SECTIONS } from "../data/articles";
+import { speak, speechSupported as supported, sentences } from "../hooks/speech";
 
 export default function ListenButtons({ animal, article, language, hex, isLight }) {
   const dd = useTranslation().tSection("dinoDetail");

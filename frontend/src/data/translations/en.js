@@ -776,6 +776,15 @@ export default {
       reset: "Show all",
       hint: "Mouse wheel or pinch to zoom; drag to move around.",
     },
+    periodStory: {
+      heading: "Period story",
+      title: "What the {period} was like",
+      listen: "Listen to the story",
+      stop: "Stop",
+      read: "Read the story",
+      basedOn: "Based on",
+      records: "the linked records",
+    },
     landscapes: {
       nav: "Landscapes and plants",
       kicker: "The vegetation of each period",

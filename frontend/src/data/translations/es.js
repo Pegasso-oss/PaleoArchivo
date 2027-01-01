@@ -780,6 +780,15 @@ export default {
       reset: "Ver todo",
       hint: "Rueda del ratón o pellizco para ampliar; arrastra para moverte.",
     },
+    periodStory: {
+      heading: "Relato del período",
+      title: "Cómo era el {period}",
+      listen: "Escuchar el relato",
+      stop: "Parar",
+      read: "Leer el relato",
+      basedOn: "Basado en",
+      records: "las fichas enlazadas",
+    },
     landscapes: {
       nav: "Paisajes y plantas",
       kicker: "La vegetación de cada período",

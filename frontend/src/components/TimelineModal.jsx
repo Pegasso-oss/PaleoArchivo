@@ -16,7 +16,10 @@ import { getExtinctionForTimelinePeriod } from "../data/extinctionData";
 import { allAnimals } from "../data/allData";
 import { formatMeasure } from "../data/sizeUtils";
 import { getDietLabel } from "../data/dietConfig";
+import PeriodStory from "./PeriodStory";
 
+// Nombre en español de cada período (la clave de sus relatos), por su id.
+const PERIOD_KEY = Object.fromEntries(ERAS.flatMap((e) => e.periodos.map((p) => [p.id, p.nombre])));
 const SPAN_START = ERAS[0].periodos[0].inicio;   // 635 Ma: el principio del Ediacárico
 const animalsById = new Map(allAnimals.map((a) => [a.id, a]));
 const countByPeriod = allAnimals.reduce((acc, a) => ({ ...acc, [a.periodoArchivo]: (acc[a.periodoArchivo] ?? 0) + 1 }), {});
@@ -115,6 +118,7 @@ function PeriodDetail({ periodo, tl, ex, onNavigate, isLight, language }) {
         {formatDuration(periodo, tl, language)} · {tl.share.replace("{pct}", share < 1 ? "<1" : Math.round(share))}
       </p>
       <p className={`text-[13px] leading-relaxed ${body}`}>{periodo.descripcion}</p>
+      <PeriodStory period={PERIOD_KEY[periodo.id]} title={periodo.nombre} accentHex={periodo.acento} textColor={accentText(periodo.acento, isLight)} compact />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <div className={`border rounded-lg p-3 ${card}`}>

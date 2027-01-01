@@ -410,6 +410,29 @@ export function validateLandscapes({ landscapes, periodNames }) {
   return errors;
 }
 
+// Relatos en audio (periodStories.js): uno por período, con texto en los 4 idiomas, de 500 a 1400
+// caracteres (alrededor de un minuto leído), y con enlaces [[Nombre]] solo a fichas que existen.
+export function validatePeriodStories({ stories, periodNames, animals }) {
+  const errors = [];
+  const names = new Set(animals.map((a) => a.nombre.toLowerCase()));
+  periodNames.forEach((p) => { if (!stories[p]) errors.push({ nombre: `Relato del ${p}`, message: "Falta." }); });
+  Object.entries(stories).forEach(([p, story]) => {
+    const label = `Relato del ${p}`;
+    if (!periodNames.includes(p)) errors.push({ nombre: label, message: "Período desconocido." });
+    ["es", "en", "fr", "it"].forEach((lang) => {
+      const text = story?.[lang];
+      if (!hasText(text)) { errors.push({ nombre: label, message: `Falta el texto en ${lang}.` }); return; }
+      const plain = text.replace(/\[\[([^\]]+)\]\]/g, (_, link) => link.split("|").pop());
+      if (plain.length < 500 || plain.length > 1400) errors.push({ nombre: label, message: `El texto en ${lang} tiene ${plain.length} caracteres (de 500 a 1400).` });
+      for (const m of text.matchAll(/\[\[([^\]]+)\]\]/g)) {
+        const name = m[1].split("|")[0].toLowerCase();
+        if (!names.has(name)) errors.push({ nombre: label, message: `Enlace a una ficha que no existe (${lang}): ${m[1]}.` });
+      }
+    });
+  });
+  return errors;
+}
+
 // Glosario: cada término con formas y definición en los 4 idiomas, sin identificadores repetidos.
 export function validateGlossary({ glossary }) {
   const errors = [];

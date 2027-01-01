@@ -776,6 +776,15 @@ export default {
       reset: "Tout voir",
       hint: "Molette de la souris ou pincement pour zoomer ; faites glisser pour vous déplacer.",
     },
+    periodStory: {
+      heading: "Récit de la période",
+      title: "À quoi ressemblait le {period}",
+      listen: "Écouter le récit",
+      stop: "Arrêter",
+      read: "Lire le récit",
+      basedOn: "D'après",
+      records: "les fiches liées",
+    },
     landscapes: {
       nav: "Paysages et plantes",
       kicker: "La végétation de chaque période",
